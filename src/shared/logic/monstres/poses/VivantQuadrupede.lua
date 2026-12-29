@@ -60,6 +60,28 @@ local GALOP: Allure = {
 	roule = 0.85,
 	depart = { ArG = 0, ArD = 0.1, AvG = 0.46, AvD = 0.57 },
 }
+-- Bond d'une grenouille ou d'un lapin : les quatre pieds portent ensemble, puis le corps vole (milieu du vol à 0,25,
+-- comme l'allure « bondissant » de Quadrupede).
+local BOND: Allure = {
+	appui = 0.32,
+	demi = 0.5,
+	leve = 0.38,
+	roule = 0.9,
+	depart = { AvG = 0.56, AvD = 0.56, ArG = 0.62, ArD = 0.62 },
+}
+local BOND_FIN = 0.94 -- instant du cycle où les derniers pieds quittent le sol
+local BOND_VOL = 0.62 -- part du cycle en vol
+local BOND_HAUT = 0.12 -- part de la hauteur, en plus du vol de l'allure
+-- Course : une foulée ne descend pas sous cette longueur (studs). Une petite bête à pleine vitesse ferait sinon plus de
+-- six cycles par seconde, illisibles à 30 images par seconde ; le pied glisse un peu, personne ne le voit.
+local FOULEE_COURSE_MIN = 2.2
+local FOULEE_BOND_MIN = 4 -- course en bonds
+-- De combien le corps peut descendre pour allonger le pas (part de la hauteur des hanches).
+local BAS_MARCHE, BAS_COURSE = 0.86, 0.72
+-- Largeur de tête (part de la hauteur) au-delà de laquelle le cou plie moins.
+local TETE_ORDINAIRE = 0.5
+-- Queue plus courte que cela (part de la hauteur) : la piqûre se fait du corps entier, épines en avant.
+local QUEUE_MIN = 0.9
 -- Sommets du saut dans le cycle du galop et du trot (milieu des temps de suspension).
 local GALOP_ENVOL = 0.43
 local TROT_ENVOL = 0.44
@@ -80,6 +102,8 @@ local STYLES_DEUX_PATTES: { [string]: boolean } = { ecrasement = true, pince = t
 
 -- Mort : au-delà de cette largeur (part de la hauteur) le corps s'écrase sur le ventre au lieu de basculer.
 local ENVERGURE_VENTRE = 1.02
+local GARDE_DOS = 0.2 -- vide sous le ventre en dessous duquel ce corps large finit sur le dos
+local MORT_DOS = 3.05 -- rad : à plat sur le dos (de biais, les boîtes tournées des pièces tiendraient le corps en l'air)
 
 local ajoute, entre, lisse, sol = Outils.ajoute, Outils.entre, Outils.lisse, Outils.sol
 
@@ -100,10 +124,26 @@ local function planter(pose: Pose, ecart: number?)
 end
 
 local function demiPas(allure: Allure, params: any): number
-	return math.min(PAS_MAX, allure.demi * Outils.mesures(params).jambe)
+	local bas = if allure == MARCHE then BAS_MARCHE else BAS_COURSE
+	return math.min(
+		PAS_MAX,
+		allure.demi * Outils.mesures(params).jambe,
+		Outils.demiMax(params, bas)
+	)
+end
+
+local function bondit(params: any): boolean
+	return params.allure == "bondissant" and Outils.mesures(params).plie == true
+end
+
+local function allureMarche(params: any): Allure
+	return if bondit(params) then BOND else MARCHE
 end
 
 local function allureCourse(params: any): Allure
+	if bondit(params) then
+		return BOND
+	end
 	return if Quadrupede.galope(params) then GALOP else TROT
 end
 
@@ -128,7 +168,28 @@ local function pattes(pose: Pose, cycle: number, allure: Allure, params: any)
 	end
 end
 
+-- Bond : poussée des postérieurs (museau levé), vol, réception sur les antérieurs.
+local function bond(anim: string, t: number, params: any): Pose
+	local pose = corpsDe(anim, t, params)
+	local cycle = (t + params.phase) % 1
+	local a = math.clamp(params.amplitude, 0.7, 1.2)
+	local u = (cycle - BOND_FIN) % 1
+	local vol = Outils.borne(u / BOND_VOL)
+	-- Au sol : le corps s'écrase à la réception, se tasse, puis repart.
+	local appui = math.sin(PI * Outils.borne((u - BOND_VOL) / (1 - BOND_VOL)))
+	ajoute(pose, "Racine", {
+		y = BOND_HAUT * a * 4 * vol * (1 - vol) - 0.02 * appui,
+		rx = 0.14 * a * math.sin(TAU * vol),
+	})
+	ajoute(pose, "Tete", { rx = -0.08 * a * math.sin(TAU * vol) })
+	pattes(pose, cycle, BOND, params)
+	return pose
+end
+
 local function marche(t: number, params: any): Pose
+	if bondit(params) then
+		return bond("marche", t, params)
+	end
 	local pose = corpsDe("marche", t, params)
 	local cycle = (t + params.phase) % 1
 	local a = math.clamp(params.amplitude, 0.5, 1.5)
@@ -151,6 +212,9 @@ local function marche(t: number, params: any): Pose
 end
 
 local function course(t: number, params: any): Pose
+	if bondit(params) then
+		return bond("course", t, params)
+	end
 	local pose = corpsDe("course", t, params)
 	local cycle = (t + params.phase) % 1
 	local a = math.clamp(params.amplitude, 0.5, 1.4)
@@ -180,16 +244,26 @@ end
 -- Attaque
 
 -- Coup porté de la tête : le corps se tasse sur l'arrière, puis tout part vers l'avant, antérieurs jetés devant.
-local function coupTete(pose: Pose, c: Outils.Coup, a: number, L: number, style: string?)
+-- `grosse` : part gardée des angles du cou. Une tête énorme (grenouille) taperait le sol et soulèverait le corps.
+local function coupTete(
+	pose: Pose,
+	c: Outils.Coup,
+	a0: number,
+	L: number,
+	style: string?,
+	grosse: number
+)
 	local arme, frappe = c.arme, c.frappe
-	local fente = 0.5 * L * a
+	local a = a0
+	local fente = (0.5 + 0.45 * (1 - grosse)) * L * a -- cou raide : c'est le corps qui bondit
 	local basse = style == "corne" or style == "coup_tete"
 	local cote = if c.numero % 2 == 1 then 1 else -1
 	ajoute(pose, "Racine", {
 		z = 0.24 * L * arme - fente * frappe,
 		y = -0.2 * L * arme - 0.1 * L * frappe,
-		rx = 0.12 * arme - 0.13 * frappe,
+		rx = 0.12 * arme - 0.13 * grosse * frappe,
 	})
+	a = a0 * grosse
 	ajoute(pose, "Colonne", { rx = a * (0.08 * arme - 0.1 * frappe) })
 	ajoute(pose, "Bassin", { rx = -0.05 * arme })
 	if basse then
@@ -197,7 +271,7 @@ local function coupTete(pose: Pose, c: Outils.Coup, a: number, L: number, style:
 		ajoute(pose, "Cou", { rx = a * (-0.75 * arme + 0.35 * frappe) })
 		ajoute(pose, "Tete", { rx = a * (-0.35 * arme + 0.4 * frappe) })
 	else
-		ajoute(pose, "Cou", { rx = a * (0.5 * arme - 0.42 * frappe), ry = 0.14 * cote * arme })
+		ajoute(pose, "Cou", { rx = a * (0.5 * arme - 0.2 * frappe), ry = 0.14 * cote * arme })
 		ajoute(pose, "Tete", {
 			rx = a * (0.02 * arme - 0.02 * frappe),
 			rz = 0.28 * a * cote * frappe,
@@ -205,7 +279,7 @@ local function coupTete(pose: Pose, c: Outils.Coup, a: number, L: number, style:
 	end
 	-- Gueule grande ouverte pendant l'élan ; elle se referme pile à l'impact (crachat : elle reste ouverte).
 	local gueule = if style == "crachat" then 0.9 * frappe + 0.15 * arme else 0.85 * arme
-	ajoute(pose, "Machoire", { rx = -math.min(0.95, gueule * a) })
+	ajoute(pose, "Machoire", { rx = -math.min(0.95, gueule * a0) })
 	ajoute(pose, "Queue1", { rx = -0.35 * arme + 0.3 * frappe })
 	ajoute(pose, "Queue2", { rx = -0.3 * arme + 0.3 * frappe })
 	for _, nom in PATTES do
@@ -282,6 +356,10 @@ local function m1(t: number, params: any): (Pose, Echelle?)
 	local a = math.clamp(params.amplitude, 0.75, 1.3)
 	local L = math.clamp(Outils.mesures(params).jambe, 0.22, 0.46)
 	local style = params.style
+	local queue = Outils.mesures(params).queue
+	if style and STYLES_QUEUE[style] and queue and queue < QUEUE_MIN then
+		style = "corne"
+	end
 	local pose: Pose = {}
 	local echelle: Echelle? = nil
 	if style and STYLES_QUEUE[style] then
@@ -305,7 +383,8 @@ local function m1(t: number, params: any): (Pose, Echelle?)
 		if style == nil and params.membre == "Tete" then
 			style = "coup_tete"
 		end
-		coupTete(pose, c, a, L, style)
+		local tete = math.max(0.1, Outils.mesures(params).tete)
+		coupTete(pose, c, a, L, style, math.clamp(TETE_ORDINAIRE / tete, 0.3, 1))
 		if style == "crachat" then
 			local g = 0.07 * c.arme
 			echelle = { x = 1 + g, y = 1 + g, z = 1 + g }
@@ -337,13 +416,16 @@ local function mort(t: number, params: any): Pose
 	local pose: Pose = {}
 	pose.Vie = { x = Outils.borne((t - 0.15) / 0.8), y = chute }
 
-	if m.envergure > ENVERGURE_VENTRE then
+	-- Large, bas et sans ailes (grenouille, hérisson) : sur le dos. Sur le ventre, il aurait l'air au repos.
+	local dos = m.envergure > ENVERGURE_VENTRE and m.aile ~= true and m.garde < GARDE_DOS
+	local tour = if dos then MORT_DOS else PI / 2
+	if m.envergure > ENVERGURE_VENTRE and not dos then
 		-- Corps large ou ailé : les pattes s'écartent et le ventre s'écrase au sol.
 		local bas = math.max(m.garde, 0.25 * L)
 		ajoute(pose, "Racine", {
 			y = -0.35 * bas * cede - 0.65 * bas * chute + 0.05 * bas * rebond,
 			rx = -0.1 * cede * (1 - chute),
-			rz = cote * (0.05 * cede + 0.05 * chute),
+			rz = cote * (0.05 * cede + 0.23 * chute),
 		})
 		ajoute(pose, "Colonne", { rx = -0.06 * cede + 0.03 * chute })
 		ajoute(
@@ -361,22 +443,23 @@ local function mort(t: number, params: any): Pose
 			sol(pose, nom, s * 0.55 * L * k, 0, (if avant then -0.9 else 0.85) * L * k, 0, 1)
 		end
 	else
+		pose.Vie.y = math.min(1, 2 * chute) -- les pattes cèdent : le tronc porte dès la mi-chute, le corps ne flotte pas
 		ajoute(pose, "Racine", {
 			x = 0.3 * cote * chute,
 			y = -0.42 * L * cede * (1 - chute) + 0.1 * chute + 0.02 * rebond,
-			rx = -0.14 * cede * (1 - chute),
-			rz = cote * (0.1 * cede * (1 - chute) + PI / 2 * chute - 0.13 * rebond),
+			rx = 0.03 * cede * (1 - chute),
+			rz = cote * (0.1 * cede * (1 - chute) + tour * chute - 0.13 * rebond),
 		})
 		ajoute(pose, "Colonne", { rx = -0.1 * cede, ry = -0.05 * cote * chute })
 		-- La tête pend pendant la chute, traîne derrière le corps, puis se pose dans l'alignement du dos.
 		ajoute(pose, "Cou", {
-			rx = -0.4 * cede * (1 - 0.6 * relache),
+			rx = -0.16 * cede,
 			rz = cote * (-0.4 * chute * (1 - relache) + 0.06 * relache),
 		})
 		ajoute(
 			pose,
 			"Tete",
-			{ rx = -0.2 * cede * (1 - relache), rz = cote * (-0.25 * chute * (1 - relache)) }
+			{ rx = -0.08 * cede * (1 - relache), rz = cote * (-0.25 * chute * (1 - relache)) }
 		)
 		for _, nom in PATTES do
 			local avant = string.sub(nom, 1, 2) == "Av"
@@ -389,7 +472,7 @@ local function mort(t: number, params: any): Pose
 				0,
 				(if avant then -0.05 else 0.05) * cede,
 				0,
-				1 - lisse(chute * 1.6)
+				1 - lisse(chute * (if dos then 5 else 1.6))
 			)
 			local dessus = if s == cote then 1 else 0 -- la patte du dessus retombe vers le sol
 			-- Les pattes sont déjà pliées quand le corps bascule : il tombe, il ne se redresse pas.
@@ -448,8 +531,12 @@ end
 
 -- Studs parcourus par cycle : ce que le pied recule à l'appui, rapporté à la part du cycle où il porte.
 function VivantQuadrupede.foulee(anim: string, hauteur: number, params: any): number
-	local allure = if anim == "marche" then MARCHE else allureCourse(params)
-	return 2 * demiPas(allure, params) / allure.appui * hauteur
+	local allure = if anim == "marche" then allureMarche(params) else allureCourse(params)
+	local foulee = 2 * demiPas(allure, params) / allure.appui * hauteur
+	if anim == "marche" then
+		return foulee
+	end
+	return math.max(foulee, if allure == BOND then FOULEE_BOND_MIN else FOULEE_COURSE_MIN)
 end
 
 return VivantQuadrupede

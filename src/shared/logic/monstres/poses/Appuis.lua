@@ -30,6 +30,9 @@ type Membre = {
 	b: { number }, -- genou -> cheville
 	cheville: { number },
 	longueur: number,
+	mini: number, -- distance hanche-cheville la plus courte permise en l'air
+	porte: number, -- la même quand la patte porte
+	talon: number, -- hauteur dont le talon peut monter pied au sol
 	sens: number, -- côté où plie le genou
 	pied: Pied?,
 }
@@ -64,6 +67,12 @@ local SOUPLE = 0.965
 local BAISSE_MAX = 0.55
 -- Une patte ne se replie pas plus que cela (part de sa longueur) : au-delà la hanche se retourne d'une image à l'autre.
 local PLIEE = 0.3
+-- Patte plus courte que cela (part de la hauteur du monstre) : un moignon, elle reste fixe.
+local PATTE_MINI = 0.12
+-- Patte déjà pliée au repos (grenouille, rongeur) : elle ne se replie que jusqu'à cette part de sa distance de repos.
+local PLIEE_REPOS = 0.8
+-- Écart latéral : au-delà de cette hauteur manquante, la hanche ne bascule plus sur le côté (part de la longueur).
+local ROULIS_MINI = 0.35
 -- Patte qui porte : le corps ne descend pas plus bas que ce pli, au lieu d'enfoncer le pied.
 local PLIEE_PORTE = 0.42
 -- Hauteur dont le talon peut monter en roulant sur la pointe, en part de la longueur de patte : un long pied (jarret
@@ -147,6 +156,11 @@ function Appuis.preparer(geo: Geometrie, exclure: { [string]: boolean }?): Appui
 			local b = { c[1] - g[1], c[2] - g[2], c[3] - g[3] }
 			local longueur = math.sqrt(a[1] ^ 2 + a[2] ^ 2 + a[3] ^ 2)
 				+ math.sqrt(b[1] ^ 2 + b[2] ^ 2 + b[3] ^ 2)
+			if longueur < PATTE_MINI * geo.hauteur then
+				continue
+			end
+			local repos = math.sqrt((a[1] + b[1]) ^ 2 + (a[2] + b[2]) ^ 2 + (a[3] + b[3]) ^ 2)
+			local plie = repos < 0.7 * longueur
 			local phi = math.atan2(a[3] * b[2] - a[2] * b[3], a[2] * b[2] + a[3] * b[3])
 			table.insert(membres, {
 				sol = "Sol" .. sol,
@@ -159,6 +173,9 @@ function Appuis.preparer(geo: Geometrie, exclure: { [string]: boolean }?): Appui
 				b = b,
 				cheville = c,
 				longueur = longueur,
+				mini = if plie then PLIEE_REPOS * repos else PLIEE * longueur,
+				porte = math.max(PLIEE_PORTE * longueur, if plie then PLIEE_REPOS * repos else 0),
+				talon = if plie then 0.5 * (1 - PLIEE_REPOS) * repos else TALON_MAX * longueur,
 				sens = if math.abs(phi) >= PLI_NET then math.sign(phi) else m.sens,
 				pied = geo.pieds[bas],
 			})
@@ -199,6 +216,36 @@ function Appuis.preparer(geo: Geometrie, exclure: { [string]: boolean }?): Appui
 	}
 end
 
+-- Hauteur des hanches (part de la hauteur du monstre) ; nil sans patte. Hanches de moignons : on prend les épaules.
+function Appuis.jambe(geo: Geometrie): number?
+	local h = geo.pivots.HancheArG or geo.pivots.HancheG
+	if h and h[2] < PATTE_MINI * geo.hauteur and geo.pivots.EpauleAvG then
+		h = geo.pivots.EpauleAvG
+	end
+	return if h then h[2] / geo.hauteur else nil
+end
+
+-- Patte qui limite le pas (en parts de la hauteur) et pattes arrière repliées au repos : voir Outils.Mesures.
+function Appuis.portee(app: Appuis): ({ longueur: number, haut: number, avance: number }?, boolean)
+	local choix, reste, plie = nil, math.huge, false
+	for _, m in app.membres do
+		local haut = -(m.a[2] + m.b[2])
+		local r = (SOUPLE * m.longueur) ^ 2 - (0.9 * haut) ^ 2
+		if r < reste then
+			reste = r
+			choix = {
+				longueur = m.longueur / app.hauteur,
+				haut = haut / app.hauteur,
+				avance = (m.a[3] + m.b[3]) / app.hauteur,
+			}
+		end
+		if m.mini > PLIEE * m.longueur and string.sub(m.sol, 1, 5) == "SolAr" then
+			plie = true
+		end
+	end
+	return choix, plie
+end
+
 -- Place de la cheville quand le pied, incliné, garde son point de contact (pointe ou talon) là où il est.
 -- Renvoie aussi l'inclinaison retenue.
 local function cheville(m: Membre, voulu: number): (number, number, number)
@@ -208,7 +255,7 @@ local function cheville(m: Membre, voulu: number): (number, number, number)
 	end
 	-- Pointe en l'air : le talon porte ; talon en l'air : la pointe porte.
 	local coin = if voulu > 0 then pied.arriere else pied.avant
-	local maxi = math.asin(math.min(0.9, TALON_MAX * m.longueur / math.max(1e-3, math.abs(coin))))
+	local maxi = math.asin(math.min(0.9, m.talon / math.max(1e-3, math.abs(coin))))
 	local tangage = math.clamp(voulu, -maxi, maxi)
 	local c, s = math.cos(tangage), math.sin(tangage)
 	local y = pied.bas * c - coin * s
@@ -228,6 +275,19 @@ local TRONC: { [string]: boolean } = {
 }
 function Appuis.estTronc(articulation: string): boolean
 	return TRONC[articulation] == true
+end
+
+-- Mort, couché : le buste porte ; bois, cornes et chapeau s'enfoncent au plus de cette part de la hauteur, au lieu de
+-- tenir le corps en l'air.
+local TETE_ENFONCE = 0.18
+local TETE: { [string]: boolean } = { Cou = true, Tete = true, Machoire = true }
+function Appuis.estTete(articulation: string): boolean
+	return TETE[articulation] == true
+end
+
+-- Hauteur du point qui porte un corps couché. `buste`, `tete` : points les plus bas ; math.huge : aucune pièce.
+function Appuis.porteCouche(buste: number, tete: number, hauteur: number): number
+	return math.min(buste, tete + TETE_ENFONCE * hauteur)
 end
 
 -- Mort : le corps repose d'abord sur ses membres, puis, couché (Vie.y vers 1), sur son tronc seul. Un chapeau, une lance
@@ -320,7 +380,7 @@ function Appuis.resoudre(app: Appuis, pose: Pose): Pose
 		local haut = math.sqrt(math.max(0, portee * portee - plat))
 		baisse = math.max(baisse, math.min(-y - haut, BAISSE_MAX * m.longueur) * poids)
 		if (s.y or 0) < 1e-3 then
-			local pliee = PLIEE_PORTE * m.longueur
+			local pliee = m.porte
 			monte = math.max(monte, (math.sqrt(math.max(0, pliee * pliee - plat)) + y) * poids)
 		end
 	end
@@ -341,7 +401,7 @@ function Appuis.resoudre(app: Appuis, pose: Pose): Pose
 			local pr = rot[m.parent]
 			local gx, gy, gz = inverse(pr, cible[1], cible[2] + baisse, cible[3])
 			-- Trop près de la hanche : le pied descend le long de la verticale jusqu'à la distance permise.
-			local mini = m.longueur * PLIEE
+			local mini = m.mini
 			local lateral = gx * gx + gz * gz
 			if lateral + gy * gy < mini * mini then
 				gy = -math.sqrt(math.max(0, mini * mini - lateral))
@@ -365,7 +425,9 @@ function Appuis.resoudre(app: Appuis, pose: Pose): Pose
 			local fz = math.clamp(gz, -0.98 * math.sqrt(r2), 0.98 * math.sqrt(r2))
 			local fy = -math.sqrt(math.max(1e-9, r2 - fz * fz))
 			local tangage = math.atan2(fz, fy) - math.atan2(vz, vy)
-			local roulis = math.atan2(math.min(gy, -1e-3), gx) - math.atan2(fy, vx)
+			local creux = ROULIS_MINI * m.longueur
+			local roulis = math.atan2(math.min(gy, -creux), gx)
+				- math.atan2(math.min(fy, -creux), vx)
 			local hanche = produit(rotation(0, 0, roulis), rotation(tangage, 0, 0))
 			-- Pied : garde l'inclinaison voulue par rapport au sol.
 			local jambe = produit(pr, produit(hanche, rotation(genou, 0, 0)))
