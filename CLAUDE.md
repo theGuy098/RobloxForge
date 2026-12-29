@@ -12,7 +12,7 @@ Jeu Roblox en français et en anglais, joué surtout sur téléphone. Le créate
 | Consignes des types de sous-agents | `docs/reprise/agents/` |
 
 Règles qui ne changent pas :
-- **GitHub est toujours à jour** : chaque livraison est commitée et poussée tout de suite, `PROGRES.md` compris. Jamais de `push --force`.
+- **GitHub est toujours à jour** : chaque livraison est commitée et poussée tout de suite, `PROGRES.md` compris. Le créateur veut des **pull requests** vers `phase-0/setup` et les fusionne lui-même : ne jamais pousser directement sur `phase-0/setup`, ne jamais fusionner à sa place. Jamais de `push --force`.
 - Avant chaque envoi : `python -I tools/verifier_secrets.py`. Le dépôt est public : aucune donnée personnelle, aucun secret.
 - Lire la fiche du domaine avant de modifier son code. Réveiller ce qui existe avant d'écrire du neuf. Toute nouveauté derrière un drapeau éteint.
 - Demander au créateur avant : rendre public, supprimer, dépenser, creuser le terrain, changer la sécurité.

@@ -11,7 +11,7 @@ Prochaine action exacte :
 - Une quinzaine de sous-agents : Haiku 5.5 pour lire ; Sonnet 5.6 pour textes, interfaces et systèmes ; Opus 5.6 pour la 3D et l'animation.
 - Atelier est indisponible jusqu'au samedi 2 janvier à 20 h : **on fabrique soi-même** les modèles 3D nécessaires.
 - Relances automatiques à 1 h 41, 6 h 41, 11 h 41, 16 h 41 et 21 h 41 (heure de Paris).
-- Tout le jeu est sur GitHub à tout moment : chaque modification est poussée tout de suite.
+- Tout le jeu est sur GitHub à tout moment : chaque modification est poussée tout de suite, sur une branche avec **pull request** vers `phase-0/setup`. C'est le créateur qui fusionne. Branche du PC : `reprise/session-studio`.
 - Computer use permis pour Studio, ses autorisations et son paramétrage. Le PC reste allumé, le créateur est absent (nuit, puis avion).
 
 ## 1. Installation
