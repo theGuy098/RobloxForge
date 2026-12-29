@@ -31,7 +31,7 @@ ServicesVilleData.villes = {
 	brechemoulin = {
 		coffre = { -2972, 74.7, 5120 },
 		passeur = { -2956, 72.5, 5022 },
-		poste = { -2992, 78.9, 5041 },
+		poste = { -2893, 69.6, 5051 },
 		source = "poses_brechemoulin.txt : halle au grain, maison des veilleurs ; passeur près de la charretière",
 	},
 	hautepine = {

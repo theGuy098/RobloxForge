@@ -1,0 +1,27 @@
+cave_entree -2867.4 4999.2 -25 y=71.2
+grand_moulin -2836.0 4931.0 -25 y=94.0 raccord=44
+halle_au_grain -2959.6 5138.5 -140.5 y=74.4
+ecurie_de_nell -2985.0 4999.0 90 y=75.0
+poste_d_ulric -2874.0 5065.0 -90 y=69.6
+auberge_de_la_meule -3010.0 5075.0 90 y=78.9
+forge_du_rhabilleur -2901.0 5123.0 180 y=75.2
+moulin_brechemoulin -3058.0 4946.0 45 y=68.1
+maison_du_four -3021.5 4992.0 98.7 y=76.0
+maison_meuniere -2914.6 4956.4 -108.9 y=73.0
+maison_longue -2971.6 4949.3 75.7 y=71.0
+maison_des_toiles -2963.8 4873.9 93.7 y=69.6
+maison_charretier -3024.0 5162.7 -145.5 y=72.9
+maison_grainetiere -2918.1 5175.6 149.7 y=82.2
+maison_haute -2824.7 5151.7 156.5 y=83.7
+maison_des_girouettes -2823.2 5093.7 -26.9 y=78.9
+maison_du_tailleur_de_meules -2775.8 5169.3 163.3 y=87.3
+maison_des_veilleurs -3052.5 5069.1 154.8 y=80.2
+maison_au_pigeonnier -3056.9 5014.2 26.1 y=77.3
+maison_ancien_moulin -3054.1 5123.3 34.5 y=76.2
+grenier_sur_pilotis -3050.8 5177.1 -149 y=72.4
+bascule_a_grain -2978.0 5064.8 42.7 y=77.5
+pile_de_sacs -2884.3 4908.9 -32.7 y=81.2
+girouette_coq -2902.0 5073.4 -34.5 y=71.1
+girouette_epi -2930.1 5021.8 -80.2 y=71.9
+girouette_chat -2932.7 5005.2 -25.2 y=71.8
+girouette_moulinet -2901.4 4900.4 -11 y=79.9
