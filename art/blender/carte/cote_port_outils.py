@@ -148,6 +148,16 @@ class A:
         self.face(p, [q + e for q in pts])
         self.face(p, [q - e for q in reversed(pts)])
 
+    def brin(self, p, a, b, t, ep=0.06):
+        """Ruban épais de a vers b (t = demi-largeur) : section en triangle, fermée sur ses trois côtés.
+        Deux feuilles dos à dos laissaient voir leur envers par la tranche."""
+        a, b, t = Vector(a), Vector(b), Vector(t)
+        o = t.cross(b - a)
+        if o.length < 1e-6:
+            return
+        o = o.normalized() * ep
+        self.solide(p, [a - t, a + t, a + o, b - t, b + t, b + o], [(0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)])
+
     def solide(self, p, pts, faces, sans=()):
         """Solide convexe : faces tournées vers l'extérieur."""
         pts = [Vector(q) for q in pts]
@@ -526,6 +536,9 @@ def produire(md, sans_lod=False):
                     o.modifiers.remove(mod)
                     o.data = me
                     tr[o.name.split(".")[0]] = len(me.polygons)
+        if lod and md.get("repare"):                # la simplification ouvre les volumes minces : retourner ou doubler
+            from braise_cruxmont_kit import reparer
+            tr, _ = reparer(rac)
         fic = nom + ("", "_LOD1", "_LOD2")[lod] + ".glb"
         _glb(os.path.join(OUT, fic))
         poids = os.path.getsize(os.path.join(OUT, fic))

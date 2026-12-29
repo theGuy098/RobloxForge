@@ -8,6 +8,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Strings = require(Shared.data.Strings)
 local HouseFlow = require(Shared.logic.HouseFlow)
 local HousePlan = require(Shared.logic.HousePlan)
 local AuditLog = require(script.Parent.AuditLog)
@@ -32,7 +33,7 @@ end
 local function walletOf(data: any): (HouseFlow.Wallet?, string?)
 	local layout, reason = HousePlan.decode(data.house)
 	if layout == nil then
-		return nil, reason or "plan de maison illisible"
+		return nil, reason or Strings.get("interfaces_maison_illisible")
 	end
 	return {
 		layout = layout,
@@ -59,16 +60,16 @@ local function apply(
 ): string?
 	local data = DataService.get(player)
 	if data == nil then
-		return "profil indisponible"
+		return Strings.get("interfaces_maison_profil")
 	end
 	local wallet, readError = walletOf(data)
 	if wallet == nil then
 		AuditLog.record("house_unreadable", { userId = player.UserId, reason = readError }, "warn")
-		return "plan de maison illisible"
+		return Strings.get("interfaces_maison_illisible")
 	end
 	local after, reason = run(wallet)
 	if after == nil then
-		return reason or "action refusée"
+		return reason or Strings.get("interfaces_maison_refus")
 	end
 	commit(data, after)
 	AuditLog.record("house_" .. action, { userId = player.UserId })

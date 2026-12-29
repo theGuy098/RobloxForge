@@ -140,4 +140,26 @@ return function()
 			expect(reason(fighter(1, { crime = "prison" }), fighter(2))).to.equal("prison")
 		end)
 	end)
+
+	describe("Pvp : sortie d'un lieu sûr et grandes routes", function()
+		it("laisse un instant au paisible qui sort, pas à qui attaque", function()
+			local quiet = fighter(2, { hostile = false, enteredAt = 998 })
+			expect(reason(fighter(1), quiet)).to.equal("not_warned")
+			expect((Pvp.canHit(fighter(1), fighter(2, { enteredAt = 998 }), { now = 1000 }))).to.equal(
+				true
+			)
+			expect((Pvp.canHit(fighter(1), quiet, { now = 1010 }))).to.equal(true)
+		end)
+		it("garde les routes principales sur leur largeur, pas les sentiers", function()
+			local onRoad = Pvp.roadFinder({
+				{ type = "principale", points = "0,0,1,20;1000,0,1,20" },
+				{ type = "sentier", points = "0,500,1,8;1000,500,1,8" },
+			})
+			expect(onRoad(500, 0)).to.equal(true)
+			expect(onRoad(500, 19)).to.equal(true)
+			expect(onRoad(500, 25)).to.equal(false)
+			expect(onRoad(500, 500)).to.equal(false)
+			expect(onRoad(0 / 0, 0)).to.equal(false)
+		end)
+	end)
 end

@@ -172,17 +172,14 @@ EauData.types = {
 		lit = { { profondeur = math.huge, matiere = "Sand" } },
 		couches = {
 			avec(rive, { min = 28, max = 40, repetition = 48 }),
-			avec(
-				ecume,
-				{
-					min = 6,
-					max = 9,
-					repetition = 32,
-					vitesse = 0.6,
-					transparence = 0.25,
-					palier = 1,
-				}
-			),
+			avec(ecume, {
+				min = 6,
+				max = 9,
+				repetition = 32,
+				vitesse = 0.6,
+				transparence = 0.25,
+				palier = 1,
+			}),
 		},
 	},
 	-- Marais : trouble, verdâtre, sans écume.

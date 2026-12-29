@@ -2,8 +2,7 @@
 
 Suite de `docs/monstres_modeles.md` (chargement par zone) et de `docs/quadrupedes_integration.md` (fichiers découpés).
 Cette étape décide quand charger un modèle, combien en garder en mémoire, et comment un monstre reçoit le sien.
-Le service n'est pas démarré : le drapeau `monsterModels` reste à `false`, et rien ne se charge dans le jeu tant
-que l'orchestrateur ne l'a pas branché.
+Le service est branché sur le drapeau `monsterModels` (allumé par le profil `val_daube`) ; qui lui parle : section 8.
 
 ## 1. Stratégie
 
@@ -128,3 +127,12 @@ Commande : `lune run tools/lune/run_tests MonsterModel` puis `lune run tools/lun
 - Le délai de 20 s par chargement et la période de 5 s du plan : à régler sur une connexion mobile.
 - Les modèles chargés sont statiques (pas de squelette ni d'animation) : la pose de `shared/logic/monstres/Poses`
   ne s'applique qu'aux gabarits de `MonsterVisuals`.
+
+## 8. Chaîne branchée (Val d'Aube)
+
+- `ReperesMonstresService` (drapeau `monstresVal`) pose les 8 espèces par repaires dans `Workspace.Greybox`.
+- Si `monsterModels` est allumé, il signale toutes les 5 s les espèces à moins de 300 studs d'un joueur
+  (`definirActivite`), puis publie le modèle chargé (`publier`) dans `ReplicatedStorage.MonsterModels.<id>`.
+- Le client prend dans l'ordre : `ReplicatedStorage.MonsterVisuals.<id>` (la place), le modèle publié, les Parts.
+  Une espèce présente dans `MonsterVisuals` n'est jamais téléchargée.
+- Non testé dans Studio : `LoadAsset`, couleurs, taille et sens des modèles publiés.

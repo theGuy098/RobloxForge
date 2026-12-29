@@ -34,17 +34,9 @@ local BUTTON_SIZE = 44
 -- recouvrir ni le guidage ni les boutons de combat. « Fermer » y reçoit 76 px de large pour tenir.
 local TOUCH_CLOSE_WIDTH = 76
 
--- Texte de repli, utilisé quand la table de localisation ne connaît pas la clé. L'indice lui-même a
--- toujours un repli : le texte français que le serveur envoie dans l'état du tutoriel.
-local FALLBACK = {
-	title = "Indice",
-	close = "Fermer",
-	skip = "Passer l'étape",
-}
-
 local started = false
 
--- Localizer.get renvoie la clé elle-même quand elle est inconnue : on remplace alors par le repli.
+-- Localizer.get renvoie la clé elle-même quand elle est inconnue : l'indice reprend alors le texte du serveur.
 local function textOf(key: string, fallback: string): string
 	local text = Strings.get(key)
 	if text == key then
@@ -85,8 +77,7 @@ local function build(gui: ScreenGui, touch: boolean)
 	mark.TextXAlignment = Enum.TextXAlignment.Center
 	mark.AutomaticSize = Enum.AutomaticSize.None
 
-	local title =
-		Theme.label(header, textOf("ui_tuto_titre", FALLBACK.title), 16, Theme.colors.text)
+	local title = Theme.label(header, Strings.get("ui_tuto_titre"), 16, Theme.colors.text)
 	title.Font = Theme.fonts.title
 	title.AutomaticSize = Enum.AutomaticSize.None
 	title.Position = UDim2.fromOffset(ICON_SIZE + 8, 0)
@@ -96,7 +87,7 @@ local function build(gui: ScreenGui, touch: boolean)
 
 	local close = Theme.button(
 		header,
-		textOf("ui_tuto_fermer", FALLBACK.close),
+		Strings.get("ui_tuto_fermer"),
 		Theme.colors.bad,
 		UDim2.fromOffset(closeWidth, BUTTON_SIZE)
 	)
@@ -115,7 +106,7 @@ local function build(gui: ScreenGui, touch: boolean)
 	-- « Passer l'étape » n'apparaît que lorsque TutorialPlan le propose (après le second délai).
 	local skip = Theme.button(
 		banner,
-		textOf("ui_tuto_passer", FALLBACK.skip),
+		Strings.get("ui_tuto_passer"),
 		Theme.colors.accent,
 		UDim2.new(1, 0, 0, BUTTON_SIZE)
 	)

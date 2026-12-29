@@ -1,6 +1,7 @@
---!strict
+--!nocheck
 -- GÉNÉRÉ par tools/gen/gen_recipes.py : ne pas modifier à la main.
 -- Colonnes : id, station, niveau, entrées { {matériau, nombre} }, genre de sortie, sortie, nombre.
+-- Lignes de types mêlés (texte, nombre, liste) : le vérificateur de types ne sait pas les lire, Crafting.validate les contrôle.
 
 export type Row = { any }
 

@@ -17,6 +17,7 @@ local ComboMachine = require(Shared.logic.combat.ComboMachine)
 local Hitbox = require(Shared.logic.combat.Hitbox)
 local Moveset = require(Shared.logic.combat.Moveset)
 local Profiles = require(Shared.logic.combat.Profiles)
+local ServerConfig = require(Shared.data.ServerConfig)
 local AnimPlayer = require(script.Parent.AnimPlayer)
 local CombatFx = require(script.Parent.CombatFx)
 local Performer = require(script.Parent.Performer)
@@ -170,11 +171,22 @@ local function monsters(): { BasePart }
 	return list
 end
 
+-- Visée verrouillée au doigt (drapeau `verrouillage`, éteint) : nil tant qu'elle n'est pas lancée.
+local Verrouillage: any = nil
+
+local function locked(): Vector3?
+	return if Verrouillage then Verrouillage.point() else nil
+end
+
 function CombatController.aimPoint(): Vector3
 	local camera = Workspace.CurrentCamera
 	local character, _, root = living()
 	if not camera or not character or not root then
 		return Vector3.zero
+	end
+	local held = locked()
+	if held then
+		return held
 	end
 	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 	local pad = UserInputService.PreferredInput == Enum.PreferredInput.Gamepad
@@ -224,7 +236,11 @@ end
 local LOCK_ON_SECONDS = 1.0
 local LOCK_ON_RANGE = 70
 
-local function lockOn(character: Model, root: BasePart): Vector3
+local function lockOn(_character: Model, root: BasePart): Vector3
+	local held = locked()
+	if held then
+		return held
+	end
 	local camera = Workspace.CurrentCamera
 	local center = if camera then camera.ViewportSize / 2 else Vector2.zero
 	if camera and UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse then
@@ -907,6 +923,10 @@ local function bind()
 end
 
 function CombatController.start()
+	if (ServerConfig.features :: any).verrouillage == true then
+		Verrouillage = require(script.Parent.Verrouillage)
+		Verrouillage.start(monsters)
+	end
 	AnimPlayer.start()
 	bind()
 	Players.PlayerAdded:Connect(watchPlayer)

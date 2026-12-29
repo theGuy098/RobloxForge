@@ -5,6 +5,7 @@ local Loader = (require :: any)(
 local Classes = Loader.load("logic", "Classes")
 local ClassData = Loader.load("data", "ClassData")
 local ProgressionData = Loader.load("data", "ProgressionData")
+local Categories = Loader.load("data/combat", "Categories")
 
 local classes = Classes.new(ClassData, ProgressionData.stats.affinity)
 
@@ -50,6 +51,8 @@ return function()
 				for _, def in classes.listByRarity("commune") do
 					if def.domain == "combat" then
 						expect(def.weaponCategory).to.be.ok()
+						-- Une catégorie inconnue du combat donnerait une épée au joueur (LoadoutService).
+						expect(Categories.byId[def.weaponCategory]).to.be.ok()
 						expect(seen[def.weaponCategory]).to.equal(nil)
 						seen[def.weaponCategory] = true
 					end

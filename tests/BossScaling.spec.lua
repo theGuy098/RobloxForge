@@ -152,4 +152,19 @@ return function()
 			expect(shares.b).to.equal(nil)
 		end)
 	end)
+
+	describe("split", function()
+		it("ne crée ni ne perd rien, et suit les parts", function()
+			for total = 0, 20 do
+				local amounts = BossScaling.split(total, { 0.5, 0.3, 0.2 })
+				expect(amounts[1] + amounts[2] + amounts[3]).to.equal(total)
+				expect(amounts[1] >= amounts[3]).to.equal(true)
+			end
+		end)
+		it("départage les restes égaux par l'ordre de la liste", function()
+			local amounts = BossScaling.split(1, { 0.5, 0.5 })
+			expect(amounts[1]).to.equal(1)
+			expect(amounts[2]).to.equal(0)
+		end)
+	end)
 end

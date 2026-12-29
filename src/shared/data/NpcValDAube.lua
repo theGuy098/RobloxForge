@@ -423,7 +423,13 @@ NpcValDAube.habitants = {
 		fete = "adulte",
 		midi = "auberge_salle",
 		touches = {
-			{ de = "13:30", a = "19:30", lieu = "place_village", act = "jouer", jours = { "fete" } },
+			{
+				de = "13:30",
+				a = "19:30",
+				lieu = "place_village",
+				act = "jouer",
+				jours = { "fete" },
+			},
 			{
 				de = "19:30",
 				a = "23:30",
@@ -461,7 +467,13 @@ NpcValDAube.habitants = {
 		gabarit = "marchand",
 		fete = "adulte",
 		touches = {
-			{ de = "08:00", a = "12:00", lieu = "halle_marche", act = "vendre", jours = { "fete" } },
+			{
+				de = "08:00",
+				a = "12:00",
+				lieu = "halle_marche",
+				act = "vendre",
+				jours = { "fete" },
+			},
 		},
 		parle = "oswin",
 		signature = {
@@ -497,7 +509,13 @@ NpcValDAube.habitants = {
 				act = "travailler",
 				jours = { "normal", "pluie" },
 			},
-			{ de = "08:00", a = "12:00", lieu = "halle_marche", act = "vendre", jours = { "fete" } },
+			{
+				de = "08:00",
+				a = "12:00",
+				lieu = "halle_marche",
+				act = "vendre",
+				jours = { "fete" },
+			},
 		},
 		parle = "isaure",
 		signature = {

@@ -314,5 +314,23 @@ return function()
 				expect(ranked[2].id).to.equal("zoe")
 			end)
 		end)
+
+		describe("délais des messages", function()
+			it("viennent des réglages, pas du texte", function()
+				local config = WorldBossSchedule.config
+				local pre, alerte = config.prealertSeconds, config.alertSeconds
+				config.prealertSeconds, config.alertSeconds = 300, 120
+				local ok, erreur = pcall(function()
+					expect(WorldBossSchedule.announce(3600 - 400, B).message).to.equal(
+						B.name .. " apparaîtra dans 5 minutes."
+					)
+					expect(WorldBossSchedule.announce(3600 - 150, B).message).to.equal(
+						B.name .. " apparaîtra dans 2 minutes !"
+					)
+				end)
+				config.prealertSeconds, config.alertSeconds = pre, alerte
+				assert(ok, erreur)
+			end)
+		end)
 	end)
 end

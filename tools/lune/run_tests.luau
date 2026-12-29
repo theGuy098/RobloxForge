@@ -19,10 +19,25 @@ if filter == "--part" then
 	filter = nil
 end
 
+-- Liste exacte facultative : `lune run tools/lune/run_tests --seulement DataHealth Classes` (voir tools/tests_paralleles.sh).
+local only: { [string]: boolean }? = nil
+if filter == "--seulement" then
+	local wanted: { [string]: boolean } = {}
+	for index = 2, #process.args do
+		wanted[process.args[index]] = true
+	end
+	only = wanted
+	filter = nil
+end
+
 local names = {}
 for _, entry in fs.readDir("tests") do
 	local base = string.match(entry, "^(.+)%.spec%.lua$")
-	if base ~= nil and (filter == nil or string.find(base, filter, 1, true) ~= nil) then
+	if
+		base ~= nil
+		and (filter == nil or string.find(base, filter, 1, true) ~= nil)
+		and (only == nil or only[base])
+	then
 		table.insert(names, base)
 	end
 end

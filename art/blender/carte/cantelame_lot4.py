@@ -171,7 +171,7 @@ def polygone(m, pts, z0, z1, ouv, cle="Wall", t=1.2, briques=.05):
             m.bx("StoneB", -v.length / 2 - .2, -.3, z1, v.length + .4, t + .2, .45)
             m.bx(cle, -v.length / 2 - .1, 0, z1 + .4, v.length + .2, .8, 1.4, g=.02)
             m.biseau("StoneB", (0, .4, z1 + 1.9), (v.length + .2, 1.1, .3), .08)
-    m.toile("StoneD", [(x * .97, y * .97, z1 - .2) for x, y in pts], [tuple(range(n))], .4)
+    m.toile("StoneD", [(x * .97, y * .97, z1 - .25) for x, y in pts], [tuple(range(n))], .4)
     if z0 == 0:
         m.toile("StoneD", [(x, y, -1.5) for x, y in pts], [tuple(range(n))], 3.0)
 
@@ -229,9 +229,9 @@ def marchand(m):
     S_, N_, E_, O_ = (-16, 16, -14.5, -7), (-16, 16, 8, 15), (9, 16, -7, 8), (-16, -9, -7, 8)
     C.bloc(m, S_, 0, 22.0, dict(S=[("p", 0, 0, 8.0, 12.6, dict(cle="Wood"))] + fen((-11.5, 11.5), 4.5, 2.2, 3.6) + fen((-11.5, 11.5), 17.0, 2.4, 3.6), E=fen((0,), 12.0), O=fen((0,), 12.0)), briques=.02)
     C.bloc(m, N_, 0, 25.0, dict(S=fen((-5, 5), 14.0) + fen((-5, 5), 20.0), N=fen((0,), 14.0)), cle="Rose", briques=.02)
-    C.bloc(m, E_, 0, 19.0, dict(E=fen((0,), 12.0)), briques=.02, sauf="SNO", angles=False)
-    C.bloc(m, O_, 0, 19.0, dict(O=fen((0,), 12.0)), briques=.02, sauf="SNE", angles=False)
-    for b, z, c in ((S_, 22.0, "SENO"), (N_, 25.0, "SENO"), (E_, 19.0, "E"), (O_, 19.0, "O")):
+    C.bloc(m, E_, 0, 19.0, dict(E=fen((0,), 12.0), O=fen((-3, 3), 12.0)), briques=.02, sauf="SN", angles=False)
+    C.bloc(m, O_, 0, 19.0, dict(O=fen((0,), 12.0), E=fen((-3, 3), 12.0)), briques=.02, sauf="SN", angles=False)
+    for b, z, c in ((S_, 22.0, "SENO"), (N_, 25.0, "SENO"), (E_, 19.0, "EO"), (O_, 19.0, "EO")):
         C.corniche(m, b, z, True, cotes=c)
         C.parapet(m, b, z + .4, 1.3, merlons=False, trous=[(k, -99, 99) for k in "SENO" if k not in c])
     with m.a(0, -14.5):                                      # le grand cadre du portail

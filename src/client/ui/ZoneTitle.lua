@@ -47,7 +47,7 @@ local function placeAt(x: number, z: number): (string, string)
 	for index, town in ContinentData.startZone.towns do
 		local dx, dz = x - (start.x + town[1]), z - (start.z + town[2])
 		if dx * dx + dz * dz < town[3] ^ 2 then
-			return `Village {index}`, Texte.get("interfaces_zone_sure")
+			return Strings.get("interfaces_zone_village", index), Texte.get("interfaces_zone_sure")
 		end
 	end
 	for _, city in ContinentData.cities do
@@ -59,9 +59,9 @@ local function placeAt(x: number, z: number): (string, string)
 	end
 	local zone = spawning.zoneAt(x, z)
 	if zone then
-		return zone.name, `Niveaux {zone.minLevel} à {zone.maxLevel}`
+		return zone.name, Strings.get("interfaces_zone_niveaux", zone.minLevel, zone.maxLevel)
 	end
-	return "Haute mer", "Terres inconnues"
+	return Strings.get("interfaces_zone_mer"), Strings.get("interfaces_zone_inconnu")
 end
 
 function ZoneTitle.start()

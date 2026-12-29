@@ -6,6 +6,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
+local Strings = require(ReplicatedStorage:WaitForChild("Shared").data.Strings)
+
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local HudLayout = require(Shared.logic.HudLayout)
 local HudCurtain = require(script.Parent.HudCurtain)
@@ -102,7 +104,11 @@ function BossBar.start()
 			local maximum = boss:GetAttribute("MaxHealth") :: number
 			local level = boss:GetAttribute("Level")
 			local name = boss:GetAttribute("DisplayName")
-			title.Text = `{name or "Boss"}  -  niv. {level or "?"}`
+			title.Text = Strings.get(
+				"interfaces_boss_titre",
+				name or Strings.get("interfaces_boss_nom"),
+				tostring(level or "?")
+			)
 			setRatio(math.clamp(health / math.max(1, maximum), 0, 1))
 		end
 	end)

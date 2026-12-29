@@ -150,9 +150,13 @@ local function draw(id: string, x: number, y: number)
 	if view ~= nil then
 		view.destroy()
 	end
+	local room = screen()
+	if not TouchMode.isTouch() then
+		room = RadialMenu.reserveBelow(room, RadialMenu.DESKTOP_BAR_RESERVE)
+	end
 	view = RadialMenuView.open(
 		gui :: ScreenGui,
-		RadialMenu.layout(#entries, screen(), x, y),
+		RadialMenu.layout(#entries, room, x, y),
 		entries,
 		Texte.get("interfaces_menu_centre"),
 		reducedMotion()

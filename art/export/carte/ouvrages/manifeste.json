@@ -3649,6 +3649,205 @@
    ]
   },
   {
+   "nom": "mur_soutenement_24",
+   "type": "soutenement",
+   "fichier": "mur_soutenement_24.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1496,
+    "Pierre": 856,
+    "Couvertine": 592,
+    "Ombre": 24,
+    "Galets": 24
+   },
+   "taille": [
+    23.96,
+    3.55,
+    13.73
+   ],
+   "emprise": {
+    "min": [
+     -11.98,
+     -0.85,
+     -3.0
+    ],
+    "max": [
+     11.98,
+     2.7,
+     10.73
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     241,
+     235,
+     216
+    ],
+    "Couvertine": [
+     255,
+     253,
+     229
+    ],
+    "Ombre": [
+     55,
+     50,
+     44
+    ],
+    "Galets": [
+     133,
+     124,
+     110
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     177,
+     170,
+     154
+    ],
+    "Couvertine": [
+     201,
+     195,
+     177
+    ],
+    "Ombre": [
+     47,
+     43,
+     37
+    ],
+    "Galets": [
+     107,
+     102,
+     92
+    ]
+   },
+   "matieres": {
+    "Pierre": "Limestone",
+    "Couvertine": "Limestone",
+    "Ombre": "Slate",
+    "Galets": "Limestone"
+   },
+   "textures": {
+    "Pierre": "RF_pierre_lisse",
+    "Couvertine": "RF_pierre_lisse",
+    "Galets": "RF_pierre_lisse"
+   },
+   "notes": "Demi-travée du mur de soutènement : 24 x 9 (couvertine à 9,5), même fruit et même assise, un pilastre au milieu. Raccords en x = -12 et +12.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.1,
+      3.0
+     ],
+     "taille": [
+      3.0,
+      1.6,
+      12.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      1.0,
+      -1.5
+     ],
+     "taille": [
+      24.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      1.08,
+      1.5
+     ],
+     "taille": [
+      24.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      1.23,
+      4.5
+     ],
+     "taille": [
+      24.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      1.38,
+      7.5
+     ],
+     "taille": [
+      24.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      1.45,
+      9.25
+     ],
+     "taille": [
+      24.0,
+      2.5,
+      0.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "parapet": [
+     0.0,
+     1.45,
+     9.5
+    ]
+   },
+   "longueur": 24.0,
+   "raccords": [
+    [
+     -12,
+     0,
+     0
+    ],
+    [
+     12,
+     0,
+     0
+    ]
+   ],
+   "lod": [
+    {
+     "fichier": "mur_soutenement_24_LOD1.glb",
+     "triangles": 548
+    }
+   ]
+  },
+  {
    "nom": "mur_angle",
    "type": "soutenement",
    "fichier": "mur_angle.glb",
@@ -3952,6 +4151,147 @@
     {
      "fichier": "parapet_LOD1.glb",
      "triangles": 828
+    }
+   ]
+  },
+  {
+   "nom": "quai_nu",
+   "type": "quai",
+   "fichier": "quai_nu.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2528,
+    "Moss": 408,
+    "Sail": 442,
+    "Stone": 876,
+    "Trim": 652,
+    "Wood": 150
+   },
+   "taille": [
+    24.0,
+    17.7,
+    14.0
+   ],
+   "emprise": {
+    "min": [
+     -12.0,
+     -9.73,
+     0.0
+    ],
+    "max": [
+     12.0,
+     8.0,
+     13.97
+    ]
+   },
+   "couleurs_defaut": {
+    "Moss": [
+     96,
+     118,
+     70
+    ],
+    "Sail": [
+     226,
+     214,
+     190
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "couleurs_moyennes": {
+    "Moss": [
+     96,
+     118,
+     70
+    ],
+    "Sail": [
+     226,
+     214,
+     190
+    ],
+    "Stone": [
+     240,
+     231,
+     210
+    ],
+    "Trim": [
+     62,
+     64,
+     68
+    ],
+    "Wood": [
+     172,
+     158,
+     138
+    ]
+   },
+   "matieres": {
+    "Moss": "Grass",
+    "Sail": "SmoothPlastic",
+    "Stone": "Limestone",
+    "Trim": "Metal",
+    "Wood": "Wood"
+   },
+   "textures": {
+    "Moss": "RF_gazon",
+    "Sail": "RF_papier",
+    "Stone": "RF_pierre_lisse",
+    "Trim": "RF_metal_martele",
+    "Wood": "RF_bois"
+   },
+   "notes": "Quai droit nu : 24 x 16, dessus à z 12, mer en -Y. Raccords x = -12 et +12.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      6.0
+     ],
+     "taille": [
+      24,
+      16,
+      12.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "longueur": 24.0,
+   "raccords": [
+    [
+     -12,
+     0,
+     0
+    ],
+    [
+     12,
+     0,
+     0
+    ]
+   ],
+   "lod": [
+    {
+     "fichier": "quai_nu_LOD1.glb",
+     "triangles": 518
+    },
+    {
+     "fichier": "quai_nu_LOD2.glb",
+     "triangles": 122
     }
    ]
   }

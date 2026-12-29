@@ -15,7 +15,12 @@ type Flow = SocialFlow.Flow
 
 local PartyService = {}
 
+-- Période de relecture de la vie des membres ; on n'envoie que ce qui a changé.
+local HEALTH_TICK_SECONDS = 1
+
 local flow: Flow = SocialFlow.new()
+-- Dernière vie envoyée par groupe (texte), pour ne pas répéter le même état.
+local healthSent: { [string]: string } = {}
 local started = false
 
 -- Instant serveur des opérations. os.clock est la seule horloge serveur déjà utilisée par les remotes.
@@ -55,6 +60,17 @@ local function concerned(before: Flow, after: Flow, actors: { number }): { numbe
 	return list
 end
 
+-- Vie d'un membre en vingtièmes (0 à 1), nil sans personnage. Le serveur la lit : un membre éloigné n'est
+-- pas forcément chargé chez les autres (StreamingEnabled).
+local function healthOf(player: Player?): number?
+	local character = if player ~= nil then player.Character else nil
+	local humanoid = if character ~= nil then character:FindFirstChildOfClass("Humanoid") else nil
+	if humanoid == nil or humanoid.MaxHealth <= 0 then
+		return nil
+	end
+	return math.ceil(math.clamp(humanoid.Health / humanoid.MaxHealth, 0, 1) * 20) / 20
+end
+
 -- Charge utile d'un joueur : son groupe, ses membres (identifiant et nom), le butin et l'éventuelle
 -- invitation qu'il a reçue. Aucune donnée privée : seuls les noms publics sont envoyés.
 local function stateFor(state: Flow, userId: number, instant: number): { [string]: any }
@@ -75,6 +91,7 @@ local function stateFor(state: Flow, userId: number, instant: number): { [string
 			table.insert(payload.members, {
 				userId = memberId,
 				name = if member ~= nil then member.Name else "",
+				health = healthOf(member),
 			})
 		end
 	end
@@ -149,6 +166,33 @@ local function onKick(player: Player, targetUserId: number)
 	commit(before, result :: Flow, { player.UserId, targetUserId })
 end
 
+local function onPromote(player: Player, targetUserId: number)
+	local before = flow
+	local ok, result = SocialFlow.promote(flow, player.UserId, targetUserId, now())
+	if not ok then
+		reject(player, result :: string)
+		return
+	end
+	commit(before, result :: Flow, { player.UserId, targetUserId })
+end
+
+local function healthTick()
+	local seen: { [string]: string } = {}
+	for partyId, party in flow.parties do
+		local parts = {}
+		for _, memberId in party.members do
+			local health = healthOf(Players:GetPlayerByUserId(memberId))
+			table.insert(parts, `{memberId}:{health or "-"}`)
+		end
+		local signature = table.concat(parts, ",")
+		seen[partyId] = signature
+		if #party.members > 1 and healthSent[partyId] ~= signature then
+			publish(flow, party.members, now())
+		end
+	end
+	healthSent = seen
+end
+
 -- Identifiant du groupe de `userId` (chaîne), ou nil. Utilisé par ChatService pour le canal « groupe ».
 function PartyService.groupIdOf(userId: number): string?
 	return SocialFlow.partyIdOf(flow, userId)
@@ -162,6 +206,13 @@ function PartyService.start()
 	RemoteService.on("PartyRespond", onRespond)
 	RemoteService.on("PartyLeave", onLeave)
 	RemoteService.on("PartyKick", onKick)
+	RemoteService.on("PartyPromote", onPromote)
+	task.spawn(function()
+		while true do
+			task.wait(HEALTH_TICK_SECONDS)
+			healthTick()
+		end
+	end)
 
 	-- Un joueur qui se déconnecte quitte son groupe : sinon le groupe garderait un fantôme.
 	-- Il est encore listé par Players pendant PlayerRemoving : on ne lui envoie donc rien.

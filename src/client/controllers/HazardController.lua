@@ -31,7 +31,7 @@ local function label(name: string, parent: Instance, y: number, height: number):
 	local text = Instance.new("TextLabel")
 	text.Name = name
 	text.BackgroundTransparency = 1
-	text.Position = UDim2.new(0, 0, 0, y)
+	text.Position = UDim2.fromOffset(0, y)
 	text.Size = UDim2.new(1, 0, 0, height)
 	text.Font = Enum.Font.Gotham
 	text.TextSize = 14
@@ -59,12 +59,12 @@ local function build(): ScreenGui
 	back.BackgroundColor3 = DARK
 	back.BackgroundTransparency = 0.35
 	back.BorderSizePixel = 0
-	back.Position = UDim2.new(0, 0, 0, 20)
+	back.Position = UDim2.fromOffset(0, 20)
 	back.Size = UDim2.new(1, 0, 0, 6)
 	back.Parent = holder
 	fill = Instance.new("Frame")
 	fill.BorderSizePixel = 0
-	fill.Size = UDim2.new(0, 0, 1, 0)
+	fill.Size = UDim2.fromScale(0, 1)
 	fill.Parent = back
 	message = label("Message", holder, 30, 34)
 	screen.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
@@ -82,7 +82,7 @@ local function apply(payload: any)
 	local screen = gui or build()
 	gui = screen
 	screen.Enabled = ratio > 0
-	fill.Size = UDim2.new(ratio, 0, 1, 0)
+	fill.Size = UDim2.fromScale(ratio, 1)
 	fill.BackgroundColor3 = (COLORS :: any)[payload.stage] or IVORY
 	if typeof(payload.kind) == "string" then
 		title.Text = Strings.get(`monde_{payload.kind}_nom`)

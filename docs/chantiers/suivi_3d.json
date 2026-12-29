@@ -1,6 +1,225 @@
 [
  {
   "statut": "PRÊT",
+  "lot": "Réparations : Anse aux Mouettes",
+  "domaine": "cote_port",
+  "modeles": [
+   "anse_maison_1",
+   "anse_maison_2",
+   "anse_maison_5",
+   "anse_fumoir",
+   "anse_chapelle",
+   "anse_sechoir_poisson",
+   "anse_sechoir_filets",
+   "anse_dune_a",
+   "anse_dune_b"
+  ],
+  "apercus": [
+   "reparations.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Réparations : Cruxmont et immeubles d'Auréval",
+  "domaine": "braise_cruxmont",
+  "modeles": [
+   "cruxmont_maison_encorbellement",
+   "cruxmont_maison_echelles",
+   "cruxmont_maison_wagons",
+   "cruxmont_maison_double",
+   "cruxmont_fonderie_oda"
+  ],
+  "apercus": [
+   "reparations.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Feuillancre complète : dernières maisons, baumes et tribune",
+  "domaine": "feuillancre",
+  "modeles": [
+   "feuillancre_appentis",
+   "feuillancre_appentis_cordes",
+   "feuillancre_appentis_paniers",
+   "feuillancre_maison_cordier",
+   "feuillancre_maison_ruche",
+   "feuillancre_maison_cosse",
+   "feuillancre_maison_double",
+   "feuillancre_maison_serre",
+   "feuillancre_maison_champignon",
+   "maison_des_baumes",
+   "maison_des_baumes_interieur",
+   "tribune_floraison",
+   "feuillancre_appentis_porte",
+   "feuillancre_appentis_cordes_porte",
+   "feuillancre_appentis_paniers_porte",
+   "feuillancre_maison_cordier_porte",
+   "feuillancre_maison_ruche_porte",
+   "feuillancre_maison_cosse_porte",
+   "feuillancre_maison_double_porte",
+   "feuillancre_maison_serre_porte",
+   "feuillancre_maison_champignon_porte",
+   "maison_des_baumes_porte"
+  ],
+  "apercus": [
+   "feuillancre_lot4.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "24 meubles pour les maisons des six villes",
+  "domaine": "meubles_villes",
+  "modeles": [
+   "comptoir_bois",
+   "etagere_taverne",
+   "etagere_marchandises",
+   "etagere_fioles",
+   "armoire_chene",
+   "vaisselier",
+   "lit_bois",
+   "lit_fourrures",
+   "couchage_feutre",
+   "banquette_coussins",
+   "hamac_liane",
+   "lit_roseaux",
+   "poele_fonte",
+   "foyer_marmite",
+   "coffre_ferre",
+   "coffre_peint",
+   "table_ronde",
+   "chaise_bois",
+   "table_basse_plateau",
+   "tapis_tisse",
+   "tapis_feutre",
+   "vaisselle_table",
+   "jarres_provisions",
+   "pupitre_ecriture"
+  ],
+  "apercus": [
+   "meubles_villes.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Quai nu et mur de soutènement de 24",
+  "domaine": "ouvrages",
+  "modeles": [
+   "quai_nu",
+   "mur_soutenement_24"
+  ],
+  "apercus": [
+   "meubles_villes.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Cantelame : fentes des terrasses refermées sur 26 modèles",
+  "domaine": "cantelame",
+  "modeles": [
+   "atelier_mina",
+   "cantelame_echoppe",
+   "cantelame_maison_angle",
+   "cantelame_maison_arcade",
+   "cantelame_maison_badgir",
+   "cantelame_maison_colombier",
+   "cantelame_maison_cour",
+   "cantelame_maison_double",
+   "cantelame_maison_ecrasee",
+   "cantelame_maison_graveur",
+   "cantelame_maison_marchand",
+   "cantelame_maison_moucharabieh",
+   "cantelame_maison_porteur",
+   "cantelame_maison_terrasse",
+   "cantelame_maison_tour",
+   "cantelame_maison_verrier",
+   "caravanserail_cantelame",
+   "citerne_aux_marches",
+   "comptoir_de_l_eau",
+   "forge_cantelame",
+   "maison_de_la_huitieme_heure",
+   "maison_des_ombres",
+   "porte_des_dunes",
+   "porte_du_pont",
+   "souk_des_lentilles",
+   "tour_de_midi_sommet"
+  ],
+  "apercus": [
+   "cantelame_lot1.png",
+   "cantelame_lot2.png",
+   "cantelame_lot3.png",
+   "cantelame_lot4.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Croquevase complète : huit maisons, dépendances et maison des draps",
+  "domaine": "croquevase",
+  "modeles": [
+   "croquevase_maison_souche",
+   "croquevase_maison_champignon",
+   "croquevase_maison_alambic",
+   "croquevase_maison_equerre",
+   "croquevase_maison_penchee",
+   "croquevase_maison_tourbier",
+   "croquevase_maison_galerie",
+   "croquevase_maison_noyee",
+   "croquevase_hangar_barque",
+   "croquevase_sechoir",
+   "maison_des_draps",
+   "maison_des_draps_interieur"
+  ],
+  "apercus": [
+   "croquevase_lot3.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Hautépine complète : maisons, hospice, tribune, passerelles et palissade",
+  "domaine": "hautepine",
+  "modeles": [
+   "hautepine_maison_archer",
+   "hautepine_maison_miel",
+   "hautepine_maison_cordiere",
+   "hautepine_maison_tronc",
+   "hautepine_maison_tanneur",
+   "hautepine_fumoir",
+   "hautepine_remise",
+   "hospice_mousses",
+   "hospice_mousses_interieur",
+   "hautepine_maison_conteuse",
+   "hautepine_maison_trois_toits",
+   "hautepine_maison_veilleur",
+   "tribune_grande_chasse",
+   "hautepine_passerelle_droite",
+   "hautepine_passerelle_courte",
+   "hautepine_passerelle_plateforme",
+   "hautepine_passerelle_escalier",
+   "hautepine_palissade",
+   "hautepine_palissade_poteau"
+  ],
+  "apercus": [
+   "hautepine_lot5.png",
+   "hautepine_lot6.png"
+  ],
+  "date": "28/12",
+  "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
   "lot": "Feuillancre : Fleur-Mère, atelier d'Ombeline et quatre lieux ; feuilles nuancées",
   "domaine": "feuillancre",
   "modeles": [
@@ -118,26 +337,16 @@
   "lot": "Cantelame : sept autres maisons et trois lieux",
   "domaine": "cantelame",
   "modeles": [
-   "cantelame_maison_angle",
    "cantelame_maison_angle_porte",
-   "cantelame_maison_arcade",
    "cantelame_maison_arcade_porte",
-   "cantelame_maison_badgir",
    "cantelame_maison_badgir_porte",
-   "cantelame_maison_colombier",
    "cantelame_maison_colombier_porte",
-   "cantelame_maison_ecrasee",
    "cantelame_maison_ecrasee_porte",
-   "cantelame_maison_marchand",
    "cantelame_maison_marchand_porte",
-   "cantelame_maison_porteur",
    "cantelame_maison_porteur_porte",
-   "comptoir_de_l_eau",
    "comptoir_de_l_eau_interieur",
    "comptoir_de_l_eau_porte",
-   "maison_des_ombres",
-   "maison_des_ombres_porte",
-   "porte_des_dunes"
+   "maison_des_ombres_porte"
   ],
   "apercus": [
    "cantelame_lot4.png"
@@ -213,10 +422,8 @@
   "lot": "Cantelame complétée : maison à cour, parc des dromadaires, souk refermé",
   "domaine": "cantelame",
   "modeles": [
-   "cantelame_maison_cour",
    "cantelame_maison_cour_porte",
    "parc_des_dromadaires",
-   "souk_des_lentilles",
    "souk_des_lentilles_etals"
   ],
   "apercus": [
@@ -302,40 +509,26 @@
   "lot": "Cantelame : 7 maisons et 8 lieux de la ville du désert",
   "domaine": "cantelame",
   "modeles": [
-   "atelier_mina",
    "atelier_mina_interieur",
    "atelier_mina_porte",
-   "cantelame_echoppe",
    "cantelame_echoppe_interieur",
    "cantelame_echoppe_porte",
-   "cantelame_maison_double",
    "cantelame_maison_double_porte_est",
    "cantelame_maison_double_porte_ouest",
-   "cantelame_maison_graveur",
    "cantelame_maison_graveur_porte",
-   "cantelame_maison_moucharabieh",
    "cantelame_maison_moucharabieh_porte",
-   "cantelame_maison_terrasse",
    "cantelame_maison_terrasse_interieur",
    "cantelame_maison_terrasse_porte",
-   "cantelame_maison_tour",
    "cantelame_maison_tour_porte",
-   "cantelame_maison_verrier",
    "cantelame_maison_verrier_porte",
-   "caravanserail_cantelame",
    "caravanserail_cantelame_galeries",
    "caravanserail_cantelame_porte_droit",
    "caravanserail_cantelame_porte_gauche",
-   "citerne_aux_marches",
-   "forge_cantelame",
    "forge_cantelame_porte",
-   "maison_de_la_huitieme_heure",
    "maison_de_la_huitieme_heure_porte",
-   "porte_du_pont",
    "tour_de_midi",
    "tour_de_midi_interieur",
-   "tour_de_midi_porte",
-   "tour_de_midi_sommet"
+   "tour_de_midi_porte"
   ],
   "apercus": [
    "cantelame_lot1.png",
@@ -671,6 +864,24 @@
   ],
   "date": "28/12",
   "note": "jamais vu dans Roblox"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Arbres légendaires allégés : Ceiba-Mère et Arbre aux Rubans",
+  "domaine": "arbres_villes",
+  "modeles": [
+   "ceiba_mere",
+   "ceiba_mere_couronne",
+   "ceiba_mere_vie",
+   "arbre_aux_rubans",
+   "arbre_aux_rubans_couronne",
+   "arbre_aux_rubans_rubans"
+  ],
+  "apercus": [
+   "arbres_legendaires.png"
+  ],
+  "date": "28/12",
+  "note": "garder LOD1 au loin ; jamais vu dans Roblox"
  },
  {
   "statut": "PRÊT",
@@ -1201,7 +1412,7 @@
   "note": "40 x 41 et 40 x 35 studs, soubassement à -3. Couleur vue = couleur de la pièce x couleur des sommets. Le battant est décrit dans portes du bâtiment. L'apiculteur ne se visite pas"
  },
  {
-  "statut": "À CORRIGER",
+  "statut": "PRÊT",
   "lot": "Village du Val d'Aube",
   "domaine": "val_daube_village",
   "modeles": [
@@ -1211,8 +1422,8 @@
   "apercus": [
    "val_daube_village_planche.png"
   ],
-  "date": "23/12",
-  "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
+  "date": "28/12",
+  "note": "réparé, faces refermées, 0 erreur ; à réimporter ; jamais vu dans Roblox"
  },
  {
   "statut": "PRÊT",
@@ -1345,25 +1556,6 @@
   "note": "Contrôle sans erreur, mais images non validées : regarder avant de poser"
  },
  {
-  "statut": "À CORRIGER",
-  "lot": "Brasillon, Cruxmont, Porte et muraille de Braise",
-  "domaine": "braise_cruxmont",
-  "modeles": [
-   "cruxmont_fonderie_oda",
-   "cruxmont_maison_double",
-   "cruxmont_maison_echelles",
-   "cruxmont_maison_encorbellement",
-   "cruxmont_maison_wagons"
-  ],
-  "apercus": [
-   "braise_cruxmont_villes.png",
-   "braise_cruxmont_porte_fermee.png",
-   "braise_cruxmont_porte_ouverte.png"
-  ],
-  "date": "23/12",
-  "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
- },
- {
   "statut": "PRÊT",
   "lot": "Mareval et Anse aux Mouettes",
   "domaine": "cote_port",
@@ -1416,27 +1608,6 @@
   ],
   "date": "23/12",
   "note": "Contrôle sans erreur, mais images non validées : regarder avant de poser"
- },
- {
-  "statut": "À CORRIGER",
-  "lot": "Mareval et Anse aux Mouettes",
-  "domaine": "cote_port",
-  "modeles": [
-   "anse_chapelle",
-   "anse_dune_a",
-   "anse_dune_b",
-   "anse_fumoir",
-   "anse_maison_1",
-   "anse_maison_2",
-   "anse_maison_5",
-   "anse_sechoir_filets",
-   "anse_sechoir_poisson"
-  ],
-  "apercus": [
-   "cote_port_planche.png"
-  ],
-  "date": "23/12",
-  "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
  },
  {
   "statut": "PRÊT",
@@ -1494,5 +1665,23 @@
   ],
   "date": "23/12",
   "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Petites pièces du sol : galets, cailloux, plaques, mottes, éclats, racines",
+  "domaine": "cailloux_sols",
+  "prefixes": [
+   "galet_",
+   "caillou_",
+   "plaque_",
+   "motte_",
+   "eclat_falaise_",
+   "racine_"
+  ],
+  "apercus": [
+   "cailloux_sols.png"
+  ],
+  "date": "29/12",
+  "note": "jamais vu dans Roblox"
  }
 ]

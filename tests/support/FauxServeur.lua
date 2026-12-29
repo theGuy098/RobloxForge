@@ -11,8 +11,8 @@ local Faux = { Vector3 = Vector3, CFrame = CFrame }
 
 local function signal()
 	local list = {}
-	local self = {}
-	function self:Connect(callback)
+	local event = {}
+	function event:Connect(callback)
 		local entry = { callback = callback }
 		table.insert(list, entry)
 		return {
@@ -24,12 +24,12 @@ local function signal()
 			end,
 		}
 	end
-	function self:Fire(...)
+	function event:Fire(...)
 		for _, entry in table.clone(list) do
 			entry.callback(...)
 		end
 	end
-	return self
+	return event
 end
 
 local PARTS = { Part = true, SpawnLocation = true, MeshPart = true }
@@ -46,6 +46,7 @@ local function create(class)
 		hidden.rotation = CFrame.new()
 		values.Size = Vector3.new(2, 2, 1)
 		values.AssemblyLinearVelocity = Vector3.zero
+		values.Destroying = signal()
 	elseif class == "ProximityPrompt" then
 		values.Triggered = signal()
 	end
@@ -329,6 +330,10 @@ function Faux.monde(options)
 			end,
 		},
 	}
+	-- Services en plus, pour les essais qui lancent le monde (Lighting, Debris...).
+	for name, service in options.services or {} do
+		simple[name] = service
+	end
 	local game = {
 		JobId = "essai",
 		GetService = function(_, name)
@@ -439,6 +444,11 @@ function Faux.monde(options)
 		local name = string.match(path, "([^/]+)$")
 		if services[path] then
 			return services[path]
+		elseif options.partages and options.partages[name] then
+			return options.partages[name] -- module partagé remplacé (ex. ce qui construit des pièces)
+		elseif options.doubles and options.doubles[name] then
+			-- Un double demandé par le test l'emporte aussi sur un module partagé (ceux qui veulent Color3).
+			return options.doubles[name]
 		elseif string.sub(path, 1, 11) == "src/shared/" then
 			return (require :: any)("../../" .. path)
 		elseif doubles[name] then
@@ -467,6 +477,7 @@ function Faux.monde(options)
 		Vector3 = Vector3,
 		CFrame = CFrame,
 		Color3 = roblox.Color3,
+		UDim2 = roblox.UDim2,
 		Enum = roblox.Enum,
 		RaycastParams = {
 			new = function()

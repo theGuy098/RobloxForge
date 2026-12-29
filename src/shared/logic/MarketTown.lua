@@ -88,7 +88,12 @@ export type Town = {
 	) -> Doc,
 	holds: (doc: Doc, player: string, now: number) -> boolean,
 	orderCount: (doc: Doc, player: string) -> number,
-	search: (docs: { Doc }, filter: Filter, player: string, now: number) -> ({ Market.Order }, number),
+	search: (
+		docs: { Doc },
+		filter: Filter,
+		player: string,
+		now: number
+	) -> ({ Market.Order }, number),
 	history: (docs: { Doc }, key: string, now: number) -> History,
 	totals: (doc: Doc) -> (number, { [string]: number }),
 }
@@ -241,7 +246,7 @@ function MarketTown.new(data: any): Town
 		if posts and count(book.orders) >= data.maxOrdersPerShard then
 			return { ok = false, reason = "market_full", fills = {}, filled = 0, fee = 0 }
 		end
-		local action = if op.kind == "sell"
+		local action: any = if op.kind == "sell"
 			then rules.createSellOrder
 			elseif op.kind == "buyOrder" then rules.createBuyOrder
 			elseif op.kind == "buyNow" then rules.buyNow
@@ -344,7 +349,7 @@ function MarketTown.new(data: any): Town
 	function town.search(
 		docs: { Doc },
 		filter: Filter,
-		player: string,
+		_player: string,
 		now: number
 	): ({ Market.Order }, number)
 		local wanted: { [string]: boolean }? = nil
@@ -401,7 +406,7 @@ function MarketTown.new(data: any): Town
 		local byDay: { [number]: DayPrices } = {}
 		local first = math.floor(now / DAY) - data.historyDays + 1
 		for _, doc in docs do
-			for _, day in doc.hist[key] or {} do
+			for _, day in (doc.hist[key] or {}) :: { DayPrices } do
 				if day.d >= first then
 					local sum = byDay[day.d]
 					if sum == nil then

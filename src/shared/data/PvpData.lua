@@ -16,4 +16,12 @@ return {
 	combatSeconds = 15,
 	-- Le corps d'un joueur parti en plein combat reste ce temps.
 	bodySeconds = 20,
+	-- Qui sort d'un lieu sûr ne peut pas être frappé pendant ce délai (sauf s'il est en mode attaque).
+	enterSeconds = 5,
+	-- « Grandes routes » : types de tracés gardés, et marge ajoutée à la demi-largeur.
+	roadTypes = { principale = true } :: { [string]: boolean },
+	roadMargin = 10,
+	-- Cadence de la surveillance des zones, et délai entre deux messages de refus.
+	watchSeconds = 0.5,
+	refusalSeconds = 5,
 }

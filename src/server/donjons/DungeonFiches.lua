@@ -2,6 +2,8 @@
 -- Les dix donjons du continent qui restent à construire (plan directeur §5.3, §13.3, §13.4). Côté serveur seulement :
 -- les noms des boss et des lieux de fin racontent la suite. Un donjon passe dans `shared/data/donjons/` (plan des
 -- salles, boss) quand Atelier livre ses pièces, au format de `CaveQuiRespire.lua`.
+-- La Sylve et le Phare ont déjà leur plan jouable, côté serveur : `SouterrainsDeLaSylve.lua`, `GaleriesDuPhare.lua`
+-- (leur fiche reste ici pour le bilan).
 --
 -- `way` : la seule voie qui ouvre la salle facultative. `puzzle.kind` : voir shared/logic/DungeonPuzzle.
 -- `apparence` : modèle porté par le boss, quand ce n'est pas le sien.

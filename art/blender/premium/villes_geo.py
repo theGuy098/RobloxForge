@@ -12,6 +12,8 @@ import math
 import random
 import struct
 
+import numpy as np
+
 LOIN_MAX = 120
 PARTS = ("Murs", "Toit", "Vitres")
 
@@ -102,6 +104,70 @@ class B:
 
 def tris(parts):
     return sum(len(p) - 2 for fs in parts.values() for p, _ in fs)
+
+
+def _vus_de_dos(tri, grille):
+    """Triangles dont Roblox montrerait l'envers : première face rencontrée vue de dos, 8 côtés, à hauteur et d'en haut."""
+    dirs = [(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-0.12, 0, 1) if x or y or z == 1]
+    total = np.zeros(len(tri), int)
+    for d in dirs:
+        d = np.array(d, float) + (0.07, -0.09, 0.05)  # même léger décalage que tools/verifier_faces.py
+        d /= np.linalg.norm(d)
+        u = np.cross((0, 0, 1) if abs(d[2]) < 0.9 else (1, 0, 0), d)
+        u /= np.linalg.norm(u)
+        p = np.stack([tri @ u, tri @ np.cross(d, u), tri @ d], -1)
+        mini = p[..., :2].reshape(-1, 2).min(0)
+        p[..., :2] = (p[..., :2] - mini) * ((grille - 1) / (p[..., :2].reshape(-1, 2).max(0) - mini).max())
+        aire = (p[:, 1, 0] - p[:, 0, 0]) * (p[:, 2, 1] - p[:, 0, 1]) - (p[:, 2, 0] - p[:, 0, 0]) * (p[:, 1, 1] - p[:, 0, 1])
+        bas = np.maximum(np.ceil(p[..., :2].min(1)), 0).astype(int)
+        haut = np.minimum(np.floor(p[..., :2].max(1)), grille - 1).astype(int)
+        fond, qui = np.full((grille, grille), -np.inf), np.full((grille, grille), -1)
+        for i in np.flatnonzero((np.abs(aire) > 1e-6) & (haut >= bas).all(1)):
+            a, b, c = p[i]
+            (x0, y0), (x1, y1) = bas[i], haut[i]
+            X, Y = np.arange(x0, x1 + 1)[None, :], np.arange(y0, y1 + 1)[:, None]
+            w1 = ((X - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (Y - a[1])) / aire[i]
+            w2 = ((b[0] - a[0]) * (Y - a[1]) - (X - a[0]) * (b[1] - a[1])) / aire[i]
+            prof = a[2] + w1 * (b[2] - a[2]) + w2 * (c[2] - a[2])
+            z, q = fond[y0:y1 + 1, x0:x1 + 1], qui[y0:y1 + 1, x0:x1 + 1]
+            gagne = (w1 >= 0) & (w2 >= 0) & (w1 + w2 <= 1) & (prof > z + (-1e-4 if aire[i] > 0 else 1e-4))
+            z[gagne] = prof[gagne]
+            q[gagne] = i
+        vus = qui[qui >= 0]
+        total += np.bincount(vus[aire[vus] < 0], minlength=len(tri))
+    return total
+
+
+def fermer(parts, grille=200, passes=2, seuil=4):
+    """Referme les bords : toute face vue de dos (seuil = pixels, toutes vues) reçoit son envers, décalé de 0,02.
+    Rien n'est retiré ni déplacé ; les nouveaux sommets restent dans l'encombrement d'origine."""
+    pts = [p for fs in parts.values() for f, _ in fs for p in f]
+    lo, hi = [min(c) for c in zip(*pts)], [max(c) for c in zip(*pts)]
+    parts = {k: list(v) for k, v in parts.items()}
+    faits = set()
+    for _ in range(passes):
+        tri, qui = [], []
+        for k, fs in parts.items():
+            for j, (f, _c) in enumerate(fs):
+                for i in range(1, len(f) - 1):
+                    tri.append((f[0], f[i], f[i + 1]))
+                    qui.append((k, j))
+        vus = _vus_de_dos(np.array(tri, float), grille)
+        compte = {}
+        for i in np.flatnonzero(vus):
+            compte[qui[i]] = compte.get(qui[i], 0) + vus[i]
+        neufs = [c for c, n in compte.items() if n >= seuil and c not in faits]
+        for k, j in neufs:
+            f, cols = parts[k][j]
+            nr = (0, 0, 0)
+            for i in range(len(f)):
+                nr = vadd(nr, cross(vsub(f[i], f[0]), vsub(f[(i + 1) % len(f)], f[0])))
+            nr = vmul(unit(nr), -0.02)
+            q = [tuple(min(h, max(l, v)) for v, l, h in zip(vadd(p, nr), lo, hi)) for p in f[::-1]]
+            faits.add((k, j))
+            faits.add((k, len(parts[k])))
+            parts[k].append((q, [mul(c, 0.8) for c in cols[::-1]]))
+    return parts
 
 
 class Fr:

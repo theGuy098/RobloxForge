@@ -7,7 +7,8 @@
 --   Un GLB de zone pèse environ 10 Mo : le répliquer à tous les joueurs, comme le faisait la version précédente
 --   dans ReplicatedStorage, était trop lourd sur mobile.
 -- - Un monstre n'est jamais livré en entier : cloneFor(monstreId) clone côté serveur le seul nœud « Monstre_<id> »
---   demandé. Seul ce clone, que l'appelant parente là où le monstre apparaît, est répliqué.
+--   demandé. publier(monstreId) range ce clone, un par espèce, dans ReplicatedStorage.MonsterModels : le client
+--   (MonsterVisuals) s'en sert de gabarit quand la place n'en a pas. Appelé par ReperesMonstresService.
 -- - Les quadrupèdes sont découpés en fichiers, chacun contenant plusieurs espèces. Un fichier se charge une seule fois
 --   pour toutes ses espèces : la clé de cache est le numéro d'asset du fichier, pas celui de l'espèce.
 -- - Échec, délai dépassé ou nœud absent : cloneFor renvoie nil et l'appelant garde son apparence procédurale.
@@ -367,6 +368,37 @@ function MonsterModelService.cloneFor(monstreId: string): Instance?
 		return nil
 	end
 	return noeud:Clone()
+end
+
+-- Rend le modèle d'une espèce visible des clients, sous ReplicatedStorage.MonsterModels.<id>. Vrai s'il y est.
+function MonsterModelService.publier(monstreId: string): boolean
+	local dossier = ReplicatedStorage:FindFirstChild(MonsterModelLoader.dossier)
+	if dossier ~= nil and dossier:FindFirstChild(monstreId) ~= nil then
+		return true
+	end
+	local clone = MonsterModelService.cloneFor(monstreId)
+	if clone == nil then
+		return false
+	end
+	local modele: Instance = clone
+	if not clone:IsA("Model") then
+		-- Nœud d'une seule pièce : le client attend un Model.
+		modele = Instance.new("Model")
+		clone.Parent = modele
+	end
+	modele.Name = monstreId
+	for _, item in modele:GetDescendants() do
+		if item:IsA("BasePart") then
+			item.Anchored = true
+		end
+	end
+	if dossier == nil then
+		dossier = Instance.new("Folder")
+		dossier.Name = MonsterModelLoader.dossier
+		dossier.Parent = ReplicatedStorage
+	end
+	modele.Parent = dossier
+	return true
 end
 
 return MonsterModelService

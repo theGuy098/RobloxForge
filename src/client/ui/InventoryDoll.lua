@@ -35,15 +35,15 @@ local RARITY_VALUE = { commun = 1, rare = 3, epique = 8, legendaire = 20 }
 
 -- Disposition de la poupée : (colonne, ligne) -> emplacement. nil = pas encore de données.
 local DOLL: { { slot: string, label: string, col: number, row: number, live: boolean } } = {
-	{ slot = "sac", label = "Sac", col = 0, row = 0, live = false },
-	{ slot = "casque", label = "Casque", col = 1, row = 0, live = true },
-	{ slot = "cape", label = "Cape", col = 2, row = 0, live = false },
-	{ slot = "arme", label = "Arme", col = 0, row = 1, live = true },
-	{ slot = "plastron", label = "Plastron", col = 1, row = 1, live = true },
-	{ slot = "main_gauche", label = "Main gauche", col = 2, row = 1, live = false },
-	{ slot = "potion", label = "Potion", col = 0, row = 2, live = false },
-	{ slot = "bottes", label = "Bottes", col = 1, row = 2, live = true },
-	{ slot = "nourriture", label = "Nourriture", col = 2, row = 2, live = false },
+	{ slot = "sac", label = "interfaces_inv_sac", col = 0, row = 0, live = false },
+	{ slot = "casque", label = "interfaces_inv_casque", col = 1, row = 0, live = true },
+	{ slot = "cape", label = "interfaces_inv_cape", col = 2, row = 0, live = false },
+	{ slot = "arme", label = "interfaces_inv_arme", col = 0, row = 1, live = true },
+	{ slot = "plastron", label = "interfaces_inv_plastron", col = 1, row = 1, live = true },
+	{ slot = "main_gauche", label = "interfaces_inv_main_gauche", col = 2, row = 1, live = false },
+	{ slot = "potion", label = "interfaces_inv_potion", col = 0, row = 2, live = false },
+	{ slot = "bottes", label = "interfaces_inv_bottes", col = 1, row = 2, live = true },
+	{ slot = "nourriture", label = "interfaces_inv_nourriture", col = 2, row = 2, live = false },
 }
 
 local selectedId: string? = nil
@@ -171,7 +171,7 @@ function InventoryDoll.build(parent: Instance, order: number)
 		equippedUids[forge.equippedWeaponId] = true
 	end
 
-	local root = Theme.frame(parent, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 0))
+	local root = Theme.frame(parent, Theme.colors.panelAlt, UDim2.fromScale(1, 0))
 	root.AutomaticSize = Enum.AutomaticSize.Y
 	root.LayoutOrder = order
 	Theme.corner(root, 12)
@@ -179,7 +179,8 @@ function InventoryDoll.build(parent: Instance, order: number)
 	Theme.padding(root, 12)
 	Theme.listLayout(root, 10)
 
-	local title = Theme.title(root, "Inventaire de " .. Players.LocalPlayer.DisplayName)
+	local title =
+		Theme.title(root, Strings.get("interfaces_inv_titre", Players.LocalPlayer.DisplayName))
 	title.TextSize = 22
 	title.LayoutOrder = 0
 
@@ -201,13 +202,19 @@ function InventoryDoll.build(parent: Instance, order: number)
 		if itemId then
 			item = items[itemId]
 		end
-		local cell = tile(doll, item, def.label, item ~= nil and itemId == selectedId, function()
-			if item and itemId then
-				selectedId = itemId
-				local PageManager = require(script.Parent.PageManager)
-				PageManager.refresh()
+		local cell = tile(
+			doll,
+			item,
+			Strings.get(def.label),
+			item ~= nil and itemId == selectedId,
+			function()
+				if item and itemId then
+					selectedId = itemId
+					local PageManager = require(script.Parent.PageManager)
+					PageManager.refresh()
+				end
 			end
-		end)
+		)
 		cell.Position = UDim2.fromOffset(def.col * (CELL + GAP), def.row * (CELL + GAP))
 	end
 	-- Monture : pas de données pour l'instant.
@@ -254,7 +261,7 @@ function InventoryDoll.build(parent: Instance, order: number)
 
 	-- Détail de l'objet choisi : fiche complète (niveau, stats, description, compétences).
 	local selected = if selectedId then items[selectedId] else nil
-	local detailHost = Theme.frame(root, nil, UDim2.new(1, 0, 0, 0))
+	local detailHost = Theme.frame(root, nil, UDim2.fromScale(1, 0))
 	detailHost.BackgroundTransparency = 1
 	detailHost.AutomaticSize = Enum.AutomaticSize.Y
 	detailHost.LayoutOrder = 2
@@ -301,7 +308,7 @@ function InventoryDoll.build(parent: Instance, order: number)
 	local bagTitle = Theme.label(root, Texte.get("interfaces_sac_titre"), 16, Theme.colors.text)
 	bagTitle.Font = Theme.fonts.title
 	bagTitle.LayoutOrder = 3
-	local grid = Theme.frame(root, nil, UDim2.new(1, 0, 0, 0))
+	local grid = Theme.frame(root, nil, UDim2.fromScale(1, 0))
 	grid.BackgroundTransparency = 1
 	grid.AutomaticSize = Enum.AutomaticSize.Y
 	grid.LayoutOrder = 4
@@ -371,7 +378,7 @@ function InventoryDoll.build(parent: Instance, order: number)
 	if Players.LocalPlayer:GetAttribute("ArsenalAccess") == true then
 		local grant = Theme.button(
 			root,
-			"Se donner les 108 pièces d'essai",
+			Strings.get("interfaces_inv_essai"),
 			Theme.colors.accent,
 			UDim2.fromOffset(300, BUTTON_HEIGHT)
 		)

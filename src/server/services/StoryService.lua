@@ -17,8 +17,9 @@ local ContinentData = require(Shared.data.ContinentData)
 local Lieux = require(Shared.data.histoire.Lieux)
 local NpcData = require(Shared.data.NpcData)
 local NpcLines = require(Shared.data.NpcLines)
-local Recit = require(script.Parent.Parent.histoire.RecitComplet) :: any
+local Recit = require(script.Parent.Parent.histoire.Chapitre2Recit) :: any
 local ServerConfig = require(Shared.data.ServerConfig)
+local Locale = require(Shared.logic.Locale)
 local Strings = require(Shared.data.Strings)
 local NpcRoster = require(Shared.logic.NpcRoster)
 local QuestFlow = require(Shared.logic.QuestFlow)
@@ -57,11 +58,20 @@ local GESTURE_FACT = {
 
 local story: any = Recit
 local started = false
-local centers: { [string]: any } = {}
 -- Dernier point envoyé à chaque joueur, pour ne pousser qu'un changement.
 local shown: { [Player]: string } = {}
 -- Dernier affichage connu (quête, objectif, niveau suffisant) : le journal suit un gain de niveau.
 local lastView: { [Player]: string } = {}
+
+-- Texte du récit : celui d'un chapitre gardé au serveur, sinon la table commune.
+local function texte(key: string, ...: any): string
+	return Recit.secret(key) or Strings.get(key, ...)
+end
+
+-- Langue du joueur, pour les textes que son client n'a pas.
+local function langueDe(player: Player): string
+	return Locale.resolve(player:GetAttribute("Language") :: any, Locale.SUPPORTED, player.LocaleId)
+end
 
 local function extraOf(player: Player): { [string]: string }
 	return { secret = tostring(StoryFlow.variant(player.UserId, Recit.secrets)) }
@@ -104,7 +114,7 @@ local function groundAt(x: number, z: number, from: Vector3): number
 end
 
 -- Point de l'objectif en cours : identifiant, données, position au sol, distance. Nil s'il n'y en a pas.
-local function gesturePoint(player: Player, now: any): (string?, any, number?, number?)
+local function gesturePoint(_player: Player, now: any): (string?, any, number?, number?)
 	if now == nil or now.objective == nil then
 		return nil, nil, nil, nil
 	end
@@ -123,7 +133,7 @@ local function gesturePoint(player: Player, now: any): (string?, any, number?, n
 	if point == nil then
 		return nil, nil, nil, nil
 	end
-	local x, z = Lieux.position(point, centers)
+	local x, z = Lieux.position(point)
 	return id, point, x, z
 end
 
@@ -153,7 +163,8 @@ local function pushPoint(player: Player, now: any)
 			groundAt(x :: number, z :: number, at) + 2,
 			z :: number
 		),
-		name = "hist_lieu_" .. id :: string,
+		name = Recit.secret("hist_lieu_" .. id :: string, langueDe(player))
+			or "hist_lieu_" .. id :: string,
 		action = "hist_geste_" .. point.geste,
 		radius = point.radius or Lieux.reach,
 	})
@@ -165,18 +176,15 @@ local function messagesFor(changes: { any }, now: any): { string }
 	for _, change in changes do
 		if change.kind == "questDone" then
 			local quest = story.byId[change.questId]
-			table.insert(list, Strings.get("hist_quete_finie", Strings.get(quest.title)))
+			table.insert(list, Strings.get("hist_quete_finie", texte(quest.title)))
 		elseif change.kind == "chapterDone" then
 			for _, chapter in Recit.chapters do
 				if chapter.id == change.chapter then
-					table.insert(
-						list,
-						Strings.get("hist_chapitre_fini", Strings.get(chapter.title))
-					)
+					table.insert(list, Strings.get("hist_chapitre_fini", texte(chapter.title)))
 				end
 			end
 		elseif change.kind == "questStarted" and now ~= nil and now.objective ~= nil then
-			table.insert(list, Strings.get("hist_quete_debut", Strings.get(now.quest.title)))
+			table.insert(list, Strings.get("hist_quete_debut", texte(now.quest.title)))
 		end
 	end
 	return list
@@ -223,7 +231,7 @@ end
 -- Joue la scène d'un objectif. À la fin, l'objectif est rempli ; remise à plus tard, rien ne change.
 local function playScene(player: Player, scene: any, at: () -> Vector3?): boolean
 	return DialogueService.play(player, {
-		tree = scene,
+		tree = Recit.scene(scene, langueDe(player)),
 		at = at,
 		onEnd = function(completed: boolean)
 			if completed then
@@ -336,7 +344,7 @@ local function watch(player: Player)
 	local objective = if now ~= nil then now.objective else nil
 	if objective ~= nil and objective.type == "escort" and root ~= nil then
 		local step = objective.path[now.count + 1]
-		local x, z = Lieux.position(story.points[step], centers)
+		local x, z = Lieux.position(story.points[step])
 		if x ~= nil and z ~= nil and flatDistance(root.Position, x, z) <= Lieux.escortReach then
 			GameEvents.emit(player, "escortStep", { target = objective.target, value = step })
 			return
@@ -364,11 +372,11 @@ local function questView(player: Player, data: any): any
 	if now.locked and not now.coming then
 		label = Strings.get("hist_plus_tard", now.quest.level)
 	elseif now.objective ~= nil then
-		label = Strings.get(now.objective.label)
+		label = texte(now.objective.label)
 	end
 	return {
 		questId = now.quest.id,
-		title = Strings.get(now.quest.title),
+		title = texte(now.quest.title),
 		index = StoryFlow.load(story, data.mainQuest).index,
 		total = #now.quest.objectives,
 		label = label,
@@ -387,7 +395,7 @@ local function targetOf(player: Player, data: any): any
 	end
 	local spot = StoryFlow.pointOf(story, objective, now.count) or story.reperes[objective.target]
 	if spot ~= nil then
-		local x, z = Lieux.position(spot, centers)
+		local x, z = Lieux.position(spot)
 		return if x ~= nil and z ~= nil then { x = x, z = z } else nil
 	end
 	local npc = NpcService.positionOfId(objective.at or objective.target)
@@ -402,10 +410,31 @@ local function targetOf(player: Player, data: any): any
 	return nil
 end
 
+local function terrainHeight(x: number, z: number): number
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Include
+	params.FilterDescendantsInstances = { Workspace.Terrain }
+	params.IgnoreWater = true
+	local hit = Workspace:Raycast(Vector3.new(x, 1000, z), Vector3.new(0, -2000, 0), params)
+	return if hit ~= nil then hit.Position.Y else 0
+end
+
 -- Personnages du récit absents de la carte. Un identifiant que la carte connaît déjà gagne (NpcService).
-local function people(): { any }
+local function people(): ({ any }, { any })
 	local list: { any } = {}
+	local newPlaces: { [string]: any } = {}
 	for _, person in Recit.people do
+		local poste = Lieux.poste(person, NpcData.places)
+		if poste == nil then
+			warn("[RobloxForge] personnage du récit sans poste : " .. person.id)
+			continue
+		end
+		if poste.nouveau and newPlaces[person.place] == nil then
+			-- Hauteur du lieu : le terrain en son centre.
+			local centre = Lieux.centres[person.place]
+			poste.lieu.y = terrainHeight(centre.x, centre.z)
+			newPlaces[person.place] = poste.lieu
+		end
 		table.insert(list, {
 			id = person.id,
 			place = person.place,
@@ -415,17 +444,22 @@ local function people(): { any }
 			authored = true,
 			forge = person.forge,
 			female = person.female,
-			x = person.x,
-			z = person.z,
-			faceX = 0,
-			faceZ = 0,
+			x = poste.x,
+			z = poste.z,
+			faceX = poste.faceX,
+			faceZ = poste.faceZ,
+			deplace = person.deplace,
 			look = NpcRoster.look(NpcLines, person.id, NpcData.outfits.habitant),
 			dialogue = {
-				start = { text = Strings.get("hist_salut_" .. person.id), choices = {} },
+				start = { text = texte("hist_salut_" .. person.id), choices = {} },
 			},
 		})
 	end
-	return list
+	local places: { any } = {}
+	for _, place in newPlaces do
+		table.insert(places, place)
+	end
+	return places, list
 end
 
 -- Pièces manquantes au câblage, ou nil si tout est là. L'histoire refuse de démarrer à moitié.
@@ -452,12 +486,20 @@ function StoryService.start()
 		return
 	end
 	started = true
-	centers = NpcData.places
 
-	NpcService.addPeople({}, people())
+	local places, list = people()
+	NpcService.addPeople(places, list)
+	-- Personnages que la carte connaît déjà mais ailleurs : l'histoire les fait venir (voir Chapitre2.gens).
+	for _, person in list do
+		local known = NpcData.byId[person.id]
+		if person.deplace and known ~= nil then
+			known.place, known.x, known.z = person.place, person.x, person.z
+			known.faceX, known.faceZ = person.faceX, person.faceZ
+		end
+	end
 	local marks: { any } = {}
 	for id, spot in Recit.reperes do
-		local x, z = Lieux.position(spot, centers)
+		local x, z = Lieux.position(spot)
 		if x ~= nil and z ~= nil then
 			table.insert(marks, { id = id, x = x, z = z, radius = spot.radius })
 		end
@@ -473,7 +515,7 @@ function StoryService.start()
 		entries = function(player: Player, data: any): { any }
 			local _, state, context = currentOf(player, data)
 			return StoryFlow.journalEntries(story, state, context, function(key: string): string
-				return Strings.get(key)
+				return texte(key)
 			end)
 		end,
 		quest = questView,

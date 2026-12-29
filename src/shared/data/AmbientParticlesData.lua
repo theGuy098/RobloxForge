@@ -404,7 +404,8 @@ AmbientParticlesData.kinds = {
 		enabled = true,
 		anchor = "ring",
 		grounds = { "Grass", "LeafyGrass", "Mud", "Ground", "Sand", "Water" },
-		hours = { from = 4.5, to = 8, fade = 1 },
+		-- Pleine à 5 h 18, l'image clé d'aube la plus brumeuse de LightingData.
+		hours = { from = 4.25, to = 8, fade = 1 },
 		maxSlots = 3,
 		priority = 6,
 		calmScale = 0.5,

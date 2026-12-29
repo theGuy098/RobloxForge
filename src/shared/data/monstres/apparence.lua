@@ -14,7 +14,7 @@ export type Apparence = {
 	roles: { [string]: Role },
 }
 
-local regions = {
+local regions: { any } = {
 	require("./apparences/rives"),
 	require("./apparences/champs_de_sel"),
 	require("./apparences/sylve_grise"),

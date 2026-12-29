@@ -3,6 +3,7 @@ local Loader = (require :: any)(
 	if game ~= nil then (script :: any).Parent.support.Loader else "./support/Loader"
 )
 local MenuEntries = Loader.load("logic", "MenuEntries")
+local RadialMenu = Loader.load("logic", "RadialMenu")
 
 -- Touches déjà prises par le HUD (Hud.lua, table MENU) et par le combat (CombatController : R, F, G, V, Q) ou
 -- par l'armure (ArmorSkillBar : Z, X, Y). Une page optionnelle ne doit jamais en reprendre une.
@@ -106,9 +107,28 @@ return function()
 
 		it("ignore les autres drapeaux de ServerConfig", function()
 			local entrees =
-				MenuEntries.optional({ social = true, cinematics = true, dialogue = true })
+				MenuEntries.optional({ death = true, cinematics = true, dialogue = true })
 			expect(#entrees).to.equal(0)
 		end)
+
+		it(
+			"ouvre groupe, échange, liens et guilde chacun par son seul drapeau, sans touche",
+			function()
+				for feature, id in
+					{
+						social = "groupe",
+						trade = "echange",
+						reputation = "liens",
+						guilde = "guilde",
+					} :: any
+				do
+					local entrees = MenuEntries.optional({ [feature] = true })
+					expect(#entrees).to.equal(1)
+					expect(entrees[1].id).to.equal(id)
+					expect(entrees[1].shortcut).to.equal("Unknown")
+				end
+			end
+		)
 
 		it("indique le drapeau de chaque entrée", function()
 			local entrees = MenuEntries.optional({ quests = true, rewards = true })
@@ -203,6 +223,66 @@ return function()
 			expect(#entries).to.equal(1)
 			expect(entries[1].id).to.equal("settings")
 			expect(contientTouche(TOUCHES_RESERVEES, entries[1].shortcut)).to.equal(false)
+		end)
+	end)
+
+	describe("MenuEntries : tous les drapeaux allumés", function()
+		local TOUT = {
+			quests = true,
+			rewards = true,
+			characterSheet = true,
+			social = true,
+			trade = true,
+			reputation = true,
+			guilde = true,
+			mentor = true,
+			pvp = true,
+			crime = true,
+			settingsScreen = true,
+		}
+
+		it("donne au combat, à la justice et aux serments une entrée sans touche", function()
+			for feature, id in { mentor = "mentor", pvp = "pvp", crime = "crime" } :: any do
+				local entrees = MenuEntries.optional({ [feature] = true })
+				expect(#entrees).to.equal(1)
+				expect(entrees[1].id).to.equal(id)
+				expect(entrees[1].shortcut).to.equal("Unknown")
+			end
+		end)
+
+		it(
+			"ne fait jamais déborder la roue : les autres joueurs passent dans la seconde",
+			function()
+				-- Ce que Hud ajoute toujours, au plus (arsenal du créateur et page de test compris).
+				local ids = {
+					"inventory",
+					"character",
+					"destiny",
+					"classes",
+					"map",
+					"emotes",
+					"arsenal",
+					"test",
+				}
+				for _, entree in MenuEntries.optional(TOUT) do
+					table.insert(ids, entree.id)
+				end
+				local main, autres = MenuEntries.group(MenuEntries.wheel(ids))
+				expect(#main <= RadialMenu.MAX_ITEMS).to.equal(true)
+				expect(table.concat(autres, " ")).to.equal(
+					"groupe echange liens guilde mentor pvp crime"
+				)
+				expect(table.concat(main, " ")).to.equal(
+					"inventory character destiny classes characterSheet quests map social achievements emotes settings arsenal test"
+				)
+				expect(#main + #autres - 1).to.equal(#ids)
+			end
+		)
+
+		it("ne crée pas de seconde roue pour une seule entrée", function()
+			local main, autres = MenuEntries.group({ "inventory", "groupe", "map" })
+			expect(table.concat(main, " ")).to.equal("inventory groupe map")
+			expect(#autres).to.equal(0)
 		end)
 	end)
 end

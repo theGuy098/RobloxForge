@@ -11,6 +11,10 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local BalanceTuningApply = require(Shared.logic.BalanceTuningApply)
 local Bestiary = require(Shared.data.Bestiary)
+local BossRespawn = require(Shared.data.donjons.Reapparition)
+local BossScaling = require(Shared.logic.BossScaling)
+local LocalZones = require(Shared.logic.LocalZones)
+local Reapparition = require(Shared.logic.MonsterAIReapparition)
 local CombatConfig = require(Shared.data.CombatConfig)
 local ContinentData = require(Shared.data.ContinentData)
 local MonsterAIData = require(Shared.data.MonsterAIData)
@@ -66,6 +70,21 @@ local DESPAWN_DISTANCE = 520
 local CITY_MARGIN = 60
 local BOSS_ONE_IN = 45
 local spawning = Spawning.new(Bestiary :: any, ContinentData :: any)
+local regionOfZone: { [string]: string } = {}
+for _, zone in Bestiary.zones :: any do
+	regionOfZone[zone.id] = zone.region
+end
+-- Combat en cours contre un boss : dégâts par joueur, et ses valeurs de départ pour l'échelle.
+type Fight = {
+	damage: { [number]: number },
+	order: { number },
+	baseHealth: number,
+	baseDamage: number,
+}
+local fights: { [Monster]: Fight } = setmetatable({}, { __mode = "k" }) :: any
+-- Un boss de meute tué ne revient pas avant son délai, même si sa case est vidée puis repeuplée.
+local bossCell: { [Monster]: string } = setmetatable({}, { __mode = "k" }) :: any
+local bossDownUntil: { [string]: number } = {}
 -- Oiseaux du ciel : trajectoire circulaire autour d'un point, au-dessus du sol.
 type Flier = {
 	cx: number,
@@ -480,7 +499,7 @@ local function fillCell(folder: Instance, params: RaycastParams, cx: number, cz:
 		return
 	end
 	local seed = (cx * 73856093 + cz * 19349663) % 2147483647
-	local random = Random.new(seed)
+	local dice = Random.new(seed)
 	local spawns: { any } = {}
 	-- Faune sauvage (niveaux 10 à 25), plus présente en prairie, champs et forêt.
 	local habitat = (WildlifeData.habitat :: any)[zone.region] or 0.3
@@ -488,16 +507,16 @@ local function fillCell(folder: Instance, params: RaycastParams, cx: number, cz:
 	for _, species in WildlifeData.species do
 		totalWeight += species.weight
 	end
-	for _ = 1, random:NextInteger(0, math.ceil(habitat * 3)) do
-		local at = random:NextNumber() * totalWeight
+	for _ = 1, dice:NextInteger(0, math.ceil(habitat * 3)) do
+		local at = dice:NextNumber() * totalWeight
 		for _, species in WildlifeData.species do
 			at -= species.weight
 			if at <= 0 then
 				table.insert(spawns, {
 					species = species,
-					level = random:NextInteger(species.minLevel, species.maxLevel),
+					level = dice:NextInteger(species.minLevel, species.maxLevel),
 					boss = false,
-					altitude = random:NextNumber(
+					altitude = dice:NextNumber(
 						WildlifeData.skyAltitude[1],
 						WildlifeData.skyAltitude[2]
 					),
@@ -507,17 +526,20 @@ local function fillCell(folder: Instance, params: RaycastParams, cx: number, cz:
 		end
 	end
 	if seed % BOSS_ONE_IN == 0 then
+		if os.clock() < (bossDownUntil[key] or 0) then
+			return
+		end
 		local bosses = spawning.bosses(zone.id)
 		table.insert(spawns, bosses[1 + seed % #bosses])
 	else
-		for i = 1, random:NextInteger(2, 4) do
+		for i = 1, dice:NextInteger(2, 4) do
 			table.insert(spawns, spawning.roll(zone.id, seed + i))
 		end
 	end
 	local pack = { x = centerX, z = centerZ, list = {} :: { Monster } }
 	for _, spawn in spawns do
-		local x = centerX + random:NextNumber(-45, 45)
-		local z = centerZ + random:NextNumber(-45, 45)
+		local x = centerX + dice:NextNumber(-45, 45)
+		local z = centerZ + dice:NextNumber(-45, 45)
 		local hit = Workspace:Raycast(Vector3.new(x, 900, z), Vector3.new(0, -1100, 0), params)
 		if hit == nil or hit.Material == Enum.Material.Water then
 			continue
@@ -529,10 +551,13 @@ local function fillCell(folder: Instance, params: RaycastParams, cx: number, cz:
 			local away = math.sqrt((x - start.x) ^ 2 + (z - start.z) ^ 2)
 			level = math.min(level, math.max(3, math.floor(away / 350)))
 		end
-		local monster = makeWild(spawn, level, hit.Position, random:NextNumber(0, math.pi * 2))
+		local monster = makeWild(spawn, level, hit.Position, dice:NextNumber(0, math.pi * 2))
 		monster.part.Parent = folder
 		table.insert(monsters, monster)
 		table.insert(pack.list, monster)
+		if spawn.boss then
+			bossCell[monster] = key
+		end
 	end
 	-- Terrain pas encore généré : on réessaiera au prochain passage.
 	if #pack.list > 0 then
@@ -924,57 +949,159 @@ function WorldService.removeMonster(monster: Monster)
 	monster.part:Destroy()
 end
 
-local function kill(monster: Monster, player: Player)
-	local rare = monster.part:GetAttribute("Rare") == true
+-- Oublie le combat en cours (boss soigné ou mort) et rend au boss ses valeurs de départ.
+local function clearFight(monster: Monster)
+	local fight = fights[monster]
+	if fight == nil then
+		return
+	end
+	fights[monster] = nil
+	local full = monster.health >= monster.maxHealth
+	monster.maxHealth = fight.baseHealth
+	monster.body.damageFactor = fight.baseDamage
+	if full then
+		monster.health = fight.baseHealth
+	end
+end
+
+local function healed(monster: Monster)
+	clearFight(monster)
+	refreshLabel(monster)
+end
+
+-- Note les dégâts d'un joueur sur un boss. Drapeau bossEchelle : chaque nouveau combattant renforce le boss
+-- (BossScaling), sans changer sa part de vie restante.
+local function joinFight(monster: Monster, player: Player, amount: number)
+	local fight = fights[monster]
+	if fight == nil then
+		fight = {
+			damage = {},
+			order = {},
+			baseHealth = monster.maxHealth,
+			baseDamage = monster.body.damageFactor,
+		}
+		fights[monster] = fight
+	end
+	local id = player.UserId
+	if fight.damage[id] == nil then
+		fight.damage[id] = 0
+		table.insert(fight.order, id)
+		if (ServerConfig.features :: any).bossEchelle == true then
+			local factors = BossScaling.factors(#fight.order)
+			local maxHealth = math.floor(fight.baseHealth * factors.hpMul + 0.5)
+			local left = monster.health / monster.maxHealth
+			monster.maxHealth = maxHealth
+			monster.health = math.max(1, math.floor(left * maxHealth + 0.5))
+			monster.body.damageFactor = fight.baseDamage * factors.damageMul
+		end
+	end
+	fight.damage[id] += math.min(amount, monster.health)
+end
+
+-- Vainqueurs d'un monstre et leur part. Monstre ordinaire : qui l'achève. Boss : tous ceux qui ont vraiment pris
+-- part au combat et sont encore là, au prorata des dégâts (BossScaling.lootShare, 5 % au moins).
+local function winnersOf(monster: Monster, killer: Player): { LootService.Winner }
+	local fight = fights[monster]
+	local winners: { LootService.Winner } = {}
+	if fight then
+		local present: { number } = {}
+		for _, id in fight.order do
+			if Players:GetPlayerByUserId(id) then
+				table.insert(present, id)
+			end
+		end
+		local shares = BossScaling.lootShare(present, fight.damage)
+		for _, id in present do
+			if shares[id] then
+				table.insert(
+					winners,
+					{ player = Players:GetPlayerByUserId(id), share = shares[id] }
+				)
+			end
+		end
+	end
+	if #winners == 0 then
+		table.insert(winners, { player = killer, share = 1 })
+	end
+	return winners
+end
+
+local function payKill(monster: Monster, winner: Player, share: number, rare: boolean)
 	local xp, ecus = ProgressionService.rewardKill(
-		player,
+		winner,
 		monster.level,
-		if rare then CreaturesRares.REWARD_FACTOR else 1,
+		(if rare then CreaturesRares.REWARD_FACTOR else 1) * share,
 		monster.vfxId
 	)
 	AuditLog.record(
 		"kill",
-		{ userId = player.UserId, monsterLevel = monster.level, xp = xp, ecus = ecus }
+		{ userId = winner.UserId, monsterLevel = monster.level, xp = xp, ecus = ecus }
 	)
+end
+
+local function kill(monster: Monster, player: Player)
+	local rare = monster.part:GetAttribute("Rare") == true
+	-- L'attribut couvre aussi le boss d'un camp, dont le corps garde les règles d'un monstre ordinaire.
+	local isBoss = monster.part:GetAttribute("Boss") == true
+	local winners = winnersOf(monster, player)
+	for _, winner in winners do
+		payKill(monster, winner.player, winner.share, rare)
+	end
 	-- Le fait dit quoi (espèce) et où (zone de chasse, région) : un objectif « abattre » peut viser l'un des trois.
 	-- Monde local : les zones du bestiaire n'y sont pas ; GameEvents déduit la zone de la position et du camp.
 	local at = monster.part.Position
 	local continent = WorldPlaces.isContinent(Workspace:FindFirstChild("World"))
 	local zone = if continent then spawning.zoneAt(at.X, at.Z) else nil
+	local region = if zone ~= nil then zone.region else nil
+	if not continent then
+		local zoneId = LocalZones.ofCamp(monster.part.Name) or LocalZones.zoneAt(at.X, at.Z)
+		region = (if zoneId then regionOfZone[zoneId] else nil) or LocalZones.regionAt(at.X, at.Z)
+	end
 	local fact = {
 		target = if zone ~= nil then zone.id else nil,
 		species = monster.vfxId,
 		zone = if zone ~= nil then zone.id else nil,
-		region = if zone ~= nil then zone.region else nil,
+		region = region,
 		position = at,
 		camp = monster.part.Name,
 	}
-	if monster.body.boss then
-		pcall(GameEvents.emit, player, "bossKilled", {
-			target = monster.vfxId,
-			species = fact.species,
-			zone = fact.zone,
-			region = fact.region,
-		})
-		pcall(GameEvents.emit, player, "kill", { target = monster.vfxId })
-		LootService.bossDrop(player, monster.vfxId, monster.level)
-	else
-		pcall(GameEvents.emit, player, "monsterKilled", fact)
+	for _, winner in winners do
+		if monster.body.boss then
+			pcall(GameEvents.emit, winner.player, "bossKilled", {
+				target = monster.vfxId,
+				species = fact.species,
+				zone = fact.zone,
+				region = fact.region,
+			})
+		else
+			pcall(GameEvents.emit, winner.player, "monsterKilled", table.clone(fact))
+		end
 	end
-	-- Butin : dépouille du gibier, ou matériau de silhouette des monstres ordinaires.
+	-- Butin : un boss n'en donne qu'un, partagé ; sinon dépouille du gibier ou matériaux du monstre.
 	local wildlife = monster.part:GetAttribute("Wildlife")
-	if type(wildlife) == "string" then
+	local shape = monster.part:GetAttribute("Silhouette")
+	local silhouette: string = if type(shape) == "string" then shape else ""
+	if monster.body.boss then
+		-- Annonce du boss de monde : une seule fois par mort.
+		pcall(GameEvents.emit, player, "kill", { target = monster.vfxId })
+		local reward = LootService.bossReward(monster.vfxId, monster.level)
+		LootService.sharedDrop(winners, "boss", reward)
+	elseif type(wildlife) == "string" then
 		LootService.wildlifeDrop(player, wildlife, monster.level)
-	elseif not monster.body.boss then
-		-- Sans silhouette connue, les drops uniques de l'espèce tombent quand même (une seule fois).
-		local silhouette = monster.part:GetAttribute("Silhouette")
-		LootService.monsterDrop(
-			player,
+	elseif isBoss then
+		local reward = LootService.monsterReward(
+			winners[1].player,
 			monster.vfxId,
-			if type(silhouette) == "string" then silhouette else "",
+			silhouette,
 			monster.level,
 			rare
 		)
+		if reward then
+			LootService.sharedDrop(winners, "monstre", reward)
+		end
+	else
+		-- Sans silhouette connue, les drops uniques de l'espèce tombent quand même (une seule fois).
+		LootService.monsterDrop(player, monster.vfxId, silhouette, monster.level, rare)
 	end
 	-- Un oiseau touché tombe au sol avant de disparaître.
 	if monster.part:GetAttribute("Flying") then
@@ -991,6 +1118,7 @@ local function kill(monster: Monster, player: Player)
 	-- Avant de cacher et de replacer le monstre : la finition en prend une copie.
 	FinisherService.onMonsterKill(player, monster.part, monster.body.boss)
 	MonsterService.playDeath(monster)
+	clearFight(monster)
 	MonsterService.reset(monster)
 	setVisible(monster.part, false)
 	monster.part.Transparency = 1
@@ -998,7 +1126,18 @@ local function kill(monster: Monster, player: Player)
 	if gui then
 		gui.Enabled = false
 	end
-	local respawn = if rare then CreaturesRares.RESPAWN_SECONDS else WorldData.monsterRespawnSeconds
+	local respawn = if rare
+		then CreaturesRares.RESPAWN_SECONDS
+		else Reapparition.delai(
+			monster.vfxId,
+			isBoss,
+			WorldData.monsterRespawnSeconds,
+			BossRespawn
+		)
+	local cell = bossCell[monster]
+	if cell then
+		bossDownUntil[cell] = os.clock() + respawn
+	end
 	task.delay(respawn, function()
 		monster.health = monster.maxHealth
 		setVisible(monster.part, true)
@@ -1015,7 +1154,11 @@ local function damageMonster(monster: Monster, amount: number, player: Player)
 	if monster.health <= 0 then
 		return
 	end
-	monster.health -= math.floor(amount + 0.5)
+	local dealt = math.floor(amount + 0.5)
+	if dealt > 0 and monster.part:GetAttribute("Boss") == true then
+		joinFight(monster, player, dealt)
+	end
+	monster.health -= dealt
 	refreshLabel(monster)
 	local color = monster.part.Color
 	if color ~= Color3.new(1, 1, 1) then
@@ -1079,7 +1222,7 @@ function WorldService.start(world: Instance)
 	setupHarvest(world)
 	setupMonsters(world, folder)
 	folder.Parent = Workspace
-	MonsterService.start(monsters, world:GetAttribute("Continent") == true, refreshLabel)
+	MonsterService.start(monsters, world:GetAttribute("Continent") == true, healed)
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Include
 	params.FilterDescendantsInstances = { Workspace.Terrain }
@@ -1123,11 +1266,11 @@ function WorldService.start(world: Instance)
 						+ f.altitude
 						+ math.sin(t * 0.7 + f.phase) * 2
 						+ monster.part.Size.Y / 2
-					local position =
+					local flying =
 						Vector3.new(f.cx + math.cos(a) * f.radius, y, f.cz + math.sin(a) * f.radius)
 					local sign = if f.speed < 0 then -1 else 1
-					local ahead = position + Vector3.new(-math.sin(a) * sign, 0, math.cos(a) * sign)
-					monster.part:PivotTo(CFrame.lookAt(position, ahead))
+					local ahead = flying + Vector3.new(-math.sin(a) * sign, 0, math.cos(a) * sign)
+					monster.part:PivotTo(CFrame.lookAt(flying, ahead))
 				end
 			end
 		end

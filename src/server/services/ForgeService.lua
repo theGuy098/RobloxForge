@@ -16,9 +16,11 @@ local DataSchema = require(Shared.logic.DataSchema)
 local EquipmentData = require(Shared.data.EquipmentData)
 local Forge = require(Shared.logic.Forge)
 local MaterialData = require(Shared.data.MaterialData)
+local Melt = require(Shared.logic.Melt)
 local ProgressionData = require(Shared.data.ProgressionData)
 local RecipeData = require(Shared.data.RecipeData)
 local ServerAssignment = require(Shared.logic.ServerAssignment)
+local ServerConfig = require(Shared.data.ServerConfig)
 local Smithing = require(Shared.logic.Smithing)
 local Stats = require(Shared.logic.Stats)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
@@ -352,6 +354,17 @@ local function forgeFree(
 	local analysis = Smithing.analyse(category, used)
 	local effective, score, affinity = context(data)
 	local itemLevel = ItemStats.clampForgeLevel(requestedLevel, data.forgeLevel)
+	-- Fonte ouverte (atelier) : une pièce demande au moins autant de matériaux que sa fonte en rendrait, sinon forger
+	-- puis fondre en fabriquerait sans fin.
+	if (ServerConfig.features :: any).atelier == true then
+		local total = 0
+		for _, entry in list do
+			total += entry.count
+		end
+		if total < Melt.units({ itemLevel = itemLevel, rarity = "commun" }) then
+			return { ok = false, reason = "not_enough_materials", state = snapshot(data) }
+		end
+	end
 	local target = forge.itemLevel(analysis.level, data.forgeLevel)
 		+ (Smithing.hardness[category] or 0)
 

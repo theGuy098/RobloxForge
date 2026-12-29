@@ -7,6 +7,7 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Theme = require(script.Parent.Theme)
+local Strings = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared").data.Strings)
 
 local TouchButtons = {}
 
@@ -41,15 +42,24 @@ local PRESS_SCALE = 0.92
 local PRESS_TWEEN = TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
 -- Libellés par défaut ; l'appelant peut les remplacer avec setCaption.
-local CAPTIONS: { [string]: string } = {
-	attack = "Attaque",
-	dodge = "Esquive",
-	skill1 = "Capacité 1",
-	skill2 = "Capacité 2",
-	skill3 = "Ultime",
-	interact = "Interagir",
-	menu = "Menu",
-}
+local function captionOf(id: string): string
+	if id == "attack" then
+		return Strings.get("interfaces_combat_attaque")
+	elseif id == "dodge" then
+		return Strings.get("interfaces_combat_esquive")
+	elseif id == "skill1" then
+		return Strings.get("interfaces_capacite", 1)
+	elseif id == "skill2" then
+		return Strings.get("interfaces_capacite", 2)
+	elseif id == "skill3" then
+		return Strings.get("interfaces_combat_ultime")
+	elseif id == "interact" then
+		return Strings.get("interfaces_interagir")
+	elseif id == "menu" then
+		return Strings.get("interfaces_menu_bouton")
+	end
+	return id
+end
 
 local function label(parent: Instance, text: string, size: number, font: Enum.Font): TextLabel
 	local object = Instance.new("TextLabel")
@@ -109,7 +119,7 @@ local function createButton(handle: Handle, id: string): TextButton
 	local scale = Instance.new("UIScale")
 	scale.Parent = button
 
-	local caption = label(button, CAPTIONS[id] or id, 13, Theme.fonts.body)
+	local caption = label(button, captionOf(id), 13, Theme.fonts.body)
 	caption.Size = UDim2.new(1, -8, 1, -16)
 	caption.Position = UDim2.fromOffset(4, 10)
 

@@ -31,7 +31,7 @@ return function()
 	describe("fiches des 8 monstres", function()
 		it("annoncent chaque attaque 0,5 s au moins, et ont un cri ou une fuite", function()
 			local n = 0
-			for id, e in Data.especes do
+			for _id, e in Data.especes do
 				n += 1
 				expect(C.dureeAnnonce(e.comportement) >= 0.5).to.equal(true)
 				expect(e.comportement.annonce.signe ~= "").to.equal(true)
@@ -201,7 +201,7 @@ return function()
 		end)
 
 		it("fuite : s'éloigne de la menace, et s'arrête à la distance voulue", function()
-			local x, z, fini = C.positionFuite(0, 0, 5, 0, 0, 0, 10, 0.5, 40)
+			local x, _z, fini = C.positionFuite(0, 0, 5, 0, 0, 0, 10, 0.5, 40)
 			expect(x < 0).to.equal(true)
 			expect(fini).to.equal(false)
 			local _, _, fini2 = C.positionFuite(-50, 0, 0, 0, 0, 0, 10, 0.5, 40)

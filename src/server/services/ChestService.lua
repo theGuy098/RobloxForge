@@ -10,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Strings = require(Shared.data.Strings)
 local ChestBuilder = require(Shared.logic.ChestBuilder)
 local ChestData = require(Shared.data.ChestData)
 local ChestPlan = require(Shared.logic.ChestPlan)
@@ -37,13 +38,6 @@ local random = Random.new()
 local folder: Folder? = nil
 local spawned: { [string]: Model } = {}
 local failedUntil: { [string]: number } = {}
-
-local rarityLabels: { [string]: string } = {
-	commun = "commun",
-	rare = "rare",
-	epique = "épique",
-	legendaire = "légendaire",
-}
 
 -- Premier point libre (sol solide hors eau, aucun bâtiment dessus) près de (x, z) ; nil sinon.
 local function groundFor(x: number, z: number, ray: RaycastParams, overlap: OverlapParams): Vector3?
@@ -132,8 +126,9 @@ function ChestService.place(
 	CollectionService:AddTag(model, TAG)
 	local base = model.PrimaryPart :: BasePart
 	local prompt = Instance.new("ProximityPrompt")
-	prompt.ObjectText = "Coffre " .. rarityLabels[rarity]
-	prompt.ActionText = "Ouvrir"
+	prompt.ObjectText =
+		Strings.get("interfaces_coffre_invite", Strings.get("interfaces_coffre_" .. rarity))
+	prompt.ActionText = Strings.get("interfaces_coffre_ouvrir")
 	prompt.HoldDuration = 0.5
 	prompt.MaxActivationDistance = ChestData.openRange
 	prompt.RequiresLineOfSight = false

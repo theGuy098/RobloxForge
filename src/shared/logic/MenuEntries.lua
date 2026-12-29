@@ -19,6 +19,14 @@ local SPECS: { Spec } = {
 	{ id = "quests", key = "menu_quests", shortcut = "L", feature = "quests" },
 	{ id = "achievements", key = "menu_achievements", shortcut = "U", feature = "rewards" },
 	{ id = "characterSheet", key = "menu_fiche", shortcut = "P", feature = "characterSheet" },
+	{ id = "groupe", key = "groupe_titre", shortcut = "Unknown", feature = "social" },
+	{ id = "echange", key = "echange_titre", shortcut = "Unknown", feature = "trade" },
+	{ id = "liens", key = "liens_titre", shortcut = "Unknown", feature = "reputation" },
+	{ id = "guilde", key = "guilde_titre", shortcut = "Unknown", feature = "guilde" },
+	{ id = "mentor", key = "mentor_titre", shortcut = "Unknown", feature = "mentor" },
+	-- Pas des pages : des actions du HUD (changer de mode de combat, ouvrir le panneau de justice).
+	{ id = "pvp", key = "crime_mode_attaque", shortcut = "Unknown", feature = "pvp" },
+	{ id = "crime", key = "menu_crime", shortcut = "Unknown", feature = "crime" },
 	-- Réglages : pas de touche, on y va par le menu en rond.
 	{
 		id = "settings",
@@ -37,6 +45,14 @@ local WHEEL_ORDER = {
 	"characterSheet",
 	"quests",
 	"map",
+	"social",
+	"groupe",
+	"echange",
+	"liens",
+	"guilde",
+	"mentor",
+	"pvp",
+	"crime",
 	"achievements",
 	"emotes",
 	"settings",
@@ -45,6 +61,19 @@ local WHEEL_ORDER = {
 }
 
 local MenuEntries = {}
+
+-- Ce qui touche aux autres joueurs tient dans une seconde roue, ouverte par une seule entrée : la roue
+-- principale reste sous sa limite même avec tous les drapeaux allumés.
+MenuEntries.SOCIAL = "social"
+local SOCIAL_IDS = {
+	groupe = true,
+	echange = true,
+	liens = true,
+	guilde = true,
+	mentor = true,
+	pvp = true,
+	crime = true,
+}
 
 -- Vrai seulement si le drapeau vaut exactement `true`. Une valeur absente, nil ou d'un autre type reste
 -- désactivée : une faute de frappe dans ServerConfig ne doit pas exposer une page non validée en Studio.
@@ -93,6 +122,31 @@ function MenuEntries.wheel(ids: { string }): { string }
 		end
 	end
 	return result
+end
+
+-- Sépare des identifiants déjà rangés en (roue principale, roue des autres). Une seule entrée de ce genre
+-- reste sur la roue principale : un détour ne se justifie qu'à partir de deux.
+function MenuEntries.group(ids: { string }): ({ string }, { string })
+	local others: { string } = {}
+	for _, id in ids do
+		if SOCIAL_IDS[id] then
+			table.insert(others, id)
+		end
+	end
+	if #others < 2 then
+		return table.clone(ids), {}
+	end
+	local main: { string } = {}
+	local placed = false
+	for _, id in ids do
+		if not SOCIAL_IDS[id] then
+			table.insert(main, id)
+		elseif not placed then
+			placed = true
+			table.insert(main, MenuEntries.SOCIAL)
+		end
+	end
+	return main, others
 end
 
 return MenuEntries

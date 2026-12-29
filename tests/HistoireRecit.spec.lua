@@ -106,11 +106,16 @@ return function()
 			for _, quest in Recit.quests do
 				for _, objective in quest.objectives do
 					if not quest.coming then
-						points[objective.target] = true
-						points[objective.at or ""] = true
-						scenes[objective.scene or ""] = true
-						for _, id in objective.path or {} do
-							points[id] = true
+						-- `standIn` remplace l'objectif tant que son domaine manque (StoryFlow) : ses points servent.
+						local step = objective
+						while step ~= nil do
+							points[step.target] = true
+							points[step.at or ""] = true
+							scenes[step.scene or ""] = true
+							for _, id in step.path or {} do
+								points[id] = true
+							end
+							step = step.standIn
 						end
 					end
 				end
@@ -162,9 +167,17 @@ return function()
 			"place chaque personnage et chaque point dans un lieu connu, à portée de geste",
 			function()
 				local problems = {}
+				-- Les lieux habités du récit sont ceux de Lieux.centres (contrat écrit dans Gens.lua).
 				for _, person in Recit.people do
-					if NpcData.places[person.place] == nil then
+					local centre = Lieux.centres[person.place]
+					local poste = Lieux.poste(person, NpcData.places)
+					if centre == nil or poste == nil then
 						table.insert(problems, person.id .. " : lieu inconnu " .. person.place)
+					else
+						local x, z = poste.lieu.x + poste.x, poste.lieu.z + poste.z
+						if math.abs(x - centre.x) > 500 or math.abs(z - centre.z) > 500 then
+							table.insert(problems, person.id .. " : loin de son lieu")
+						end
 					end
 				end
 				for id, point in Recit.points do

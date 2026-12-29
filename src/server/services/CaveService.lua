@@ -118,7 +118,7 @@ function CaveService.start()
 	folder.Name = "Caves"
 	folder.Parent = Workspace
 	root = folder
-	local ok, err = pcall(spawnChamberBoss, folder)
+	local ok, err = (pcall :: any)(spawnChamberBoss, folder)
 	if not ok then
 		warn("[Grottes] boss de la chambre impossible : " .. tostring(err))
 	end

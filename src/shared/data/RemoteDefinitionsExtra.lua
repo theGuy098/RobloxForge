@@ -42,6 +42,11 @@ local builders: { Builder } = {
 	require("./remotes/Cuisine") :: any,
 	require("./remotes/Forge") :: any,
 	require("./remotes/Recolte") :: any,
+	require("./remotes/Marche") :: any,
+	require("./remotes/Ouverture") :: any,
+	require("./remotes/Guilde") :: any,
+	require("./remotes/Reputation") :: any,
+	require("./remotes/Mentor") :: any,
 }
 
 return function(validators: any): { Definition }

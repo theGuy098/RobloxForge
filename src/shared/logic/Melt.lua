@@ -3,13 +3,35 @@
 -- fourchettes sont annoncées avant. Ni un objet porté ni un objet d'histoire ne se fondent.
 
 local AtelierData = require("../data/AtelierData")
+local ForgeGestesData = require("../data/ForgeGestesData")
+local ItemHistory = require("./ItemHistory")
 
 local Melt = {}
 
 export type Yield = { material: string, min: number, max: number }
 
+-- Une arme des cinq gestes (sa ligne de forge porte une signature) n'a coûté qu'un nombre fixe de matières,
+-- quel que soit son niveau : la compter d'après le niveau permettrait de forger puis fondre sans fin.
+local function spentOnGestures(item: any): number?
+	for _, raw in item.history or {} do
+		local line = ItemHistory.decode(raw)
+		if line and line.code == "forge" and line.args[3] ~= nil then
+			local total = 0
+			for _, place in ForgeGestesData.matieres do
+				total += place.quantite
+			end
+			return total
+		end
+	end
+	return nil
+end
+
 -- `kind` : matière de l'objet (« arme », « plaque », « cuir », « tissu »).
 function Melt.units(item: any): number
+	local spent = spentOnGestures(item)
+	if spent ~= nil then
+		return spent
+	end
 	local cfg = AtelierData.melt
 	local base = cfg.baseUnits + math.floor(math.max(0, item.itemLevel) / cfg.levelsPerUnit)
 	return math.floor(base * (cfg.rarity[item.rarity] or 1))

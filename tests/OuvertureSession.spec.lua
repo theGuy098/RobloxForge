@@ -96,6 +96,14 @@ return function()
 			)
 		end)
 
+		it("libère un client qui abandonne avant d'avoir reçu le départ", function()
+			local s = Session.nouvelle(0, 1)
+			local effets, raison = Session.recevoir(s, "echec", nil, 30)
+			expect(raison).to.equal(nil)
+			expect(genres(effets)).to.equal("liberer")
+			expect(s.phase).to.equal("finie")
+		end)
+
 		it("donne une place à chacun, de un à douze arrivants", function()
 			local prises = {}
 			for i = 1, 8 do

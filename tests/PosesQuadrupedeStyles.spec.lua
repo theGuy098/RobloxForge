@@ -80,10 +80,7 @@ end
 local EMPREINTE_ORIGINE = 1004.908623789439
 
 local function avec(base, extra)
-	local copie = {}
-	for cle, valeur in base do
-		copie[cle] = valeur
-	end
+	local copie = table.clone(base)
 	for cle, valeur in extra do
 		copie[cle] = valeur
 	end

@@ -14,10 +14,19 @@ return function()
 				local openings = Rift.ofWeek(week)
 				expect(#openings).to.equal(3)
 				for _, opening in openings do
-					assert(opening.start > last + RiftData.DURATION)
-					assert(opening.start >= week * RiftData.WEEK)
-					assert(opening.start + RiftData.DURATION <= (week + 1) * RiftData.WEEK)
-					assert(opening.region ~= "val_d_aube")
+					assert(
+						opening.start > last + RiftData.DURATION,
+						"donnée attendue absente ou fausse"
+					)
+					assert(
+						opening.start >= week * RiftData.WEEK,
+						"donnée attendue absente ou fausse"
+					)
+					assert(
+						opening.start + RiftData.DURATION <= (week + 1) * RiftData.WEEK,
+						"donnée attendue absente ou fausse"
+					)
+					assert(opening.region ~= "val_d_aube", "donnée attendue absente ou fausse")
 					last = opening.start
 				end
 			end
@@ -55,7 +64,7 @@ return function()
 			end
 			expect(got).to.equal(RiftData.SHARDS - 1)
 			for _, count in field.count do
-				assert(count <= RiftData.PER_PLAYER)
+				assert(count <= RiftData.PER_PLAYER, "donnée attendue absente ou fausse")
 			end
 		end)
 

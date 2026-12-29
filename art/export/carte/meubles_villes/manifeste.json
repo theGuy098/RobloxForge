@@ -1,0 +1,3524 @@
+{
+ "version": 1,
+ "domaine": "meubles_villes",
+ "unite": "1 unité = 1 stud, Z haut, devant vers -Y (GLB : Y haut, devant vers +Z), base à z = 0 sans socle.",
+ "angles": "degres",
+ "rotation": "rot_z tourne autour de la verticale ; pente tourne ensuite autour de l'axe X local de la boîte.",
+ "couleurs": "Couleur vue = couleur de la pièce x couleur de sommet (COLOR_0, sRGB direct). `teintes` : deux jeux de couleurs par pièce.",
+ "modeles": [
+  {
+   "nom": "comptoir_bois",
+   "type": "meuble",
+   "fichier": "comptoir_bois.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "aureval",
+    "hautepine",
+    "croquevase",
+    "selvent",
+    "cantelame",
+    "feuillancre"
+   ],
+   "triangles": {
+    "total": 610,
+    "Wood": 563,
+    "Metal": 47
+   },
+   "taille": [
+    9.28,
+    2.67,
+    3.6
+   ],
+   "emprise": {
+    "min": [
+     -4.64,
+     -1.67,
+     -0.0
+    ],
+    "max": [
+     4.64,
+     1.0,
+     3.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     178,
+     133,
+     90
+    ],
+    "Metal": [
+     80,
+     77,
+     78
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     107,
+     77,
+     52
+    ],
+    "Metal": [
+     65,
+     64,
+     65
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      178,
+      133,
+      90
+     ],
+     "Metal": [
+      80,
+      77,
+      78
+     ]
+    },
+    "clair": {
+     "Wood": [
+      196,
+      156,
+      108
+     ],
+     "Metal": [
+      96,
+      100,
+      108
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Metal": "Metal"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele"
+   },
+   "notes": "Comptoir de 9 x 2,6, dessus à 3,6 ; le marchand se tient côté +Y.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -0.15,
+      1.8
+     ],
+     "taille": [
+      9.2,
+      2.3,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "marchand": [
+     0.0,
+     2.2,
+     0.0
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "comptoir_bois_LOD1.glb",
+     "triangles": 212,
+     "pieces": 2
+    }
+   ]
+  },
+  {
+   "nom": "etagere_taverne",
+   "type": "meuble",
+   "fichier": "etagere_taverne.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "aureval",
+    "hautepine",
+    "croquevase",
+    "selvent",
+    "cantelame",
+    "feuillancre"
+   ],
+   "triangles": {
+    "total": 2485,
+    "Wood": 1084,
+    "Metal": 420,
+    "Clay": 953,
+    "Glow": 28
+   },
+   "taille": [
+    6.76,
+    1.95,
+    7.2
+   ],
+   "emprise": {
+    "min": [
+     -3.38,
+     -1.1,
+     -0.0
+    ],
+    "max": [
+     3.38,
+     0.85,
+     7.2
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     169,
+     124,
+     83
+    ],
+    "Metal": [
+     87,
+     86,
+     89
+    ],
+    "Clay": [
+     198,
+     197,
+     186
+    ],
+    "Glow": [
+     215,
+     160,
+     84
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     110,
+     80,
+     53
+    ],
+    "Metal": [
+     66,
+     64,
+     66
+    ],
+    "Clay": [
+     136,
+     113,
+     97
+    ],
+    "Glow": [
+     163,
+     122,
+     64
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      169,
+      124,
+      83
+     ],
+     "Metal": [
+      87,
+      86,
+      89
+     ],
+     "Clay": [
+      198,
+      197,
+      186
+     ],
+     "Glow": [
+      215,
+      160,
+      84
+     ]
+    },
+    "noyer": {
+     "Wood": [
+      96,
+      66,
+      48
+     ],
+     "Metal": [
+      150,
+      122,
+      74
+     ],
+     "Clay": [
+      120,
+      140,
+      130
+     ],
+     "Glow": [
+      215,
+      160,
+      84
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Metal": "Metal",
+    "Clay": "SmoothPlastic",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele"
+   },
+   "notes": "Étagère de bar : tonnelet, bouteilles de terre, chopes et lanterne.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      3.5
+     ],
+     "taille": [
+      6.4,
+      1.6,
+      7.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [
+    {
+     "position": [
+      2.6,
+      -0.9,
+      5.36
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 16,
+     "intensite": 0.9
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "etagere_taverne_LOD1.glb",
+     "triangles": 1117,
+     "pieces": 3
+    }
+   ]
+  },
+  {
+   "nom": "etagere_marchandises",
+   "type": "meuble",
+   "fichier": "etagere_marchandises.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "aureval",
+    "hautepine",
+    "croquevase",
+    "selvent",
+    "cantelame",
+    "feuillancre"
+   ],
+   "triangles": {
+    "total": 1496,
+    "Wood": 533,
+    "Cloth": 527,
+    "Straw": 116,
+    "Clay": 320
+   },
+   "taille": [
+    6.36,
+    2.1,
+    6.8
+   ],
+   "emprise": {
+    "min": [
+     -3.18,
+     -1.1,
+     -0.0
+    ],
+    "max": [
+     3.18,
+     1.0,
+     6.8
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     176,
+     129,
+     85
+    ],
+    "Cloth": [
+     194,
+     188,
+     167
+    ],
+    "Straw": [
+     186,
+     153,
+     90
+    ],
+    "Clay": [
+     176,
+     175,
+     167
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     112,
+     82,
+     54
+    ],
+    "Cloth": [
+     70,
+     74,
+     95
+    ],
+    "Straw": [
+     147,
+     122,
+     72
+    ],
+    "Clay": [
+     129,
+     106,
+     91
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      176,
+      129,
+      85
+     ],
+     "Cloth": [
+      194,
+      188,
+      167
+     ],
+     "Straw": [
+      186,
+      153,
+      90
+     ],
+     "Clay": [
+      176,
+      175,
+      167
+     ]
+    },
+    "peinte": {
+     "Wood": [
+      96,
+      128,
+      124
+     ],
+     "Cloth": [
+      206,
+      150,
+      70
+     ],
+     "Straw": [
+      186,
+      153,
+      90
+     ],
+     "Clay": [
+      176,
+      175,
+      167
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Cloth": "Fabric",
+    "Straw": "Fabric",
+    "Clay": "SmoothPlastic"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Étagère de boutique : sacs, rouleaux d'étoffe, paniers, caissettes.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      3.3
+     ],
+     "taille": [
+      6.0,
+      1.9,
+      6.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "etagere_marchandises_LOD1.glb",
+     "triangles": 647,
+     "pieces": 3
+    }
+   ]
+  },
+  {
+   "nom": "etagere_fioles",
+   "type": "meuble",
+   "fichier": "etagere_fioles.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "croquevase",
+    "aureval",
+    "feuillancre"
+   ],
+   "triangles": {
+    "total": 2125,
+    "Wood": 597,
+    "Metal": 112,
+    "Clay": 1182,
+    "Leaf": 234
+   },
+   "taille": [
+    5.76,
+    1.86,
+    7.6
+   ],
+   "emprise": {
+    "min": [
+     -2.88,
+     -1.06,
+     -0.0
+    ],
+    "max": [
+     2.88,
+     0.8,
+     7.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     172,
+     126,
+     83
+    ],
+    "Metal": [
+     204,
+     159,
+     76
+    ],
+    "Clay": [
+     197,
+     195,
+     185
+    ],
+    "Leaf": [
+     99,
+     133,
+     76
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     120,
+     87,
+     58
+    ],
+    "Metal": [
+     167,
+     132,
+     63
+    ],
+    "Clay": [
+     142,
+     139,
+     131
+    ],
+    "Leaf": [
+     71,
+     94,
+     52
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      172,
+      126,
+      83
+     ],
+     "Metal": [
+      204,
+      159,
+      76
+     ],
+     "Clay": [
+      197,
+      195,
+      185
+     ],
+     "Leaf": [
+      99,
+      133,
+      76
+     ]
+    },
+    "sombre": {
+     "Wood": [
+      84,
+      62,
+      52
+     ],
+     "Metal": [
+      204,
+      159,
+      76
+     ],
+     "Clay": [
+      130,
+      176,
+      150
+     ],
+     "Leaf": [
+      99,
+      133,
+      76
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Metal": "Metal",
+    "Clay": "SmoothPlastic",
+    "Leaf": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele"
+   },
+   "notes": "Apothicairerie : fioles, bocaux, bottes d'herbes pendues, tiroirs.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      3.7
+     ],
+     "taille": [
+      5.4,
+      1.5,
+      7.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "etagere_fioles_LOD1.glb",
+     "triangles": 951,
+     "pieces": 3
+    }
+   ]
+  },
+  {
+   "nom": "armoire_chene",
+   "type": "meuble",
+   "fichier": "armoire_chene.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "aureval",
+    "hautepine",
+    "croquevase"
+   ],
+   "triangles": {
+    "total": 736,
+    "Wood": 488,
+    "Metal": 248
+   },
+   "taille": [
+    5.24,
+    2.46,
+    7.6
+   ],
+   "emprise": {
+    "min": [
+     -2.62,
+     -1.34,
+     -0.0
+    ],
+    "max": [
+     2.62,
+     1.12,
+     7.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     180,
+     131,
+     86
+    ],
+    "Metal": [
+     94,
+     93,
+     96
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     113,
+     81,
+     54
+    ],
+    "Metal": [
+     68,
+     66,
+     68
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      180,
+      131,
+      86
+     ],
+     "Metal": [
+      94,
+      93,
+      96
+     ]
+    },
+    "peinte": {
+     "Wood": [
+      112,
+      138,
+      130
+     ],
+     "Metal": [
+      206,
+      166,
+      90
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Metal": "Metal"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele"
+   },
+   "notes": "Armoire à deux portes et corniche, 4,6 x 1,9 x 7,6.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      3.8
+     ],
+     "taille": [
+      5.0,
+      2.1,
+      7.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "armoire_chene_LOD1.glb",
+     "triangles": 258,
+     "pieces": 2
+    }
+   ]
+  },
+  {
+   "nom": "vaisselier",
+   "type": "meuble",
+   "fichier": "vaisselier.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "aureval",
+    "hautepine",
+    "selvent"
+   ],
+   "triangles": {
+    "total": 2457,
+    "Wood": 538,
+    "Metal": 85,
+    "Clay": 1834
+   },
+   "taille": [
+    6.3,
+    2.24,
+    7.3
+   ],
+   "emprise": {
+    "min": [
+     -3.15,
+     -1.24,
+     -0.0
+    ],
+    "max": [
+     3.15,
+     1.0,
+     7.3
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     182,
+     135,
+     90
+    ],
+    "Metal": [
+     196,
+     154,
+     74
+    ],
+    "Clay": [
+     210,
+     212,
+     204
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     129,
+     94,
+     62
+    ],
+    "Metal": [
+     150,
+     118,
+     56
+    ],
+    "Clay": [
+     158,
+     148,
+     137
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      182,
+      135,
+      90
+     ],
+     "Metal": [
+      196,
+      154,
+      74
+     ],
+     "Clay": [
+      210,
+      212,
+      204
+     ]
+    },
+    "clair": {
+     "Wood": [
+      190,
+      150,
+      104
+     ],
+     "Metal": [
+      196,
+      154,
+      74
+     ],
+     "Clay": [
+      120,
+      140,
+      190
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Metal": "Metal",
+    "Clay": "SmoothPlastic"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele"
+   },
+   "notes": "Buffet à deux portes surmonté d'un dressoir d'assiettes.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.7
+     ],
+     "taille": [
+      6.2,
+      2.1,
+      3.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.5,
+      5.3
+     ],
+     "taille": [
+      6.0,
+      1.0,
+      3.9
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "vaisselier_LOD1.glb",
+     "triangles": 1080,
+     "pieces": 2
+    }
+   ]
+  },
+  {
+   "nom": "lit_bois",
+   "type": "meuble",
+   "fichier": "lit_bois.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "aureval",
+    "croquevase"
+   ],
+   "triangles": {
+    "total": 546,
+    "Wood": 378,
+    "Cloth": 168
+   },
+   "taille": [
+    5.28,
+    8.48,
+    5.32
+   ],
+   "emprise": {
+    "min": [
+     -2.64,
+     -4.24,
+     -0.0
+    ],
+    "max": [
+     2.64,
+     4.24,
+     5.32
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     179,
+     132,
+     87
+    ],
+    "Cloth": [
+     232,
+     216,
+     185
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     143,
+     105,
+     70
+    ],
+    "Cloth": [
+     104,
+     95,
+     103
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      179,
+      132,
+      87
+     ],
+     "Cloth": [
+      232,
+      216,
+      185
+     ]
+    },
+    "vert": {
+     "Wood": [
+      118,
+      80,
+      54
+     ],
+     "Cloth": [
+      108,
+      136,
+      92
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Lit à panneaux, tête en +Y.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "taille": [
+      4.6,
+      7.8,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "assise_1": [
+     -2.0,
+     0.0,
+     2.6
+    ],
+    "couchage": [
+     0.0,
+     0.5,
+     2.7
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "lit_bois_LOD1.glb",
+     "triangles": 245,
+     "pieces": 2
+    }
+   ]
+  },
+  {
+   "nom": "lit_fourrures",
+   "type": "meuble",
+   "fichier": "lit_fourrures.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "hautepine",
+    "selvent"
+   ],
+   "triangles": {
+    "total": 683,
+    "Wood": 409,
+    "Cloth": 274
+   },
+   "taille": [
+    5.77,
+    8.58,
+    4.5
+   ],
+   "emprise": {
+    "min": [
+     -2.87,
+     -4.29,
+     -0.0
+    ],
+    "max": [
+     2.9,
+     4.29,
+     4.5
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     148,
+     109,
+     72
+    ],
+    "Cloth": [
+     236,
+     222,
+     192
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     116,
+     83,
+     55
+    ],
+    "Cloth": [
+     172,
+     153,
+     132
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      148,
+      109,
+      72
+     ],
+     "Cloth": [
+      236,
+      222,
+      192
+     ]
+    },
+    "gris": {
+     "Wood": [
+      120,
+      100,
+      84
+     ],
+     "Cloth": [
+      150,
+      146,
+      140
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Lit de rondins couvert de peaux.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.3
+     ],
+     "taille": [
+      5.4,
+      8.1,
+      2.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "assise_1": [
+     -2.2,
+     0.0,
+     2.7
+    ],
+    "couchage": [
+     0.0,
+     0.0,
+     2.8
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "lit_fourrures_LOD1.glb",
+     "triangles": 304,
+     "pieces": 2
+    }
+   ]
+  },
+  {
+   "nom": "couchage_feutre",
+   "type": "meuble",
+   "fichier": "couchage_feutre.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "selvent"
+   ],
+   "triangles": {
+    "total": 763,
+    "Wood": 44,
+    "Cloth": 719
+   },
+   "taille": [
+    5.4,
+    8.3,
+    2.4
+   ],
+   "emprise": {
+    "min": [
+     -2.7,
+     -4.3,
+     -0.0
+    ],
+    "max": [
+     2.7,
+     4.0,
+     2.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     120,
+     83,
+     54
+    ],
+    "Cloth": [
+     219,
+     210,
+     186
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     101,
+     70,
+     45
+    ],
+    "Cloth": [
+     124,
+     91,
+     88
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      120,
+      83,
+      54
+     ],
+     "Cloth": [
+      219,
+      210,
+      186
+     ]
+    },
+    "indigo": {
+     "Wood": [
+      150,
+      110,
+      70
+     ],
+     "Cloth": [
+      70,
+      82,
+      140
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Couchage de yourte : estrade basse, feutres roulés et coussins.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.65
+     ],
+     "taille": [
+      5.4,
+      8.0,
+      1.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "assise_1": [
+     -2.2,
+     0.0,
+     1.4
+    ],
+    "couchage": [
+     0.0,
+     0.0,
+     1.5
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "couchage_feutre_LOD1.glb",
+     "triangles": 342,
+     "pieces": 2
+    }
+   ]
+  },
+  {
+   "nom": "banquette_coussins",
+   "type": "meuble",
+   "fichier": "banquette_coussins.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "cantelame",
+    "selvent"
+   ],
+   "triangles": {
+    "total": 894,
+    "Wood": 528,
+    "Cloth": 366
+   },
+   "taille": [
+    8.25,
+    3.22,
+    3.25
+   ],
+   "emprise": {
+    "min": [
+     -4.12,
+     -1.59,
+     -0.0
+    ],
+    "max": [
+     4.12,
+     1.62,
+     3.25
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     135,
+     98,
+     65
+    ],
+    "Cloth": [
+     228,
+     220,
+     194
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     102,
+     74,
+     49
+    ],
+    "Cloth": [
+     127,
+     115,
+     116
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      135,
+      98,
+      65
+     ],
+     "Cloth": [
+      228,
+      220,
+      194
+     ]
+    },
+    "turquoise": {
+     "Wood": [
+      156,
+      104,
+      70
+     ],
+     "Cloth": [
+      60,
+      140,
+      140
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Banquette basse de 8 de long, dossier de coussins.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.85
+     ],
+     "taille": [
+      8.2,
+      3.1,
+      1.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      1.2,
+      2.45
+     ],
+     "taille": [
+      8.2,
+      0.8,
+      1.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "assise_1": [
+     -2.6,
+     -0.3,
+     1.75
+    ],
+    "assise_2": [
+     0.0,
+     -0.3,
+     1.75
+    ],
+    "assise_3": [
+     2.6,
+     -0.3,
+     1.75
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "banquette_coussins_LOD1.glb",
+     "triangles": 399,
+     "pieces": 2
+    }
+   ]
+  },
+  {
+   "nom": "hamac_liane",
+   "type": "meuble",
+   "fichier": "hamac_liane.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "feuillancre"
+   ],
+   "triangles": {
+    "total": 899,
+    "Wood": 100,
+    "Leaf": 453,
+    "Cloth": 346
+   },
+   "taille": [
+    11.06,
+    4.03,
+    5.08
+   ],
+   "emprise": {
+    "min": [
+     -5.53,
+     -2.02,
+     -0.0
+    ],
+    "max": [
+     5.53,
+     2.02,
+     5.08
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     136,
+     102,
+     69
+    ],
+    "Leaf": [
+     103,
+     137,
+     78
+    ],
+    "Cloth": [
+     189,
+     176,
+     159
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     103,
+     73,
+     48
+    ],
+    "Leaf": [
+     82,
+     109,
+     61
+    ],
+    "Cloth": [
+     72,
+     96,
+     138
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      136,
+      102,
+      69
+     ],
+     "Leaf": [
+      103,
+      137,
+      78
+     ],
+     "Cloth": [
+      189,
+      176,
+      159
+     ]
+    },
+    "mousse": {
+     "Wood": [
+      136,
+      102,
+      69
+     ],
+     "Leaf": [
+      150,
+      160,
+      80
+     ],
+     "Cloth": [
+      112,
+      148,
+      96
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Leaf": "Fabric",
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Hamac sur son chevalet de branches, 10 de long (axe X).",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.3
+     ],
+     "taille": [
+      7.0,
+      2.8,
+      1.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.0,
+      0.0,
+      2.3
+     ],
+     "taille": [
+      0.9,
+      3.8,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.0,
+      0.0,
+      2.3
+     ],
+     "taille": [
+      0.9,
+      3.8,
+      4.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "assise_1": [
+     0.0,
+     -1.2,
+     1.9
+    ],
+    "couchage": [
+     0.0,
+     0.0,
+     1.8
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "hamac_liane_LOD1.glb",
+     "triangles": 402,
+     "pieces": 3
+    }
+   ]
+  },
+  {
+   "nom": "lit_roseaux",
+   "type": "meuble",
+   "fichier": "lit_roseaux.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "croquevase"
+   ],
+   "triangles": {
+    "total": 987,
+    "Wood": 338,
+    "Straw": 501,
+    "Cloth": 148
+   },
+   "taille": [
+    5.0,
+    8.85,
+    6.21
+   ],
+   "emprise": {
+    "min": [
+     -2.5,
+     -4.42,
+     0.01
+    ],
+    "max": [
+     2.5,
+     4.43,
+     6.22
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     165,
+     123,
+     83
+    ],
+    "Straw": [
+     207,
+     172,
+     105
+    ],
+    "Cloth": [
+     239,
+     221,
+     188
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     104,
+     73,
+     48
+    ],
+    "Straw": [
+     173,
+     146,
+     88
+    ],
+    "Cloth": [
+     161,
+     159,
+     152
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      165,
+      123,
+      83
+     ],
+     "Straw": [
+      207,
+      172,
+      105
+     ],
+     "Cloth": [
+      239,
+      221,
+      188
+     ]
+    },
+    "teint": {
+     "Wood": [
+      165,
+      123,
+      83
+     ],
+     "Straw": [
+      150,
+      156,
+      96
+     ],
+     "Cloth": [
+      176,
+      98,
+      120
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Straw": "Fabric",
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Lit bas de roseaux liés sur patins, moustiquaire roulée.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "taille": [
+      4.8,
+      7.8,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      3.7,
+      4.0
+     ],
+     "taille": [
+      4.8,
+      0.4,
+      4.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "assise_1": [
+     -2.0,
+     0.0,
+     2.1
+    ],
+    "couchage": [
+     0.0,
+     0.0,
+     2.2
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "lit_roseaux_LOD1.glb",
+     "triangles": 441,
+     "pieces": 3
+    }
+   ]
+  },
+  {
+   "nom": "poele_fonte",
+   "type": "meuble",
+   "fichier": "poele_fonte.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "aureval",
+    "hautepine",
+    "croquevase"
+   ],
+   "triangles": {
+    "total": 1190,
+    "Stone": 44,
+    "Metal": 1116,
+    "Glow": 30
+   },
+   "taille": [
+    4.0,
+    3.6,
+    14.0
+   ],
+   "emprise": {
+    "min": [
+     -2.0,
+     -1.8,
+     -0.0
+    ],
+    "max": [
+     2.0,
+     1.8,
+     14.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     173,
+     162,
+     144
+    ],
+    "Metal": [
+     178,
+     144,
+     93
+    ],
+    "Glow": [
+     249,
+     183,
+     96
+    ]
+   },
+   "couleurs_moyennes": {
+    "Stone": [
+     149,
+     140,
+     124
+    ],
+    "Metal": [
+     73,
+     71,
+     73
+    ],
+    "Glow": [
+     206,
+     152,
+     79
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Stone": [
+      173,
+      162,
+      144
+     ],
+     "Metal": [
+      178,
+      144,
+      93
+     ],
+     "Glow": [
+      249,
+      183,
+      96
+     ]
+    },
+    "faience": {
+     "Stone": [
+      226,
+      214,
+      188
+     ],
+     "Metal": [
+      96,
+      130,
+      150
+     ],
+     "Glow": [
+      249,
+      183,
+      96
+     ]
+    }
+   },
+   "matieres": {
+    "Stone": "Limestone",
+    "Metal": "Metal",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Stone": "RF_pierre_lisse",
+    "Metal": "RF_metal_martele"
+   },
+   "notes": "Poêle à bois sur dalle, tuyau jusqu'à 14 (le couper sous le plafond).",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.85
+     ],
+     "taille": [
+      3.2,
+      3.2,
+      3.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.35,
+      8.8
+     ],
+     "taille": [
+      1.0,
+      1.0,
+      10.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      -2.2,
+      2.4
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 22,
+     "intensite": 1.4
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "poele_fonte_LOD1.glb",
+     "triangles": 528,
+     "pieces": 3
+    }
+   ]
+  },
+  {
+   "nom": "foyer_marmite",
+   "type": "meuble",
+   "fichier": "foyer_marmite.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "selvent",
+    "hautepine",
+    "cantelame"
+   ],
+   "triangles": {
+    "total": 808,
+    "Stone": 223,
+    "Wood": 100,
+    "Glow": 193,
+    "Metal": 292
+   },
+   "taille": [
+    4.92,
+    5.05,
+    5.64
+   ],
+   "emprise": {
+    "min": [
+     -2.42,
+     -2.47,
+     -0.0
+    ],
+    "max": [
+     2.5,
+     2.57,
+     5.64
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     198,
+     183,
+     160
+    ],
+    "Wood": [
+     104,
+     73,
+     49
+    ],
+    "Glow": [
+     237,
+     178,
+     94
+    ],
+    "Metal": [
+     81,
+     81,
+     89
+    ]
+   },
+   "couleurs_moyennes": {
+    "Stone": [
+     111,
+     103,
+     92
+    ],
+    "Wood": [
+     84,
+     58,
+     38
+    ],
+    "Glow": [
+     192,
+     143,
+     75
+    ],
+    "Metal": [
+     67,
+     68,
+     75
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Stone": [
+      198,
+      183,
+      160
+     ],
+     "Wood": [
+      104,
+      73,
+      49
+     ],
+     "Glow": [
+      237,
+      178,
+      94
+     ],
+     "Metal": [
+      81,
+      81,
+      89
+     ]
+    },
+    "sombre": {
+     "Stone": [
+      118,
+      108,
+      100
+     ],
+     "Wood": [
+      104,
+      73,
+      49
+     ],
+     "Glow": [
+      237,
+      178,
+      94
+     ],
+     "Metal": [
+      184,
+      116,
+      74
+     ]
+    }
+   },
+   "matieres": {
+    "Stone": "Limestone",
+    "Wood": "Wood",
+    "Glow": "Neon",
+    "Metal": "Metal"
+   },
+   "textures": {
+    "Stone": "RF_pierre_lisse",
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele"
+   },
+   "notes": "Foyer rond de pierres, marmite sur trépied.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "taille": [
+      4.6,
+      4.6,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.5
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      0.0,
+      1.6
+     ],
+     "couleur": [
+      255,
+      160,
+      80
+     ],
+     "portee": 30,
+     "intensite": 2.2
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "foyer_marmite_LOD1.glb",
+     "triangles": 360,
+     "pieces": 3
+    }
+   ]
+  },
+  {
+   "nom": "coffre_ferre",
+   "type": "meuble",
+   "fichier": "coffre_ferre.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "aureval",
+    "hautepine",
+    "croquevase",
+    "selvent",
+    "cantelame",
+    "feuillancre"
+   ],
+   "triangles": {
+    "total": 494,
+    "Wood": 60,
+    "Metal": 434
+   },
+   "taille": [
+    4.1,
+    2.42,
+    2.33
+   ],
+   "emprise": {
+    "min": [
+     -2.05,
+     -1.22,
+     -0.0
+    ],
+    "max": [
+     2.05,
+     1.2,
+     2.33
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     162,
+     121,
+     81
+    ],
+    "Metal": [
+     201,
+     157,
+     94
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     130,
+     97,
+     65
+    ],
+    "Metal": [
+     79,
+     75,
+     71
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      162,
+      121,
+      81
+     ],
+     "Metal": [
+      201,
+      157,
+      94
+     ]
+    },
+    "clair": {
+     "Wood": [
+      186,
+      146,
+      100
+     ],
+     "Metal": [
+      184,
+      146,
+      84
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Metal": "Metal"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele"
+   },
+   "notes": "Coffre bombé à ferrures, 3,8 x 2,1.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.05
+     ],
+     "taille": [
+      3.8,
+      2.1,
+      2.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "coffre_ferre_LOD1.glb",
+     "triangles": 180,
+     "pieces": 2
+    }
+   ]
+  },
+  {
+   "nom": "coffre_peint",
+   "type": "meuble",
+   "fichier": "coffre_peint.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "selvent",
+    "cantelame"
+   ],
+   "triangles": {
+    "total": 546,
+    "Wood": 216,
+    "Cloth": 113,
+    "Metal": 217
+   },
+   "taille": [
+    4.9,
+    2.56,
+    2.62
+   ],
+   "emprise": {
+    "min": [
+     -2.45,
+     -1.34,
+     -0.0
+    ],
+    "max": [
+     2.45,
+     1.22,
+     2.62
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     167,
+     122,
+     80
+    ],
+    "Cloth": [
+     200,
+     192,
+     170
+    ],
+    "Metal": [
+     216,
+     173,
+     90
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     108,
+     79,
+     52
+    ],
+    "Cloth": [
+     115,
+     98,
+     101
+    ],
+    "Metal": [
+     93,
+     84,
+     69
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      167,
+      122,
+      80
+     ],
+     "Cloth": [
+      200,
+      192,
+      170
+     ],
+     "Metal": [
+      216,
+      173,
+      90
+     ]
+    },
+    "safran": {
+     "Wood": [
+      130,
+      82,
+      58
+     ],
+     "Cloth": [
+      214,
+      164,
+      60
+     ],
+     "Metal": [
+      216,
+      173,
+      90
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Cloth": "Fabric",
+    "Metal": "Metal"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Cloth": "RF_tapis",
+    "Metal": "RF_metal_martele"
+   },
+   "notes": "Coffre plat de nomade, losanges peints.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.3
+     ],
+     "taille": [
+      4.7,
+      2.4,
+      2.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "coffre_peint_LOD1.glb",
+     "triangles": 242,
+     "pieces": 3
+    }
+   ]
+  },
+  {
+   "nom": "table_ronde",
+   "type": "meuble",
+   "fichier": "table_ronde.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "aureval",
+    "hautepine",
+    "croquevase",
+    "selvent",
+    "cantelame",
+    "feuillancre"
+   ],
+   "triangles": {
+    "total": 859,
+    "Wood": 684,
+    "Metal": 175
+   },
+   "taille": [
+    5.04,
+    5.03,
+    3.2
+   ],
+   "emprise": {
+    "min": [
+     -2.52,
+     -2.52,
+     -0.0
+    ],
+    "max": [
+     2.52,
+     2.51,
+     3.2
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     170,
+     126,
+     83
+    ],
+    "Metal": [
+     92,
+     89,
+     91
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     111,
+     80,
+     53
+    ],
+    "Metal": [
+     82,
+     80,
+     81
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      170,
+      126,
+      83
+     ],
+     "Metal": [
+      92,
+      89,
+      91
+     ]
+    },
+    "noire": {
+     "Wood": [
+      92,
+      66,
+      50
+     ],
+     "Metal": [
+      150,
+      122,
+      80
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Metal": "Metal"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele"
+   },
+   "notes": "Table ronde d'auberge, diamètre 4,8, dessus à 3,2.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.6
+     ],
+     "taille": [
+      4.2,
+      4.2,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.6
+     ],
+     "taille": [
+      4.2,
+      4.2,
+      3.2
+     ],
+     "rot_z": 45.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "table_ronde_LOD1.glb",
+     "triangles": 330,
+     "pieces": 1
+    }
+   ]
+  },
+  {
+   "nom": "chaise_bois",
+   "type": "meuble",
+   "fichier": "chaise_bois.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "aureval",
+    "hautepine",
+    "croquevase",
+    "selvent",
+    "cantelame",
+    "feuillancre"
+   ],
+   "triangles": {
+    "total": 447,
+    "Wood": 365,
+    "Straw": 82
+   },
+   "taille": [
+    1.96,
+    2.02,
+    4.85
+   ],
+   "emprise": {
+    "min": [
+     -0.98,
+     -0.9,
+     -0.0
+    ],
+    "max": [
+     0.98,
+     1.12,
+     4.85
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     173,
+     128,
+     86
+    ],
+    "Straw": [
+     200,
+     167,
+     100
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     128,
+     94,
+     62
+    ],
+    "Straw": [
+     169,
+     142,
+     86
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      173,
+      128,
+      86
+     ],
+     "Straw": [
+      200,
+      167,
+      100
+     ]
+    },
+    "peinte": {
+     "Wood": [
+      112,
+      138,
+      130
+     ],
+     "Straw": [
+      196,
+      150,
+      90
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Straw": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_bois"
+   },
+   "notes": "Chaise paillée, assise à 2,1.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.05
+     ],
+     "taille": [
+      1.8,
+      1.8,
+      2.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.85,
+      3.35
+     ],
+     "taille": [
+      1.8,
+      0.35,
+      2.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "assise_1": [
+     0.0,
+     -0.1,
+     2.15
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "chaise_bois_LOD1.glb",
+     "triangles": 196,
+     "pieces": 2
+    }
+   ]
+  },
+  {
+   "nom": "table_basse_plateau",
+   "type": "meuble",
+   "fichier": "table_basse_plateau.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "cantelame",
+    "selvent",
+    "feuillancre"
+   ],
+   "triangles": {
+    "total": 1320,
+    "Wood": 234,
+    "Metal": 818,
+    "Clay": 180,
+    "Cloth": 88
+   },
+   "taille": [
+    8.25,
+    4.4,
+    2.95
+   ],
+   "emprise": {
+    "min": [
+     -4.12,
+     -2.2,
+     -0.0
+    ],
+    "max": [
+     4.12,
+     2.2,
+     2.95
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     104,
+     74,
+     49
+    ],
+    "Metal": [
+     183,
+     177,
+     185
+    ],
+    "Clay": [
+     224,
+     223,
+     212
+    ],
+    "Cloth": [
+     167,
+     99,
+     153
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     82,
+     58,
+     38
+    ],
+    "Metal": [
+     154,
+     125,
+     89
+    ],
+    "Clay": [
+     174,
+     172,
+     163
+    ],
+    "Cloth": [
+     94,
+     70,
+     84
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      104,
+      74,
+      49
+     ],
+     "Metal": [
+      183,
+      177,
+      185
+     ],
+     "Clay": [
+      224,
+      223,
+      212
+     ],
+     "Cloth": [
+      167,
+      99,
+      153
+     ]
+    },
+    "argent": {
+     "Wood": [
+      104,
+      74,
+      49
+     ],
+     "Metal": [
+      180,
+      186,
+      192
+     ],
+     "Clay": [
+      224,
+      223,
+      212
+     ],
+     "Cloth": [
+      70,
+      120,
+      140
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Metal": "Metal",
+    "Clay": "SmoothPlastic",
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Table basse à plateau de cuivre, théière, verres et deux coussins.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.85
+     ],
+     "taille": [
+      3.4,
+      3.4,
+      1.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "assise_1": [
+     -3.0,
+     0.0,
+     0.75
+    ],
+    "assise_2": [
+     3.0,
+     0.0,
+     0.75
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "table_basse_plateau_LOD1.glb",
+     "triangles": 594,
+     "pieces": 4
+    }
+   ]
+  },
+  {
+   "nom": "tapis_tisse",
+   "type": "meuble",
+   "fichier": "tapis_tisse.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "aureval",
+    "hautepine",
+    "croquevase",
+    "feuillancre"
+   ],
+   "triangles": {
+    "total": 461,
+    "Cloth": 461
+   },
+   "taille": [
+    7.0,
+    11.0,
+    0.15
+   ],
+   "emprise": {
+    "min": [
+     -3.5,
+     -5.5,
+     -0.0
+    ],
+    "max": [
+     3.5,
+     5.5,
+     0.15
+    ]
+   },
+   "couleurs_defaut": {
+    "Cloth": [
+     223,
+     207,
+     179
+    ]
+   },
+   "couleurs_moyennes": {
+    "Cloth": [
+     167,
+     152,
+     133
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Cloth": [
+      223,
+      207,
+      179
+     ]
+    },
+    "vert": {
+     "Cloth": [
+      108,
+      132,
+      96
+     ]
+    }
+   },
+   "matieres": {
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Tapis long 7 x 11 à bordures et franges, épaisseur 0,12.",
+   "collisions": [],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "tapis_tisse_LOD1.glb",
+     "triangles": 202,
+     "pieces": 1
+    }
+   ]
+  },
+  {
+   "nom": "tapis_feutre",
+   "type": "meuble",
+   "fichier": "tapis_feutre.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "selvent",
+    "cantelame"
+   ],
+   "triangles": {
+    "total": 859,
+    "Cloth": 859
+   },
+   "taille": [
+    9.0,
+    9.0,
+    0.14
+   ],
+   "emprise": {
+    "min": [
+     -4.5,
+     -4.5,
+     0.01
+    ],
+    "max": [
+     4.5,
+     4.5,
+     0.15
+    ]
+   },
+   "couleurs_defaut": {
+    "Cloth": [
+     227,
+     220,
+     195
+    ]
+   },
+   "couleurs_moyennes": {
+    "Cloth": [
+     147,
+     119,
+     110
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Cloth": [
+      227,
+      220,
+      195
+     ]
+    },
+    "indigo": {
+     "Cloth": [
+      66,
+      82,
+      142
+     ]
+    }
+   },
+   "matieres": {
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Tapis rond de feutre, diamètre 9, anneaux et pointes.",
+   "collisions": [],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "tapis_feutre_LOD1.glb",
+     "triangles": 386,
+     "pieces": 1
+    }
+   ]
+  },
+  {
+   "nom": "vaisselle_table",
+   "type": "meuble",
+   "fichier": "vaisselle_table.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "aureval",
+    "hautepine",
+    "croquevase",
+    "selvent",
+    "cantelame",
+    "feuillancre"
+   ],
+   "triangles": {
+    "total": 1403,
+    "Wood": 164,
+    "Clay": 996,
+    "Metal": 243
+   },
+   "taille": [
+    4.19,
+    2.48,
+    1.52
+   ],
+   "emprise": {
+    "min": [
+     -2.0,
+     -1.35,
+     -0.0
+    ],
+    "max": [
+     2.19,
+     1.13,
+     1.52
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     141,
+     104,
+     69
+    ],
+    "Clay": [
+     215,
+     214,
+     205
+    ],
+    "Metal": [
+     151,
+     152,
+     156
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     109,
+     80,
+     53
+    ],
+    "Clay": [
+     154,
+     123,
+     103
+    ],
+    "Metal": [
+     103,
+     104,
+     106
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      141,
+      104,
+      69
+     ],
+     "Clay": [
+      215,
+      214,
+      205
+     ],
+     "Metal": [
+      151,
+      152,
+      156
+     ]
+    },
+    "emaillee": {
+     "Wood": [
+      141,
+      104,
+      69
+     ],
+     "Clay": [
+      130,
+      156,
+      190
+     ],
+     "Metal": [
+      206,
+      160,
+      90
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Clay": "SmoothPlastic",
+    "Metal": "Metal"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele"
+   },
+   "notes": "Service groupé à poser sur une table (base = dessus de la table) : plat, assiettes, cruche, chopes.",
+   "collisions": [],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "vaisselle_table_LOD1.glb",
+     "triangles": 630,
+     "pieces": 3
+    }
+   ]
+  },
+  {
+   "nom": "jarres_provisions",
+   "type": "meuble",
+   "fichier": "jarres_provisions.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "cantelame",
+    "selvent",
+    "croquevase"
+   ],
+   "triangles": {
+    "total": 1192,
+    "Clay": 533,
+    "Wood": 388,
+    "Cloth": 271
+   },
+   "taille": [
+    5.82,
+    3.26,
+    3.72
+   ],
+   "emprise": {
+    "min": [
+     -2.81,
+     -1.58,
+     -0.0
+    ],
+    "max": [
+     3.01,
+     1.67,
+     3.72
+    ]
+   },
+   "couleurs_defaut": {
+    "Clay": [
+     221,
+     217,
+     204
+    ],
+    "Wood": [
+     172,
+     127,
+     85
+    ],
+    "Cloth": [
+     229,
+     214,
+     183
+    ]
+   },
+   "couleurs_moyennes": {
+    "Clay": [
+     153,
+     113,
+     89
+    ],
+    "Wood": [
+     150,
+     110,
+     72
+    ],
+    "Cloth": [
+     142,
+     141,
+     137
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Clay": [
+      221,
+      217,
+      204
+     ],
+     "Wood": [
+      172,
+      127,
+      85
+     ],
+     "Cloth": [
+      229,
+      214,
+      183
+     ]
+    },
+    "sombre": {
+     "Clay": [
+      110,
+      82,
+      70
+     ],
+     "Wood": [
+      172,
+      127,
+      85
+     ],
+     "Cloth": [
+      214,
+      164,
+      60
+     ]
+    }
+   },
+   "matieres": {
+    "Clay": "SmoothPlastic",
+    "Wood": "Wood",
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Trois jarres couvertes, un sac ouvert et une tresse d'aulx.",
+   "collisions": [
+    {
+     "centre": [
+      -1.5,
+      0.4,
+      1.8
+     ],
+     "taille": [
+      2.4,
+      2.4,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.6,
+      0.6,
+      1.5
+     ],
+     "taille": [
+      2.0,
+      2.0,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.2,
+      -0.9,
+      1.0
+     ],
+     "taille": [
+      1.3,
+      1.3,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.1,
+      -0.3,
+      1.0
+     ],
+     "taille": [
+      1.7,
+      1.7,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {},
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "jarres_provisions_LOD1.glb",
+     "triangles": 521,
+     "pieces": 3
+    }
+   ]
+  },
+  {
+   "nom": "pupitre_ecriture",
+   "type": "meuble",
+   "fichier": "pupitre_ecriture.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "regions": [
+    "aureval",
+    "feuillancre",
+    "cantelame"
+   ],
+   "triangles": {
+    "total": 744,
+    "Wood": 339,
+    "Paper": 229,
+    "Metal": 140,
+    "Glow": 36
+   },
+   "taille": [
+    3.8,
+    5.25,
+    5.34
+   ],
+   "emprise": {
+    "min": [
+     -1.9,
+     -3.45,
+     -0.0
+    ],
+    "max": [
+     1.9,
+     1.8,
+     5.34
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     166,
+     120,
+     79
+    ],
+    "Paper": [
+     250,
+     235,
+     200
+    ],
+    "Metal": [
+     193,
+     120,
+     85
+    ],
+    "Glow": [
+     255,
+     197,
+     102
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     114,
+     82,
+     54
+    ],
+    "Paper": [
+     187,
+     179,
+     155
+    ],
+    "Metal": [
+     132,
+     94,
+     72
+    ],
+    "Glow": [
+     246,
+     183,
+     95
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      166,
+      120,
+      79
+     ],
+     "Paper": [
+      250,
+      235,
+      200
+     ],
+     "Metal": [
+      193,
+      120,
+      85
+     ],
+     "Glow": [
+      255,
+      197,
+      102
+     ]
+    },
+    "acajou": {
+     "Wood": [
+      130,
+      68,
+      52
+     ],
+     "Paper": [
+      250,
+      235,
+      200
+     ],
+     "Metal": [
+      204,
+      162,
+      88
+     ],
+     "Glow": [
+      255,
+      197,
+      102
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Paper": "SmoothPlastic",
+    "Metal": "Metal",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele"
+   },
+   "notes": "Pupitre incliné avec tabouret, encrier, rouleaux et bougie.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.9
+     ],
+     "taille": [
+      3.8,
+      2.6,
+      3.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -2.6,
+      1.0
+     ],
+     "taille": [
+      1.5,
+      1.5,
+      2.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "assise_1": [
+     0.0,
+     -2.6,
+     2.05
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -1.45,
+      1.4,
+      5.1
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 12,
+     "intensite": 0.7
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "pupitre_ecriture_LOD1.glb",
+     "triangles": 326,
+     "pieces": 2
+    }
+   ]
+  }
+ ]
+}

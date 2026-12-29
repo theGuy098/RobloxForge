@@ -75,7 +75,8 @@ local function use(player: Player, skillId: string, slot: string?): any
 	local flat = Vector3.new(look.X, 0, look.Z)
 	flat = if flat.Magnitude > 0.01 then flat.Unit else Vector3.new(0, 0, -1)
 
-	local foes = CombatService.foesNear(origin, SkillTargeting.reach(def, SkillData.rangeTolerance))
+	local foes =
+		CombatService.foesNear(origin, SkillTargeting.reach(def, SkillData.rangeTolerance), player)
 	local foePoints: { SkillTargeting.Foe } = {}
 	for index, foe in foes do
 		-- Les distances se mesurent jusqu'au bord du monstre, pas jusqu'à son centre.

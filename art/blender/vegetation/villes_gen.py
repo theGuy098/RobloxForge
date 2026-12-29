@@ -690,7 +690,7 @@ def lot(noms):
                couleurs="Couleur vue = couleurs_defaut x texture (gris + alpha, coupure à 0,5) x couleur de sommet (COLOR_0, sRGB direct).",
                textures_source="art/export/vegetation (rameaux_b.png, rameaux_c.png, rameaux_e.png, ecorces_couleur.png, ecorces_relief.png)",
                distances="proche (avec os) jusqu'à 80 studs ; _LOD1 jusqu'à 260 ; _LOD2 au-delà",
-               modeles=[M[n] for n in FORMES if n in M])
+               modeles=[M[n] for n in FORMES if n in M] + [m for n, m in M.items() if n not in FORMES])  # les autres lots restent
     json.dump(man, open(chemin, "w"), indent=1, ensure_ascii=False)
 
 

@@ -204,7 +204,12 @@ return function()
 				tree.id = "scene_" .. index
 				apply(profile, tree.nodes.s.choices[1].effects, tree)
 			end
-			expect(profile.reputation.hautepine.points).to.equal(150)
+			-- Hautépine part méfiante (start = -40, PLAN_DIRECTEUR §7.2) : les 150 du jour effacent d'abord cette
+			-- rancune, puis donnent des points.
+			local entry = profile.reputation.hautepine
+			expect(entry.gained).to.equal(150)
+			expect(entry.points).to.equal(110)
+			expect(entry.grudge).to.never.be.ok()
 		end)
 
 		it("tous les effets des arbres livrés s'appliquent vraiment", function()

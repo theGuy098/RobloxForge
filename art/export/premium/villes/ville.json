@@ -21,7 +21,7 @@
    "metiers": [
     "boulanger"
    ],
-   "triangles": 1298,
+   "triangles": 1431,
    "triangles_loin": 74,
    "economie": 2,
    "porte": [
@@ -125,7 +125,7 @@
    "metiers": [
     "tavernier"
    ],
-   "triangles": 1143,
+   "triangles": 1266,
    "triangles_loin": 62,
    "economie": 0,
    "porte": [
@@ -162,12 +162,12 @@
      "centre": [
       0.0,
       23.55,
-      -1.1
+      -1.095
      ],
      "taille": [
       16.0,
       47.1,
-      35.4
+      35.41
      ]
     },
     "Toit": {
@@ -231,7 +231,7 @@
     "tisserand",
     "cordonnier"
    ],
-   "triangles": 1299,
+   "triangles": 1453,
    "triangles_loin": 86,
    "economie": 3,
    "porte": [
@@ -268,12 +268,12 @@
      "centre": [
       0.0,
       29.05,
-      -0.7
+      -0.695
      ],
      "taille": [
       28.0,
       58.1,
-      34.6
+      34.61
      ]
     },
     "Toit": {
@@ -333,7 +333,7 @@
    "metiers": [
     "apothicaire"
    ],
-   "triangles": 1444,
+   "triangles": 1561,
    "triangles_loin": 120,
    "economie": 3,
    "porte": [
@@ -435,7 +435,7 @@
    "metiers": [
     "libraire"
    ],
-   "triangles": 1635,
+   "triangles": 1801,
    "triangles_loin": 100,
    "economie": 4,
    "porte": [
@@ -538,7 +538,7 @@
    "metiers": [
     "tavernier"
    ],
-   "triangles": 1586,
+   "triangles": 1763,
    "triangles_loin": 86,
    "economie": 2,
    "porte": [
@@ -639,7 +639,7 @@
    "toit": "croupe",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1598,
+   "triangles": 1768,
    "triangles_loin": 110,
    "economie": 3,
    "porte": [
@@ -740,7 +740,7 @@
    "metiers": [
     "cordonnier"
    ],
-   "triangles": 1419,
+   "triangles": 1580,
    "triangles_loin": 91,
    "economie": 0,
    "porte": [
@@ -777,12 +777,12 @@
      "centre": [
       0.0,
       26.728,
-      -1.05
+      -1.045
      ],
      "taille": [
       20.0,
       53.455,
-      35.3
+      35.31
      ]
     },
     "Toit": {
@@ -842,7 +842,7 @@
    "metiers": [
     "joaillier"
    ],
-   "triangles": 1323,
+   "triangles": 1482,
    "triangles_loin": 119,
    "economie": 3,
    "porte": [
@@ -879,12 +879,12 @@
      "centre": [
       0.0,
       30.431,
-      -0.9
+      -0.895
      ],
      "taille": [
       24.0,
       60.862,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -947,7 +947,7 @@
    "metiers": [
     "poissonnier"
    ],
-   "triangles": 1376,
+   "triangles": 1509,
    "triangles_loin": 88,
    "economie": 0,
    "porte": [
@@ -1051,7 +1051,7 @@
    "metiers": [
     "tisserand"
    ],
-   "triangles": 1279,
+   "triangles": 1395,
    "triangles_loin": 120,
    "economie": 5,
    "porte": [
@@ -1153,7 +1153,7 @@
    "metiers": [
     "fleuriste"
    ],
-   "triangles": 1452,
+   "triangles": 1606,
    "triangles_loin": 69,
    "economie": 0,
    "porte": [
@@ -1190,12 +1190,12 @@
      "centre": [
       0.0,
       28.937,
-      -0.9
+      -0.895
      ],
      "taille": [
       16.0,
       57.874,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -1257,7 +1257,7 @@
    "metiers": [
     "libraire"
    ],
-   "triangles": 1658,
+   "triangles": 1824,
    "triangles_loin": 120,
    "economie": 3,
    "porte": [
@@ -1361,7 +1361,7 @@
     "boulanger",
     "joaillier"
    ],
-   "triangles": 1624,
+   "triangles": 1822,
    "triangles_loin": 101,
    "economie": 3,
    "porte": [
@@ -1464,7 +1464,7 @@
    "metiers": [
     "tisserand"
    ],
-   "triangles": 1681,
+   "triangles": 1926,
    "triangles_loin": 120,
    "economie": 3,
    "porte": [
@@ -1563,7 +1563,7 @@
    "metiers": [
     "tavernier"
    ],
-   "triangles": 1404,
+   "triangles": 1596,
    "triangles_loin": 102,
    "economie": 2,
    "porte": [
@@ -1665,7 +1665,7 @@
    "metiers": [
     "forgeron"
    ],
-   "triangles": 1426,
+   "triangles": 1585,
    "triangles_loin": 101,
    "economie": 2,
    "porte": [
@@ -1702,12 +1702,12 @@
      "centre": [
       0.0,
       31.965,
-      -1.3
+      -1.295
      ],
      "taille": [
       24.0,
       63.93,
-      35.8
+      35.81
      ]
     },
     "Toit": {
@@ -1770,7 +1770,7 @@
    "metiers": [
     "armurier"
    ],
-   "triangles": 1318,
+   "triangles": 1389,
    "triangles_loin": 80,
    "economie": 0,
    "porte": [
@@ -1807,12 +1807,12 @@
      "centre": [
       0.0,
       29.693,
-      -0.9
+      -0.895
      ],
      "taille": [
       20.0,
       59.386,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -1873,7 +1873,7 @@
     "cirier",
     "cordonnier"
    ],
-   "triangles": 1359,
+   "triangles": 1465,
    "triangles_loin": 92,
    "economie": 3,
    "porte": [
@@ -1973,7 +1973,7 @@
    "toit": "gradins",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1207,
+   "triangles": 1300,
    "triangles_loin": 87,
    "economie": 0,
    "porte": [
@@ -2010,12 +2010,12 @@
      "centre": [
       0.0,
       30.79,
-      0.29
+      0.295
      ],
      "taille": [
       16.0,
       61.58,
-      32.62
+      32.63
      ]
     },
     "Toit": {
@@ -2078,7 +2078,7 @@
    "metiers": [
     "armurier"
    ],
-   "triangles": 1373,
+   "triangles": 1541,
    "triangles_loin": 81,
    "economie": 1,
    "porte": [
@@ -2115,12 +2115,12 @@
      "centre": [
       0.0,
       30.263,
-      -0.9
+      -0.895
      ],
      "taille": [
       24.0,
       60.525,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -2182,7 +2182,7 @@
    "metiers": [
     "forgeron"
    ],
-   "triangles": 1668,
+   "triangles": 1804,
    "triangles_loin": 119,
    "economie": 3,
    "porte": [
@@ -2286,7 +2286,7 @@
    "metiers": [
     "forgeron"
    ],
-   "triangles": 1684,
+   "triangles": 1861,
    "triangles_loin": 82,
    "economie": 2,
    "porte": [
@@ -2320,12 +2320,12 @@
      "centre": [
       0.0,
       27.71,
-      -1.3
+      -1.295
      ],
      "taille": [
       31.254,
       55.42,
-      39.8
+      39.81
      ]
     },
     "Toit": {
@@ -2385,7 +2385,7 @@
    "toit": "pavillon",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1176,
+   "triangles": 1284,
    "triangles_loin": 104,
    "economie": 3,
    "porte": [
@@ -2422,12 +2422,12 @@
      "centre": [
       0.0,
       30.971,
-      0.075
+      0.08
      ],
      "taille": [
       24.0,
       61.942,
-      33.05
+      33.06
      ]
     },
     "Toit": {
@@ -2489,7 +2489,7 @@
    "toit": "pavillon",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1351,
+   "triangles": 1502,
    "triangles_loin": 71,
    "economie": 0,
    "porte": [
@@ -2596,7 +2596,7 @@
     "joaillier",
     "fleuriste"
    ],
-   "triangles": 1327,
+   "triangles": 1443,
    "triangles_loin": 108,
    "economie": 3,
    "porte": [
@@ -2633,12 +2633,12 @@
      "centre": [
       0.0,
       32.836,
-      -0.7
+      -0.695
      ],
      "taille": [
       28.0,
       65.671,
-      34.6
+      34.61
      ]
     },
     "Toit": {
@@ -2698,7 +2698,7 @@
    "metiers": [
     "apothicaire"
    ],
-   "triangles": 1499,
+   "triangles": 1718,
    "triangles_loin": 64,
    "economie": 1,
    "porte": [
@@ -2735,12 +2735,12 @@
      "centre": [
       0.0,
       36.35,
-      -0.9
+      -0.895
      ],
      "taille": [
       16.0,
       72.7,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -2798,7 +2798,7 @@
    "toit": "pavillon",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1663,
+   "triangles": 1815,
    "triangles_loin": 120,
    "economie": 5,
    "porte": [
@@ -2903,7 +2903,7 @@
    "metiers": [
     "tavernier"
    ],
-   "triangles": 1656,
+   "triangles": 1862,
    "triangles_loin": 96,
    "economie": 3,
    "porte": [
@@ -2939,12 +2939,12 @@
      "centre": [
       2.241,
       23.05,
-      -1.1
+      -1.095
      ],
      "taille": [
       32.481,
       46.1,
-      35.4
+      35.41
      ]
     },
     "Toit": {
@@ -3002,7 +3002,7 @@
    "toit": "pavillon",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1696,
+   "triangles": 1884,
    "triangles_loin": 119,
    "economie": 5,
    "porte": [
@@ -3105,7 +3105,7 @@
    "metiers": [
     "tisserand"
    ],
-   "triangles": 1274,
+   "triangles": 1352,
    "triangles_loin": 103,
    "economie": 3,
    "porte": [
@@ -3207,7 +3207,7 @@
    "metiers": [
     "poissonnier"
    ],
-   "triangles": 1347,
+   "triangles": 1467,
    "triangles_loin": 118,
    "economie": 3,
    "porte": [
@@ -3244,12 +3244,12 @@
      "centre": [
       0.0,
       38.09,
-      -1.1
+      -1.095
      ],
      "taille": [
       28.0,
       76.18,
-      35.4
+      35.41
      ]
     },
     "Toit": {
@@ -3307,7 +3307,7 @@
    "toit": "mur",
    "rdc": "cochere",
    "metiers": [],
-   "triangles": 1627,
+   "triangles": 1760,
    "triangles_loin": 87,
    "economie": 0,
    "porte": [
@@ -3343,12 +3343,12 @@
      "centre": [
       -2.241,
       18.377,
-      -1.591
+      -1.586
      ],
      "taille": [
       28.481,
       39.946,
-      36.381
+      36.392
      ]
     },
     "Toit": {
@@ -3408,7 +3408,7 @@
    "metiers": [
     "cordonnier"
    ],
-   "triangles": 1488,
+   "triangles": 1629,
    "triangles_loin": 91,
    "economie": 0,
    "porte": [
@@ -3510,7 +3510,7 @@
    "metiers": [
     "cordonnier"
    ],
-   "triangles": 1634,
+   "triangles": 1854,
    "triangles_loin": 80,
    "economie": 2,
    "porte": [
@@ -3544,12 +3544,12 @@
      "centre": [
       0.0,
       25.408,
-      -0.9
+      -0.895
      ],
      "taille": [
       34.8,
       50.815,
-      31.0
+      31.01
      ]
     },
     "Toit": {
@@ -3609,7 +3609,7 @@
    "metiers": [
     "tavernier"
    ],
-   "triangles": 1550,
+   "triangles": 1798,
    "triangles_loin": 70,
    "economie": 0,
    "porte": [
@@ -3645,12 +3645,12 @@
      "centre": [
       -0.849,
       16.649,
-      -0.9
+      -0.895
      ],
      "taille": [
       25.698,
       36.49,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -3710,7 +3710,7 @@
    "metiers": [
     "apothicaire"
    ],
-   "triangles": 1319,
+   "triangles": 1447,
    "triangles_loin": 86,
    "economie": 3,
    "porte": [
@@ -3810,7 +3810,7 @@
    "toit": "croupes",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1075,
+   "triangles": 1195,
    "triangles_loin": 75,
    "economie": 0,
    "porte": [
@@ -3847,12 +3847,12 @@
      "centre": [
       0.0,
       17.718,
-      -0.225
+      -0.22
      ],
      "taille": [
       20.0,
       35.437,
-      33.65
+      33.66
      ]
     },
     "Toit": {
@@ -3910,7 +3910,7 @@
    "toit": "bulbe",
    "rdc": "cochere",
    "metiers": [],
-   "triangles": 1265,
+   "triangles": 1375,
    "triangles_loin": 92,
    "economie": 0,
    "porte": [
@@ -3947,12 +3947,12 @@
      "centre": [
       0.0,
       22.095,
-      -0.7
+      -0.695
      ],
      "taille": [
       28.0,
       44.19,
-      34.6
+      34.61
      ]
     },
     "Toit": {
@@ -4010,7 +4010,7 @@
    "toit": "lune",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1699,
+   "triangles": 1821,
    "triangles_loin": 119,
    "economie": 4,
    "porte": [
@@ -4111,7 +4111,7 @@
    "metiers": [
     "boulanger"
    ],
-   "triangles": 1254,
+   "triangles": 1376,
    "triangles_loin": 119,
    "economie": 3,
    "porte": [
@@ -4148,12 +4148,12 @@
      "centre": [
       0.0,
       35.248,
-      -0.9
+      -0.895
      ],
      "taille": [
       16.0,
       70.495,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -4213,7 +4213,7 @@
    "metiers": [
     "libraire"
    ],
-   "triangles": 1485,
+   "triangles": 1611,
    "triangles_loin": 75,
    "economie": 0,
    "porte": [
@@ -4250,12 +4250,12 @@
      "centre": [
       0.0,
       20.064,
-      -1.1
+      -1.095
      ],
      "taille": [
       28.0,
       40.128,
-      35.4
+      35.41
      ]
     },
     "Toit": {
@@ -4315,7 +4315,7 @@
    "metiers": [
     "joaillier"
    ],
-   "triangles": 1654,
+   "triangles": 1787,
    "triangles_loin": 119,
    "economie": 5,
    "porte": [
@@ -4416,7 +4416,7 @@
    "metiers": [
     "tisserand"
    ],
-   "triangles": 1476,
+   "triangles": 1585,
    "triangles_loin": 111,
    "economie": 3,
    "porte": [
@@ -4453,12 +4453,12 @@
      "centre": [
       0.0,
       37.14,
-      -1.1
+      -1.095
      ],
      "taille": [
       24.0,
       74.28,
-      35.4
+      35.41
      ]
     },
     "Toit": {
@@ -4518,7 +4518,7 @@
    "metiers": [
     "cirier"
    ],
-   "triangles": 1236,
+   "triangles": 1339,
    "triangles_loin": 61,
    "economie": 0,
    "porte": [
@@ -4555,12 +4555,12 @@
      "centre": [
       0.0,
       21.391,
-      -0.9
+      -0.895
      ],
      "taille": [
       32.0,
       42.781,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -4620,7 +4620,7 @@
    "metiers": [
     "cirier"
    ],
-   "triangles": 699,
+   "triangles": 818,
    "triangles_loin": 42,
    "economie": 0,
    "porte": [
@@ -4722,7 +4722,7 @@
    "metiers": [
     "poissonnier"
    ],
-   "triangles": 1676,
+   "triangles": 1810,
    "triangles_loin": 119,
    "economie": 5,
    "porte": [
@@ -4821,7 +4821,7 @@
    "toit": "double",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1497,
+   "triangles": 1617,
    "triangles_loin": 68,
    "economie": 0,
    "porte": [
@@ -4858,12 +4858,12 @@
      "centre": [
       0.0,
       26.909,
-      0.29
+      0.295
      ],
      "taille": [
       32.0,
       53.818,
-      32.62
+      32.63
      ]
     },
     "Toit": {
@@ -4923,7 +4923,7 @@
    "metiers": [
     "armurier"
    ],
-   "triangles": 1642,
+   "triangles": 1907,
    "triangles_loin": 119,
    "economie": 1,
    "porte": [
@@ -5020,7 +5020,7 @@
    "toit": "asym",
    "rdc": "cochere",
    "metiers": [],
-   "triangles": 1581,
+   "triangles": 1727,
    "triangles_loin": 88,
    "economie": 3,
    "porte": [
@@ -5119,7 +5119,7 @@
    "toit": "croupes",
    "rdc": "cochere",
    "metiers": [],
-   "triangles": 1490,
+   "triangles": 1586,
    "triangles_loin": 94,
    "economie": 0,
    "porte": [
@@ -5156,12 +5156,12 @@
      "centre": [
       0.0,
       21.985,
-      -0.7
+      -0.695
      ],
      "taille": [
       32.0,
       43.969,
-      34.6
+      34.61
      ]
     },
     "Toit": {
@@ -5221,7 +5221,7 @@
    "metiers": [
     "libraire"
    ],
-   "triangles": 1477,
+   "triangles": 1611,
    "triangles_loin": 120,
    "economie": 3,
    "porte": [
@@ -5321,7 +5321,7 @@
    "toit": "mur",
    "rdc": "cochere",
    "metiers": [],
-   "triangles": 1688,
+   "triangles": 1810,
    "triangles_loin": 83,
    "economie": 0,
    "porte": [
@@ -5357,12 +5357,12 @@
      "centre": [
       -2.241,
       19.541,
-      -0.941
+      -0.936
      ],
      "taille": [
       28.481,
       39.082,
-      35.081
+      35.092
      ]
     },
     "Toit": {
@@ -5422,7 +5422,7 @@
    "metiers": [
     "forgeron"
    ],
-   "triangles": 1008,
+   "triangles": 1096,
    "triangles_loin": 82,
    "economie": 0,
    "porte": [
@@ -5459,12 +5459,12 @@
      "centre": [
       0.0,
       21.911,
-      -0.9
+      -0.895
      ],
      "taille": [
       20.0,
       43.823,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -5524,7 +5524,7 @@
    "metiers": [
     "libraire"
    ],
-   "triangles": 1675,
+   "triangles": 1807,
    "triangles_loin": 120,
    "economie": 4,
    "porte": [
@@ -5623,7 +5623,7 @@
    "metiers": [
     "tavernier"
    ],
-   "triangles": 1591,
+   "triangles": 1767,
    "triangles_loin": 120,
    "economie": 1,
    "porte": [
@@ -5659,12 +5659,12 @@
      "centre": [
       2.241,
       20.18,
-      -0.941
+      -0.936
      ],
      "taille": [
       32.481,
       40.36,
-      35.081
+      35.092
      ]
     },
     "Toit": {
@@ -5722,7 +5722,7 @@
    "toit": "halle",
    "rdc": "public",
    "metiers": [],
-   "triangles": 1803,
+   "triangles": 1891,
    "triangles_loin": 119,
    "economie": 0,
    "porte": [
@@ -5819,7 +5819,7 @@
    "toit": "mairie",
    "rdc": "public",
    "metiers": [],
-   "triangles": 2224,
+   "triangles": 2288,
    "triangles_loin": 120,
    "economie": 3,
    "porte": [
@@ -5916,7 +5916,7 @@
    "toit": "entrepot",
    "rdc": "public",
    "metiers": [],
-   "triangles": 2341,
+   "triangles": 2485,
    "triangles_loin": 120,
    "economie": 3,
    "porte": [
@@ -6013,7 +6013,7 @@
    "toit": "theatre",
    "rdc": "public",
    "metiers": [],
-   "triangles": 2074,
+   "triangles": 2173,
    "triangles_loin": 120,
    "economie": 0,
    "porte": [
@@ -6058,12 +6058,12 @@
     "Toit": {
      "centre": [
       0.0,
-      41.2,
+      41.192,
       -0.05
      ],
      "taille": [
       34.8,
-      36.0,
+      36.016,
       46.7
      ]
     },
@@ -6113,7 +6113,7 @@
     "poissonnier",
     "tisserand"
    ],
-   "triangles": 1397,
+   "triangles": 1495,
    "triangles_loin": 111,
    "economie": 3,
    "porte": [
@@ -6213,7 +6213,7 @@
    "toit": "croupes",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1388,
+   "triangles": 1525,
    "triangles_loin": 120,
    "economie": 3,
    "porte": [
@@ -6250,12 +6250,12 @@
      "centre": [
       0.0,
       29.95,
-      -1.414
+      -1.408
      ],
      "taille": [
       28.0,
       59.9,
-      36.027
+      36.037
      ]
     },
     "Toit": {
@@ -6315,7 +6315,7 @@
    "metiers": [
     "armurier"
    ],
-   "triangles": 1683,
+   "triangles": 1850,
    "triangles_loin": 90,
    "economie": 1,
    "porte": [
@@ -6351,12 +6351,12 @@
      "centre": [
       2.241,
       18.396,
-      -1.591
+      -1.586
      ],
      "taille": [
       28.481,
       39.985,
-      36.381
+      36.392
      ]
     },
     "Toit": {
@@ -6414,7 +6414,7 @@
    "toit": "mur",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 802,
+   "triangles": 902,
    "triangles_loin": 74,
    "economie": 0,
    "porte": [
@@ -6516,7 +6516,7 @@
    "metiers": [
     "poissonnier"
    ],
-   "triangles": 1133,
+   "triangles": 1235,
    "triangles_loin": 68,
    "economie": 0,
    "porte": [
@@ -6553,12 +6553,12 @@
      "centre": [
       0.0,
       30.722,
-      -0.95
+      -0.945
      ],
      "taille": [
       12.0,
       61.445,
-      35.1
+      35.11
      ]
     },
     "Toit": {
@@ -6619,7 +6619,7 @@
     "tavernier",
     "apothicaire"
    ],
-   "triangles": 1338,
+   "triangles": 1537,
    "triangles_loin": 58,
    "economie": 0,
    "porte": [
@@ -6655,12 +6655,12 @@
      "centre": [
       1.7,
       19.842,
-      -0.7
+      -0.695
      ],
      "taille": [
       27.4,
       42.876,
-      34.6
+      34.61
      ]
     },
     "Toit": {
@@ -6720,7 +6720,7 @@
    "metiers": [
     "boulanger"
    ],
-   "triangles": 1170,
+   "triangles": 1295,
    "triangles_loin": 80,
    "economie": 2,
    "porte": [
@@ -6820,7 +6820,7 @@
    "toit": "cloche_ecran",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1096,
+   "triangles": 1235,
    "triangles_loin": 65,
    "economie": 0,
    "porte": [
@@ -6857,12 +6857,12 @@
      "centre": [
       0.0,
       22.92,
-      0.29
+      0.295
      ],
      "taille": [
       16.0,
       45.84,
-      32.62
+      32.63
      ]
     },
     "Toit": {
@@ -6923,7 +6923,7 @@
     "cordonnier",
     "forgeron"
    ],
-   "triangles": 1485,
+   "triangles": 1594,
    "triangles_loin": 120,
    "economie": 3,
    "porte": [
@@ -6960,12 +6960,12 @@
      "centre": [
       0.0,
       31.665,
-      -0.7
+      -0.695
      ],
      "taille": [
       28.0,
       63.329,
-      34.6
+      34.61
      ]
     },
     "Toit": {
@@ -7025,7 +7025,7 @@
    "metiers": [
     "cirier"
    ],
-   "triangles": 1677,
+   "triangles": 1825,
    "triangles_loin": 104,
    "economie": 1,
    "porte": [
@@ -7127,7 +7127,7 @@
     "cordonnier",
     "libraire"
    ],
-   "triangles": 1217,
+   "triangles": 1396,
    "triangles_loin": 82,
    "economie": 2,
    "porte": [
@@ -7164,12 +7164,12 @@
      "centre": [
       0.0,
       22.817,
-      -0.7
+      -0.695
      ],
      "taille": [
       32.0,
       45.634,
-      34.6
+      34.61
      ]
     },
     "Toit": {
@@ -7229,7 +7229,7 @@
    "metiers": [
     "cordonnier"
    ],
-   "triangles": 1676,
+   "triangles": 1888,
    "triangles_loin": 112,
    "economie": 5,
    "porte": [
@@ -7328,7 +7328,7 @@
    "metiers": [
     "boulanger"
    ],
-   "triangles": 1587,
+   "triangles": 1854,
    "triangles_loin": 119,
    "economie": 1,
    "porte": [
@@ -7429,7 +7429,7 @@
    "metiers": [
     "forgeron"
    ],
-   "triangles": 1459,
+   "triangles": 1670,
    "triangles_loin": 67,
    "economie": 1,
    "porte": [
@@ -7466,12 +7466,12 @@
      "centre": [
       0.0,
       29.204,
-      -1.1
+      -1.095
      ],
      "taille": [
       16.0,
       58.409,
-      35.4
+      35.41
      ]
     },
     "Toit": {
@@ -7529,7 +7529,7 @@
    "toit": "rue",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1394,
+   "triangles": 1508,
    "triangles_loin": 72,
    "economie": 1,
    "porte": [
@@ -7566,12 +7566,12 @@
      "centre": [
       0.0,
       35.518,
-      -1.3
+      -1.295
      ],
      "taille": [
       16.0,
       71.036,
-      35.8
+      35.81
      ]
     },
     "Toit": {
@@ -7631,7 +7631,7 @@
    "metiers": [
     "apothicaire"
    ],
-   "triangles": 1486,
+   "triangles": 1612,
    "triangles_loin": 120,
    "economie": 2,
    "porte": [
@@ -7734,7 +7734,7 @@
     "tavernier",
     "cirier"
    ],
-   "triangles": 1658,
+   "triangles": 1869,
    "triangles_loin": 105,
    "economie": 2,
    "porte": [
@@ -7770,12 +7770,12 @@
      "centre": [
       1.7,
       32.568,
-      -0.7
+      -0.695
      ],
      "taille": [
       27.4,
       65.135,
-      34.6
+      34.61
      ]
     },
     "Toit": {
@@ -7835,7 +7835,7 @@
    "metiers": [
     "boulanger"
    ],
-   "triangles": 1257,
+   "triangles": 1411,
    "triangles_loin": 102,
    "economie": 3,
    "porte": [
@@ -7872,12 +7872,12 @@
      "centre": [
       0.0,
       36.785,
-      -0.9
+      -0.895
      ],
      "taille": [
       32.0,
       73.569,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -7937,7 +7937,7 @@
    "metiers": [
     "cirier"
    ],
-   "triangles": 1561,
+   "triangles": 1732,
    "triangles_loin": 97,
    "economie": 2,
    "porte": [
@@ -8036,7 +8036,7 @@
    "metiers": [
     "armurier"
    ],
-   "triangles": 1518,
+   "triangles": 1684,
    "triangles_loin": 120,
    "economie": 3,
    "porte": [
@@ -8137,7 +8137,7 @@
    "metiers": [
     "apothicaire"
    ],
-   "triangles": 1372,
+   "triangles": 1494,
    "triangles_loin": 97,
    "economie": 3,
    "porte": [
@@ -8174,12 +8174,12 @@
      "centre": [
       0.0,
       36.1,
-      -1.1
+      -1.095
      ],
      "taille": [
       24.0,
       72.2,
-      35.4
+      35.41
      ]
     },
     "Toit": {
@@ -8239,7 +8239,7 @@
    "metiers": [
     "armurier"
    ],
-   "triangles": 1465,
+   "triangles": 1601,
    "triangles_loin": 104,
    "economie": 2,
    "porte": [
@@ -8339,7 +8339,7 @@
    "toit": "carene",
    "rdc": "cochere",
    "metiers": [],
-   "triangles": 1689,
+   "triangles": 1813,
    "triangles_loin": 116,
    "economie": 4,
    "porte": [
@@ -8440,7 +8440,7 @@
    "metiers": [
     "boulanger"
    ],
-   "triangles": 1338,
+   "triangles": 1487,
    "triangles_loin": 81,
    "economie": 0,
    "porte": [
@@ -8477,12 +8477,12 @@
      "centre": [
       0.0,
       24.793,
-      -0.9
+      -0.895
      ],
      "taille": [
       20.0,
       49.586,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -8543,7 +8543,7 @@
     "cirier",
     "poissonnier"
    ],
-   "triangles": 1582,
+   "triangles": 1780,
    "triangles_loin": 105,
    "economie": 3,
    "porte": [
@@ -8642,7 +8642,7 @@
    "metiers": [
     "cordonnier"
    ],
-   "triangles": 1647,
+   "triangles": 1794,
    "triangles_loin": 120,
    "economie": 5,
    "porte": [
@@ -8741,7 +8741,7 @@
    "toit": "ecole",
    "rdc": "public",
    "metiers": [],
-   "triangles": 2233,
+   "triangles": 2405,
    "triangles_loin": 120,
    "economie": 0,
    "porte": [
@@ -8838,7 +8838,7 @@
    "toit": "bains",
    "rdc": "public",
    "metiers": [],
-   "triangles": 2045,
+   "triangles": 2175,
    "triangles_loin": 120,
    "economie": 0,
    "porte": [
@@ -8935,7 +8935,7 @@
    "toit": "beffroi",
    "rdc": "public",
    "metiers": [],
-   "triangles": 1523,
+   "triangles": 1571,
    "triangles_loin": 120,
    "economie": 0,
    "porte": [
@@ -9032,7 +9032,7 @@
    "toit": "temple",
    "rdc": "public",
    "metiers": [],
-   "triangles": 1768,
+   "triangles": 1886,
    "triangles_loin": 120,
    "economie": 0,
    "porte": [
@@ -9129,7 +9129,7 @@
    "toit": "brisis",
    "rdc": "cochere",
    "metiers": [],
-   "triangles": 1480,
+   "triangles": 1632,
    "triangles_loin": 104,
    "economie": 2,
    "porte": [
@@ -9231,7 +9231,7 @@
    "metiers": [
     "joaillier"
    ],
-   "triangles": 1403,
+   "triangles": 1565,
    "triangles_loin": 93,
    "economie": 1,
    "porte": [
@@ -9268,12 +9268,12 @@
      "centre": [
       0.0,
       23.2,
-      -1.1
+      -1.095
      ],
      "taille": [
       20.0,
       46.4,
-      35.4
+      35.41
      ]
     },
     "Toit": {
@@ -9333,7 +9333,7 @@
    "metiers": [
     "tavernier"
    ],
-   "triangles": 1676,
+   "triangles": 1879,
    "triangles_loin": 102,
    "economie": 3,
    "porte": [
@@ -9369,12 +9369,12 @@
      "centre": [
       -2.241,
       21.659,
-      -1.591
+      -1.586
      ],
      "taille": [
       32.481,
       46.511,
-      36.381
+      36.392
      ]
     },
     "Toit": {
@@ -9434,7 +9434,7 @@
    "metiers": [
     "boulanger"
    ],
-   "triangles": 1465,
+   "triangles": 1555,
    "triangles_loin": 86,
    "economie": 0,
    "porte": [
@@ -9471,12 +9471,12 @@
      "centre": [
       0.0,
       36.96,
-      -1.5
+      -1.505
      ],
      "taille": [
       16.0,
       73.92,
-      32.2
+      32.211
      ]
     },
     "Toit": {
@@ -9536,7 +9536,7 @@
    "metiers": [
     "forgeron"
    ],
-   "triangles": 1526,
+   "triangles": 1745,
    "triangles_loin": 100,
    "economie": 3,
    "porte": [
@@ -9575,7 +9575,7 @@
      "taille": [
       38.4,
       40.905,
-      34.2
+      34.221
      ]
     },
     "Toit": {
@@ -9636,7 +9636,7 @@
     "tisserand",
     "tisserand"
    ],
-   "triangles": 1657,
+   "triangles": 1811,
    "triangles_loin": 98,
    "economie": 5,
    "porte": [
@@ -9735,7 +9735,7 @@
    "toit": "mur",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1434,
+   "triangles": 1556,
    "triangles_loin": 93,
    "economie": 2,
    "porte": [
@@ -9837,7 +9837,7 @@
    "metiers": [
     "tavernier"
    ],
-   "triangles": 1272,
+   "triangles": 1387,
    "triangles_loin": 110,
    "economie": 3,
    "porte": [
@@ -9874,12 +9874,12 @@
      "centre": [
       0.0,
       38.794,
-      -0.9
+      -0.895
      ],
      "taille": [
       28.0,
       77.588,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -9939,7 +9939,7 @@
    "metiers": [
     "boulanger"
    ],
-   "triangles": 1486,
+   "triangles": 1646,
    "triangles_loin": 119,
    "economie": 2,
    "porte": [
@@ -9976,12 +9976,12 @@
      "centre": [
       0.0,
       29.625,
-      -0.9
+      -0.895
      ],
      "taille": [
       24.0,
       59.25,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -10042,7 +10042,7 @@
     "tisserand",
     "boulanger"
    ],
-   "triangles": 1636,
+   "triangles": 1785,
    "triangles_loin": 103,
    "economie": 3,
    "porte": [
@@ -10143,7 +10143,7 @@
    "metiers": [
     "poissonnier"
    ],
-   "triangles": 1005,
+   "triangles": 1178,
    "triangles_loin": 97,
    "economie": 0,
    "porte": [
@@ -10180,12 +10180,12 @@
      "centre": [
       0.0,
       17.469,
-      -0.9
+      -0.895
      ],
      "taille": [
       16.0,
       34.938,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -10243,7 +10243,7 @@
    "toit": "bulbe",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1683,
+   "triangles": 1863,
    "triangles_loin": 118,
    "economie": 3,
    "porte": [
@@ -10342,7 +10342,7 @@
    "metiers": [
     "joaillier"
    ],
-   "triangles": 1581,
+   "triangles": 1841,
    "triangles_loin": 75,
    "economie": 0,
    "porte": [
@@ -10441,7 +10441,7 @@
    "toit": "terrasse",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1453,
+   "triangles": 1654,
    "triangles_loin": 104,
    "economie": 2,
    "porte": [
@@ -10478,12 +10478,12 @@
      "centre": [
       0.0,
       28.05,
-      0.29
+      0.295
      ],
      "taille": [
       20.0,
       56.1,
-      32.62
+      32.63
      ]
     },
     "Toit": {
@@ -10541,7 +10541,7 @@
    "toit": "mur",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1405,
+   "triangles": 1523,
    "triangles_loin": 102,
    "economie": 1,
    "porte": [
@@ -10578,12 +10578,12 @@
      "centre": [
       0.0,
       24.751,
-      -0.764
+      -0.758
      ],
      "taille": [
       32.0,
       49.503,
-      34.727
+      34.737
      ]
     },
     "Toit": {
@@ -10641,7 +10641,7 @@
    "toit": "croupes",
    "rdc": "cochere",
    "metiers": [],
-   "triangles": 1223,
+   "triangles": 1301,
    "triangles_loin": 109,
    "economie": 3,
    "porte": [
@@ -10741,7 +10741,7 @@
    "toit": "rue",
    "rdc": "cochere",
    "metiers": [],
-   "triangles": 1663,
+   "triangles": 1779,
    "triangles_loin": 100,
    "economie": 3,
    "porte": [
@@ -10777,12 +10777,12 @@
      "centre": [
       -2.241,
       33.103,
-      -0.941
+      -0.936
      ],
      "taille": [
       28.481,
       66.206,
-      35.081
+      35.092
      ]
     },
     "Toit": {
@@ -10842,7 +10842,7 @@
    "metiers": [
     "forgeron"
    ],
-   "triangles": 1153,
+   "triangles": 1254,
    "triangles_loin": 83,
    "economie": 0,
    "porte": [
@@ -10884,7 +10884,7 @@
      "taille": [
       16.0,
       52.705,
-      34.2
+      34.221
      ]
     },
     "Toit": {
@@ -10944,7 +10944,7 @@
    "metiers": [
     "cirier"
    ],
-   "triangles": 1627,
+   "triangles": 1759,
    "triangles_loin": 120,
    "economie": 3,
    "porte": [
@@ -11043,7 +11043,7 @@
    "metiers": [
     "tavernier"
    ],
-   "triangles": 1162,
+   "triangles": 1274,
    "triangles_loin": 63,
    "economie": 0,
    "porte": [
@@ -11079,12 +11079,12 @@
      "centre": [
       0.6,
       22.92,
-      -0.9
+      -0.895
      ],
      "taille": [
       21.2,
       45.839,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -11144,7 +11144,7 @@
    "metiers": [
     "libraire"
    ],
-   "triangles": 1486,
+   "triangles": 1588,
    "triangles_loin": 120,
    "economie": 3,
    "porte": [
@@ -11246,7 +11246,7 @@
    "metiers": [
     "apothicaire"
    ],
-   "triangles": 1481,
+   "triangles": 1623,
    "triangles_loin": 120,
    "economie": 2,
    "porte": [
@@ -11346,7 +11346,7 @@
    "toit": "pinacles",
    "rdc": "cochere",
    "metiers": [],
-   "triangles": 1602,
+   "triangles": 1834,
    "triangles_loin": 95,
    "economie": 2,
    "porte": [
@@ -11382,12 +11382,12 @@
      "centre": [
       0.35,
       23.961,
-      -0.7
+      -0.695
      ],
      "taille": [
       24.7,
       47.922,
-      34.6
+      34.61
      ]
     },
     "Toit": {
@@ -11447,7 +11447,7 @@
    "metiers": [
     "forgeron"
    ],
-   "triangles": 927,
+   "triangles": 1034,
    "triangles_loin": 44,
    "economie": 0,
    "porte": [
@@ -11484,12 +11484,12 @@
      "centre": [
       0.0,
       20.67,
-      -1.1
+      -1.095
      ],
      "taille": [
       16.0,
       41.34,
-      35.4
+      35.41
      ]
     },
     "Toit": {
@@ -11549,7 +11549,7 @@
    "metiers": [
     "cirier"
    ],
-   "triangles": 1105,
+   "triangles": 1227,
    "triangles_loin": 109,
    "economie": 3,
    "porte": [
@@ -11651,7 +11651,7 @@
    "metiers": [
     "tavernier"
    ],
-   "triangles": 1575,
+   "triangles": 1865,
    "triangles_loin": 56,
    "economie": 0,
    "porte": [
@@ -11687,12 +11687,12 @@
      "centre": [
       -1.7,
       17.721,
-      -0.9
+      -0.895
      ],
      "taille": [
       31.4,
       35.441,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -11750,7 +11750,7 @@
    "toit": "hospice",
    "rdc": "public",
    "metiers": [],
-   "triangles": 2462,
+   "triangles": 2656,
    "triangles_loin": 119,
    "economie": 0,
    "porte": [
@@ -11847,7 +11847,7 @@
    "toit": "bourse",
    "rdc": "public",
    "metiers": [],
-   "triangles": 2447,
+   "triangles": 2615,
    "triangles_loin": 120,
    "economie": 5,
    "porte": [
@@ -11944,7 +11944,7 @@
    "toit": "caserne",
    "rdc": "public",
    "metiers": [],
-   "triangles": 2037,
+   "triangles": 2272,
    "triangles_loin": 120,
    "economie": 3,
    "porte": [
@@ -11990,12 +11990,12 @@
      "centre": [
       0.0,
       39.165,
-      1.3
+      1.291
      ],
      "taille": [
       50.626,
       35.27,
-      32.2
+      32.218
      ]
     },
     "Vitres": {
@@ -12041,7 +12041,7 @@
    "toit": "bibliotheque",
    "rdc": "public",
    "metiers": [],
-   "triangles": 2066,
+   "triangles": 2260,
    "triangles_loin": 119,
    "economie": 0,
    "porte": [
@@ -12140,7 +12140,7 @@
    "metiers": [
     "libraire"
    ],
-   "triangles": 1158,
+   "triangles": 1288,
    "triangles_loin": 82,
    "economie": 3,
    "porte": [
@@ -12242,7 +12242,7 @@
    "metiers": [
     "armurier"
    ],
-   "triangles": 1467,
+   "triangles": 1644,
    "triangles_loin": 102,
    "economie": 3,
    "porte": [
@@ -12279,12 +12279,12 @@
      "centre": [
       0.0,
       30.601,
-      -0.875
+      -0.87
      ],
      "taille": [
       28.0,
       61.203,
-      34.95
+      34.96
      ]
     },
     "Toit": {
@@ -12342,7 +12342,7 @@
    "toit": "croupe",
    "rdc": "cochere",
    "metiers": [],
-   "triangles": 1667,
+   "triangles": 1812,
    "triangles_loin": 114,
    "economie": 4,
    "porte": [
@@ -12441,7 +12441,7 @@
    "toit": "asym",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 708,
+   "triangles": 816,
    "triangles_loin": 48,
    "economie": 0,
    "porte": [
@@ -12544,7 +12544,7 @@
     "apothicaire",
     "forgeron"
    ],
-   "triangles": 1695,
+   "triangles": 1856,
    "triangles_loin": 107,
    "economie": 3,
    "porte": [
@@ -12643,7 +12643,7 @@
    "metiers": [
     "joaillier"
    ],
-   "triangles": 1637,
+   "triangles": 1806,
    "triangles_loin": 109,
    "economie": 4,
    "porte": [
@@ -12744,7 +12744,7 @@
    "metiers": [
     "boulanger"
    ],
-   "triangles": 1031,
+   "triangles": 1153,
    "triangles_loin": 72,
    "economie": 0,
    "porte": [
@@ -12781,12 +12781,12 @@
      "centre": [
       0.0,
       28.117,
-      -0.604
+      -0.61
      ],
      "taille": [
       16.0,
       56.234,
-      33.991
+      34.002
      ]
     },
     "Toit": {
@@ -12844,7 +12844,7 @@
    "toit": "mur",
    "rdc": "cochere",
    "metiers": [],
-   "triangles": 1479,
+   "triangles": 1645,
    "triangles_loin": 102,
    "economie": 2,
    "porte": [
@@ -12881,12 +12881,12 @@
      "centre": [
       0.0,
       30.512,
-      -0.7
+      -0.695
      ],
      "taille": [
       32.0,
       61.023,
-      34.6
+      34.61
      ]
     },
     "Toit": {
@@ -12946,7 +12946,7 @@
    "metiers": [
     "forgeron"
    ],
-   "triangles": 1429,
+   "triangles": 1606,
    "triangles_loin": 79,
    "economie": 1,
    "porte": [
@@ -12983,12 +12983,12 @@
      "centre": [
       0.0,
       23.712,
-      -1.1
+      -1.095
      ],
      "taille": [
       24.0,
       47.425,
-      35.4
+      35.41
      ]
     },
     "Toit": {
@@ -13048,7 +13048,7 @@
    "metiers": [
     "boulanger"
    ],
-   "triangles": 1687,
+   "triangles": 1811,
    "triangles_loin": 120,
    "economie": 5,
    "porte": [
@@ -13150,7 +13150,7 @@
     "cirier",
     "joaillier"
    ],
-   "triangles": 1276,
+   "triangles": 1394,
    "triangles_loin": 91,
    "economie": 3,
    "porte": [
@@ -13187,12 +13187,12 @@
      "centre": [
       0.0,
       36.32,
-      -0.7
+      -0.695
      ],
      "taille": [
       24.0,
       72.64,
-      34.6
+      34.61
      ]
     },
     "Toit": {
@@ -13252,7 +13252,7 @@
    "metiers": [
     "boulanger"
    ],
-   "triangles": 1569,
+   "triangles": 1778,
    "triangles_loin": 120,
    "economie": 3,
    "porte": [
@@ -13286,12 +13286,12 @@
      "centre": [
       -0.541,
       15.752,
-      -1.1
+      -1.095
      ],
      "taille": [
       43.881,
       34.696,
-      35.4
+      35.41
      ]
     },
     "Toit": {
@@ -13349,7 +13349,7 @@
    "toit": "cloche_ecran",
    "rdc": "cochere",
    "metiers": [],
-   "triangles": 1647,
+   "triangles": 1762,
    "triangles_loin": 83,
    "economie": 0,
    "porte": [
@@ -13450,7 +13450,7 @@
    "metiers": [
     "forgeron"
    ],
-   "triangles": 1129,
+   "triangles": 1243,
    "triangles_loin": 93,
    "economie": 0,
    "porte": [
@@ -13487,12 +13487,12 @@
      "centre": [
       0.0,
       19.581,
-      -0.9
+      -0.895
      ],
      "taille": [
       20.0,
       39.162,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -13550,7 +13550,7 @@
    "toit": "brisis",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1405,
+   "triangles": 1547,
    "triangles_loin": 86,
    "economie": 1,
    "porte": [
@@ -13587,12 +13587,12 @@
      "centre": [
       0.0,
       42.023,
-      0.29
+      0.295
      ],
      "taille": [
       16.0,
       84.047,
-      32.62
+      32.63
      ]
     },
     "Toit": {
@@ -13653,7 +13653,7 @@
     "armurier",
     "apothicaire"
    ],
-   "triangles": 1021,
+   "triangles": 1147,
    "triangles_loin": 50,
    "economie": 0,
    "porte": [
@@ -13755,7 +13755,7 @@
    "metiers": [
     "cirier"
    ],
-   "triangles": 1664,
+   "triangles": 1808,
    "triangles_loin": 111,
    "economie": 2,
    "porte": [
@@ -13791,12 +13791,12 @@
      "centre": [
       2.241,
       26.465,
-      -0.941
+      -0.936
      ],
      "taille": [
       28.481,
       52.929,
-      35.081
+      35.092
      ]
     },
     "Toit": {
@@ -13856,7 +13856,7 @@
    "metiers": [
     "fleuriste"
    ],
-   "triangles": 1429,
+   "triangles": 1525,
    "triangles_loin": 120,
    "economie": 5,
    "porte": [
@@ -13958,7 +13958,7 @@
    "metiers": [
     "fleuriste"
    ],
-   "triangles": 1356,
+   "triangles": 1456,
    "triangles_loin": 56,
    "economie": 0,
    "porte": [
@@ -14060,7 +14060,7 @@
    "metiers": [
     "forgeron"
    ],
-   "triangles": 1688,
+   "triangles": 1835,
    "triangles_loin": 119,
    "economie": 2,
    "porte": [
@@ -14161,7 +14161,7 @@
    "metiers": [
     "fleuriste"
    ],
-   "triangles": 1278,
+   "triangles": 1360,
    "triangles_loin": 64,
    "economie": 0,
    "porte": [
@@ -14203,7 +14203,7 @@
      "taille": [
       12.0,
       69.782,
-      34.2
+      34.221
      ]
     },
     "Toit": {
@@ -14264,7 +14264,7 @@
     "armurier",
     "boulanger"
    ],
-   "triangles": 1489,
+   "triangles": 1577,
    "triangles_loin": 112,
    "economie": 4,
    "porte": [
@@ -14366,7 +14366,7 @@
    "metiers": [
     "poissonnier"
    ],
-   "triangles": 1380,
+   "triangles": 1559,
    "triangles_loin": 65,
    "economie": 0,
    "porte": [
@@ -14403,12 +14403,12 @@
      "centre": [
       0.0,
       29.981,
-      -0.9
+      -0.895
      ],
      "taille": [
       16.0,
       59.962,
-      35.0
+      35.01
      ]
     },
     "Toit": {
@@ -14466,7 +14466,7 @@
    "toit": "rue",
    "rdc": "cochere",
    "metiers": [],
-   "triangles": 1678,
+   "triangles": 1833,
    "triangles_loin": 78,
    "economie": 2,
    "porte": [
@@ -14565,7 +14565,7 @@
    "toit": "croupes",
    "rdc": "residence",
    "metiers": [],
-   "triangles": 1116,
+   "triangles": 1197,
    "triangles_loin": 84,
    "economie": 0,
    "porte": [
@@ -14667,7 +14667,7 @@
    "metiers": [
     "libraire"
    ],
-   "triangles": 1676,
+   "triangles": 1879,
    "triangles_loin": 120,
    "economie": 3,
    "porte": [
@@ -14766,7 +14766,7 @@
    "metiers": [
     "forgeron"
    ],
-   "triangles": 1693,
+   "triangles": 1838,
    "triangles_loin": 120,
    "economie": 4,
    "porte": [
@@ -14865,7 +14865,7 @@
    "toit": "relais",
    "rdc": "public",
    "metiers": [],
-   "triangles": 1908,
+   "triangles": 2134,
    "triangles_loin": 120,
    "economie": 3,
    "porte": [
@@ -14962,7 +14962,7 @@
    "toit": "fonderie",
    "rdc": "public",
    "metiers": [],
-   "triangles": 1453,
+   "triangles": 1633,
    "triangles_loin": 120,
    "economie": 0,
    "porte": [
@@ -15059,7 +15059,7 @@
    "toit": "observatoire",
    "rdc": "public",
    "metiers": [],
-   "triangles": 2259,
+   "triangles": 2507,
    "triangles_loin": 119,
    "economie": 0,
    "porte": [

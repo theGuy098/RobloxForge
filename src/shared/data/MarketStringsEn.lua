@@ -24,6 +24,12 @@ local texts: { [string]: string } = {
 	city_cantelame = "Cantelame",
 	city_brasillon = "Brasillon",
 	city_vigile_sur_neige = "Vigile-sur-Neige",
+	city_val_daube = "Val d'Aube",
+	city_port_de_mareval = "Port-de-Mareval",
+	city_anse_aux_mouettes = "Anse-aux-Mouettes",
+	city_selvent = "Selvent",
+	city_feuillancre = "Feuillancre",
+	city_dernier_feu = "Dernier-Feu",
 
 	book_name = "Book: %s",
 	item_name = "%s (%s, lv. %d)",

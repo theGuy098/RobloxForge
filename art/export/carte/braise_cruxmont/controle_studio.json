@@ -301,16 +301,20 @@
  },
  "cruxmont_fonderie_oda": {
   "pieces": 6,
-  "triangles": 27524,
-  "envers": 0.0011,
-  "erreurs": [
-   "Trim : 15038 triangles"
-  ]
+  "triangles": 25886,
+  "envers": 0.0009,
+  "erreurs": []
  },
  "cruxmont_fonderie_oda_LOD1": {
   "pieces": 6,
-  "triangles": 6226,
-  "envers": 0.0009,
+  "triangles": 6119,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "cruxmont_fonderie_oda_LOD2": {
+  "pieces": 6,
+  "triangles": 1384,
+  "envers": 0.0003,
   "erreurs": []
  },
  "cruxmont_fonderie_oda_interieur": {
@@ -339,35 +343,39 @@
  },
  "cruxmont_maison_double": {
   "pieces": 6,
-  "triangles": 11086,
-  "envers": 0.21,
-  "erreurs": [
-   "envers visible 21.0% vers x=-1 y=5 z=30"
-  ]
+  "triangles": 11548,
+  "envers": 0.0009,
+  "erreurs": []
  },
  "cruxmont_maison_double_LOD1": {
   "pieces": 6,
-  "triangles": 2936,
-  "envers": 0.2152,
-  "erreurs": [
-   "envers visible 21.5% vers x=1 y=5 z=30"
-  ]
+  "triangles": 3127,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "cruxmont_maison_double_LOD2": {
+  "pieces": 6,
+  "triangles": 590,
+  "envers": 0.0012,
+  "erreurs": []
  },
  "cruxmont_maison_echelles": {
   "pieces": 6,
-  "triangles": 13104,
-  "envers": 0.2808,
-  "erreurs": [
-   "envers visible 28.1% vers x=-1 y=7 z=29"
-  ]
+  "triangles": 13066,
+  "envers": 0.0004,
+  "erreurs": []
  },
  "cruxmont_maison_echelles_LOD1": {
   "pieces": 6,
-  "triangles": 2962,
-  "envers": 0.281,
-  "erreurs": [
-   "envers visible 28.1% vers x=-1 y=7 z=29"
-  ]
+  "triangles": 3006,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "cruxmont_maison_echelles_LOD2": {
+  "pieces": 6,
+  "triangles": 663,
+  "envers": 0.0001,
+  "erreurs": []
  },
  "cruxmont_maison_encastree": {
   "pieces": 6,
@@ -395,35 +403,39 @@
  },
  "cruxmont_maison_encorbellement": {
   "pieces": 5,
-  "triangles": 9810,
-  "envers": 0.2949,
-  "erreurs": [
-   "envers visible 29.5% vers x=-1 y=5 z=27"
-  ]
+  "triangles": 9769,
+  "envers": 0.0,
+  "erreurs": []
  },
  "cruxmont_maison_encorbellement_LOD1": {
   "pieces": 5,
-  "triangles": 2326,
-  "envers": 0.2972,
-  "erreurs": [
-   "envers visible 29.7% vers x=-1 y=6 z=27"
-  ]
+  "triangles": 2337,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "cruxmont_maison_encorbellement_LOD2": {
+  "pieces": 5,
+  "triangles": 544,
+  "envers": 0.0,
+  "erreurs": []
  },
  "cruxmont_maison_wagons": {
   "pieces": 6,
-  "triangles": 10826,
-  "envers": 0.2834,
-  "erreurs": [
-   "envers visible 28.3% vers x=-0 y=10 z=18"
-  ]
+  "triangles": 10841,
+  "envers": 0.0007,
+  "erreurs": []
  },
  "cruxmont_maison_wagons_LOD1": {
   "pieces": 6,
-  "triangles": 3164,
-  "envers": 0.2842,
-  "erreurs": [
-   "envers visible 28.4% vers x=-0 y=11 z=19"
-  ]
+  "triangles": 3272,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "cruxmont_maison_wagons_LOD2": {
+  "pieces": 5,
+  "triangles": 550,
+  "envers": 0.0011,
+  "erreurs": []
  },
  "muraille_cendre_a": {
   "pieces": 2,

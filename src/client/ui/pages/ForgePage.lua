@@ -19,28 +19,18 @@ local ForgePage = {}
 -- Boutons et champs : hauteur par défaut de Theme.button (38) à la souris, 44 px (Theme.touchSize) au doigt.
 local CONTROL_HEIGHT = if PageManager.touch then Theme.touchSize else 38
 
-local CATEGORY_LABELS: { [string]: string } = {
-	epees = "Épées",
-	haches = "Haches",
-	lances = "Lances",
-	dagues = "Dagues",
-	arcs = "Arcs",
-	arbaletes = "Arbalètes",
-	batons_feu = "Bâtons de feu",
-	batons_givre = "Bâtons de givre",
-	batons_lumiere = "Bâtons de lumière",
-	batons_damnes = "Bâtons damnés",
-	masses = "Masses",
-	fleaux = "Fléaux",
-}
-
 local ALL_CATEGORIES: { string } = table.clone(WeaponCatalog.categories)
 for _, slot in ArmorData.slots do
 	table.insert(ALL_CATEGORIES, "armure_" .. slot)
 end
-CATEGORY_LABELS.armure_casque = "Armure : casque"
-CATEGORY_LABELS.armure_plastron = "Armure : plastron"
-CATEGORY_LABELS.armure_bottes = "Armure : bottes"
+
+-- Libellé d'une catégorie d'arme ou d'un emplacement d'armure.
+local function categoryLabel(category: string): string
+	local key = (
+		if string.sub(category, 1, 7) == "armure_" then "interfaces_forge_" else "category_"
+	) .. category
+	return if Strings.has(key) then Strings.get(key) else category
+end
 
 local message = ""
 local messageIsError = false
@@ -119,7 +109,7 @@ function ForgePage.build(content: ScrollingFrame)
 	local categoryButton = add(
 		Theme.button(
 			content,
-			Strings.get("forge_free_category", CATEGORY_LABELS[category] or category),
+			Strings.get("forge_free_category", categoryLabel(category)),
 			Theme.colors.panelAlt,
 			UDim2.new(1, 0, 0, CONTROL_HEIGHT)
 		)
@@ -136,7 +126,7 @@ function ForgePage.build(content: ScrollingFrame)
 	local levelButton = add(
 		Theme.button(
 			content,
-			`Niveau de l'objet : {chosen}  (de {levels[1]} à {levels[#levels]})  — toucher pour changer`,
+			Strings.get("interfaces_forge_niveau_choix", chosen, levels[1], levels[#levels]),
 			Theme.colors.panelAlt,
 			UDim2.new(1, 0, 0, CONTROL_HEIGHT)
 		)
@@ -200,7 +190,7 @@ function ForgePage.build(content: ScrollingFrame)
 	if #state.materials == 0 then
 		add(Theme.label(content, Strings.get("forge_empty"), 15, Theme.colors.text))
 	else
-		local grid = add(Theme.frame(content, nil, UDim2.new(1, 0, 0, 0))) :: Frame
+		local grid = add(Theme.frame(content, nil, UDim2.fromScale(1, 0))) :: Frame
 		grid.BackgroundTransparency = 1
 		grid.AutomaticSize = Enum.AutomaticSize.Y
 		local layout = Instance.new("UIGridLayout")
@@ -252,7 +242,7 @@ function ForgePage.build(content: ScrollingFrame)
 		Theme.corner(row)
 		local label = Theme.label(
 			row,
-			string.format("%s  (%s)", offer.name, CATEGORY_LABELS[offer.category] or offer.category),
+			string.format("%s  (%s)", offer.name, categoryLabel(offer.category)),
 			15
 		)
 		local offerIcon = ItemIcon.create(row, { kind = "weapon", id = offer.id }, 38)
@@ -287,7 +277,7 @@ function ForgePage.build(content: ScrollingFrame)
 	if #state.items == 0 then
 		add(Theme.label(content, Strings.get("forge_empty"), 15, Theme.colors.text))
 	end
-	local grid = add(Theme.frame(content, nil, UDim2.new(1, 0, 0, 0))) :: Frame
+	local grid = add(Theme.frame(content, nil, UDim2.fromScale(1, 0))) :: Frame
 	grid.BackgroundTransparency = 1
 	grid.AutomaticSize = Enum.AutomaticSize.Y
 	local itemLayout = Instance.new("UIGridLayout")

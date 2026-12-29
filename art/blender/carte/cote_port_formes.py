@@ -385,7 +385,7 @@ def filet(a, coins, nu, nv, creux=0.8, l=0.09, p="Rope", bord=0.1, flotteurs=0, 
                 t = (q1 - q0).cross(nrm)
                 if t.length > 1e-6:
                     t = t.normalized() * l / 2
-                    a.deux(p, [q0 - t, q1 - t, q1 + t, q0 + t])
+                    a.brin(p, q0, q1, t)
     a.tube(p, [P(i / nu, 0) for i in range(nu + 1)], bord, 4)
     for k in range(flotteurs):
         q = P((k + 0.5) / flotteurs, 0)
@@ -458,7 +458,7 @@ def casier(a, x, y, z, l=3.4, d=2.2, h=1.7, rz=0.0, rx=0.0, bois="Wood", fil="Ro
             for i in range(1, n):
                 q = Vector((s * l * 0.48, arc[i][0], arc[i][1]))
                 t = Vector((0, 0.045, 0)) if abs(q.y) < 0.3 * d else Vector((0, 0, 0.045))
-                a.deux(fil, [c - t, q - t, q + t, c + t])
+                a.brin(fil, c, q, t)
             if a.d:
                 a.revol(fil, c, [(0.42, -0.05), (0.48, 0), (0.42, 0.05), (0.36, 0)], 8, rot(0, 90))
         if a.d:
@@ -481,10 +481,12 @@ def poisson(a, x, y, z, lg=1.8, p="Sail", rz=0.0, incl=90.0):
         c = [(0, 0.05), (0.10, 0.20), (0.16, 0.05), (0.42, 0.17), (0.75, 0.15), (1.0, 0.0), (0.75, -0.13), (0.42, -0.15), (0.16, -0.05), (0.10, -0.20), (0, -0.05)]
         ep = 0.12
         q = [Vector((u * lg, 0, v * lg)) for u, v in c]
-        m = Vector((0.5 * lg, 0, 0))
-        for s in (-1, 1):
-            for i in range(len(q)):
-                a.face(p, [q[i], q[(i + 1) % len(q)], m + Vector((0, s * ep, 0))], (0, s, 0))
+        # queue et corps fermés à part : d'un seul centre, les triangles de la queue se repliaient
+        for contour, cu, e in ((q[2:9], 0.55, ep), (q[8:] + q[:3], 0.08, ep * 0.6)):
+            m = Vector((cu * lg, 0, 0))
+            for s in (-1, 1):
+                for i in range(len(contour)):
+                    a.face(p, [contour[i], contour[(i + 1) % len(contour)], m + Vector((0, s * e, 0))], (0, s, 0))
 
 
 @proche

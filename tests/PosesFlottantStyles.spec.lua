@@ -51,7 +51,7 @@ local VARIANTES_CONE = {
 	"rayon",
 }
 local VARIANTES_CHARGE = { "bond", "roulade", "plongeon" }
-local SECONDES = {
+local _SECONDES = {
 	"repos",
 	"reaction",
 	"etourdi",

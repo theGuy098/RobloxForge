@@ -32,7 +32,6 @@ export type Crafting = {
 	sellMaterial: (state: State, materialId: string, count: number) -> (boolean, string?, number),
 	materialValue: (materialId: string) -> number,
 	sellPrice: (materialId: string) -> number,
-	hasInputs: (state: State, recipeId: string) -> boolean,
 	validate: () -> { string },
 }
 
@@ -268,7 +267,6 @@ function Crafting.new(data: any, materialData: any, consumableData: any, recipeD
 		sellMaterial = sellMaterial,
 		materialValue = materialValue,
 		sellPrice = sellPrice,
-		hasInputs = hasInputs,
 		validate = validate,
 	}
 end

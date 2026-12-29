@@ -123,13 +123,7 @@ Lieux.points = {
 		"Toit du fournil",
 		"Bakehouse roof"
 	),
-	toit_de_nils = dans(
-		"maison_ronde",
-		{ 6, 0, 18 },
-		"travailler",
-		"Toit de Nils",
-		"Nils's roof"
-	),
+	toit_de_nils = dans("maison_ronde", { 6, 0, 18 }, "travailler", "Toit de Nils", "Nils's roof"),
 	enclume = dans("forge_haldren", { 5.2, 0.6, 2.6 }, "travailler", "Enclume", "Anvil"),
 	banc_de_la_place = at(-232, 7104, "asseoir", "Banc de la place", "Bench on the square"),
 	lit_de_la_forge = chambre(
@@ -212,6 +206,31 @@ function Lieux.position(spot: any): (number?, number?, number)
 	end
 	local x, z = Lieux.dansLeMonde(batiment, spot.ici)
 	return x, z, spot.ici[2]
+end
+
+-- Poste d'un personnage du récit (Gens) au format des PNJ : son lieu, puis sa place et le point qu'il regarde,
+-- relatifs au centre de ce lieu. Un lieu que la carte (`places`) ne connaît pas est rendu à déclarer, à l'origine du
+-- monde comme le fait NpcValDAubeService (`nouveau` = true). Nil si le lieu ou le bâtiment est inconnu.
+function Lieux.poste(person: any, places: { [string]: any }): any
+	local centre = Lieux.centres[person.place]
+	local x, z = Lieux.position(person)
+	if centre == nil or x == nil or z == nil then
+		return nil
+	end
+	local lieu = places[person.place]
+	local nouveau = lieu == nil
+	if nouveau then
+		lieu = { id = person.place, name = centre.fr, x = 0, y = 0, z = 0 }
+	end
+	local vers = person.vers or { centre.x, centre.z }
+	return {
+		lieu = lieu,
+		nouveau = nouveau,
+		x = (x :: number) - lieu.x,
+		z = (z :: number) - lieu.z,
+		faceX = vers[1] - lieu.x,
+		faceZ = vers[2] - lieu.z,
+	}
 end
 
 return Lieux

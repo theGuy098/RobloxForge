@@ -6,7 +6,8 @@
 
 local RemoteClient = require(script.Parent.RemoteClient)
 
-export type Member = { userId: number, name: string }
+-- health : vie de 0 à 1, nil si le membre n'a pas de personnage.
+export type Member = { userId: number, name: string, health: number? }
 
 export type PartyView = {
 	inParty: boolean,
@@ -69,6 +70,7 @@ local function toPartyView(payload: any): PartyView?
 				table.insert(members, {
 					userId = entry.userId,
 					name = if type(entry.name) == "string" then entry.name else "",
+					health = if type(entry.health) == "number" then entry.health else nil,
 				})
 			end
 		end
@@ -117,12 +119,51 @@ local function send(name: string, ...: any): boolean
 	return ok and sent == true
 end
 
+-- Une invitation de groupe s'annonce par une bulle (accepter, refuser) ; la page Groupe reste là.
+local function announceInvites()
+	local ok, bubble = pcall(function()
+		return require(script.Parent.Parent.ui.AvisBulle)
+	end)
+	if not ok then
+		warn("[RobloxForge] SocialController : " .. tostring(bubble))
+		return
+	end
+	local Players = game:GetService("Players")
+	local Strings = require(game:GetService("ReplicatedStorage").Shared.data.Strings)
+	local inviter: number? = nil
+	SocialController.onPartyChanged(function(view: PartyView)
+		if view.invitedBy == inviter then
+			return
+		end
+		if inviter ~= nil then
+			bubble.remove("groupe:" .. inviter)
+		end
+		inviter = view.invitedBy
+		if inviter == nil then
+			return
+		end
+		local player = Players:GetPlayerByUserId(inviter)
+		local name = if player then player.DisplayName else Strings.get("groupe_joueur")
+		bubble.push({
+			id = "groupe:" .. inviter,
+			text = Strings.get("groupe_invitation", name),
+			accept = function()
+				SocialController.respond(true)
+			end,
+			refuse = function()
+				SocialController.respond(false)
+			end,
+		})
+	end)
+end
+
 -- Écoute les deux remotes serveur. Démarré en tâche séparée : RemoteClient attend le dossier des remotes.
 function SocialController.start()
 	if started then
 		return
 	end
 	started = true
+	announceInvites()
 	task.spawn(function()
 		local ok, err = pcall(function()
 			local partyConnection = RemoteClient.listen("PartyState", onPartyState)
@@ -181,6 +222,11 @@ end
 
 function SocialController.kick(targetUserId: number): boolean
 	return send("PartyKick", targetUserId)
+end
+
+-- Passe la direction à un membre (réservé au chef).
+function SocialController.promote(targetUserId: number): boolean
+	return send("PartyPromote", targetUserId)
 end
 
 -- Envoie un message de chat. Le texte vide n'est pas envoyé ; le serveur valide et filtre le reste.

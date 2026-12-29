@@ -155,6 +155,9 @@ local function serveur(profil, envoyes, resultat)
 	run.IsClient = function()
 		return false
 	end
+	jeu:GetService("Workspace").GetPartBoundsInRadius = function()
+		return {}
+	end
 	jeu:GetService("Workspace").GetServerTimeNow = function()
 		return 1798000000 + monde.horloge
 	end

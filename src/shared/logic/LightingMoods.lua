@@ -62,7 +62,7 @@ function LightingMoods.apply(light: any, mood: Data.Mood, weight: number): any
 	if w <= 0 then
 		return light
 	end
-	local out = table.clone(light)
+	local out: any = table.clone(light)
 	local function hue(field: string, tinted: Data.Tinted?, by: (RGB, RGB) -> RGB)
 		if tinted ~= nil and out[field] ~= nil then
 			out[field] = mix(out[field], by(out[field], tinted), tinted[4] * w)
@@ -81,14 +81,14 @@ function LightingMoods.apply(light: any, mood: Data.Mood, weight: number): any
 		local value = math.max(base[1], base[2], base[3])
 		return scaled(tint, math.min(1, value / Data.WATER_NOON_VALUE))
 	end)
-	for field, factor in mood.mul or {} do
+	for field, factor in (mood.mul or {}) :: { [string]: number } do
 		out[field] *= 1 + (factor - 1) * w
 	end
-	for field, amount in mood.add or {} do
+	for field, amount in (mood.add or {}) :: { [string]: number } do
 		out[field] += amount * w
 	end
-	for field, target in mood.set or {} do
-		local from = out[field]
+	for field, target in (mood.set or {}) :: { [string]: any } do
+		local from: any = out[field]
 		out[field] = if type(target) == "table"
 			then mix(from, target, w)
 			else from + (target - from) * w
@@ -104,7 +104,7 @@ end
 -- Applique des ambiances dans l'ordre : région, météo, après-pluie, intérieur.
 function LightingMoods.applyAll(light: any, moods: { Weighted }?): any
 	local out = light
-	for _, entry in moods or {} do
+	for _, entry in (moods or {}) :: { Weighted } do
 		out = LightingMoods.apply(out, entry.mood, entry.weight)
 	end
 	return out
@@ -141,7 +141,8 @@ function LightingMoods.approach(
 	for id, weight in weights do
 		if id ~= target then
 			local lower = math.max(0, weight - step)
-			weights[id] = if lower <= MIN_WEIGHT then nil else lower
+			local kept: number? = if lower <= MIN_WEIGHT then nil else lower
+			weights[id] = kept :: any
 			others += if lower <= MIN_WEIGHT then 0 else lower
 		end
 	end
@@ -149,7 +150,8 @@ function LightingMoods.approach(
 		local goal = math.min(math.clamp(level, 0, 1), 1 - math.min(others, 1))
 		local now = weights[target]
 		local moved = if goal > now then math.min(goal, now + step) else math.max(goal, now - step)
-		weights[target] = if moved <= MIN_WEIGHT and goal <= MIN_WEIGHT then nil else moved
+		local kept: number? = if moved <= MIN_WEIGHT and goal <= MIN_WEIGHT then nil else moved
+		weights[target] = kept :: any
 	end
 	return weights
 end

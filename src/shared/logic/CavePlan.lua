@@ -278,14 +278,15 @@ local function build(): Built
 			end
 		end
 	end
-	cache = {
+	local built: Built = {
 		primitives = primitives,
 		pillars = buildPillars(chamber),
 		tunnels = tunnels,
 		lights = lights,
 		cells = cells,
 	}
-	return cache :: Built
+	cache = built
+	return built
 end
 
 -- Toutes les primitives creusées (capsules des tunnels et des bouches, dôme de la chambre).
@@ -348,7 +349,7 @@ function CavePlan.chunkPrimitives(
 	local found: { Primitive } = {}
 	for i = cellIndex(minX), cellIndex(maxX) do
 		for k = cellIndex(minZ), cellIndex(maxZ) do
-			for _, prim in cells[cellKey(i, k)] or {} do
+			for _, prim in (cells[cellKey(i, k)] or {}) :: { Primitive } do
 				if not seen[prim] and overlaps(prim, minX, minZ, maxX, maxZ) then
 					seen[prim] = true
 					table.insert(found, prim)
@@ -421,7 +422,7 @@ function CavePlan.contains(x: number, y: number, z: number): boolean
 			return false
 		end
 	end
-	for _, prim in built.cells[cellKey(cellIndex(x), cellIndex(z))] or {} do
+	for _, prim in (built.cells[cellKey(cellIndex(x), cellIndex(z))] or {}) :: { Primitive } do
 		if prim.kind == "dome" then
 			local h = prim.b.y - prim.a.y
 			local reach = ((x - prim.a.x) ^ 2 + (z - prim.a.z) ^ 2) / prim.radius ^ 2
@@ -446,7 +447,7 @@ function CavePlan.floorY(x: number, z: number): number?
 		end
 	end
 	local best: number? = nil
-	for _, prim in built.cells[cellKey(cellIndex(x), cellIndex(z))] or {} do
+	for _, prim in (built.cells[cellKey(cellIndex(x), cellIndex(z))] or {}) :: { Primitive } do
 		if prim.kind == "dome" then
 			local reach = ((x - prim.a.x) ^ 2 + (z - prim.a.z) ^ 2) / prim.radius ^ 2
 			if reach <= 1 then

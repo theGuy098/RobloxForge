@@ -57,7 +57,8 @@ function MarketOutbox.pending(data: any): { MarketTown.Op }
 		end
 	end
 	table.sort(list, function(a: MarketTown.Op, b: MarketTown.Op): boolean
-		return (select(2, MarketTown.parseId(a.id)) or 0) < (select(2, MarketTown.parseId(b.id)) or 0)
+		return (select(2, MarketTown.parseId(a.id)) or 0)
+			< (select(2, MarketTown.parseId(b.id)) or 0)
 	end)
 	return list
 end
@@ -80,7 +81,12 @@ function MarketOutbox.begin(
 	data: any,
 	player: string,
 	request: Request,
-	rules: { maxPending: number, maxQuantity: number, maxUnitPrice: number, maxOrderValue: number },
+	rules: {
+		maxPending: number,
+		maxQuantity: number,
+		maxUnitPrice: number,
+		maxOrderValue: number,
+	},
 	now: number
 ): (MarketTown.Op?, string?)
 	local state = MarketOutbox.state(data)

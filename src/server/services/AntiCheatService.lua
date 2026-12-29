@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Strings = require(Shared.data.Strings)
 local AntiCheat = require(Shared.logic.AntiCheat)
 local AuditLog = require(script.Parent.AuditLog)
 
@@ -16,7 +17,6 @@ local AuditLog = require(script.Parent.AuditLog)
 local SAMPLE_INTERVAL = 0.25
 -- Grâce accordée à chaque réapparition : le personnage peut être repositionné par le chargement.
 local RESPAWN_GRACE = 2
-local KICK_MESSAGE = "Mouvement anormal détecté. Reconnectez-vous."
 
 -- Mode observation : tant que les seuils n'ont pas été validés en Studio, le détecteur journalise
 -- (AuditLog) sans renvoyer ni expulser personne. Passer à true une fois les faux positifs écartés.
@@ -118,7 +118,7 @@ local function sample(player: Player, now: number)
 	elseif verdict.action == "kick" then
 		AuditLog.record("anticheat_kick", details, "warn")
 		if ENFORCE then
-			player:Kick(KICK_MESSAGE)
+			player:Kick(Strings.get("interfaces_mouvement_anormal"))
 		end
 	end
 end

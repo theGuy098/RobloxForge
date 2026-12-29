@@ -6,7 +6,7 @@
 -- (zone à l'écart ou place réservée) : il ne nomme que des salles et des joueurs. Évènements :
 --   entre / sort { userId, room? | reason }         place ou ressort un joueur
 --   salle { room } · vague { room, foes, level, health, damage } · ouverte { room } · nettoie { room }
---   enigme { room, key, result } · indice { room } · repos { room } · verrou { userId, room, way }
+--   enigme { room, key, result } · indice { room } · chant { room, keys, step } · repos { room } · verrou { userId, room, way }
 --   mort { userId, penalty } · retour { userId, room } · defaite { tries }
 --   boss { ... }                                    évènements de DungeonBoss, tels quels
 --   tue { userIds, looter, species, level, factor } un ennemi ordinaire est vaincu
@@ -67,6 +67,7 @@ export type RoomState = {
 	startedAt: number,
 	nextWaveAt: number?,
 	puzzle: any?,
+	chantAt: number?,
 }
 export type Event = { kind: string, [string]: any }
 export type Run = {
@@ -401,6 +402,7 @@ function DungeonRun.enterRoom(run: Run, userId: number, roomId: string, now: num
 		table.insert(events, { kind = "boss", what = "paisible", room = roomId })
 	elseif room.puzzle ~= nil then
 		state.puzzle = DungeonPuzzle.new(room.puzzle, Seeded.new(`{run.id}:{roomId}`), now)
+		state.chantAt = if room.puzzle.chant ~= nil then now + room.puzzle.chant.first else nil
 	elseif #state.waves > 0 then
 		startWave(run, room, state, now, events)
 	else
@@ -703,6 +705,17 @@ function DungeonRun.tick(run: Run, now: number, positions: { any }): { Event }
 					table.insert(events, { kind = "indice", room = room.id })
 				elseif signal == "secours" then
 					complete(run, room, events)
+				end
+				-- Énigme d'ordre : le lieu redit la suite tant qu'elle n'est pas résolue.
+				if state.status == "active" and state.chantAt ~= nil and now >= state.chantAt then
+					local chant = room.puzzle.chant
+					state.chantAt = now + chant.every
+					table.insert(events, {
+						kind = "chant",
+						room = room.id,
+						keys = table.clone(state.puzzle.order),
+						step = chant.step,
+					})
 				end
 			elseif room.kind ~= "boss" and now - state.startedAt >= Reglages.roomRescueSeconds then
 				-- Ennemi coincé ou perdu : la salle cède, personne n'attend dehors.

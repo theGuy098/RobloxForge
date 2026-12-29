@@ -2,7 +2,8 @@
 -- Pages du jeu et leurs raccourcis. Le menu est la marque dans la main (MarkMenu) : H, croix haute de la manette, ou
 -- le doigt sur la marque ouvrent les entrées en rond.
 -- Raccourcis : I inventaire, C personnage, K classes, B arsenal (créateur du jeu), T test (Studio).
--- L quêtes et U succès : seulement si leur drapeau est actif dans ServerConfig.features.
+-- L quêtes et U succès : seulement si leur drapeau est actif dans ServerConfig.features. Le combat entre joueurs et
+-- la justice n'ont pas de touche : ils passent par la roue.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -13,6 +14,8 @@ local ProximityPromptService = game:GetService("ProximityPromptService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local MarketStrings = require(Shared.data.MarketStrings)
 local Strings = require(Shared.data.Strings)
+local CrimeTextes = require(Shared.data.textes.Crime)
+local MentorTextes = require(Shared.data.textes.Mentor)
 local MenuEntries = require(Shared.logic.MenuEntries)
 local State = require(script.Parent.Parent.controllers.State)
 local CharacterPage = require(script.Parent.pages.CharacterPage)
@@ -114,6 +117,70 @@ local OPTIONAL_PAGES: { [string]: () -> any } = {
 	characterSheet = function()
 		return require(script.Parent.pages.CharacterSheetPage)
 	end,
+	groupe = function()
+		return require(script.Parent.pages.GroupePage)
+	end,
+	echange = function()
+		return require(script.Parent.pages.EchangePage)
+	end,
+	liens = function()
+		return require(script.Parent.pages.LiensPage)
+	end,
+	guilde = function()
+		return require(script.Parent.pages.GuildePage)
+	end,
+	mentor = function()
+		return require(script.Parent.pages.MentorPage)
+	end,
+}
+
+-- Entrées qui n'ouvrent pas de page : le contrôleur (démarré par init.client) fait le travail.
+local OPTIONAL_ACTIONS: { [string]: () -> () } = {
+	pvp = function()
+		require(script.Parent.Parent.controllers.PvpController).toggle()
+	end,
+	crime = function()
+		require(script.Parent.Parent.controllers.CrimeController).open()
+	end,
+}
+
+-- Texte de la roue : Strings, sinon les modules de textes pas encore inscrits dans StringsExtra.
+local function wheelText(key: string): string
+	if Strings.has(key) then
+		return Strings.get(key)
+	end
+	local language: string = Strings.getLanguage()
+	for _, textes in { MentorTextes :: any, CrimeTextes :: any } do
+		local found = textes[language][key]
+		if found ~= nil then
+			return found
+		end
+	end
+	return Strings.get(key)
+end
+
+local PLACE_PAGES: { { flag: string, name: string, load: () -> any } } = {
+	{
+		flag = "atelier",
+		name = "AtelierPage",
+		load = function()
+			return require(script.Parent.pages.AtelierPage)
+		end,
+	},
+	{
+		flag = "coffres",
+		name = "CoffrePage",
+		load = function()
+			return require(script.Parent.pages.CoffrePage)
+		end,
+	},
+	{
+		flag = "passeurs",
+		name = "PasseurPage",
+		load = function()
+			return require(script.Parent.pages.PasseurPage)
+		end,
+	},
 }
 
 -- Chargement protégé : une erreur retire seulement ce panneau, le reste du HUD démarre normalement.
@@ -225,12 +292,14 @@ function Hud.start()
 		if entry.id == "classes" then
 			for _, spec in optionalSpecs do
 				local page = optionalPages[spec.id]
-				if page ~= nil then
+				local action = OPTIONAL_ACTIONS[spec.id]
+				if page ~= nil or action ~= nil then
 					table.insert(menu, {
 						id = spec.id,
 						key = spec.key,
 						shortcut = (Enum.KeyCode :: any)[spec.shortcut],
-						build = page.build,
+						build = if page then page.build else nil,
+						action = action,
 					})
 				end
 			end
@@ -245,13 +314,23 @@ function Hud.start()
 		return entry.attribute == nil or Players.LocalPlayer:GetAttribute(entry.attribute) == true
 	end
 	for _, entry in menu do
-		if entry.studioOnly ~= true or studio then
+		if entry.build ~= nil and (entry.studioOnly ~= true or studio) then
 			PageManager.register(gui, entry.id, entry.key, entry.build)
 		end
 	end
 	TestPage.setRefresh(PageManager.refresh)
 	ArsenalPage.start()
 	MarketPage.start()
+	-- Pages ouvertes depuis un lieu (coffre, passeur...) : sans entrée de menu, chargées si leur drapeau est actif.
+	for _, spec in PLACE_PAGES do
+		if (features :: any)[spec.flag] == true then
+			local page = requireOptional(spec.name, spec.load)
+			if page ~= nil then
+				PageManager.register(gui, page.id, page.titleKey, page.build)
+				startPanel(spec.name, page)
+			end
+		end
+	end
 	-- Pages optionnelles chargées plus haut : seules celles dont le require a réussi sont démarrées.
 	for _, spec in optionalSpecs do
 		local page = optionalPages[spec.id]
@@ -277,6 +356,7 @@ function Hud.start()
 
 	-- Entrées de la roue, relues à chaque ouverture : un accès donné en cours de partie apparaît tout de suite.
 	local settings = MenuEntries.isEnabled(features, "settingsScreen")
+	local others: { MarkMenu.Entry } = {}
 	local function wheelEntries(): { MarkMenu.Entry }
 		local byId: { [string]: MarkMenu.Entry } = {}
 		local ids: { string } = {}
@@ -288,13 +368,24 @@ function Hud.start()
 			if entry.hidden ~= true and available(entry) then
 				local id: string = entry.id
 				local shortcut: Enum.KeyCode = entry.shortcut
+				local key: string = entry.key
+				local action: (() -> ())? = entry.action
+				if id == "pvp" then
+					local _, attack =
+						require(script.Parent.Parent.controllers.PvpController).state()
+					key = if attack then "crime_mode_paix" else "crime_mode_attaque"
+				end
 				add({
 					id = id,
-					caption = Strings.get(entry.key),
+					caption = wheelText(key),
 					hint = if keyboard() and shortcut ~= UNKNOWN then `[{shortcut.Name}]` else nil,
 					shapes = Glyphs.get(id),
 					choose = function()
-						PageManager.open(id)
+						if action then
+							action()
+						else
+							PageManager.open(id)
+						end
 					end,
 				})
 			end
@@ -331,16 +422,33 @@ function Hud.start()
 				end,
 			})
 		end
-		local result: { MarkMenu.Entry } = {}
-		for _, id in MenuEntries.wheel(ids) do
-			table.insert(result, byId[id])
+		local main, grouped = MenuEntries.group(MenuEntries.wheel(ids))
+		byId[MenuEntries.SOCIAL] = {
+			id = MenuEntries.SOCIAL,
+			caption = wheelText("menu_social"),
+			shapes = Glyphs.get(MenuEntries.SOCIAL),
+			wheel = MenuEntries.SOCIAL,
+		}
+		local function entriesOf(list: { string }): { MarkMenu.Entry }
+			local out: { MarkMenu.Entry } = {}
+			for _, id in list do
+				table.insert(out, byId[id])
+			end
+			return out
 		end
-		return result
+		others = entriesOf(grouped)
+		return entriesOf(main)
 	end
 	MarkMenu.addWheel("menu", {
 		key = Enum.KeyCode.H,
 		pad = Enum.KeyCode.DPadUp,
 		entries = wheelEntries,
+	})
+	MarkMenu.addWheel(MenuEntries.SOCIAL, {
+		entries = function()
+			wheelEntries()
+			return others
+		end,
 	})
 	MarkMenu.start()
 
