@@ -526,6 +526,10 @@ function DungeonService.enter(
 			live = other
 		end
 	end
+	-- Barrière de niveau : ouvrir demande le niveau du lieu ; rejoindre un groupe déjà en bas reste permis.
+	if live == nil and data.level < def.levelMin then
+		return false, "niveau"
+	end
 	if live == nil then
 		opening[group] = true
 		live = if count < MAX_RUNS then create(player, data, def, difficulty, group) else nil

@@ -5,6 +5,7 @@
 -- collision ni requête : elles ne gênent ni le combat ni le déplacement. Tout rendu est protégé par pcall,
 -- un échec d'affichage ne doit jamais interrompre le jeu. Désactivé par défaut (ServerConfig.features).
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
@@ -53,6 +54,8 @@ local MATERIAL = {
 
 local started = false
 local active: { Folder } = {}
+-- Change à chaque phase : les zones encore en attente d'un boss ne s'affichent plus.
+local epochs: { [string]: number } = {}
 
 local function folderFor(): Folder?
 	local existing = Workspace:FindFirstChild(FOLDER_NAME)
@@ -70,7 +73,15 @@ end
 local function groundAt(x: number, z: number, ignore: Instance): (number?, { number }?)
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { ignore }
+	-- Ni le boss ni un personnage : la zone se pose sur le sol, pas sur leur dos.
+	local ignored: { Instance } = { ignore }
+	for _, player in Players:GetPlayers() do
+		if player.Character ~= nil then
+			table.insert(ignored, player.Character)
+		end
+	end
+	params.FilterDescendantsInstances = ignored
+	params.RespectCanCollide = true
 	local hit = Workspace:Raycast(
 		Vector3.new(x, RAY_START_HEIGHT, z),
 		Vector3.new(0, -RAY_LENGTH, 0),
@@ -289,11 +300,14 @@ local function onTelegraph(payload: any)
 	local bossId = if type(payload.boss) == "string" then payload.boss else "?"
 	local density = math.clamp(QualitySafe.densityScale(), MIN_DENSITY, 1)
 	local now = Workspace:GetServerTimeNow()
+	local epoch = epochs[bossId] or 0
 	for _, zone in payload.zones do
 		local ok, err = pcall(function()
 			local startIn = math.max(0, zone.startedAt - now)
 			task.delay(startIn, function()
-				pcall(showZone, bossId, zone, density)
+				if (epochs[bossId] or 0) == epoch then
+					pcall(showZone, bossId, zone, density)
+				end
 			end)
 		end)
 		if not ok then
@@ -307,6 +321,7 @@ local function onPhaseChanged(payload: any)
 	if type(payload) ~= "table" or type(payload.boss) ~= "string" then
 		return
 	end
+	epochs[payload.boss] = (epochs[payload.boss] or 0) + 1
 	local stale = {}
 	for _, folder in active do
 		if folder:GetAttribute("Boss") == payload.boss then

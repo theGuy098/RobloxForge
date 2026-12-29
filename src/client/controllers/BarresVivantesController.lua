@@ -43,6 +43,7 @@ type Fiche = {
 	vie: Barres.Jauge,
 	energie: Barres.Jauge?,
 	seuils: { number },
+	plancher: number?,
 	arc: number,
 	coupA: number,
 	prochain: number, -- prochaine mise à jour (cibles lointaines)
@@ -53,6 +54,7 @@ type Fiche = {
 local fiches: { [Instance]: Fiche } = {}
 local monstres: { [BasePart]: boolean } = {}
 local phasesDonjon: { [string]: any } = {}
+local planchers: { [string]: number } = {}
 local connexions: { RBXScriptConnection } = {}
 local dossier: Folder? = nil
 local started = false
@@ -282,6 +284,11 @@ local function creer(source: Instance, genre: string, root: BasePart, vie: numbe
 	ancre.Position = root.Position
 	ancre.Parent = dossier
 	local seuils = seuilsDe(source, genre)
+	local espece = source:GetAttribute("Species")
+	local plancher = if source:GetAttribute("EchelleBoss") ~= nil
+			and type(espece) == "string"
+		then planchers[espece]
+		else nil
 	return {
 		source = source,
 		genre = genre,
@@ -295,7 +302,8 @@ local function creer(source: Instance, genre: string, root: BasePart, vie: numbe
 		eclats = {},
 		vie = Barres.jauge(vie),
 		seuils = seuils,
-		arc = Barres.arcs(seuils, vie).index,
+		plancher = plancher,
+		arc = Barres.arcs(seuils, vie, plancher).index,
 		coupA = -math.huge,
 		prochain = 0,
 		dernier = os.clock(),
@@ -386,6 +394,9 @@ local function passe(now: number)
 				{
 					vise = vise ~= nil and (part.Position - vise).Magnitude < 0.5,
 					passif = part:GetAttribute("Passive") == true,
+					-- Un boss de donjon éveillé est en combat : ses arcs se montrent dès le début.
+					enCombat = part:GetAttribute("EchelleBoss") ~= nil
+						and part:GetAttribute("Boss") == true,
 				}
 			)
 		end
@@ -476,7 +487,9 @@ local function dessiner(fiche: Fiche, now: number, dt: number)
 	local estJoueur = fiche.source:IsA("Model")
 	local taille = root.Size
 	local k = if estJoueur then 1 else Barres.echelle(taille.X)
-	local rayon = if estJoueur then 2.6 else math.max(2.6, taille.X * 0.6 + 0.8)
+	-- Un boss long reste entier à l'intérieur de ses arcs.
+	local envergure = if fiche.genre == "boss" then math.max(taille.X, taille.Z) else taille.X
+	local rayon = if estJoueur then 2.6 else math.max(2.6, envergure * 0.6 + 0.8)
 	local hauteur = root.Position.Y + (if estJoueur then 1.5 else taille.Y * 0.25)
 	if fiche.genre == "boss" then
 		-- Un boss géant garde ses arcs à hauteur du joueur.
@@ -503,8 +516,8 @@ local function dessiner(fiche: Fiche, now: number, dt: number)
 		fiche.coupA = now
 	end
 
-	local arcs = Barres.arcs(fiche.seuils, fiche.vie.montre)
-	local trace = Barres.arcs(fiche.seuils, fiche.vie.trace)
+	local arcs = Barres.arcs(fiche.seuils, fiche.vie.montre, fiche.plancher)
+	local trace = Barres.arcs(fiche.seuils, fiche.vie.trace, fiche.plancher)
 	local etat = Barres.etat(arcs.rempli)
 	local teinte = couleur(etat.couleur)
 
@@ -701,6 +714,7 @@ local function lirePhasesDonjon()
 			local boss = ok and type(def) == "table" and def.boss
 			if boss and type(boss.species) == "string" then
 				phasesDonjon[boss.species] = boss.phases
+				planchers[boss.species] = boss.calmAt
 			end
 		end
 	end

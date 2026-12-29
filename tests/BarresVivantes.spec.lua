@@ -65,6 +65,9 @@ return function()
 			expect(fin.restants).to.equal(0)
 			expect(math.abs(fin.rempli - 0.5) < 1e-9).to.equal(true)
 			expect(Barres.arcs(seuils, 0).rempli).to.equal(0)
+			-- Boss qui se rendort avant zéro : le dernier arc se vide à ce plancher.
+			expect(Barres.arcs(seuils, 0.04, 0.04).rempli).to.equal(0)
+			expect(Barres.arcs(seuils, 0.33, 0.04).rempli).to.equal(1)
 		end)
 
 		it("l'arc est un arc de cercle de 60 degrés à gauche, vers la caméra", function()
@@ -125,6 +128,10 @@ return function()
 		it("suit les règles du boss, de soi et des autres joueurs", function()
 			local boss = { genre = "boss", distance = 140, vie = 0.9 }
 			expect(Barres.visible(boss)).to.equal(true)
+			expect(Barres.visible({ genre = "boss", distance = 90, vie = 1 })).to.equal(false)
+			expect(Barres.visible({ genre = "boss", distance = 90, vie = 1, enCombat = true })).to.equal(
+				true
+			)
 			boss.distance = 151
 			expect(Barres.visible(boss)).to.equal(false)
 			expect(Barres.visible(cible({ genre = "soi" }))).to.equal(false)

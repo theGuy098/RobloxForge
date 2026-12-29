@@ -18,16 +18,18 @@ local TouchMode = require(script.Parent.TouchMode)
 local BossBar = {}
 
 local SHOW_RANGE = 70
+-- Avec les barres vivantes, le rappel suit la portée des arcs.
+local REMINDER_RANGE = 150
 -- Le choix du boss relit tous les monstres : quatre fois par seconde suffisent, pas à chaque image.
 local SEARCH_SECONDS = 0.25
 
-local function findBoss(root: BasePart): BasePart?
+local function findBoss(root: BasePart, range: number): BasePart?
 	local greybox = Workspace:FindFirstChild("Greybox")
 	if greybox == nil then
 		return nil
 	end
 	local best: BasePart? = nil
-	local bestDistance = SHOW_RANGE
+	local bestDistance = range
 	for _, item in greybox:GetChildren() do
 		if item:IsA("BasePart") and item:GetAttribute("Boss") == true then
 			local health = item:GetAttribute("Health")
@@ -125,7 +127,8 @@ function BossBar.start()
 		if not (root and root:IsA("BasePart")) then
 			found, nextSearch = nil, 0
 		elseif now >= nextSearch then
-			found, nextSearch = findBoss(root), now + SEARCH_SECONDS
+			found = findBoss(root, if discreet then REMINDER_RANGE else SHOW_RANGE)
+			nextSearch = now + SEARCH_SECONDS
 		end
 		-- Entre deux recherches, un boss mort ou retiré disparaît tout de suite.
 		local boss = found
