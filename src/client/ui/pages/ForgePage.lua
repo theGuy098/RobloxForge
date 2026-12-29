@@ -66,6 +66,9 @@ local function reasonOf(ok: boolean, result: any): string?
 	if result.ok == true then
 		return nil
 	end
+	if result.reason == "in_trade" then
+		return require(script.Parent.Parent.ForgeAtelier).texte("forge5_err_in_trade")
+	end
 	return Strings.get("forge_err_" .. tostring(result.reason))
 end
 

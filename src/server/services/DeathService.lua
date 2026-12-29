@@ -26,6 +26,7 @@ local ServerConfig = require(Shared.data.ServerConfig)
 local Strings = require(Shared.data.Strings)
 local AuditLog = require(script.Parent.AuditLog)
 local CombatService = require(script.Parent.CombatService)
+local ForgeFeux = require(script.Parent.ForgeFeux)
 local PlayerService = require(script.Parent.PlayerService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
@@ -290,6 +291,9 @@ local function charge(
 	}, {
 		xpRequired = curve.xpRequired,
 		stats = PlayerDefaults,
+		usure = function(item: any): number
+			return ForgeFeux.effetsDe(item).usure
+		end,
 	})
 	if report == nil then
 		AuditLog.record("death_penalty_refused", { userId = userId, reason = refusal }, "warn")

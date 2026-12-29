@@ -66,4 +66,15 @@ function HudCurtain.cover(name: string, on: boolean)
 	watch()
 end
 
+-- Le combat s'annonce ici (CombatPulse) : un écran de la balade peut s'effacer sans charger le code du combat.
+local combat: (() -> boolean)? = nil
+
+function HudCurtain.watchCombat(active: () -> boolean)
+	combat = active
+end
+
+function HudCurtain.inCombat(): boolean
+	return combat ~= nil and combat()
+end
+
 return HudCurtain

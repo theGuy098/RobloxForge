@@ -22,6 +22,7 @@ local ItemStats = require(Shared.logic.ItemStats)
 local Durability = require(Shared.logic.Durability)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local AuditLog = require(script.Parent.AuditLog)
+local ForgeFeux = require(script.Parent.ForgeFeux)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local GameEvents = require(script.Parent.GameEvents)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
@@ -63,7 +64,14 @@ function ProgressionService.weaponFactor(player: Player): number
 		item.rarity,
 		variantByWeapon[item.defId] or 1,
 		data.level
-	) * ItemStats.itemBonus(item) * Durability.itemEfficiency(item)
+	) * ItemStats.itemBonus(item) * Durability.itemEfficiency(item) * ForgeFeux.effetsDe(item).degats
+end
+
+-- Les cinq qualités de l'arme équipée (drapeau `forgeGestes`) ; neutres sans arme forgée à la main.
+function ProgressionService.weaponEffects(player: Player)
+	local data = DataService.get(player)
+	local uid = data and data.equippedWeaponId
+	return ForgeFeux.effetsDe(if data and uid then data.items[uid] else nil)
 end
 
 type KillListener = (player: Player, monsterLevel: number, species: string?) -> ()

@@ -23,6 +23,9 @@ local Strings = require(Shared.data.Strings)
 local Textes = require(Shared.data.textes.Recolte)
 local RemoteClient = require(script.Parent.RemoteClient)
 local SfxController = require(script.Parent.SfxController)
+local CombatPulse = require(script.Parent.Parent.ui.CombatPulse)
+local HudCurtain = require(script.Parent.Parent.ui.HudCurtain)
+local LootToast = require(script.Parent.Parent.ui.LootToast)
 local Theme = require(script.Parent.Parent.ui.Theme)
 
 local RecolteController = {}
@@ -30,7 +33,6 @@ local RecolteController = {}
 local localPlayer = Players.LocalPlayer
 local FISH_KEY = Enum.KeyCode.L -- F sert déjà à une compétence
 local WATER_CHECK = 0.5 -- secondes entre deux recherches d'eau pour le bouton « Pêcher »
-local RESULT_SECONDS = 2.2
 local EASY_READY = 0.5 -- part de la durée avant laquelle l'appui est permis en version simple
 local PANEL_WIDTH = 360
 
@@ -68,6 +70,7 @@ local function closeGui()
 	if gui ~= nil then
 		gui:Destroy()
 		gui = nil
+		HudCurtain.cover("Recolte", false)
 	end
 end
 
@@ -80,6 +83,8 @@ local function openPanel(height: number): Frame
 	screen.DisplayOrder = 20
 	screen.Parent = localPlayer:WaitForChild("PlayerGui")
 	gui = screen
+	-- Le temps du geste, le reste de l'écran s'efface : le panneau couvrirait les compétences et le guide.
+	HudCurtain.cover("Recolte", true)
 	local panel = Theme.frame(screen, Theme.colors.panel, UDim2.fromOffset(PANEL_WIDTH, height))
 	panel.AnchorPoint = Vector2.new(0.5, 1)
 	panel.Position = UDim2.new(0.5, 0, 1, -110)
@@ -113,15 +118,10 @@ end
 
 -- Geste de récolte -----------------------------------------------------------------------------------------------
 
+-- Le résultat passe dans la file du butin, en haut : un panneau ici tombait sur le joystick.
 local function showResult(text: string)
-	local panel = openPanel(70)
-	message(panel, text)
-	local shown = gui
-	task.delay(RESULT_SECONDS, function()
-		if gui == shown and not busy then
-			closeGui()
-		end
-	end)
+	closeGui()
+	LootToast.announce(text)
 end
 
 local function gather(nodeId: string)
@@ -333,7 +333,7 @@ local function watchWater()
 	local button =
 		Theme.button(screen, t("peche_bouton"), Theme.colors.accent, UDim2.fromOffset(150, 56))
 	button.AnchorPoint = Vector2.new(0.5, 1)
-	button.Position = UDim2.new(0.5, 0, 1, -110)
+	button.Position = UDim2.new(0.5, 0, 1, -78)
 	button.TextSize = 20
 	button.Activated:Connect(openFishing)
 	local reader = CarteRelief.new(Carte :: any)
@@ -353,7 +353,7 @@ local function watchWater()
 					look.Z
 				) ~= nil
 			end
-			screen.Enabled = near
+			screen.Enabled = near and not CombatPulse.active() and not HudCurtain.covered()
 			task.wait(WATER_CHECK)
 		end
 	end)

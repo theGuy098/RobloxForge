@@ -47,7 +47,9 @@ local parts: any = nil
 
 -- Le menu tactile (Hud) pose cet attribut quand il est ouvert : le panneau s'efface alors.
 local function menuOpen(): boolean
+	-- Au bureau, l'attribut n'est pas posé : la roue ouverte se lit sur PageManager.
 	return Players.LocalPlayer:GetAttribute(HudLayout.DRAWER_ATTRIBUTE) == true
+		or PageManager.current() == "menu"
 end
 
 -- Un bandeau transitoire (boss, évènement, indice du tutoriel) occupe la même bande : le panneau lui cède la place.
@@ -217,13 +219,14 @@ local function renderFrame()
 	if parts == nil then
 		return
 	end
-	if parts.compact and guide ~= nil then
+	if guide ~= nil then
 		parts.panel.Visible = not menuOpen() and not bannerBusy()
 	end
 	if
 		not enabled
 		or guide == nil
 		or typeof(guide.target) ~= "table"
+		or menuOpen()
 		or (parts.compact and not parts.panel.Visible)
 	then
 		hideArrow()

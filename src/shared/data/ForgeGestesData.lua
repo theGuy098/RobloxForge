@@ -30,9 +30,8 @@ ForgeGestesData.effets = {
 	usure = 0.06, -- par point de souplesse
 	-- Recul en plus infligé par les coups qui repoussent.
 	recul = 0.035, -- par point de poids
-	-- Étourdissement en plus du coup final : un métal poli éblouit. Et l'objet se vend mieux.
+	-- Étourdissement en plus du coup final : un métal poli éblouit.
 	eblouir = 0.02, -- par point d'éclat
-	vente = 0.02, -- par point d'éclat
 }
 
 -- Armes que les cinq gestes savent faire. Les arcs, arbalètes et bâtons gardent l'ancien chemin (ForgeService).

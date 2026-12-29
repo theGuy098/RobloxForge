@@ -12,16 +12,16 @@
 - Trouvée : 20 à 60. À modèle égal, la pire arme forgée bat la meilleure trouvée (signature 1,1).
 - Barème : `ForgeGestesData.qualite`.
 
-**Échange** : le dernier geste répond `in_trade` si les matières sont promises ; rien n'est pris.
+**Points de la lame équipée** (serveur, `ForgeFeux.effetsDe`, lus une fois par objet) : dureté = dégâts, tranchant = critique, poids = recul, éclat = étourdissement du coup final, souplesse = usure à la chute. La « vente » est retirée : rien ne rachète un objet.
 
-**Tests** : `ForgeGestes`, `ForgeGestesCoupures`, `ForgeGestesQualite`, `ForgePremiere`, `ForgeAnim`, `ButinEnAttente` ; `lune run tools/forge/controler tout tout`.
+**Modèle des armes trouvées** (`LootService.capModel`) : plafonné à celui qu'un forgeron atteint au même niveau avec la meilleure matière (niveau 10 : modèle 8). Butin neuf seulement. Le marchand garde son offre affichée.
 
-**Dans Studio** (téléphone) : enclume → Forge → « Forger à la main » → cinq gestes → nom → « La prendre en main » ; ligne « Qualité » qui se resserre ; fiche du sac ; sous le bouton, l'ancienne forge (arcs, bâtons, armures).
+**Recommencer** : bouton en bas à gauche dès qu'un geste est fait ; rien n'est pris.
+
+**Échange** : dernier geste, `ForgeFree` et `Craft` répondent `in_trade` si les matières sont promises (avec ou sans le drapeau).
+
+**Tests** : `ForgeGestes`, `ForgeGestesCombat`, `ForgeGestesCoupures`, `ForgeGestesQualite`, `ForgePremiere`, `ForgeAnim`, `ButinEnAttente` ; `lune run tools/forge/controler tout tout`.
+
+**Dans Studio** (téléphone) : enclume → Forge → « Forger à la main » → cinq gestes → nom → « La prendre en main » ; « Recommencer » ; frapper avec deux lames différentes ; fiche du sac.
 
 **Non testé** : Studio, corps 3D, page Forge et fiche du sac à l'écran, coupure d'un vrai ProfileStore.
-
-**Restes à décider**
-- Les cinq qualités en points (dégâts, critiques, usure, recul) sont affichées mais aucun combat ne les lit.
-- Le modèle d'une arme trouvée (1 à 26, jusqu'à +25 %) peut dépasser celui d'une arme forgée.
-- `ForgeFree` et `Craft` ne regardent pas les matières promises dans un échange.
-- Après un geste validé, aucun bouton pour recommencer (`Forge5Ouvrir "abandonner"` existe).

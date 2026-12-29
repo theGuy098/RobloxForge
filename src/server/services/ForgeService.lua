@@ -29,6 +29,7 @@ local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local ArmorData = require(Shared.data.ArmorData)
 local DestinyService = require(script.Parent.DestinyService)
 local ForgeFeux = require(script.Parent.ForgeFeux)
+local TradeGel = require(script.Parent.TradeGel)
 local Loot = require(Shared.logic.Loot)
 local ItemStats = require(Shared.logic.ItemStats)
 local ItemHistory = require(Shared.logic.ItemHistory)
@@ -135,6 +136,17 @@ end
 -- Les coffres de ville comptent dans le plafond : au-delà, la sauvegarde serait refusée.
 local function isInventoryFull(data: DataService.PlayerData): boolean
 	return DataSchema.bagCount(data) >= DataSchema.MAX_ITEMS
+end
+
+-- Vrai si le joueur a promis dans un échange une partie de ce qu'on veut lui prendre.
+local function promis(
+	player: Player,
+	data: DataService.PlayerData,
+	id: string,
+	count: number
+): boolean
+	local gele = TradeGel.frozenQuantity(player, "material:" .. id)
+	return gele > 0 and (data.materials[id] or 0) - gele < count
 end
 
 -- Bonus de forge de la classe : classe de métier ou de domaine "tout" (légendaire : bonus de forge).
@@ -374,6 +386,9 @@ local function forgeFree(
 		if (data.materials[entry.id] or 0) < entry.count then
 			return { ok = false, reason = "not_enough_materials", state = snapshot(data) }
 		end
+		if promis(player, data, entry.id, entry.count) then
+			return { ok = false, reason = "in_trade", state = snapshot(data) }
+		end
 		table.insert(used, {
 			stats = materialStats[baseId],
 			level = materialLevel[baseId],
@@ -600,6 +615,11 @@ function ForgeService.start()
 		end
 		if isInventoryFull(data) then
 			return { ok = false, reason = "inventory_full", state = snapshot(data) }
+		end
+		for _, input in recipe.inputs do
+			if promis(player, data, input.material, input.count) then
+				return { ok = false, reason = "in_trade", state = snapshot(data) }
+			end
 		end
 		local _effective, score, affinity = context(data)
 		local result = forge.craft(data, {
