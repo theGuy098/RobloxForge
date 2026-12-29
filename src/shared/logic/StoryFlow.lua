@@ -43,6 +43,8 @@ export type Objective = {
 	-- Domaine dont dépend l'objectif (forge, cuisine, donjons... : StoryFlow.readiness). Tant qu'il n'est pas
 	-- prêt, `standIn` prend la place de l'objectif ; sans `standIn`, l'objectif est sauté.
 	lien: string?,
+	-- Domaine de chasse d'un objectif `kill` loin du Val : remplacé seulement si `ready` le dit expressément absent.
+	chasse: string?,
 	standIn: Objective?,
 	label: string,
 }
@@ -162,6 +164,9 @@ local function linked(objective: Objective, context: any): boolean
 	end
 	if objective.lien ~= nil then
 		return ready[domain] == true
+	end
+	if objective.chasse ~= nil and ready[objective.chasse] == false then
+		return false
 	end
 	return domain == nil or ready[domain] ~= false
 end

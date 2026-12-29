@@ -7,7 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
-local Noms = require(Shared.data.textes.Noms)
+local Noms = require(Shared.data.noms.Noms)
 local SkinChoice = require(Shared.logic.SkinChoice)
 local WeaponSkin = require(Shared.logic.WeaponSkin)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)

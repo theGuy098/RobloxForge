@@ -15,6 +15,7 @@ local RewardFlow = require(Shared.logic.RewardFlow)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local ForgeService = require(script.Parent.ForgeService)
+local PlayerService = require(script.Parent.PlayerService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
@@ -250,6 +251,11 @@ function RewardService.start()
 	RemoteService.on("DailyRewardClaim", function(player: Player): any
 		return claimDaily(player)
 	end)
+	-- Sans ces deux abonnements, l'état du jour n'est jamais envoyé : la fenêtre ne s'ouvre pas.
+	PlayerService.onReady(function(player: Player)
+		RewardService.pushInitial(player)
+	end)
+	PlayerService.onLeaving(RewardService.forget)
 end
 
 return RewardService

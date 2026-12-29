@@ -80,6 +80,29 @@ return function()
 	end)
 
 	describe("arbre : ce que le combat lit", function()
+		it(
+			"sans classe, la technique prise se lance ; sans le nœud ou sans le drapeau, refus",
+			function()
+				local m = Faux.monde()
+				m.service("SkillService").start()
+				local j, data = joueur(m, 20, 0)
+				data.classId = nil
+				local function lance()
+					return m.appelle(j, "UseSkill", "massier.cogne")
+				end
+				avecArbre(function()
+					expect(lance().reason).to.equal("wrong_class")
+					table.insert(data.arbre.noeuds, "6.1.2")
+					local fait = lance()
+					-- Aucune cible à portée : la compétence est connue et refusée pour la portée seulement.
+					expect(fait.reason).to.equal("no_target")
+					table.insert(data.arbre.noeuds, "6.7.2")
+					expect(m.appelle(j, "UseSkill", "epeiste.garde").ok).to.equal(true)
+				end)
+				expect(lance().reason).to.equal("wrong_class")
+			end
+		)
+
 		it("Endurance et défaut d'une clef changent les coups reçus", function()
 			local m = Faux.monde()
 			local combat = m.service("CombatService")

@@ -34,7 +34,7 @@ function Chapitre2.traversee(donjonsAllumes: boolean): any
 				target = "*",
 				count = 12,
 				-- Sans repaires sur la côte : on cherche le passage à pied.
-				lien = "chasse_cote",
+				chasse = "chasse_cote",
 				standIn = {
 					type = "interact",
 					target = "passage_1",

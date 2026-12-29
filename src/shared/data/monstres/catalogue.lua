@@ -3551,7 +3551,7 @@ local catalogue: { [string]: MonstreDef } = {
 		id = "statue_veilleuse",
 		morphotype = "Massif",
 		apparence = "statue_veilleuse",
-		taille = 12.6,
+		taille = 15,
 		vitesseMarche = 7,
 		vitesseCourse = 8,
 		animParams = { vitesse = 0.968, amplitude = 0.972, posture = 0.148 },

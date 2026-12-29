@@ -1,0 +1,17 @@
+{
+ "id": "statue_lanciere",
+ "morphotype": "Massif",
+ "taille": 15,
+ "rang": "boss",
+ "style": {
+  "m1": "lame",
+  "allure": "lourd",
+  "cone": {
+   "variante": "balayage",
+   "effet": "etourdit"
+  },
+  "charge": {
+   "variante": "plongeon"
+  }
+ }
+}

@@ -5,9 +5,14 @@ local Loader = (require :: any)(
 local Bestiary = Loader.load("data", "Bestiary")
 local Remplacements = Loader.load("data", "monstres/remplacements")
 
--- Boss de l'histoire refaits à part : jamais remplacés par une fiche. `souvenir_du_premier_forgeron` et
--- `contremaitre_de_fer` n'y sont plus : leur modèle n'est pas une fiche d'un autre monstre, il est fait exprès pour eux.
-local BOSS_GARDES = { "statue_veilleuse" }
+-- Boss refaits à part : jamais remplacés par la fiche d'un autre monstre. `souvenir_du_premier_forgeron`,
+-- `contremaitre_de_fer` et `statue_veilleuse` ont maintenant un modèle fait exprès ; il reste celui sans modèle.
+local BOSS_GARDES = { "wyrm_de_la_faille" }
+local BOSS_FAITS_EXPRES = {
+	souvenir_du_premier_forgeron = "forgeron_spectral",
+	contremaitre_de_fer = "contremaitre_pilon",
+	statue_veilleuse = "statue_lanciere",
+}
 
 local function especes()
 	local connues = {}
@@ -66,6 +71,9 @@ return function()
 		it("laisse en place les boss de l'histoire", function()
 			for _, id in BOSS_GARDES do
 				expect(Remplacements.modeles[id]).to.equal(nil)
+			end
+			for id, modele in BOSS_FAITS_EXPRES do
+				expect(Remplacements.modeles[id]).to.equal(modele)
 			end
 		end)
 	end)

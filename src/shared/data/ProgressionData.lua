@@ -130,11 +130,17 @@ local ProgressionData: ProgressionData = {
 			pas = { force = 0.15, recharge = 0.15, cout = 0.2, portee = 0.2, duree = 0.25 },
 			branches = {
 				{ competence = "massier.cogne", ameliorations = { "recharge", "force", "duree" } },
-				{ competence = "massier.secousse", ameliorations = { "portee", "duree", "recharge" } },
+				{
+					competence = "massier.secousse",
+					ameliorations = { "portee", "duree", "recharge" },
+				},
 				{ competence = "archer.fleche", ameliorations = { "cout", "portee", "force" } },
 				{ competence = "assassin.piqure", ameliorations = { "recharge", "duree", "cout" } },
 				{ competence = "pyromancien.braise", ameliorations = { "force", "duree", "cout" } },
-				{ competence = "cryomancien.eclat", ameliorations = { "duree", "recharge", "portee" } },
+				{
+					competence = "cryomancien.eclat",
+					ameliorations = { "duree", "recharge", "portee" },
+				},
 				{ competence = "epeiste.garde", ameliorations = { "duree", "recharge", "cout" } },
 				{
 					competence = "cryomancien.carapace",
@@ -143,8 +149,14 @@ local ProgressionData: ProgressionData = {
 				},
 				{ competence = "clerc.baume", ameliorations = { "recharge", "cout", "portee" } },
 				{ competence = "clerc.cantique", ameliorations = { "portee", "cout", "duree" } },
-				{ competence = "arbaletrier.carreau", ameliorations = { "force", "recharge", "portee" } },
-				{ competence = "arbaletrier.entrave", ameliorations = { "duree", "cout", "recharge" } },
+				{
+					competence = "arbaletrier.carreau",
+					ameliorations = { "force", "recharge", "portee" },
+				},
+				{
+					competence = "arbaletrier.entrave",
+					ameliorations = { "duree", "cout", "recharge" },
+				},
 			},
 		},
 	},

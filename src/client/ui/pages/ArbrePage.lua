@@ -119,6 +119,26 @@ local function regle(secteur: number): string
 	return T("regle_" .. secteur, pourcent(r[ordre[secteur][1]]), pourcent(r[ordre[secteur][2]]))
 end
 
+local function colonne(secteur: number, voie: number): number
+	return (secteur - 1) * BRANCHE + (voie - 0.5) + (BRANCHE - 3) / 2
+end
+
+-- Plus court écart horizontal sur l'arbre, qui boucle : la douzième branche touche la première.
+local function ecart(x: number): number
+	return (x - camX + TOUR / 2) % TOUR - TOUR / 2
+end
+
+local function centrer(id: string)
+	local anneau, secteur, voie = ArbreMarque.lireId(id)
+	if anneau and secteur and voie then
+		camX, camA = colonne(secteur, voie), math.max(BAS, anneau)
+	end
+end
+
+local function noeuds(): { string }
+	return if vue then vue.noeuds else {}
+end
+
 local function classe(): string?
 	local classes = State.classes
 	return if classes then classes.classId else nil
@@ -182,26 +202,6 @@ local function technique(
 			redessiner()
 		end)
 	end
-end
-
-local function colonne(secteur: number, voie: number): number
-	return (secteur - 1) * BRANCHE + (voie - 0.5) + (BRANCHE - 3) / 2
-end
-
--- Plus court écart horizontal sur l'arbre, qui boucle : la douzième branche touche la première.
-local function ecart(x: number): number
-	return (x - camX + TOUR / 2) % TOUR - TOUR / 2
-end
-
-local function centrer(id: string)
-	local anneau, secteur, voie = ArbreMarque.lireId(id)
-	if anneau and secteur and voie then
-		camX, camA = colonne(secteur, voie), math.max(BAS, anneau)
-	end
-end
-
-local function noeuds(): { string }
-	return if vue then vue.noeuds else {}
 end
 
 local function recentrer()

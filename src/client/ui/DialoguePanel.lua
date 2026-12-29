@@ -9,7 +9,7 @@ local TextService = game:GetService("TextService")
 local UserInputService = game:GetService("UserInputService")
 
 local Strings = require(ReplicatedStorage:WaitForChild("Shared").data.Strings)
-local Noms = require(ReplicatedStorage:WaitForChild("Shared").data.textes.Noms)
+local Noms = require(ReplicatedStorage:WaitForChild("Shared").data.noms.Noms)
 local DialogueController = require(script.Parent.Parent.controllers.DialogueController)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local LootToast = require(script.Parent.LootToast)

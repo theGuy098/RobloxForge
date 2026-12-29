@@ -122,6 +122,7 @@ local ServerConfig: ServerConfig = {
 		bossEchelle = false, -- boss plus solide avec plusieurs joueurs (BossScaling) : à valider en Studio
 		guilde = false, -- Tour de la Guilde : inscription, rangs, contrats ; jamais vue dans Studio
 		reputation = false, -- page Liens : villes, factions, amis (ReputationService)
+		amisPremieresHeures = false, -- douze amis de plus au Val et à Hautépine ; demande `reputation`
 		ouverture = false, -- scène d'arrivée de 4 minutes, jamais vue en Studio
 		pvp = false, -- combat entre joueurs selon la zone (plan §14.2) ; demande aussi `death`
 		crime = false, -- crime, primes, chasseurs (plan §14.3)
@@ -142,7 +143,7 @@ local ServerConfig: ServerConfig = {
 		recolte = false, -- gisements du Val d'Aube (GatherRegionService) ; jamais avec GatherService
 		peche = false, -- pêche au Val d'Aube (PecheService)
 		cuisine = false, -- cuisine et repas (RepasService) : dégâts, défense, expérience, vie rendue
-		fauneAmbiance = false, -- petits animaux d'ambiance ; sans leurs modèles, des boîtes et des boules
+		fauneAmbiance = false, -- petits animaux d'ambiance ; une espèce sans modèle installé ne paraît pas
 		pageUnique = false, -- sac en liste et fiche, un seul bouton (PageListeFiche) : à voir sur téléphone
 		forgeGestes = false, -- forge en cinq gestes : seule façon de faire une arme (ForgeGestesService)
 		arbreMarque = false, -- stats automatiques et arbre de la marque ; la conversion du profil est définitive
@@ -348,6 +349,10 @@ ServerConfig.profiles = {
 			"combatsVal",
 			"statuts",
 			"verrouillage",
+			"amisPremieresHeures",
+			"atelier",
+			"gestesVie",
+			"fauneAmbiance",
 		},
 		services = with(
 			{ "AntiCheatService", "ErrorTelemetryService", "MarketService" },

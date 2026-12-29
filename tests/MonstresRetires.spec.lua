@@ -51,7 +51,7 @@ end
 
 return function()
 	describe("Monstres retirés", function()
-		it("compte les 210 espèces, dont 202 avec un remplaçant prévu", function()
+		it("compte les 210 espèces, dont 203 avec un remplaçant prévu", function()
 			local prevus = 0
 			for id in Premiere do
 				if Remplacements.modeles[id] then
@@ -59,7 +59,7 @@ return function()
 				end
 			end
 			expect(compter(Premiere)).to.equal(210)
-			expect(prevus).to.equal(202)
+			expect(prevus).to.equal(203)
 		end)
 
 		if HORS_ROBLOX then
@@ -93,7 +93,7 @@ return function()
 			Remplacements.prets[modele] = avant
 			expect(revenue).to.equal(false)
 			-- Sans remplaçant : toujours retirée.
-			expect(Retires.retiree("statue_veilleuse", "tranche")).to.equal(true)
+			expect(Retires.retiree("wyrm_de_la_faille", "tranche")).to.equal(true)
 		end)
 
 		it("ne fait sortir aucune espèce retirée du catalogue, région par région", function()

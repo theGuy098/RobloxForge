@@ -5,14 +5,15 @@ return function()
 		return
 	end
 	local data = "../src/shared/data/"
-	local Noms = (require :: any)(data .. "textes/Noms")
+	local Noms = (require :: any)(data .. "noms/Noms")
+	local Tables = (require :: any)(data .. "noms/NomsTables")
 	local Strings = (require :: any)(data .. "Strings")
 	local ServerConfig = (require :: any)(data .. "ServerConfig")
 
 	local function controler(liste)
 		local manquants = {}
 		for _, nom in liste do
-			local anglais = Noms.en(nom)
+			local anglais = Tables.en(nom)
 			-- Les noms propres gardent leurs accents.
 			local reste = anglais or ""
 			for _, propre in { "Brèchemoulin", "Rédan", "Maël", "Hautépine", "Auréval" } do

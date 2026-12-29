@@ -3186,5 +3186,29 @@
   },
   "date": "29/12",
   "note": ""
+ },
+ {
+  "id": "statue_lanciere",
+  "nom": "STATUE VEILLEUSE",
+  "region": "Ruines de la Couronne",
+  "rang": "boss",
+  "morphotype": "Massif",
+  "hauteur": 15,
+  "triangles": 3244,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "balayage",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "29/12",
+  "note": ""
  }
 ]

@@ -28,8 +28,11 @@ local launcher = Demarrage.new({
 	end,
 })
 
+-- Un même service peut servir plusieurs drapeaux (ServicesVilleService) : le premier allumé le lance.
+local shared: { [string]: boolean } = {}
 local function startFeature(flag: string, name: string, loader: () -> any)
-	if ServerConfig.features[flag] then
+	if ServerConfig.features[flag] and not shared[name] then
+		shared[name] = true
 		launcher.run(name, loader)
 	end
 end

@@ -90,8 +90,10 @@ return function()
 					root.AssemblyLinearVelocity = w.env.Vector3.new(16, 0, 0)
 					w.avance(2)
 					assert(#w.errors == 0, w.errors[1])
+					local terrestres = 0
 					for _, item in dossier:GetChildren() do
 						if item:IsA("Model") then
+							terrestres += 1
 							vus[modeles] += 1
 							expect(item.Name).to.never.equal("faune_heron")
 						else
@@ -99,6 +101,7 @@ return function()
 							expect(item.Size.Z).to.be.near(1.6, 1e-3)
 						end
 					end
+					assert(terrestres <= Regions.config.maxAlive, "trop d'animaux")
 				end
 				faune.stop()
 				expect(w.env.workspace:FindFirstChild("FauneAmbiance")).to.equal(nil)

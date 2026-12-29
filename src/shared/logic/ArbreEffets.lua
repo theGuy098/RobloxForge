@@ -109,7 +109,9 @@ function ArbreEffets.poser(player: any, profil: any)
 	for nom, valeur in ArbreEffets.attributs(profil) do
 		player:SetAttribute(nom, if valeur ~= 0 then valeur else nil)
 	end
-	local utiles = if StatsAuto.converti(profil) then ArbreEffets.utiles(profil.arbre.noeuds) else {}
+	local utiles = if StatsAuto.converti(profil)
+		then ArbreEffets.utiles(profil.arbre.noeuds)
+		else {}
 	player:SetAttribute("ArbreTechniques", if #utiles > 0 then table.concat(utiles, ",") else nil)
 end
 

@@ -24,6 +24,7 @@ local FICHIERS_BILINGUES = {
 	["src/server/factions/FactionsOmbre.lua"] = true,
 	["src/server/donjons/DungeonFiches.lua"] = true,
 	["src/server/amitie/AmitieData.lua"] = true,
+	["src/server/amitie/AmitiePremieresHeures.lua"] = true,
 }
 
 -- Appels dont les chaînes vont au journal (développeur), jamais à l'écran.

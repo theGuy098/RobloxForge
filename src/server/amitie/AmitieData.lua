@@ -1,7 +1,8 @@
 --!strict
 -- Les personnes avec qui l'on peut se lier (PD §9, §18.4) : goûts, moment partagé, scènes des quatre paliers.
 -- Côté serveur seulement : un joueur ne doit lire d'avance ni les bons cadeaux ni les confidences.
--- Logique dans shared/logic/Amitie.lua. Huit grands rôles sur quarante sont écrits.
+-- Logique dans shared/logic/Amitie.lua. Huit grands rôles sur quarante sont écrits ici ; douze personnes de plus
+-- dans AmitiePremieresHeures (drapeau `amisPremieresHeures`), dont deux grands rôles (Maëlis et Rédan).
 
 export type Line = { fr: string, en: string }
 export type Person = {
@@ -225,5 +226,19 @@ AmitieData.people = {
 		},
 	},
 } :: { [string]: Person }
+
+local ServerConfig = (require :: any)(
+	if game ~= nil
+		then game:GetService("ReplicatedStorage").Shared.data.ServerConfig
+		else "../../shared/data/ServerConfig"
+)
+if ServerConfig.features.amisPremieresHeures == true then
+	local plus = (require :: any)(
+		if game ~= nil then script.Parent.AmitiePremieresHeures else "./AmitiePremieresHeures"
+	)
+	for id, person in plus do
+		AmitieData.people[id] = person
+	end
+end
 
 return AmitieData

@@ -8,7 +8,7 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local Noms = require(Shared.data.textes.Noms)
+local Noms = require(Shared.data.noms.Noms)
 local ArmorData = require(Shared.data.ArmorData)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.controllers.State)

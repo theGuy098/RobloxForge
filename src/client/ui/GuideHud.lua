@@ -13,7 +13,7 @@ local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
-local Noms = require(Shared.data.textes.Noms)
+local Noms = require(Shared.data.noms.Noms)
 local Guide = require(Shared.logic.Guide)
 local HudLayout = require(Shared.logic.HudLayout)
 local HudCurtain = require(script.Parent.HudCurtain)

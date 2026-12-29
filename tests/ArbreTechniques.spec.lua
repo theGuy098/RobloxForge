@@ -114,9 +114,7 @@ end
 -- Unité : un coup d'un joueur du même niveau sans nœud. Dégâts : auto-attaques et deux compétences d'arme, puis
 -- les techniques de l'arbre, lancées tant que l'énergie le permet, le meilleur gain par point d'énergie d'abord.
 local DUREE = 30
-local ARME = DUREE / CombatConfig.autoAttack.epees.cooldown
-	+ DUREE / 9 * 3.2
-	+ DUREE / 40 * 9
+local ARME = DUREE / CombatConfig.autoAttack.epees.cooldown + DUREE / 9 * 3.2 + DUREE / 40 * 9
 local BARRE = CombatConfig.playerHealthInHits
 -- Part des coups qu'un joueur esquive et pare : sans elle, les défauts des clefs ne coûteraient rien.
 local ESQUIVES, GARDES = 0.2, 0.3
@@ -229,7 +227,8 @@ return function()
 					expect(def.id).to.equal(regles.branches[secteur].competence)
 					expect(def.level).to.equal(1)
 					-- Chaque rang change quelque chose.
-					local signe = `{def.cost}:{def.cooldown}:{def.multiplier}:{def.shape.range}:{def.shape.radius}`
+					local signe =
+						`{def.cost}:{def.cooldown}:{def.multiplier}:{def.shape.range}:{def.shape.radius}`
 					for _, e in def.effects do
 						signe ..= `:{e.duration}:{e.multiplier}:{e.magnitude}`
 					end
@@ -276,8 +275,7 @@ return function()
 				return table.concat(r, " ")
 			end
 			local classe = skills.forClass("epeiste")
-			local arbre =
-				Techniques.liste({ techniquesDe(1)[1], techniquesDe(3)[1] }, "epeiste")
+			local arbre = Techniques.liste({ techniquesDe(1)[1], techniquesDe(3)[1] }, "epeiste")
 			expect(ids(Techniques.barre(classe, arbre, {}))).to.equal(
 				"epeiste.taille epeiste.moulinet epeiste.garde massier.cogne"
 			)
@@ -307,60 +305,63 @@ return function()
 			expect(attributs.ArbreBarre).to.equal(nil)
 		end)
 
-		it("simulation : aucun choix au-dessus de 125 %, les techniques au moins à 80 %", function()
-			for _, niveau in { 10, 20, 50 } do
-				local reference = puissance(niveau, equilibre(niveau))
-				local choix = {
-					["tout techniques"] = construit(niveau, function(f)
-						return f.genre == "technique"
-					end),
-				}
-				for _, nom in NOMS do
-					choix[nom] = construit(niveau, function(f)
-						return (f.effets[nom] or 0) > 0
-					end)
-					choix["techniques " .. nom] = construit(niveau, function(f)
-						return f.genre == "technique" and (f.effets[nom] or 0) > 0
-					end)
-				end
-				for secteur = 1, 12 do
-					choix["branche " .. secteur] = construit(niveau, function(f)
-						return f.secteur == secteur
-					end)
-				end
-				-- Une clef à règle (anneau 25) puis des techniques : le chemin n'est payable qu'au niveau 50.
-				if niveau == 50 then
-					for secteur in ProgressionData.arbre.clefs do
-						local clef = Arbre.id(25, secteur, 2)
-						choix["clef " .. secteur] = construit(niveau, function(f, liste)
-							if table.find(liste, clef) then
-								return f.genre == "technique"
-							end
-							return f.id == clef
+		it(
+			"simulation : aucun choix au-dessus de 125 %, les techniques au moins à 80 %",
+			function()
+				for _, niveau in { 10, 20, 50 } do
+					local reference = puissance(niveau, equilibre(niveau))
+					local choix = {
+						["tout techniques"] = construit(niveau, function(f)
+							return f.genre == "technique"
+						end),
+					}
+					for _, nom in NOMS do
+						choix[nom] = construit(niveau, function(f)
+							return (f.effets[nom] or 0) > 0
+						end)
+						choix["techniques " .. nom] = construit(niveau, function(f)
+							return f.genre == "technique" and (f.effets[nom] or 0) > 0
 						end)
 					end
-				end
+					for secteur = 1, 12 do
+						choix["branche " .. secteur] = construit(niveau, function(f)
+							return f.secteur == secteur
+						end)
+					end
+					-- Une clef à règle (anneau 25) puis des techniques : le chemin n'est payable qu'au niveau 50.
+					if niveau == 50 then
+						for secteur in ProgressionData.arbre.clefs do
+							local clef = Arbre.id(25, secteur, 2)
+							choix["clef " .. secteur] = construit(niveau, function(f, liste)
+								if table.find(liste, clef) then
+									return f.genre == "technique"
+								end
+								return f.id == clef
+							end)
+						end
+					end
 
-				local parts, haut, bas = {}, 0, math.huge
-				for nom, noeuds in choix do
-					local part = puissance(niveau, noeuds) / reference
-					parts[nom] = part
-					haut, bas = math.max(haut, part), math.min(bas, part)
-				end
-				print(
-					string.format(
-						"  niveau %d : de %.0f %% à %.0f %% de l'équilibré ; tout techniques %.0f %%",
-						niveau,
-						bas * 100,
-						haut * 100,
-						parts["tout techniques"] * 100
+					local parts, haut, bas = {}, 0, math.huge
+					for nom, noeuds in choix do
+						local part = puissance(niveau, noeuds) / reference
+						parts[nom] = part
+						haut, bas = math.max(haut, part), math.min(bas, part)
+					end
+					print(
+						string.format(
+							"  niveau %d : de %.0f %% à %.0f %% de l'équilibré ; tout techniques %.0f %%",
+							niveau,
+							bas * 100,
+							haut * 100,
+							parts["tout techniques"] * 100
+						)
 					)
-				)
-				for nom, part in parts do
-					assert(part <= 1.25, `{nom} : {part} au niveau {niveau}`)
+					for nom, part in parts do
+						assert(part <= 1.25, `{nom} : {part} au niveau {niveau}`)
+					end
+					assert(parts["tout techniques"] >= 0.8, `techniques au niveau {niveau}`)
 				end
-				assert(parts["tout techniques"] >= 0.8, `techniques au niveau {niveau}`)
 			end
-		end)
+		)
 	end)
 end

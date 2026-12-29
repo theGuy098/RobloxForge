@@ -10,7 +10,7 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local Noms = require(Shared.data.textes.Noms)
+local Noms = require(Shared.data.noms.Noms)
 local Categories = require(Shared.data.combat.Categories)
 local Profiles = require(Shared.logic.combat.Profiles)
 local CombatController = require(script.Parent.Parent.controllers.combat.CombatController)

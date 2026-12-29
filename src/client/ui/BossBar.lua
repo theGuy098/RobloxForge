@@ -9,7 +9,7 @@ local Workspace = game:GetService("Workspace")
 local Strings = require(ReplicatedStorage:WaitForChild("Shared").data.Strings)
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local Noms = require(Shared.data.textes.Noms)
+local Noms = require(Shared.data.noms.Noms)
 local HudLayout = require(Shared.logic.HudLayout)
 local ServerConfig = require(Shared.data.ServerConfig)
 local HudCurtain = require(script.Parent.HudCurtain)

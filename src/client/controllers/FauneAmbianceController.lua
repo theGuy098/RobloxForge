@@ -300,10 +300,13 @@ local function spawnGroup(spawn: FauneAmbiance.Spawn)
 	place(group, 0)
 end
 
+-- Animaux terrestres présents ; les poissons, de simples volumes, ont leur propre plafond.
 local function aliveCount(): number
 	local n = 0
 	for _, group in groups do
-		n += #group.models
+		if group.spawn.species.kind ~= "poisson" then
+			n += #group.models
+		end
 	end
 	return n
 end
@@ -338,10 +341,8 @@ local function populate(px: number, pz: number)
 		return (a.x - px) ^ 2 + (a.z - pz) ^ 2 < (b.x - px) ^ 2 + (b.z - pz) ^ 2
 	end)
 	for _, spawn in wanted do
-		if aliveCount() + spawn.count > cfg.maxAlive + cfg.maxFish * 4 then
-			break
-		end
-		if (spawn.x - px) ^ 2 + (spawn.z - pz) ^ 2 <= cfg.radius ^ 2 then
+		local room = spawn.species.kind == "poisson" or aliveCount() + spawn.count <= cfg.maxAlive
+		if room and (spawn.x - px) ^ 2 + (spawn.z - pz) ^ 2 <= cfg.radius ^ 2 then
 			spawnGroup(spawn)
 		end
 	end

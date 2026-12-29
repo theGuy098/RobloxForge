@@ -57,8 +57,7 @@ local function variante(secteur: number, rang: number, classId: string?, noeuds:
 		return nil
 	end
 	local sienne = classId == base.classId
-	local bonus: { [string]: number } =
-		{ force = 0, recharge = 0, cout = 0, portee = 0, duree = 0 }
+	local bonus: { [string]: number } = { force = 0, recharge = 0, cout = 0, portee = 0, duree = 0 }
 	for i = 2, rang do
 		local nom = ArbreTechniques.amelioration(secteur, i)
 		if nom then
@@ -80,7 +79,9 @@ local function variante(secteur: number, rang: number, classId: string?, noeuds:
 		end
 	end
 
-	local part = if sienne then { degats = 1, soin = 1, garde = 1, recharge = 1 } else regles.sansClasse
+	local part = if sienne
+		then { degats = 1, soin = 1, garde = 1, recharge = 1 }
+		else regles.sansClasse
 	local force = 1 + bonus.force
 	local def = table.clone(base)
 	def.arbre = true
@@ -100,7 +101,7 @@ local function variante(secteur: number, rang: number, classId: string?, noeuds:
 	def.shape = shape
 	local effects = {}
 	for index, effet in base.effects do
-		local copie = table.clone(effet)
+		local copie: any = table.clone(effet)
 		if copie.duration then
 			copie.duration *= 1 + bonus.duree
 		end

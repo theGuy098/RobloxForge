@@ -165,7 +165,7 @@ local quests: { any } = {
 					target = "*",
 					count = 14,
 					-- Sans repaires dans les Fanges : on passe les gués à pied.
-					lien = "chasse_cote",
+					chasse = "chasse_cote",
 					standIn = {
 						type = "interact",
 						target = "gue_1",
