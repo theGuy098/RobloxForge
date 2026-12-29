@@ -22,7 +22,7 @@ Lecteur : sous-agent lecteur, lot 18. Date : 29 décembre 2026. Périmètre : 40
 ### Tests (29, lus par titres ; registre seulement pour la plupart)
 - Testent des modules du lot : `Atelier.spec.lua` (16 titres) teste `Repair` et `Upgrade` (lignes 5, 7, 49 à 193). `Peche.spec.lua` (20), `Cuisine.spec.lua` (47) et `Cooking.spec.lua` (44) sont liés au lot par leur nom ou leurs appels, à confirmer. `Forge.spec.lua` (27), `ForgeGestes.spec.lua` (24), `ForgePremiere.spec.lua` (11), `ForgeAnim.spec.lua` (8) testent `Smithing` et la forge.
 - Tests des armures : `ArmorData` (5), `ArmorEquip` (4), `ArmorMaterial` (15), `ArmorMesh` (8), `ArmorModelLoader` (9), `ArmorPoses` (4).
-- Autres : `Crafting` (20), `Durability` (34), `Enchanting` (55), `GatherPlan` (4), `ItemCompare` (40), `ItemHistory` (8), `ItemStats` (12), `Materials` (19), `MarketLedgerEquipe` (4), `Recolte` (le nombre de titres est au-dessus de 15), `SfxArmor`, `SkinChoice`, `RarityMark`, `WeaponAccess` (le titre du registre, `WeaponAccess.spec.lua`), `WeaponSkin` (le titre du registre).
+- Autres : `Crafting` (20), `Durability` (34), `Enchanting` (55), `GatherPlan` (4), `ItemCompare` (40), `ItemHistory` (8), `ItemStats` (12), `Materials` (19), `MarketLedgerEquipe` (4), `Recolte` (17 entrées au registre), `SfxArmor` (1), `SkinChoice`, `RarityMark`, `WeaponAccess`, `WeaponSkin`. Les nombres sont ceux des `describe/it/test` comptés par recherche, non vérifiés un par un.
 - Pas de test pour `WeaponColor` (aucun `WeaponColor.spec.lua` dans le lot).
 - Tous ces tests se chargent par `Loader.load` (ligne 1 de chaque fichier, registre). Non lus : le contenu détaillé de chaque test.
 
@@ -60,7 +60,7 @@ Lecteur : sous-agent lecteur, lot 18. Date : 29 décembre 2026. Périmètre : 40
 7. **Arrêt sans garde de phase dans `Repas.leave`** : voir 3.
 
 ## 6. Écarts avec le plan et le guide
-- `PD §15.1`, `§15.6` (Repair, Upgrade), `§16.2` (horaire des écus), `§14`... : cités dans les commentaires (`Repair.lua:2`, `Upgrade.lua:2`, `Repair.lua:16`). Le plan directeur n'a pas été lu (hors lot). Les chiffres des commentaires ne sont pas vérifiés.
+- `PD §15.1`, `§15.6` (Repair, Upgrade) et `§16.2` (horaire des écus) : cités dans `Repair.lua:2-3,16` et `Upgrade.lua:2`. Le plan directeur n'a pas été lu (hors lot). Les chiffres des commentaires ne sont pas vérifiés.
 - L'atelier est éteint par choix explicite (`ServerConfig.lua:80`, « aucun écran pour l'instant ») : c'est un écart à décider, pas un bug.
 
 ## 7. Non lu ou non vérifié

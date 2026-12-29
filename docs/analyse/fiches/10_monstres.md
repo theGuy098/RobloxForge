@@ -82,8 +82,23 @@ Fichiers restants à lire : voir §7.
 - Non lu dans ce lot : `GUIDE_INTERFACES_ET_JEU.md`, plan directeur. Pas de comparaison faite.
 - `.claude/reprise/10_SEUIL_DE_QUALITE.md` §5 : 127 nouveaux monstres d'Atelier « ne pas retoucher » ; la fiche n'a pas vérifié ce point dans le code.
 
+## 6 bis. Ajouts après lecture complète (vu)
+- **MonsterService.lua (1217 l., lu en entier)** : `hourNow` est mis à jour à chaque pas (l.1045, `currentHour()`), donc pas de bug d'heure. Le démarrage parcourt `Workspace:GetDescendants()` une fois (l.1207). `part:GetAttribute("Flying")` (l.928) renvoie aux oiseaux de WorldService, qui n'est dans aucun profil (`ServerConfig.lua` ne le cite pas). `CombatService.skills.speedMultiplier` (l.952) : non vérifié dans CombatService (hors lot).
+- **MonsterModelService.lua** : `definirActivite` (l.324) n'a **aucun appelant** dans `src/` (grep). Le service est donc démarré par le flag `monsterModels` (allumé dans `val_daube`, `ServerConfig.lua:251`), mais ne charge rien : il attend une activité qui n'arrive jamais. **DORMANT dans les faits.**
+- **ReperesMonstresService.lua:443-519** : `start` ajoute les monstres à `monsters` (l.494) et à `MonsterService.register` ; `stop` (l.517-519) ne vide ni `monsters`, ni le dossier `MonstresVal`, ni les listes de MonsterService. Un second `start` après `stop` doublerait les monstres. Pas démarré par `init.server.lua` (grep) : sans effet aujourd'hui.
+- **BossPhaseData.lua et seuil de qualité** : cinq boss de `BossPhaseData.lua` sont des espèces que `.claude/reprise/10_SEUIL_DE_QUALITE.md:61` liste comme **sans remplaçant** : `contremaitre_de_fer` (l.256), `statue_veilleuse` (l.385), `wyrm_de_la_faille` (l.337), `cendrier_premier` (l.322), `souvenir_du_premier_forgeron` (l.407). L'add `cerf_spectre` (l.212) est dans la même liste. Conflit à signaler au pilote, pas une erreur de code.
+- **MonsterAIData.lua:62-66** : `campDamageFactor` utilise les clés `monster_gelatin`, `monster_crab`, `monster_wolf`, alors que le bestiaire utilise `gelatin` (Bestiary.lua:32) et `crabe_de_roche`. Supposé : clé morte, à vérifier dans `MonsterAI.lua` (hors lot).
+- **LootTuning.lua:8-17** : tous les `tierMultipliers` valent 1.00, donc la correction ne change rien. La porte `LootTuningGate` (LootService.lua:203) est lue au tirage (l.38-43).
+- **LootService.lua:57** : appel `ProgressionService.grant(player, 0, reward.ecus)`. La signature de `grant` n'a pas été vérifiée dans le lot 03 (`ProgressionService.lua:123`) : à confirmer.
+- **ReperesMonstresData.lua (346 l., lu en entier)** : 8 espèces pour `val_d_aube` (l.110-342), toutes dans `regions.val_d_aube.especes` (l.95-104). Aucune espèce absente de la liste. Les données sont dans l'état attendu ; le consommateur `MonsterService.lua:216` les lit, mais `MonsterService` n'est démarré par aucun profil.
+- **MonsterModelIds.lua (789 l.)** : généré (en-tête l.2-ish). Lu par grep seulement : une table `zones` d'`assetId` et de liste `monsters` (l.11-15), chargée par `MonsterModelLoader.lua`. Pas de lecture ligne à ligne.
+- **MonsterModelIdsV2.lua (862 l.)** : généré. Lu par grep seulement : des `lots` contenant des `especes` (l.28-167). Pas de lecture ligne à ligne.
+- **Bestiary.lua (4352 l.)** : lu en structure (l.1-60 et comptage). Les zones (`zone_rives` l.24) et les espèces (`gelatin` l.32) sont confirmées. Le reste est à lire ou à vérifier avec `Spawning.lua`.
+- **Client, rappel** : `MonsterVisuals.lua:33-34` capture `Templates` au chargement du module (confirmé). `FauneAmbianceController.start` n'est appelé par aucun fichier de `src/` (grep `FauneAmbianceController` : seulement le module lui-même).
+
 ## 7. Non lu en entier ou non lu
 - **Lus en entier (vus)** : BossTelegraphController, FauneAmbianceController, MonsterVisuals, monstres/Lecteur, monstres/MonsterBuilder, BossBar, LootToast.
 - **Lus en entier (ajout, vus)** : BossPhaseService (360 l.), LootService (254 l.), MonsterModelService (373 l.), ReperesMonstresService (522 l.), BossPhaseData (458 l.), FauneRegionData (152 l.), FauneModelIds (59 l.), LootTuning (33 l.), MonsterAIData (70 l.).
-- **À lire** : MonsterService (1217 l., il définit `register`, `addSafeZone`, `newBody`, `provoke`, `isEngaged`, `respawnWhenUnseen`, `playDeath`, `reset` appelés par ReperesMonstresService), Bestiary (structure seulement), MonsterModelIds (789 l., généré), MonsterModelIdsV2 (862 l., généré), ReperesMonstresData (346 l.).
+- **Lus en entier (fin)** : MonsterService (1217 l.), ReperesMonstresData (346 l.).
+- **Non lus ligne à ligne** : Bestiary (structure, l.1-60 seulement), MonsterModelIds (789 l., généré, grep seulement), MonsterModelIdsV2 (862 l., généré, grep seulement). Les 18 autres fichiers du lot sont lus en entier.
 - Hors lot, cités : `ServerConfig.lua` (lu par zones), `init.client.lua` et `init.server.lua` (grep seulement), `WorldService.lua` (grep seulement), `DungeonLocalHost.lua` (grep seulement).
