@@ -102,7 +102,13 @@ local regions: { [string]: Region } = {
 		roadMargin = 10,
 		waterMargin = 3,
 		-- Place du village et Colosse : on n'y plante rien.
-		keepOut = { { -250, 7150, 130 }, { -100, 7450, 90 } },
+		-- Brèchemoulin et Auréval (rayons de docs/refonte/donnees/carte_orrevane.json) : rien ne pousse dans leurs rues.
+		keepOut = {
+			{ -250, 7150, 130 },
+			{ -100, 7450, 90 },
+			{ -2950, 5050, 600 },
+			{ -1000, -1000, 4000 },
+		},
 		-- Le premier filon tiré par la graine est à 1 200 studs : quatre filons à 250-350 studs de la place.
 		spots = {
 			{ kind = "minerai", x = 40, z = 7000 },

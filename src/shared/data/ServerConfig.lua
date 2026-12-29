@@ -336,6 +336,8 @@ ServerConfig.profiles = {
 			"dungeons",
 			"bossTelegraph",
 			"social",
+			"repairesRoute",
+			"repairesSylve",
 		},
 		services = with({ "AntiCheatService", "ErrorTelemetryService" }, PLAYER_SERVICES),
 		controllers = PLAYER_CONTROLLERS,

@@ -1,5 +1,8 @@
 # Équilibrage du prologue (profil `tranche`)
 
+> Chiffres du chapitre 1 dépassés : voir `parcours.md` (vraie chasse hors du Val allumée depuis).
+
+
 **Pas de drapeau** : seuls des champs `level` et `reward.xp` de `histoire/Prologue.lua` changent (le profil `val_daube`,
 qui a aussi `story`, les reçoit). Chapitre 1, courbe d'expérience, écus : inchangés. Aucune ligne pour le pilote.
 Aucune quête secondaire au Val d'Aube dans `SideQuestData` : rien à réutiliser.

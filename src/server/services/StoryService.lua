@@ -33,6 +33,7 @@ local ForgeService = require(script.Parent.ForgeService)
 local GameEvents = require(script.Parent.GameEvents)
 local NpcService = require(script.Parent.NpcService)
 local QuestService = require(script.Parent.QuestService)
+local SafeTeleport = require(script.Parent.SafeTeleport)
 
 local StoryService = {}
 
@@ -253,6 +254,22 @@ progress = function(player: Player, event: any, depth: number): boolean
 	return true
 end
 
+-- Retour offert à la fin d'une scène (Lieux.retours) : le joueur est ramené, et on le lui dit. Sol pas prêt ou
+-- personnage absent : rien ne bouge, il rentre à pied.
+local function bringBack(player: Player, sceneId: string)
+	local retour = if secours() then Lieux.retours[sceneId] else nil
+	if retour == nil then
+		return
+	end
+	local moved = SafeTeleport.move(player, retour.x, retour.z, {
+		continent = Workspace:FindFirstChild("World") == nil,
+		hintY = retour.y,
+	})
+	if moved then
+		QuestService.refresh(player, { Strings.get("hist_retour") })
+	end
+end
+
 -- Joue la scène d'un objectif. À la fin, l'objectif est rempli ; remise à plus tard, rien ne change.
 local function playScene(player: Player, scene: any, at: () -> Vector3?): boolean
 	return DialogueService.play(player, {
@@ -260,7 +277,9 @@ local function playScene(player: Player, scene: any, at: () -> Vector3?): boolea
 		at = at,
 		onEnd = function(completed: boolean)
 			if completed then
-				progress(player, { type = "scene", target = scene.id }, 0)
+				if progress(player, { type = "scene", target = scene.id }, 0) then
+					bringBack(player, scene.id)
+				end
 			end
 		end,
 	})

@@ -42,6 +42,7 @@ return function()
 	local GatherRegions = Loader.load("data", "GatherRegions")
 	local NpcData = Loader.load("data", "NpcData")
 	local Carte = Loader.load("data", "carte")
+	local Routes = Loader.load("data", "ReperesMonstresRoutes")
 	local DONJONS = {
 		cave_qui_respire = Loader.load("data", "donjons/CaveQuiRespire"),
 		souterrains_de_la_sylve = (require :: any)("../src/server/donjons/SouterrainsDeLaSylve"),
@@ -63,47 +64,72 @@ return function()
 	end)
 
 	local profile = ServerConfig.profiles.tranche
-	local features = {}
-	for flag in ServerConfig.features do
-		features[flag] = table.find(profile.features, flag) ~= nil
+	-- Les deux cas : repaires et bois hors du Val éteints, puis allumés.
+	local function drapeaux(routes)
+		local features = {}
+		for flag in ServerConfig.features do
+			features[flag] = table.find(profile.features, flag) ~= nil
+		end
+		features.repairesRoute, features.repairesSylve = routes, routes
+		return features
 	end
 
 	local function distance(a, b)
 		return math.sqrt((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2)
 	end
 
-	-- Le monde posé par la tranche, calculé une fois : repaires et gisements sur le vrai relief.
-	local world
-	local function monde()
-		if world then
-			return world
+	-- Le monde posé par la tranche, calculé une fois par cas : repaires et gisements sur le vrai relief.
+	local worlds = {}
+	local function monde(routes)
+		if worlds[routes] then
+			return worlds[routes]
 		end
 		local reader = CarteRelief.new(Carte)
-		local beasts = {}
-		for _, repaire in ReperesMonstres.placer(ReperesData.regions.val_d_aube, reader, nil, 4107) do
-			if not Retires.refuse(repaire.espece, repaire.id) then
-				table.insert(beasts, {
-					x = repaire.x,
-					z = repaire.z,
-					species = repaire.espece,
-					level = repaire.niveau,
-				})
+		local beasts, nodes = {}, {}
+		local function repaires(region)
+			for _, repaire in ReperesMonstres.placer(region, reader, nil, 4107) do
+				if not Retires.refuse(repaire.espece, repaire.id) then
+					table.insert(beasts, {
+						x = repaire.x,
+						z = repaire.z,
+						species = repaire.espece,
+						level = repaire.niveau,
+					})
+				end
 			end
 		end
-		local region = GatherRegions.get("val_d_aube")
-		local nodes = {}
-		for _, spot in region.spots or {} do
-			table.insert(nodes, { x = spot.x, z = spot.z, kind = spot.kind })
-		end
-		local ctx =
-			{ reader = reader, region = region, regionAt = Region.regionAt, seed = "Orrevane" }
-		for _, c in GatherSpots.cellsAround(region, SPAWN.x, SPAWN.z, 900) do
-			for _, node in GatherSpots.cell(ctx, c[1] or c.cx or c.x, c[2] or c.cz or c.z) do
-				table.insert(nodes, node)
+		local function gisements(id, around)
+			local region = GatherRegions.get(id)
+			for _, spot in region.spots or {} do
+				table.insert(nodes, { x = spot.x, z = spot.z, kind = spot.kind })
+			end
+			local ctx =
+				{ reader = reader, region = region, regionAt = Region.regionAt, seed = "Orrevane" }
+			for _, c in GatherSpots.cellsAround(region, around.x, around.z, 900) do
+				for _, node in GatherSpots.cell(ctx, c[1], c[2]) do
+					table.insert(nodes, node)
+				end
 			end
 		end
-		world = { beasts = beasts, nodes = nodes }
-		return world
+		repaires(ReperesData.regions.val_d_aube)
+		gisements("val_d_aube", SPAWN)
+		if routes then
+			-- Comme ReperesMonstresService.preparerRoutes : les seules espèces prêtes, fiches de la zone ajoutées.
+			for _, zone in Routes.zones do
+				assert(Routes.zonePrete(zone), zone.id .. " : zone sans espèces prêtes")
+				local region = table.clone(zone)
+				region.especes = Routes.especesPretes(zone)
+				for _, id in region.especes do
+					if ReperesData.especes[id] == nil then
+						ReperesData.especes[id] = zone.fiches[id]
+					end
+				end
+				repaires(region)
+			end
+			gisements("marches_sylvestres", { x = -1000, z = -10750 })
+		end
+		worlds[routes] = { beasts = beasts, nodes = nodes }
+		return worlds[routes]
 	end
 
 	local function nearest(list, from, accept)
@@ -141,7 +167,7 @@ return function()
 	end
 
 	-- Une partie : profil neuf, position, chronomètre. `save` et `resume` jouent la déconnexion.
-	local function newGame(tutorialData)
+	local function newGame(tutorialData, features)
 		local data = schema.default(NOW)
 		local game_ = {
 			data = data,
@@ -152,11 +178,13 @@ return function()
 			long = {},
 			grind = {},
 			dungeons = {},
+			starts = {},
 			chapters = {},
 			-- Déconnexions en pleine scène : scène -> nombre de réponses données avant de quitter.
 			quits = nil,
 			interrupted = false,
 		}
+		local routes = features.repairesSylve == true
 		local extra = { secret = "1" }
 		local ready = StoryFlow.readiness(features, profile)
 		local plan = TutorialPlan.new(tutorialData, data.tutorial, function()
@@ -252,9 +280,9 @@ return function()
 			local from, kills, level = game_.seconds, 0, data.level
 			while (current()).locked do
 				local best, rate = nil, 0
-				for _, beast in monde().beasts do
+				for _, beast in monde(routes).beasts do
 					local r = progression.monsterXp(data.level, beast.level)
-						/ (distance(SPAWN, beast) / SPEED / 4 + FIGHT + 6)
+						/ (distance(game_.at, beast) / SPEED / 4 + FIGHT + 6)
 					if r > rate then
 						best, rate = beast, r
 					end
@@ -345,6 +373,10 @@ return function()
 				table.clear(chosen)
 				if result.ended then
 					storyEvent({ type = "scene", target = scene.id })
+					local retour = Lieux.retours[scene.id]
+					if retour then
+						game_.at = { x = retour.x, z = retour.z }
+					end
 					return
 				end
 				-- On quitte après une réponse de plus à chaque retour : toute coupure possible est essayée.
@@ -428,6 +460,16 @@ return function()
 			if now == nil or now.coming or now.quest.chapter == "c2" then
 				return false
 			end
+			if not game_.starts[now.quest.id] then
+				game_.starts[now.quest.id] = true
+				table.insert(game_.starts, {
+					id = now.quest.id,
+					level = data.level,
+					xp = data.xp,
+					asked = now.quest.level,
+					at = game_.seconds,
+				})
+			end
 			if now.locked then
 				return grind()
 			end
@@ -473,7 +515,7 @@ return function()
 				end
 				playScene(StoryFlow.sceneAt(Recit, state, context, id))
 			elseif o.type == "kill" then
-				local beast, d = nearest(monde().beasts, game_.at, function(b)
+				local beast, d = nearest(monde(routes).beasts, game_.at, function(b)
 					return o.target == "*"
 						or o.target == b.species
 						or table.find(o.also or {}, b.species) ~= nil
@@ -484,7 +526,7 @@ return function()
 				end
 				fight(beast)
 			elseif o.type == "gather" then
-				local node, d = nearest(monde().nodes, game_.at, function(n)
+				local node, d = nearest(monde(routes).nodes, game_.at, function(n)
 					return n.kind == o.kind
 				end)
 				if node == nil or d > NEAR then
@@ -588,7 +630,7 @@ return function()
 	end
 
 	-- Allume la configuration de la tranche le temps d'un essai.
-	local function tranche(body)
+	local function tranche(features, body)
 		local before = table.clone(ServerConfig.features)
 		local previous = ServerConfig.profile
 		for flag, value in features do
@@ -603,13 +645,21 @@ return function()
 		assert(ok, err)
 	end
 
-	local function play(resume)
+	local runs = {}
+	local function play(resume, routes)
+		routes = routes == true
+		local key = tostring(resume) .. tostring(routes)
+		if runs[key] then
+			return runs[key]
+		end
 		local result
-		tranche(function()
+		local features = drapeaux(routes)
+		tranche(features, function()
 			local data = table.clone(TutorialData)
 			data.steps = TutorialData.stepsFor(ServerConfig.features)
-			result = newGame(data).run(resume)
+			result = newGame(data, features).run(resume)
 		end)
+		runs[key] = result
 		return result
 	end
 
@@ -649,13 +699,18 @@ return function()
 		end)
 
 		it("premier combat, niveau et arme en dix minutes, sans long trajet avant", function()
-			local run = play(false)
-			for _, name in { "combat", "niveau", "arme" } do
-				expect(run.marks[name] ~= nil).to.equal(true)
-				expect(run.marks[name] <= 600).to.equal(true)
+			for _, flag in { "repairesRoute", "repairesSylve" } do
+				expect(table.find(profile.features, flag) ~= nil).to.equal(true)
 			end
-			for _, l in run.long do
-				expect(l.at >= run.marks.combat).to.equal(true)
+			for _, routes in { false, true } do
+				local run = play(false, routes)
+				for _, name in { "combat", "niveau", "arme" } do
+					expect(run.marks[name] ~= nil).to.equal(true)
+					expect(run.marks[name] <= 600).to.equal(true)
+				end
+				for _, l in run.long do
+					expect(l.at >= run.marks.combat).to.equal(true)
+				end
 			end
 		end)
 
@@ -682,6 +737,60 @@ return function()
 			end
 			local run = play(false)
 			expect(run.dungeons[1].id).to.equal("cave_qui_respire")
+		end)
+
+		local function longest(run)
+			local most = 0
+			for _, g in run.grind do
+				most = math.max(most, g.seconds)
+			end
+			return most
+		end
+
+		it("avec les repaires et le bois hors du Val : au bout, quitter compris", function()
+			for _, resume in { false, true } do
+				local run = play(resume, true)
+				expect(table.concat(run.problems, " | ")).to.equal("")
+				expect(table.concat(run.chapters, ",")).to.equal("c0,c1")
+			end
+		end)
+
+		it("jamais plus de cinq minutes de chasse d'affilée, chapitre 1 vers 2 h 30", function()
+			for _, routes in { false, true } do
+				local run = play(false, routes)
+				if DETAIL then
+					print("cas repaires", routes, "fin c1", minutes(run.marks.fin_c1))
+					for _, q in ipairs(run.starts) do
+						print(q.id, "demande", q.asked, "a", q.level, q.xp, minutes(q.at))
+					end
+					for _, d in run.dungeons do
+						print("donjon", d.id, "au niveau", d.level)
+					end
+					for _, g in run.grind do
+						print("chasse", g.from, "->", g.to, g.kills, "bêtes", minutes(g.seconds))
+					end
+					for _, l in run.long do
+						print("trajet long", l.why, minutes(l.seconds), "à", minutes(l.at))
+					end
+				end
+				expect(longest(run) <= 300).to.equal(true)
+				expect(run.marks.fin_c1 <= 160 * 60).to.equal(true)
+			end
+			-- Avec la vraie chasse, le chapitre reste dans la cible et demande vraiment de chasser.
+			local hunted = play(false, true)
+			expect(hunted.marks.fin_c1 >= 135 * 60).to.equal(true)
+		end)
+
+		it("ramène du bord du chemin au Val d'Aube : plus de marche de 17 minutes", function()
+			for _, routes in { false, true } do
+				for _, l in play(false, routes).long do
+					expect(l.seconds < 6 * 60).to.equal(true)
+				end
+			end
+			local source = (require :: any)("@lune/fs").readFile(
+				"src/server/services/StoryService.lua"
+			)
+			expect(string.find(source, "Lieux.retours[sceneId]", 1, true) ~= nil).to.equal(true)
 		end)
 
 		it("la grande carte valide l'étape du tutoriel", function()
