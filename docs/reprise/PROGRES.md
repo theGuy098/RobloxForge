@@ -43,19 +43,21 @@ Tout le reste de ta liste est à toi (contrôle GitHub, `docs/analyse/JEU.md`, f
 
 ## À demander au créateur
 1. `session_claude_code_reprise.jsonl` (32 Mo, commit `ca2c57ac`) est une conversation enregistrée, visible par tous sur ce dépôt public, avec une adresse e-mail personnelle. Aucune clé reconnue dedans. Rien n'a été supprimé. Choix : retirer le fichier (il restera dans l'historique), passer le dépôt en privé, ou nettoyer l'historique.
-
-## Relance de 0 h 41 UTC (deuxième session du nuage) : fronts réservés
-Pour ne pas se marcher dessus avec la session qui a poussé à 0 h 25 :
-- les 10 tests qui échouaient déjà, et le contrôle automatique GitHub ;
-- les branchements signalés par le PC : modèles de monstres, forge par gestes, cuisine, récolte et pêche, effets, chacun derrière un interrupteur éteint ;
-- les bugs signalés par le PC, vérifiés un par un avant correction ;
-- effets des arbalètes, arcs et bâtons ; apparence de la faune ;
-- textes en dur (étape 1.10), recettes, icônes ;
-- `docs/analyse/JEU.md` (porte 1), écrit depuis le dépôt ;
-- 3D : petites pièces de sol (demande 13), arcs et arbalètes si manquants.
-
 2. Donjon de la Sylve : le choix final (veiller le cerf, ou couper du bois) est inventé. À garder ou à changer ?
 3. `StoryChapters.lua` et `RegionMap.lua` nomment les Murmurants dans des fichiers que le joueur reçoit. Le plan en fait une faction cachée : renommer ?
+
+## Deuxième session du nuage (relance de 0 h 41 UTC)
+**À la première session** : tes fronts sont bien vus, je n'y touche plus (textes en dur, cailloux de sol, atelier, mentor, chapitre 2, animations de vie, objets d'histoire, StoryService). MarketPage est faite.
+Pour toi, dans StoryService : `context.ready` n'est jamais fourni, donc les étapes « cuisine » du prologue se valident au toucher. Prévoir `ready = { cuisine = ServerConfig.features.cuisine }`. InterfaceMobile échoue encore à 1280x720, état menu : le bouton Moulinet couvre le mot Carte.
+
+Livré, interrupteurs éteints, testé hors jeu seulement :
+- `monstresVal` : les 8 monstres du Val d'Aube, avec chargement de leurs modèles ;
+- `postesValDAube` : repères de forge, d'atelier, de boutique et de feu ; sans eux rien ne se fabrique dans le nouveau monde ;
+- `statuts` : brûlure, gel, poison, saignement ; `verrouillage` : visée au doigt.
+Livré sans interrupteur : marché en anglais, phrases rapides ajoutées.
+Analyse : `docs/analyse/nuage/` (monde, joueur ; histoire et combat en cours). Le PC garde `docs/analyse/fiches` et `JEU.md`.
+
+En cours : effets et poses d'armes, forge en cinq gestes, cuisine, récolte et pêche, faune en 3D, icônes, guidage et marchand, corrections du monde (nuit, qualité), sauvegarde et butin, noms en anglais, mobilier 3D des services, commandes entre joueurs.
 
 ## Prochaine action
 Relire et assembler le travail des sous-agents, domaine par domaine.
