@@ -108,7 +108,7 @@ function ForgeGestesService.start()
 			})
 			ForgeService.pushInitial(player)
 			pcall(DestinyService.action, player, "forge")
-			pcall(GameEvents.emit, player, "weaponForged")
+			pcall(GameEvents.emit, player, "weaponForged", { rarity = item.rarity })
 		end,
 		decrireFeu = function(id: string, player: Player): string?
 			for _, feu in ForgeFeux.feux do

@@ -524,7 +524,7 @@ local function onQuest(player: Player, npcId: string, questId: string, action: s
 				GameEvents.emit,
 				player,
 				"questCompleted",
-				{ kind = "side", zone = zoneOfQuest(SideQuestData.byId[questId]) }
+				{ kind = "side", zone = zoneOfQuest(SideQuestData.byId[questId]), npc = npcId }
 			)
 			refreshInventory(player)
 			thanksKey = questKey(questId, "thanks")

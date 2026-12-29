@@ -102,14 +102,22 @@ ReputationData.acts = {
 	scandal = { trait = "parole", points = -40, perDay = 1 },
 } :: { [string]: Act }
 
--- Faits de jeu (GameEvents) qui sont aussi des actes. `needs` : champ de la charge et valeur attendue.
+-- Faits de jeu (GameEvents) qui sont aussi des actes. `field`, `value` : champ de la charge et valeur attendue ;
+-- `unless` : champ et valeur qui écartent le fait.
 ReputationData.events = {
 	questCompleted = { act = "quest" },
 	deliveryDone = { act = "delivery" },
 	bossKilled = { act = "boss" },
 	monsterKilled = { act = "monster" },
 	placeReached = { act = "discovery", field = "first", value = true },
-} :: { [string]: { act: string, field: string?, value: any } }
+	-- Une arme commune n'est pas du bel ouvrage. Sans rareté dans la charge, l'arme compte.
+	weaponForged = { act = "fine_work", unless = { field = "rarity", value = "commun" } },
+	-- Un repas à la table du village (CuisineData.story.ateAt).
+	objectUsed = { act = "shared_fire", field = "target", value = "table_du_village" },
+	shopPurchase = { act = "trade" },
+} :: {
+	[string]: { act: string, field: string?, value: any, unless: { field: string, value: any }? },
+}
 
 -- Ce que chaque ville valorise (PD §7.2). Les quatre relais n'ont pas d'avis tranché.
 ReputationData.towns = {

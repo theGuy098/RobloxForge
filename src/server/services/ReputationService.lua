@@ -13,6 +13,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Amitie = require(Shared.logic.Amitie)
@@ -21,6 +22,7 @@ local DialogueFlow = require(Shared.logic.DialogueFlow)
 local Factions = require(Shared.logic.Factions)
 local FactionsData = require(Shared.data.FactionsData)
 local MaterialData = require(Shared.data.MaterialData)
+local RegionMap = require(Shared.data.RegionMap)
 local Reputation = require(Shared.logic.Reputation)
 local ReputationData = require(Shared.data.ReputationData)
 local ServerConfig = require(Shared.data.ServerConfig)
@@ -122,6 +124,19 @@ end
 -- Ce que les autres services appellent.
 ---------------------------------------------------------------------------------------------------
 
+-- Ville où se tient le joueur sur la nouvelle carte. L'ancien monde (Workspace.World) a d'autres coordonnées.
+local function townOf(player: Player): string?
+	if Workspace:FindFirstChild("World") ~= nil then
+		return nil
+	end
+	local character = (player :: any).Character
+	local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
+	if root == nil then
+		return nil
+	end
+	return Reputation.townAt(RegionMap.towns, root.Position.X, root.Position.Z)
+end
+
 -- Un acte accompli. Sans ville donnée : la dernière ville visitée.
 function ReputationService.signal(
 	player: Player,
@@ -172,12 +187,26 @@ function ReputationService.receive(player: Player, eventName: string, payload: a
 	if act == nil then
 		return
 	end
-	local city: string? = nil
-	if type(payload) == "table" then
-		local place = if eventName == "placeReached" then payload.target else payload.city
-		city = if type(place) == "string" then place else nil
+	local fields: any = if type(payload) == "table" then payload else {}
+	-- L'habitant à qui l'on remet ou rend quelque chose s'en souvient (`aide`).
+	local named: any = nil
+	if eventName == "deliveryDone" then
+		named = fields.target
+	elseif eventName == "questCompleted" then
+		named = fields.npc
 	end
-	ReputationService.signal(player, act, city)
+	local person = if type(named) == "string" then AmitieData.people[named] else nil
+	-- La ville : celle de la personne, sinon celle du fait, sinon là où l'on se tient (puis `lastPlace`, voir signal).
+	local place: any = if eventName == "placeReached" then fields.target else fields.city
+	local city: string?
+	if person ~= nil then
+		city = person.city
+	elseif type(place) == "string" and ReputationData.towns[place] ~= nil then
+		city = place
+	else
+		city = townOf(player)
+	end
+	ReputationService.signal(player, act, city, if person ~= nil then named else nil)
 end
 
 -- Une conversation s'ouvre avec un habitant : l'amitié avance (une fois par jour) et une offre peut être faite.
