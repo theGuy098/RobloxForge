@@ -528,6 +528,9 @@ local function step()
 		scan()
 		qualite = currentQualite()
 	end
+	if next(visuals) == nil then
+		return -- aucun monstre : ni caméra à lire ni lot à envoyer
+	end
 	local camera = Workspace.CurrentCamera
 	local eye: Vector3? = nil
 	local look = Vector3.zero

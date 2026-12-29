@@ -115,6 +115,11 @@ function StatusBar.start()
 	-- Au doigt, la roue ouverte va jusqu'en bas de l'écran : la barre monte dans la bande du haut, à droite des boutons
 	-- de Roblox, et redescend quand la roue se ferme.
 	local raised = false
+	-- Barres vivantes : vie et énergie sont cachées ici, inutile de les écrire.
+	local hidden = not health.Visible
+	-- Derniers textes écrits : ils ne sont recomposés que si leur valeur (ou la langue) change.
+	local shownLevel, shownEcus, shownClass, shownLanguage: string?
+	local shownHealth, shownMax, shownEnergy: number?
 	RunService.Heartbeat:Connect(function()
 		if touch and raised ~= (PageManager.current() == "menu") then
 			raised = not raised
@@ -128,22 +133,38 @@ function StatusBar.start()
 		end
 		local player = State.player
 		if player then
-			level.Text = Strings.get("hud_level_short", player.level)
-			ecus.Text = Strings.get("hud_ecus_short", player.ecus)
 			setXp(player.xp / math.max(1, player.xpRequired))
 			local classes = State.classes
-			class.Text = if classes and classes.classId
-				then Strings.get("class_" .. classes.classId)
-				else Strings.get("hud_no_class")
+			local classId = if classes then classes.classId else nil
+			local language = Strings.getLanguage()
+			if
+				player.level ~= shownLevel
+				or player.ecus ~= shownEcus
+				or classId ~= shownClass
+				or language ~= shownLanguage
+			then
+				shownLevel, shownEcus, shownClass, shownLanguage =
+					player.level, player.ecus, classId, language
+				level.Text = Strings.get("hud_level_short", player.level)
+				ecus.Text = Strings.get("hud_ecus_short", player.ecus)
+				class.Text = if classId
+					then Strings.get("class_" .. classId)
+					else Strings.get("hud_no_class")
+			end
+		end
+		if hidden then
+			return
 		end
 		local character = Players.LocalPlayer.Character
 		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-		if humanoid then
+		if humanoid and (humanoid.Health ~= shownHealth or humanoid.MaxHealth ~= shownMax) then
+			shownHealth, shownMax = humanoid.Health, humanoid.MaxHealth
 			setHealth(humanoid.Health / math.max(1, humanoid.MaxHealth))
 			healthLabel.Text = `{math.ceil(humanoid.Health)} / {math.ceil(humanoid.MaxHealth)}`
 		end
 		local energy = Players.LocalPlayer:GetAttribute("EnergyRatio")
-		if type(energy) == "number" then
+		if type(energy) == "number" and energy ~= shownEnergy then
+			shownEnergy = energy
 			setEnergy(energy)
 			energyLabel.Text = `{math.floor(energy * 100)} %`
 		end

@@ -166,12 +166,14 @@ local function armorView(parent: Instance, pieceId: string)
 	viewport.LightDirection = Vector3.new(-0.5, -1, -0.8)
 	viewport.Parent = parent
 	local model = ArmorBuilder.mannequin()
+	local folder = ArmorBuilder.attach(model, pieceId)
+	-- Les os ont servi à poser la pièce : invisibles, ils sont retirés (quinze Parts de moins par icône). Dans un
+	-- ViewportFrame rien n'est simulé, la pièce reste en place.
 	for _, bone in model:GetChildren() do
 		if bone:IsA("BasePart") then
-			bone.Transparency = 1
+			bone:Destroy()
 		end
 	end
-	local folder = ArmorBuilder.attach(model, pieceId)
 	model.Parent = viewport
 	local low, high = Vector3.one * math.huge, Vector3.one * -math.huge
 	if folder then

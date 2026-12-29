@@ -26,14 +26,17 @@ local SNAP_DISTANCE = 3
 export type Walker = {
 	model: Model,
 	route: Marche.Route?,
-	routeKey: string,
+	-- Ronde déjà compilée : texte et vitesse lus sur le modèle.
+	routeText: string?,
+	routeSpeed: number?,
 	height: number,
 	x: number,
 	z: number,
 	yaw: number,
 	homeYaw: number,
 	-- Écart à résorber quand la ronde s'arrête ou repart (latence du réseau).
-	clock: string,
+	clockShift: number?,
+	clockHalt: number?,
 	errorX: number,
 	errorZ: number,
 	errorLeft: number,
@@ -82,13 +85,15 @@ function NpcMarcheController.new(model: Model): Walker
 	return {
 		model = model,
 		route = nil,
-		routeKey = "",
+		routeText = nil,
+		routeSpeed = nil,
 		height = pivot.Position.Y,
 		x = pivot.Position.X,
 		z = pivot.Position.Z,
 		yaw = yaw,
 		homeYaw = number(model, "HomeYaw") or yaw,
-		clock = "",
+		clockShift = nil,
+		clockHalt = nil,
 		errorX = 0,
 		errorZ = 0,
 		errorLeft = 0,
@@ -113,12 +118,12 @@ local function refreshRoute(walker: Walker)
 	local text = walker.model:GetAttribute("Round")
 	local speed = number(walker.model, "Speed")
 	if typeof(text) ~= "string" or speed == nil then
-		walker.route, walker.routeKey = nil, ""
+		walker.route, walker.routeText, walker.routeSpeed = nil, nil, nil
 		return
 	end
-	local key = `{speed}|{text}`
-	if key ~= walker.routeKey then
-		walker.routeKey = key
+	-- Comparés séparément : assembler une chaîne à chaque image et pour chaque PNJ coûtait pour rien.
+	if text ~= walker.routeText or speed ~= walker.routeSpeed then
+		walker.routeText, walker.routeSpeed = text, speed
 		walker.route = Marche.compile(Marche.decode(text), speed, NpcMarcheData.roundTurnRate)
 	end
 end
@@ -161,14 +166,13 @@ function NpcMarcheController.update(walker: Walker, delta: number, watching: boo
 		local stride = number(model, "Stride") or 1
 		walker.cycle = at.distance
 			/ (stride * (if walker.skirt then NpcMarcheData.longSkirt.stride else 1))
-		local clock = `{shift}|{haltAt}`
-		if clock ~= walker.clock then
+		if shift ~= walker.clockShift or haltAt ~= walker.clockHalt then
 			local gapX, gapZ = walker.x - x, walker.z - z
-			if walker.clock ~= "" and gapX * gapX + gapZ * gapZ < SNAP_DISTANCE ^ 2 then
+			if walker.clockShift ~= nil and gapX * gapX + gapZ * gapZ < SNAP_DISTANCE ^ 2 then
 				walker.errorX, walker.errorZ = gapX, gapZ
 				walker.errorLeft = NpcMarcheData.fadeSeconds
 			end
-			walker.clock = clock
+			walker.clockShift, walker.clockHalt = shift, haltAt
 		end
 		if walker.errorLeft > 0 then
 			walker.errorLeft = math.max(0, walker.errorLeft - delta)

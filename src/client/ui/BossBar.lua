@@ -120,6 +120,8 @@ function BossBar.start()
 	local player = Players.LocalPlayer
 	local found: BasePart? = nil
 	local nextSearch = 0
+	-- Dernier titre écrit : il n'est recomposé que si le nom, le niveau ou la langue change.
+	local shownName: any, shownLevel: any, shownLanguage: string? = nil, nil, nil
 	RunService.Heartbeat:Connect(function()
 		local character = Players.LocalPlayer.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart")
@@ -155,11 +157,15 @@ function BossBar.start()
 			local maximum = boss:GetAttribute("MaxHealth") :: number
 			local level = boss:GetAttribute("Level")
 			local name = boss:GetAttribute("DisplayName")
-			title.Text = Strings.get(
-				"interfaces_boss_titre",
-				name or Strings.get("interfaces_boss_nom"),
-				tostring(level or "?")
-			)
+			local language = Strings.getLanguage()
+			if name ~= shownName or level ~= shownLevel or language ~= shownLanguage then
+				shownName, shownLevel, shownLanguage = name, level, language
+				title.Text = Strings.get(
+					"interfaces_boss_titre",
+					name or Strings.get("interfaces_boss_nom"),
+					tostring(level or "?")
+				)
+			end
 			setRatio(math.clamp(health / math.max(1, maximum), 0, 1))
 		end
 	end)
