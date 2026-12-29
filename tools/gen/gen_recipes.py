@@ -95,7 +95,7 @@ fids = {f[0] for f in foods}
 recipes = [r for r in recipes if r[4] == "material" or r[5] in fids]
 
 with open(os.path.join(DATA, "CraftRecipeCatalog.lua"), "w", encoding="utf-8", newline="\n") as f:
-    f.write("--!strict\n-- GÉNÉRÉ par tools/gen/gen_recipes.py : ne pas modifier à la main.\n-- Colonnes : id, station, niveau, entrées { {matériau, nombre} }, genre de sortie, sortie, nombre.\n\nexport type Row = { any }\n\nlocal rows: { Row } = {\n")
+    f.write("--!nocheck\n-- GÉNÉRÉ par tools/gen/gen_recipes.py : ne pas modifier à la main.\n-- Colonnes : id, station, niveau, entrées { {matériau, nombre} }, genre de sortie, sortie, nombre.\n-- Lignes de types mêlés (texte, nombre, liste) : le vérificateur de types ne sait pas les lire, Crafting.validate les contrôle.\n\nexport type Row = { any }\n\nlocal rows: { Row } = {\n")
     for rid, st, level, inputs, kind, out, cnt in recipes:
         ins = ", ".join('{ "%s", %d }' % (m, c) for m, c in inputs)
         f.write(f'\t{{ "{rid}", "{st}", {level}, {{ {ins} }}, "{kind}", "{out}", {cnt} }},\n')

@@ -96,7 +96,7 @@ local function carveCaves(cx: number, cz: number)
 		end
 	end
 	for _, pillar in CavePlan.chunkPillars(minX, minZ, maxX, maxZ) do
-		local ok, err = pcall(fillPillar, pillar)
+		local ok, err = (pcall :: any)(fillPillar, pillar)
 		if not ok then
 			warn("[Grottes] pilier impossible : " .. tostring(err))
 		end

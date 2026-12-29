@@ -116,16 +116,24 @@ return {
 		Foliage_B = { 80, 164, 66 },
 		Accent = { 222, 62, 92 },
 	},
-	["Arbre_charme_01"] = { Trunk = { 142, 130, 118 }, Foliage_A = { 40, 104, 44 }, Foliage_B = {
-		100,
-		164,
-		56,
-	} },
-	["Arbre_charme_02"] = { Trunk = { 142, 130, 118 }, Foliage_A = { 40, 104, 44 }, Foliage_B = {
-		100,
-		164,
-		56,
-	} },
+	["Arbre_charme_01"] = {
+		Trunk = { 142, 130, 118 },
+		Foliage_A = { 40, 104, 44 },
+		Foliage_B = {
+			100,
+			164,
+			56,
+		},
+	},
+	["Arbre_charme_02"] = {
+		Trunk = { 142, 130, 118 },
+		Foliage_A = { 40, 104, 44 },
+		Foliage_B = {
+			100,
+			164,
+			56,
+		},
+	},
 	["Arbre_chataignier_01"] = {
 		Trunk = { 112, 86, 62 },
 		Foliage_A = { 40, 92, 34 },
@@ -162,21 +170,33 @@ return {
 		Foliage_B = { 60, 108, 90 },
 		Accent = { 110, 78, 52 },
 	},
-	["Arbre_erable_lobes_01"] = { Trunk = { 190, 140, 80 }, Foliage_A = { 30, 140, 20 }, Foliage_B = {
-		60,
-		200,
-		30,
-	} },
-	["Arbre_erable_lobes_02"] = { Trunk = { 190, 140, 80 }, Foliage_A = { 30, 140, 20 }, Foliage_B = {
-		60,
-		200,
-		30,
-	} },
-	["Arbre_erable_lobes_03"] = { Trunk = { 190, 140, 80 }, Foliage_A = { 30, 140, 20 }, Foliage_B = {
-		60,
-		200,
-		30,
-	} },
+	["Arbre_erable_lobes_01"] = {
+		Trunk = { 190, 140, 80 },
+		Foliage_A = { 30, 140, 20 },
+		Foliage_B = {
+			60,
+			200,
+			30,
+		},
+	},
+	["Arbre_erable_lobes_02"] = {
+		Trunk = { 190, 140, 80 },
+		Foliage_A = { 30, 140, 20 },
+		Foliage_B = {
+			60,
+			200,
+			30,
+		},
+	},
+	["Arbre_erable_lobes_03"] = {
+		Trunk = { 190, 140, 80 },
+		Foliage_A = { 30, 140, 20 },
+		Foliage_B = {
+			60,
+			200,
+			30,
+		},
+	},
 	["Arbre_frene_01"] = {
 		Trunk = { 156, 146, 130 },
 		Foliage_A = { 76, 134, 54 },
@@ -312,21 +332,33 @@ return {
 		Foliage_B = { 110, 182, 50 },
 		Accent = { 126, 138, 52 },
 	},
-	["Arbre_orme_01"] = { Trunk = { 128, 98, 70 }, Foliage_A = { 44, 104, 28 }, Foliage_B = {
-		140,
-		192,
-		48,
-	} },
-	["Arbre_orme_02"] = { Trunk = { 128, 98, 70 }, Foliage_A = { 44, 104, 28 }, Foliage_B = {
-		140,
-		192,
-		48,
-	} },
-	["Arbre_orme_03"] = { Trunk = { 128, 98, 70 }, Foliage_A = { 44, 104, 28 }, Foliage_B = {
-		140,
-		192,
-		48,
-	} },
+	["Arbre_orme_01"] = {
+		Trunk = { 128, 98, 70 },
+		Foliage_A = { 44, 104, 28 },
+		Foliage_B = {
+			140,
+			192,
+			48,
+		},
+	},
+	["Arbre_orme_02"] = {
+		Trunk = { 128, 98, 70 },
+		Foliage_A = { 44, 104, 28 },
+		Foliage_B = {
+			140,
+			192,
+			48,
+		},
+	},
+	["Arbre_orme_03"] = {
+		Trunk = { 128, 98, 70 },
+		Foliage_A = { 44, 104, 28 },
+		Foliage_B = {
+			140,
+			192,
+			48,
+		},
+	},
 	["Arbre_petrifie_01"] = { Trunk = { 150, 138, 124 }, Accent = { 236, 170, 72 } },
 	["Arbre_petrifie_02"] = { Trunk = { 150, 138, 124 }, Accent = { 236, 170, 72 } },
 	["Arbre_petrifie_03"] = { Trunk = { 150, 138, 124 }, Accent = { 236, 170, 72 } },
@@ -444,21 +476,33 @@ return {
 		Foliage_B = { 172, 202, 96 },
 		Accent = { 232, 212, 168 },
 	},
-	["BuissonB_epineux_01"] = { Trunk = { 98, 64, 96 }, Accent = { 230, 70, 120 }, Glow = {
-		176,
-		96,
-		255,
-	} },
-	["BuissonB_epineux_02"] = { Trunk = { 92, 60, 90 }, Accent = { 226, 64, 116 }, Glow = {
-		170,
-		90,
-		250,
-	} },
-	["BuissonB_epineux_03"] = { Trunk = { 102, 66, 98 }, Accent = { 236, 76, 126 }, Glow = {
-		186,
-		100,
-		255,
-	} },
+	["BuissonB_epineux_01"] = {
+		Trunk = { 98, 64, 96 },
+		Accent = { 230, 70, 120 },
+		Glow = {
+			176,
+			96,
+			255,
+		},
+	},
+	["BuissonB_epineux_02"] = {
+		Trunk = { 92, 60, 90 },
+		Accent = { 226, 64, 116 },
+		Glow = {
+			170,
+			90,
+			250,
+		},
+	},
+	["BuissonB_epineux_03"] = {
+		Trunk = { 102, 66, 98 },
+		Accent = { 236, 76, 126 },
+		Glow = {
+			186,
+			100,
+			255,
+		},
+	},
 	["BuissonB_fougeres_01"] = {
 		Trunk = { 92, 62, 44 },
 		Foliage_A = { 34, 100, 46 },
@@ -483,11 +527,15 @@ return {
 		Foliage_B = { 226, 240, 248 },
 		Glow = { 120, 200, 255 },
 	},
-	["BuissonB_givre_02"] = { Trunk = { 128, 118, 118 }, Foliage_B = { 220, 238, 248 }, Glow = {
-		110,
-		190,
-		255,
-	} },
+	["BuissonB_givre_02"] = {
+		Trunk = { 128, 118, 118 },
+		Foliage_B = { 220, 238, 248 },
+		Glow = {
+			110,
+			190,
+			255,
+		},
+	},
 	["BuissonB_givre_03"] = {
 		Trunk = { 142, 128, 124 },
 		Foliage_A = { 156, 190, 210 },
@@ -518,11 +566,15 @@ return {
 		Foliage_B = { 150, 178, 80 },
 		Accent = { 196, 170, 120 },
 	},
-	["BuissonB_roseaux_02"] = { Foliage_A = { 80, 118, 64 }, Foliage_B = { 136, 170, 84 }, Accent = {
-		120,
-		80,
-		50,
-	} },
+	["BuissonB_roseaux_02"] = {
+		Foliage_A = { 80, 118, 64 },
+		Foliage_B = { 136, 170, 84 },
+		Accent = {
+			120,
+			80,
+			50,
+		},
+	},
 	["BuissonB_roseaux_03"] = {
 		Trunk = { 118, 102, 64 },
 		Foliage_A = { 92, 124, 60 },
@@ -660,11 +712,15 @@ return {
 		Foliage_B = { 104, 168, 70 },
 		Accent = { 58, 80, 176 },
 	},
-	["BuissonC_myrtilles_02"] = { Trunk = { 122, 70, 56 }, Foliage_A = { 52, 112, 58 }, Foliage_B = {
-		110,
-		172,
-		74,
-	} },
+	["BuissonC_myrtilles_02"] = {
+		Trunk = { 122, 70, 56 },
+		Foliage_A = { 52, 112, 58 },
+		Foliage_B = {
+			110,
+			172,
+			74,
+		},
+	},
 	["BuissonC_myrtilles_03"] = {
 		Trunk = { 120, 66, 54 },
 		Foliage_A = { 44, 100, 54 },
@@ -743,21 +799,33 @@ return {
 		Foliage_B = { 89, 139, 51 },
 		Accent = { 250, 246, 236 },
 	},
-	["Buisson_buis_01"] = { Trunk = { 98, 76, 52 }, Foliage_A = { 24, 74, 42 }, Foliage_B = {
-		60,
-		124,
-		56,
-	} },
-	["Buisson_buis_02"] = { Trunk = { 107, 85, 61 }, Foliage_A = { 33, 83, 51 }, Foliage_B = {
-		69,
-		133,
-		65,
-	} },
-	["Buisson_buis_03"] = { Trunk = { 111, 89, 65 }, Foliage_A = { 37, 87, 55 }, Foliage_B = {
-		73,
-		137,
-		69,
-	} },
+	["Buisson_buis_01"] = {
+		Trunk = { 98, 76, 52 },
+		Foliage_A = { 24, 74, 42 },
+		Foliage_B = {
+			60,
+			124,
+			56,
+		},
+	},
+	["Buisson_buis_02"] = {
+		Trunk = { 107, 85, 61 },
+		Foliage_A = { 33, 83, 51 },
+		Foliage_B = {
+			69,
+			133,
+			65,
+		},
+	},
+	["Buisson_buis_03"] = {
+		Trunk = { 111, 89, 65 },
+		Foliage_A = { 37, 87, 55 },
+		Foliage_B = {
+			73,
+			137,
+			69,
+		},
+	},
 	["Buisson_framboisier_01"] = {
 		Trunk = { 122, 92, 68 },
 		Foliage_A = { 54, 106, 48 },
@@ -921,8 +989,16 @@ return {
 		Sand = { 190, 158, 108 },
 		Accent = { 66, 120, 150 },
 	},
-	["aiguille_200"] = { Rock = { 128, 124, 118 }, RockB = { 90, 87, 85 }, Snow = { 240, 245, 252 } },
-	["aiguille_450"] = { Rock = { 118, 124, 134 }, RockB = { 78, 84, 96 }, Snow = { 240, 245, 252 } },
+	["aiguille_200"] = {
+		Rock = { 128, 124, 118 },
+		RockB = { 90, 87, 85 },
+		Snow = { 240, 245, 252 },
+	},
+	["aiguille_450"] = {
+		Rock = { 118, 124, 134 },
+		RockB = { 78, 84, 96 },
+		Snow = { 240, 245, 252 },
+	},
 	["aiguille_80"] = { Rock = { 128, 124, 118 }, RockB = { 90, 87, 85 }, Snow = { 240, 245, 252 } },
 	["amas_cristaux_bleus"] = {
 		Rock = { 98, 94, 108 },
@@ -943,16 +1019,25 @@ return {
 		Sand = { 216, 196, 152 },
 		Moss = { 82, 120, 58 },
 	},
-	["arbre_ile"] = { Rock = { 172, 162, 150 }, Trunk = { 130, 100, 80 }, Foliage_B = {
-		150,
-		215,
-		130,
-	} },
-	["arbre_pot"] = { Stone = { 146, 139, 128 }, Wood = { 110, 80, 52 }, Accent = { 78, 126, 52 }, Roof = {
-		210,
-		70,
-		60,
-	} },
+	["arbre_ile"] = {
+		Rock = { 172, 162, 150 },
+		Trunk = { 130, 100, 80 },
+		Foliage_B = {
+			150,
+			215,
+			130,
+		},
+	},
+	["arbre_pot"] = {
+		Stone = { 146, 139, 128 },
+		Wood = { 110, 80, 52 },
+		Accent = { 78, 126, 52 },
+		Roof = {
+			210,
+			70,
+			60,
+		},
+	},
 	["arbre_pot_topiaire"] = {
 		Stone = { 146, 139, 128 },
 		Wood = { 124, 88, 56 },
@@ -994,12 +1079,20 @@ return {
 		Foliage_A = { 42, 108, 54 },
 		Accent = { 214, 170, 70 },
 	},
-	["arete_dentelee_150"] = { Rock = { 100, 104, 114 }, RockB = { 68, 72, 82 }, Snow = {
-		240,
-		245,
-		252,
-	} },
-	["arete_neige_260"] = { Rock = { 118, 124, 134 }, RockB = { 78, 84, 96 }, Snow = { 240, 245, 252 } },
+	["arete_dentelee_150"] = {
+		Rock = { 100, 104, 114 },
+		RockB = { 68, 72, 82 },
+		Snow = {
+			240,
+			245,
+			252,
+		},
+	},
+	["arete_neige_260"] = {
+		Rock = { 118, 124, 134 },
+		RockB = { 78, 84, 96 },
+		Snow = { 240, 245, 252 },
+	},
 	["armure_geante_agenouillee"] = {
 		Trim = { 118, 124, 134 },
 		Accent = { 142, 84, 50 },
@@ -1039,11 +1132,16 @@ return {
 		Sand = { 216, 196, 152 },
 		Glow = { 255, 212, 120 },
 	},
-	["basalte_bloc"] = { Rock = { 56, 50, 54 }, RockB = { 86, 80, 82 }, Accent = { 196, 170, 60 }, Ash = {
-		82,
-		78,
-		78,
-	} },
+	["basalte_bloc"] = {
+		Rock = { 56, 50, 54 },
+		RockB = { 86, 80, 82 },
+		Accent = { 196, 170, 60 },
+		Ash = {
+			82,
+			78,
+			78,
+		},
+	},
 	["basalte_colonnes_a"] = {
 		RockB = { 86, 80, 82 },
 		Rock = { 56, 50, 54 },
@@ -1115,7 +1213,11 @@ return {
 		Rock = { 128, 126, 134 },
 	},
 	["bord_gouffre"] = { Rock = { 98, 94, 108 }, RockB = { 66, 62, 80 }, Moss = { 72, 112, 102 } },
-	["borne_milliaire"] = { Stone = { 146, 139, 128 }, Trim = { 58, 60, 68 }, Accent = { 86, 112, 56 } },
+	["borne_milliaire"] = {
+		Stone = { 146, 139, 128 },
+		Trim = { 58, 60, 68 },
+		Accent = { 86, 112, 56 },
+	},
 	["bouclier_geant_ecu"] = {
 		Wood = { 96, 70, 48 },
 		Trim = { 120, 127, 138 },
@@ -1147,22 +1249,39 @@ return {
 		Sand = { 216, 196, 152 },
 	},
 	["bras_titan"] = { Stone = { 214, 205, 182 }, Accent = { 84, 122, 54 }, Rock = { 112, 98, 78 } },
-	["brasero"] = { Trim = { 58, 60, 68 }, Stone = { 146, 139, 128 }, Glow = { 255, 198, 106 }, Wood = {
-		124,
-		88,
-		56,
-	} },
-	["brasier_corrompu"] = { Glow = { 205, 85, 255 }, Rock = { 68, 60, 74 }, RockB = { 40, 34, 48 } },
-	["butte_terrasses_a"] = { Rock = { 210, 152, 92 }, RockB = { 164, 108, 64 }, Sand = {
-		218,
-		194,
-		142,
-	} },
-	["butte_terrasses_b"] = { Rock = { 210, 152, 92 }, RockB = { 164, 108, 64 }, Sand = {
-		218,
-		194,
-		142,
-	} },
+	["brasero"] = {
+		Trim = { 58, 60, 68 },
+		Stone = { 146, 139, 128 },
+		Glow = { 255, 198, 106 },
+		Wood = {
+			124,
+			88,
+			56,
+		},
+	},
+	["brasier_corrompu"] = {
+		Glow = { 205, 85, 255 },
+		Rock = { 68, 60, 74 },
+		RockB = { 40, 34, 48 },
+	},
+	["butte_terrasses_a"] = {
+		Rock = { 210, 152, 92 },
+		RockB = { 164, 108, 64 },
+		Sand = {
+			218,
+			194,
+			142,
+		},
+	},
+	["butte_terrasses_b"] = {
+		Rock = { 210, 152, 92 },
+		RockB = { 164, 108, 64 },
+		Sand = {
+			218,
+			194,
+			142,
+		},
+	},
 	["cabane_marais_pilotis"] = {
 		Wood = { 122, 100, 76 },
 		Trim = { 58, 60, 66 },
@@ -1237,11 +1356,15 @@ return {
 		Sand = { 226, 200, 146 },
 		Rock = { 198, 128, 80 },
 	},
-	["cage_thoracique_titan"] = { Stone = { 214, 205, 182 }, Accent = { 84, 122, 54 }, Rock = {
-		112,
-		98,
-		78,
-	} },
+	["cage_thoracique_titan"] = {
+		Stone = { 214, 205, 182 },
+		Accent = { 84, 122, 54 },
+		Rock = {
+			112,
+			98,
+			78,
+		},
+	},
 	["cairn_grand"] = {
 		Snow = { 240, 247, 252 },
 		RockB = { 96, 98, 108 },
@@ -1249,7 +1372,11 @@ return {
 		Wood = { 124, 88, 58 },
 		Accent = { 196, 52, 44 },
 	},
-	["cairn_petit"] = { Snow = { 240, 247, 252 }, Rock = { 130, 128, 134 }, RockB = { 96, 98, 108 } },
+	["cairn_petit"] = {
+		Snow = { 240, 247, 252 },
+		Rock = { 130, 128, 134 },
+		RockB = { 96, 98, 108 },
+	},
 	["cairn_tombe_epee"] = {
 		Stone = { 150, 146, 138 },
 		Rock = { 110, 108, 102 },
@@ -1278,11 +1405,16 @@ return {
 		Accent = { 190, 62, 48 },
 		Wall = { 222, 214, 196 },
 	},
-	["canoe_8"] = { Wood = { 122, 100, 76 }, Trim = { 58, 60, 66 }, Accent = { 190, 62, 48 }, Sand = {
-		216,
-		196,
-		152,
-	} },
+	["canoe_8"] = {
+		Wood = { 122, 100, 76 },
+		Trim = { 58, 60, 66 },
+		Accent = { 190, 62, 48 },
+		Sand = {
+			216,
+			196,
+			152,
+		},
+	},
 	["carcasse_chariot_a"] = {
 		Wood = { 122, 84, 54 },
 		Trim = { 74, 70, 72 },
@@ -1411,26 +1543,42 @@ return {
 		Accent = { 252, 240, 226 },
 		Glow = { 186, 112, 255 },
 	},
-	["champignon_pierre_a"] = { Rock = { 210, 152, 92 }, RockB = { 164, 108, 64 }, Sand = {
-		218,
-		194,
-		142,
-	} },
-	["champignon_pierre_b"] = { Rock = { 184, 98, 60 }, RockB = { 128, 62, 42 }, Sand = {
-		218,
-		194,
-		142,
-	} },
-	["champignon_pierre_c"] = { Rock = { 190, 180, 154 }, RockB = { 146, 136, 116 }, Moss = {
-		84,
-		124,
-		52,
-	} },
-	["champignons_grotte"] = { Trunk = { 126, 104, 84 }, Glow = { 120, 225, 255 }, Moss = {
-		72,
-		112,
-		102,
-	} },
+	["champignon_pierre_a"] = {
+		Rock = { 210, 152, 92 },
+		RockB = { 164, 108, 64 },
+		Sand = {
+			218,
+			194,
+			142,
+		},
+	},
+	["champignon_pierre_b"] = {
+		Rock = { 184, 98, 60 },
+		RockB = { 128, 62, 42 },
+		Sand = {
+			218,
+			194,
+			142,
+		},
+	},
+	["champignon_pierre_c"] = {
+		Rock = { 190, 180, 154 },
+		RockB = { 146, 136, 116 },
+		Moss = {
+			84,
+			124,
+			52,
+		},
+	},
+	["champignons_grotte"] = {
+		Trunk = { 126, 104, 84 },
+		Glow = { 120, 225, 255 },
+		Moss = {
+			72,
+			112,
+			102,
+		},
+	},
 	["chariot_guerre_brise"] = {
 		Wood = { 108, 80, 54 },
 		Trim = { 112, 116, 124 },
@@ -1444,23 +1592,36 @@ return {
 		Accent = { 160, 134, 88 },
 		Rock = { 104, 90, 70 },
 	},
-	["charrette"] = { Wood = { 124, 88, 56 }, Trim = { 58, 60, 68 }, Wall = { 212, 200, 170 }, Accent = {
-		182,
-		152,
-		96,
-	} },
-	["charrette_foin"] = { Wood = { 124, 88, 56 }, Trim = { 58, 60, 68 }, Accent = { 200, 172, 84 } },
+	["charrette"] = {
+		Wood = { 124, 88, 56 },
+		Trim = { 58, 60, 68 },
+		Wall = { 212, 200, 170 },
+		Accent = {
+			182,
+			152,
+			96,
+		},
+	},
+	["charrette_foin"] = {
+		Wood = { 124, 88, 56 },
+		Trim = { 58, 60, 68 },
+		Accent = { 200, 172, 84 },
+	},
 	["colonnade_ruinee"] = {
 		Wall = { 150, 142, 126 },
 		Stone = { 176, 168, 150 },
 		Accent = { 88, 124, 58 },
 		Rock = { 118, 108, 92 },
 	},
-	["colonne_brisee_couchee"] = { Stone = { 176, 168, 150 }, Accent = { 88, 124, 58 }, Rock = {
-		118,
-		108,
-		92,
-	} },
+	["colonne_brisee_couchee"] = {
+		Stone = { 176, 168, 150 },
+		Accent = { 88, 124, 58 },
+		Rock = {
+			118,
+			108,
+			92,
+		},
+	},
 	["colonne_calcaire"] = { Rock = { 98, 94, 108 }, RockB = { 66, 62, 80 } },
 	["colonne_cannelee_haute"] = {
 		Wall = { 150, 142, 126 },
@@ -1468,11 +1629,15 @@ return {
 		Accent = { 88, 124, 58 },
 		Rock = { 118, 108, 92 },
 	},
-	["colonne_vertebrale_titan"] = { Stone = { 214, 205, 182 }, Accent = { 84, 122, 54 }, Rock = {
-		112,
-		98,
-		78,
-	} },
+	["colonne_vertebrale_titan"] = {
+		Stone = { 214, 205, 182 },
+		Accent = { 84, 122, 54 },
+		Rock = {
+			112,
+			98,
+			78,
+		},
+	},
 	["colonnes_ruinees"] = {
 		Rock = { 138, 136, 120 },
 		RockB = { 104, 108, 98 },
@@ -1481,16 +1646,26 @@ return {
 		Foliage_A = { 42, 108, 54 },
 		Accent = { 214, 170, 70 },
 	},
-	["congere_a"] = { Snow = { 240, 247, 252 }, Ice = { 150, 206, 242 }, RockB = { 96, 96, 108 }, Rock = {
-		128,
-		126,
-		134,
-	} },
-	["congere_b"] = { Snow = { 240, 247, 252 }, Ice = { 150, 206, 242 }, Rock = { 128, 126, 134 }, RockB = {
-		96,
-		96,
-		108,
-	} },
+	["congere_a"] = {
+		Snow = { 240, 247, 252 },
+		Ice = { 150, 206, 242 },
+		RockB = { 96, 96, 108 },
+		Rock = {
+			128,
+			126,
+			134,
+		},
+	},
+	["congere_b"] = {
+		Snow = { 240, 247, 252 },
+		Ice = { 150, 206, 242 },
+		Rock = { 128, 126, 134 },
+		RockB = {
+			96,
+			96,
+			108,
+		},
+	},
 	["contrefort_module"] = {
 		Trunk = { 96, 68, 46 },
 		Moss = { 76, 132, 52 },
@@ -1498,11 +1673,15 @@ return {
 		Foliage_B = { 90, 162, 60 },
 		Accent = { 232, 140, 48 },
 	},
-	["coquillage_conque"] = { Accent = { 240, 190, 150 }, RockB = { 252, 214, 206 }, Rock = {
-		214,
-		196,
-		150,
-	} },
+	["coquillage_conque"] = {
+		Accent = { 240, 190, 150 },
+		RockB = { 252, 214, 206 },
+		Rock = {
+			214,
+			196,
+			150,
+		},
+	},
 	["coquillage_peigne"] = {
 		Accent = { 236, 120, 100 },
 		RockB = { 250, 226, 214 },
@@ -1528,16 +1707,24 @@ return {
 		Accent = { 232, 200, 90 },
 		Moss = { 60, 130, 90 },
 	},
-	["corail_table_a"] = { Rock = { 196, 184, 150 }, RockB = { 150, 140, 120 }, Accent = {
-		120,
-		120,
-		230,
-	} },
-	["corail_table_b"] = { Rock = { 196, 184, 150 }, RockB = { 150, 140, 120 }, Accent = {
-		230,
-		100,
-		170,
-	} },
+	["corail_table_a"] = {
+		Rock = { 196, 184, 150 },
+		RockB = { 150, 140, 120 },
+		Accent = {
+			120,
+			120,
+			230,
+		},
+	},
+	["corail_table_b"] = {
+		Rock = { 196, 184, 150 },
+		RockB = { 150, 140, 120 },
+		Accent = {
+			230,
+			100,
+			170,
+		},
+	},
 	["cote_titan_arc"] = { Stone = { 214, 205, 182 }, Rock = { 112, 98, 78 } },
 	["cotes_geantes"] = { Accent = { 176, 40, 76 }, Rock = { 68, 60, 74 }, Moss = { 92, 52, 112 } },
 	["crane_geant"] = {
@@ -1546,22 +1733,31 @@ return {
 		Sand = { 226, 200, 146 },
 		Rock = { 198, 128, 80 },
 	},
-	["crane_titan"] = { Stone = { 214, 205, 182 }, Trim = { 38, 32, 30 }, Accent = { 84, 122, 54 }, Rock = {
-		112,
-		98,
-		78,
-	} },
+	["crane_titan"] = {
+		Stone = { 214, 205, 182 },
+		Trim = { 38, 32, 30 },
+		Accent = { 84, 122, 54 },
+		Rock = {
+			112,
+			98,
+			78,
+		},
+	},
 	["crane_titan_penche"] = {
 		Stone = { 214, 205, 182 },
 		Trim = { 38, 32, 30 },
 		Accent = { 84, 122, 54 },
 		Rock = { 112, 98, 78 },
 	},
-	["crete_herbeuse_120"] = { Rock = { 146, 140, 128 }, RockB = { 106, 102, 94 }, Moss = {
-		84,
-		124,
-		52,
-	} },
+	["crete_herbeuse_120"] = {
+		Rock = { 146, 140, 128 },
+		RockB = { 106, 102, 94 },
+		Moss = {
+			84,
+			124,
+			52,
+		},
+	},
 	["cristal_ciel_geant"] = {
 		Rock = { 172, 162, 150 },
 		RockB = { 122, 116, 128 },
@@ -1569,11 +1765,15 @@ return {
 		Glow = { 150, 225, 255 },
 		Accent = { 210, 235, 250 },
 	},
-	["cristal_corrompu_amas"] = { Rock = { 68, 60, 74 }, Glow = { 205, 85, 255 }, Moss = {
-		92,
-		52,
-		112,
-	} },
+	["cristal_corrompu_amas"] = {
+		Rock = { 68, 60, 74 },
+		Glow = { 205, 85, 255 },
+		Moss = {
+			92,
+			52,
+			112,
+		},
+	},
 	["cristal_grotte_aiguille"] = {
 		Snow = { 240, 247, 252 },
 		Rock = { 128, 126, 134 },
@@ -1601,40 +1801,84 @@ return {
 		Ice = { 150, 150, 240 },
 		Glow = { 120, 230, 255 },
 	},
-	["croute_sel_a"] = { Rock = { 238, 236, 226 }, RockB = { 196, 190, 176 }, Sand = { 134, 112, 90 } },
-	["croute_sel_b"] = { Rock = { 238, 236, 226 }, RockB = { 196, 190, 176 }, Sand = { 134, 112, 90 } },
+	["croute_sel_a"] = {
+		Rock = { 238, 236, 226 },
+		RockB = { 196, 190, 176 },
+		Sand = { 134, 112, 90 },
+	},
+	["croute_sel_b"] = {
+		Rock = { 238, 236, 226 },
+		RockB = { 196, 190, 176 },
+		Sand = { 134, 112, 90 },
+	},
 	["dalle_gravee"] = {
 		Stone = { 176, 168, 150 },
 		Glow = { 104, 214, 196 },
 		Rock = { 118, 108, 92 },
 		Accent = { 88, 124, 58 },
 	},
-	["dalle_lande_inclinee"] = { Rock = { 100, 104, 114 }, RockB = { 68, 72, 82 }, Snow = {
-		240,
-		245,
-		252,
-	} },
-	["dalle_lande_plate"] = { Rock = { 146, 140, 128 }, RockB = { 106, 102, 94 }, Moss = {
-		84,
-		124,
-		52,
-	} },
-	["dalles_empilees"] = { Rock = { 190, 180, 154 }, RockB = { 146, 136, 116 }, Moss = {
-		84,
-		124,
-		52,
-	} },
-	["dune_barkhane"] = { Sand = { 226, 200, 146 }, RockB = { 190, 158, 108 }, Rock = { 198, 128, 80 } },
-	["dune_crete_longue"] = { Sand = { 226, 200, 146 }, RockB = { 190, 158, 108 }, Rock = {
-		198,
-		128,
-		80,
-	} },
+	["dalle_lande_inclinee"] = {
+		Rock = { 100, 104, 114 },
+		RockB = { 68, 72, 82 },
+		Snow = {
+			240,
+			245,
+			252,
+		},
+	},
+	["dalle_lande_plate"] = {
+		Rock = { 146, 140, 128 },
+		RockB = { 106, 102, 94 },
+		Moss = {
+			84,
+			124,
+			52,
+		},
+	},
+	["dalles_empilees"] = {
+		Rock = { 190, 180, 154 },
+		RockB = { 146, 136, 116 },
+		Moss = {
+			84,
+			124,
+			52,
+		},
+	},
+	["dune_barkhane"] = {
+		Sand = { 226, 200, 146 },
+		RockB = { 190, 158, 108 },
+		Rock = { 198, 128, 80 },
+	},
+	["dune_crete_longue"] = {
+		Sand = { 226, 200, 146 },
+		RockB = { 190, 158, 108 },
+		Rock = {
+			198,
+			128,
+			80,
+		},
+	},
 	["dune_etoile"] = { Sand = { 226, 200, 146 } },
-	["dune_ondulee"] = { Sand = { 226, 200, 146 }, RockB = { 190, 158, 108 }, Rock = { 198, 128, 80 } },
-	["eboulis_gres"] = { Rock = { 210, 152, 92 }, RockB = { 164, 108, 64 }, Sand = { 218, 194, 142 } },
-	["eboulis_mousse"] = { Rock = { 190, 180, 154 }, RockB = { 146, 136, 116 }, Moss = { 84, 124, 52 } },
-	["eboulis_neige"] = { Rock = { 118, 124, 134 }, RockB = { 78, 84, 96 }, Snow = { 240, 245, 252 } },
+	["dune_ondulee"] = {
+		Sand = { 226, 200, 146 },
+		RockB = { 190, 158, 108 },
+		Rock = { 198, 128, 80 },
+	},
+	["eboulis_gres"] = {
+		Rock = { 210, 152, 92 },
+		RockB = { 164, 108, 64 },
+		Sand = { 218, 194, 142 },
+	},
+	["eboulis_mousse"] = {
+		Rock = { 190, 180, 154 },
+		RockB = { 146, 136, 116 },
+		Moss = { 84, 124, 52 },
+	},
+	["eboulis_neige"] = {
+		Rock = { 118, 124, 134 },
+		RockB = { 78, 84, 96 },
+		Snow = { 240, 245, 252 },
+	},
 	["enclos_steppe"] = {
 		Wood = { 122, 84, 54 },
 		Trim = { 170, 140, 96 },
@@ -1824,26 +2068,42 @@ return {
 		RockB = { 40, 34, 48 },
 		Moss = { 92, 52, 112 },
 	},
-	["falaise_arche_a"] = { Rock = { 190, 180, 154 }, RockB = { 146, 136, 116 }, Moss = {
-		84,
-		124,
-		52,
-	} },
-	["falaise_arche_b"] = { Rock = { 190, 180, 154 }, RockB = { 146, 136, 116 }, Moss = {
-		84,
-		124,
-		52,
-	} },
-	["falaise_calcaire_a"] = { Rock = { 190, 180, 154 }, RockB = { 146, 136, 116 }, Moss = {
-		84,
-		124,
-		52,
-	} },
-	["falaise_calcaire_b"] = { Rock = { 190, 180, 154 }, RockB = { 146, 136, 116 }, Moss = {
-		84,
-		124,
-		52,
-	} },
+	["falaise_arche_a"] = {
+		Rock = { 190, 180, 154 },
+		RockB = { 146, 136, 116 },
+		Moss = {
+			84,
+			124,
+			52,
+		},
+	},
+	["falaise_arche_b"] = {
+		Rock = { 190, 180, 154 },
+		RockB = { 146, 136, 116 },
+		Moss = {
+			84,
+			124,
+			52,
+		},
+	},
+	["falaise_calcaire_a"] = {
+		Rock = { 190, 180, 154 },
+		RockB = { 146, 136, 116 },
+		Moss = {
+			84,
+			124,
+			52,
+		},
+	},
+	["falaise_calcaire_b"] = {
+		Rock = { 190, 180, 154 },
+		RockB = { 146, 136, 116 },
+		Moss = {
+			84,
+			124,
+			52,
+		},
+	},
 	["falaise_troglodyte_a"] = {
 		Rock = { 198, 128, 80 },
 		RockB = { 156, 92, 58 },
@@ -1914,11 +2174,16 @@ return {
 		Glow = { 198, 238, 112 },
 		Stone = { 100, 104, 96 },
 	},
-	["fanges_mur"] = { Wood = { 70, 58, 46 }, Wall = { 120, 114, 100 }, Trim = { 96, 74, 62 }, Accent = {
-		90,
-		118,
-		52,
-	} },
+	["fanges_mur"] = {
+		Wood = { 70, 58, 46 },
+		Wall = { 120, 114, 100 },
+		Trim = { 96, 74, 62 },
+		Accent = {
+			90,
+			118,
+			52,
+		},
+	},
 	["fanges_mur_fenetre"] = {
 		Wood = { 70, 58, 46 },
 		Wall = { 120, 114, 100 },
@@ -1933,7 +2198,11 @@ return {
 		Accent = { 90, 118, 52 },
 		Glow = { 198, 238, 112 },
 	},
-	["fanges_pignon"] = { Wood = { 70, 58, 46 }, Wall = { 120, 114, 100 }, Glass = { 96, 130, 116 } },
+	["fanges_pignon"] = {
+		Wood = { 70, 58, 46 },
+		Wall = { 120, 114, 100 },
+		Glass = { 96, 130, 116 },
+	},
 	["fanges_pilotis"] = {
 		Wood = { 70, 58, 46 },
 		Accent = { 90, 118, 52 },
@@ -1946,19 +2215,32 @@ return {
 		Accent = { 90, 118, 52 },
 		Trim = { 96, 74, 62 },
 	},
-	["fanges_ponton"] = { Wall = { 120, 114, 100 }, Wood = { 70, 58, 46 }, Accent = { 90, 118, 52 }, Trim = {
-		96,
-		74,
-		62,
-	} },
+	["fanges_ponton"] = {
+		Wall = { 120, 114, 100 },
+		Wood = { 70, 58, 46 },
+		Accent = { 90, 118, 52 },
+		Trim = {
+			96,
+			74,
+			62,
+		},
+	},
 	["fanges_terrasse"] = {
 		Wood = { 70, 58, 46 },
 		Wall = { 120, 114, 100 },
 		Accent = { 90, 118, 52 },
 		Trim = { 96, 74, 62 },
 	},
-	["fanges_toit_chaume"] = { Roof = { 74, 62, 42 }, Wood = { 70, 58, 46 }, Accent = { 90, 118, 52 } },
-	["fanges_toit_faitage"] = { Roof = { 74, 62, 42 }, Wood = { 70, 58, 46 }, Accent = { 90, 118, 52 } },
+	["fanges_toit_chaume"] = {
+		Roof = { 74, 62, 42 },
+		Wood = { 70, 58, 46 },
+		Accent = { 90, 118, 52 },
+	},
+	["fanges_toit_faitage"] = {
+		Roof = { 74, 62, 42 },
+		Wood = { 70, 58, 46 },
+		Accent = { 90, 118, 52 },
+	},
 	["fleur_geante_a"] = {
 		Accent = { 190, 40, 50 },
 		Trunk = { 70, 38, 34 },
@@ -2034,9 +2316,21 @@ return {
 		Foliage_B = { 96, 170, 70 },
 		Accent = { 240, 128, 56 },
 	},
-	["fulgurite_arbre"] = { Ash = { 60, 56, 56 }, Sand = { 178, 150, 112 }, Glass = { 170, 188, 170 } },
-	["fulgurite_reseau"] = { Ash = { 60, 56, 56 }, Sand = { 178, 150, 112 }, Glass = { 170, 188, 170 } },
-	["fulgurite_touffe"] = { Sand = { 178, 150, 112 }, Glass = { 170, 188, 170 }, Ash = { 60, 56, 56 } },
+	["fulgurite_arbre"] = {
+		Ash = { 60, 56, 56 },
+		Sand = { 178, 150, 112 },
+		Glass = { 170, 188, 170 },
+	},
+	["fulgurite_reseau"] = {
+		Ash = { 60, 56, 56 },
+		Sand = { 178, 150, 112 },
+		Glass = { 170, 188, 170 },
+	},
+	["fulgurite_touffe"] = {
+		Sand = { 178, 150, 112 },
+		Glass = { 170, 188, 170 },
+		Ash = { 60, 56, 56 },
+	},
 	["fumerolle_cheminee"] = {
 		RockB = { 74, 66, 62 },
 		Rock = { 56, 50, 54 },
@@ -2056,11 +2350,16 @@ return {
 		Accent = { 226, 198, 46 },
 		Glow = { 255, 112, 24 },
 	},
-	["geode_geante"] = { Rock = { 98, 94, 108 }, RockB = { 66, 62, 80 }, Glow = { 120, 225, 255 }, Moss = {
-		72,
-		112,
-		102,
-	} },
+	["geode_geante"] = {
+		Rock = { 98, 94, 108 },
+		RockB = { 66, 62, 80 },
+		Glow = { 120, 225, 255 },
+		Moss = {
+			72,
+			112,
+			102,
+		},
+	},
 	["geyser_cratere"] = {
 		RockB = { 128, 110, 96 },
 		Sand = { 218, 202, 168 },
@@ -2121,11 +2420,16 @@ return {
 		Rock = { 112, 106, 96 },
 		Stone = { 150, 144, 132 },
 	},
-	["iceberg_a"] = { Accent = { 34, 88, 190 }, RockB = { 96, 96, 108 }, Snow = { 240, 247, 252 }, Ice = {
-		150,
-		206,
-		242,
-	} },
+	["iceberg_a"] = {
+		Accent = { 34, 88, 190 },
+		RockB = { 96, 96, 108 },
+		Snow = { 240, 247, 252 },
+		Ice = {
+			150,
+			206,
+			242,
+		},
+	},
 	["iceberg_b"] = {
 		Accent = { 34, 88, 190 },
 		Snow = { 240, 247, 252 },
@@ -2161,11 +2465,15 @@ return {
 		RockB = { 122, 116, 128 },
 		Glow = { 150, 225, 255 },
 	},
-	["ile_flottante_petite"] = { Rock = { 172, 162, 150 }, Trunk = { 130, 100, 80 }, Glow = {
-		150,
-		225,
-		255,
-	} },
+	["ile_flottante_petite"] = {
+		Rock = { 172, 162, 150 },
+		Trunk = { 130, 100, 80 },
+		Glow = {
+			150,
+			225,
+			255,
+		},
+	},
 	["jardin_oasis_canal"] = {
 		Rock = { 190, 176, 150 },
 		RockB = { 110, 100, 84 },
@@ -2316,15 +2624,31 @@ return {
 		Trim = { 120, 94, 56 },
 		Accent = { 80, 104, 52 },
 	},
-	["menhir_grave"] = { Rock = { 146, 140, 128 }, RockB = { 106, 102, 94 }, Moss = { 84, 124, 52 } },
-	["menhir_incline"] = { Rock = { 128, 124, 118 }, RockB = { 90, 87, 85 }, Moss = { 84, 124, 52 } },
+	["menhir_grave"] = {
+		Rock = { 146, 140, 128 },
+		RockB = { 106, 102, 94 },
+		Moss = { 84, 124, 52 },
+	},
+	["menhir_incline"] = {
+		Rock = { 128, 124, 118 },
+		RockB = { 90, 87, 85 },
+		Moss = { 84, 124, 52 },
+	},
 	["mesa_double"] = { Rock = { 184, 98, 60 }, RockB = { 128, 62, 42 }, Sand = { 218, 194, 142 } },
-	["mesa_gres_etroite"] = { Rock = { 184, 98, 60 }, RockB = { 128, 62, 42 }, Sand = {
-		218,
-		194,
-		142,
-	} },
-	["mesa_gres_large"] = { Rock = { 184, 98, 60 }, RockB = { 128, 62, 42 }, Sand = { 218, 194, 142 } },
+	["mesa_gres_etroite"] = {
+		Rock = { 184, 98, 60 },
+		RockB = { 128, 62, 42 },
+		Sand = {
+			218,
+			194,
+			142,
+		},
+	},
+	["mesa_gres_large"] = {
+		Rock = { 184, 98, 60 },
+		RockB = { 128, 62, 42 },
+		Sand = { 218, 194, 142 },
+	},
 	["monolithe_runique"] = {
 		Rock = { 68, 60, 74 },
 		Glow = { 205, 85, 255 },
@@ -2373,11 +2697,15 @@ return {
 		Accent = { 216, 168, 62 },
 		Sand = { 226, 200, 146 },
 	},
-	["obelisque_ciel"] = { RockB = { 122, 116, 128 }, Rock = { 172, 162, 150 }, Glow = {
-		150,
-		225,
-		255,
-	} },
+	["obelisque_ciel"] = {
+		RockB = { 122, 116, 128 },
+		Rock = { 172, 162, 150 },
+		Glow = {
+			150,
+			225,
+			255,
+		},
+	},
 	["obsidienne_dalle"] = { Rock = { 26, 24, 36 }, RockB = { 66, 62, 96 } },
 	["obsidienne_eclats"] = { Rock = { 26, 24, 36 }, RockB = { 66, 62, 96 } },
 	["os_cotes"] = {
@@ -2420,8 +2748,16 @@ return {
 		Moss = { 66, 120, 56 },
 		Rock = { 108, 96, 76 },
 	},
-	["palissade_angle"] = { Wood = { 108, 80, 54 }, Trim = { 112, 116, 124 }, Rock = { 104, 90, 70 } },
-	["palissade_brisee"] = { Wood = { 108, 80, 54 }, Trim = { 112, 116, 124 }, Rock = { 104, 90, 70 } },
+	["palissade_angle"] = {
+		Wood = { 108, 80, 54 },
+		Trim = { 112, 116, 124 },
+		Rock = { 104, 90, 70 },
+	},
+	["palissade_brisee"] = {
+		Wood = { 108, 80, 54 },
+		Trim = { 112, 116, 124 },
+		Rock = { 104, 90, 70 },
+	},
 	["palissade_droite"] = {
 		Wood = { 108, 80, 54 },
 		Trim = { 112, 116, 124 },
@@ -2459,18 +2795,36 @@ return {
 		Glow = { 255, 212, 120 },
 		Roof = { 72, 84, 100 },
 	},
-	["pic_corrompu_a"] = { RockB = { 40, 34, 48 }, Rock = { 68, 60, 74 }, Glow = { 205, 85, 255 }, Moss = {
-		92,
-		52,
-		112,
-	} },
-	["pic_corrompu_b"] = { RockB = { 40, 34, 48 }, Rock = { 68, 60, 74 }, Glow = { 205, 85, 255 }, Moss = {
-		92,
-		52,
-		112,
-	} },
-	["pic_haut_200"] = { Rock = { 118, 124, 134 }, RockB = { 78, 84, 96 }, Snow = { 240, 245, 252 } },
-	["pic_haut_450"] = { Rock = { 118, 124, 134 }, RockB = { 78, 84, 96 }, Snow = { 240, 245, 252 } },
+	["pic_corrompu_a"] = {
+		RockB = { 40, 34, 48 },
+		Rock = { 68, 60, 74 },
+		Glow = { 205, 85, 255 },
+		Moss = {
+			92,
+			52,
+			112,
+		},
+	},
+	["pic_corrompu_b"] = {
+		RockB = { 40, 34, 48 },
+		Rock = { 68, 60, 74 },
+		Glow = { 205, 85, 255 },
+		Moss = {
+			92,
+			52,
+			112,
+		},
+	},
+	["pic_haut_200"] = {
+		Rock = { 118, 124, 134 },
+		RockB = { 78, 84, 96 },
+		Snow = { 240, 245, 252 },
+	},
+	["pic_haut_450"] = {
+		Rock = { 118, 124, 134 },
+		RockB = { 78, 84, 96 },
+		Snow = { 240, 245, 252 },
+	},
 	["pic_haut_80"] = { Rock = { 118, 124, 134 }, RockB = { 78, 84, 96 }, Snow = { 240, 245, 252 } },
 	["pic_sans_nom"] = {
 		RockB = { 120, 116, 118 },
@@ -2535,16 +2889,24 @@ return {
 		Glow = { 255, 112, 24 },
 		Glass = { 190, 206, 190 },
 	},
-	["piton_plateau_a"] = { Rock = { 210, 152, 92 }, RockB = { 164, 108, 64 }, Sand = {
-		218,
-		194,
-		142,
-	} },
-	["piton_plateau_b"] = { Rock = { 190, 180, 154 }, RockB = { 146, 136, 116 }, Moss = {
-		84,
-		124,
-		52,
-	} },
+	["piton_plateau_a"] = {
+		Rock = { 210, 152, 92 },
+		RockB = { 164, 108, 64 },
+		Sand = {
+			218,
+			194,
+			142,
+		},
+	},
+	["piton_plateau_b"] = {
+		Rock = { 190, 180, 154 },
+		RockB = { 146, 136, 116 },
+		Moss = {
+			84,
+			124,
+			52,
+		},
+	},
 	["pont_antique_arches"] = {
 		Wall = { 150, 142, 126 },
 		Stone = { 176, 168, 150 },
@@ -2573,11 +2935,15 @@ return {
 		Accent = { 84, 110, 52 },
 	},
 	["pont_corde"] = { Rock = { 98, 94, 108 }, Trunk = { 126, 104, 84 }, RockB = { 66, 62, 80 } },
-	["pont_dalles_flottantes"] = { Rock = { 172, 162, 150 }, RockB = { 122, 116, 128 }, Moss = {
-		104,
-		172,
-		88,
-	} },
+	["pont_dalles_flottantes"] = {
+		Rock = { 172, 162, 150 },
+		RockB = { 122, 116, 128 },
+		Moss = {
+			104,
+			172,
+			88,
+		},
+	},
 	["pont_effondre"] = {
 		Wall = { 150, 142, 126 },
 		Stone = { 176, 168, 150 },
@@ -2600,11 +2966,15 @@ return {
 		Moss = { 76, 132, 52 },
 		Accent = { 240, 120, 170 },
 	},
-	["pont_pierre_arc"] = { Stone = { 146, 139, 128 }, Wall = { 190, 182, 164 }, Accent = {
-		84,
-		112,
-		54,
-	} },
+	["pont_pierre_arc"] = {
+		Stone = { 146, 139, 128 },
+		Wall = { 190, 182, 164 },
+		Accent = {
+			84,
+			112,
+			54,
+		},
+	},
 	["pont_suspendu"] = { Wood = { 130, 94, 60 }, Accent = { 180, 150, 100 } },
 	["pont_suspendu_ancrage"] = {
 		Snow = { 240, 247, 252 },
@@ -2797,12 +3167,32 @@ return {
 		Glow = { 110, 190, 255 },
 	},
 	["rocher_gros_a"] = { Rock = { 128, 124, 118 }, RockB = { 90, 87, 85 }, Moss = { 84, 124, 52 } },
-	["rocher_gros_b"] = { Rock = { 100, 104, 114 }, RockB = { 68, 72, 82 }, Snow = { 240, 245, 252 } },
-	["rocher_gros_c"] = { Rock = { 210, 152, 92 }, RockB = { 164, 108, 64 }, Sand = { 218, 194, 142 } },
-	["rocher_moyen_a"] = { Rock = { 128, 124, 118 }, RockB = { 90, 87, 85 }, Moss = { 84, 124, 52 } },
-	["rocher_moyen_b"] = { Rock = { 118, 124, 134 }, RockB = { 78, 84, 96 }, Snow = { 240, 245, 252 } },
+	["rocher_gros_b"] = {
+		Rock = { 100, 104, 114 },
+		RockB = { 68, 72, 82 },
+		Snow = { 240, 245, 252 },
+	},
+	["rocher_gros_c"] = {
+		Rock = { 210, 152, 92 },
+		RockB = { 164, 108, 64 },
+		Sand = { 218, 194, 142 },
+	},
+	["rocher_moyen_a"] = {
+		Rock = { 128, 124, 118 },
+		RockB = { 90, 87, 85 },
+		Moss = { 84, 124, 52 },
+	},
+	["rocher_moyen_b"] = {
+		Rock = { 118, 124, 134 },
+		RockB = { 78, 84, 96 },
+		Snow = { 240, 245, 252 },
+	},
 	["rocher_petit_a"] = { Rock = { 146, 140, 128 }, RockB = { 106, 102, 94 } },
-	["rocher_petit_b"] = { Rock = { 210, 152, 92 }, RockB = { 164, 108, 64 }, Sand = { 218, 194, 142 } },
+	["rocher_petit_b"] = {
+		Rock = { 210, 152, 92 },
+		RockB = { 164, 108, 64 },
+		Sand = { 218, 194, 142 },
+	},
 	["ruine_arche_sable"] = {
 		Rock = { 190, 176, 150 },
 		RockB = { 150, 136, 112 },
@@ -2833,7 +3223,11 @@ return {
 		Sand = { 226, 200, 146 },
 		Trim = { 176, 152, 118 },
 	},
-	["sable_angle"] = { Stone = { 178, 136, 94 }, Wall = { 216, 170, 112 }, Trim = { 40, 124, 138 } },
+	["sable_angle"] = {
+		Stone = { 178, 136, 94 },
+		Wall = { 216, 170, 112 },
+		Trim = { 40, 124, 138 },
+	},
 	["sable_auvent"] = {
 		Roof = { 190, 62, 46 },
 		Accent = { 230, 180, 60 },
@@ -2870,7 +3264,11 @@ return {
 		Accent = { 230, 180, 60 },
 		Glow = { 255, 196, 96 },
 	},
-	["sable_escalier"] = { Wall = { 216, 170, 112 }, Trim = { 40, 124, 138 }, Stone = { 178, 136, 94 } },
+	["sable_escalier"] = {
+		Wall = { 216, 170, 112 },
+		Trim = { 40, 124, 138 },
+		Stone = { 178, 136, 94 },
+	},
 	["sable_facade"] = {
 		Stone = { 178, 136, 94 },
 		Trim = { 40, 124, 138 },
@@ -2894,11 +3292,16 @@ return {
 		Accent = { 230, 180, 60 },
 		Roof = { 190, 62, 46 },
 	},
-	["sable_mur"] = { Stone = { 178, 136, 94 }, Wall = { 216, 170, 112 }, Trim = { 40, 124, 138 }, Wood = {
-		104,
-		68,
-		42,
-	} },
+	["sable_mur"] = {
+		Stone = { 178, 136, 94 },
+		Wall = { 216, 170, 112 },
+		Trim = { 40, 124, 138 },
+		Wood = {
+			104,
+			68,
+			42,
+		},
+	},
 	["sable_mur_fenetre"] = {
 		Stone = { 178, 136, 94 },
 		Wall = { 216, 170, 112 },
@@ -2952,10 +3355,26 @@ return {
 		Rock = { 128, 126, 114 },
 		Moss = { 76, 132, 52 },
 	},
-	["sarcophage"] = { Stone = { 146, 139, 128 }, Wall = { 190, 182, 164 }, Accent = { 80, 106, 50 } },
-	["sel_croute"] = { Rock = { 150, 128, 108 }, Ice = { 232, 232, 226 }, Accent = { 214, 160, 150 } },
-	["sel_cubes"] = { Rock = { 150, 128, 108 }, Ice = { 232, 232, 226 }, Accent = { 214, 160, 150 } },
-	["sel_tours"] = { Rock = { 150, 128, 108 }, Ice = { 232, 232, 226 }, Accent = { 214, 160, 150 } },
+	["sarcophage"] = {
+		Stone = { 146, 139, 128 },
+		Wall = { 190, 182, 164 },
+		Accent = { 80, 106, 50 },
+	},
+	["sel_croute"] = {
+		Rock = { 150, 128, 108 },
+		Ice = { 232, 232, 226 },
+		Accent = { 214, 160, 150 },
+	},
+	["sel_cubes"] = {
+		Rock = { 150, 128, 108 },
+		Ice = { 232, 232, 226 },
+		Accent = { 214, 160, 150 },
+	},
+	["sel_tours"] = {
+		Rock = { 150, 128, 108 },
+		Ice = { 232, 232, 226 },
+		Accent = { 214, 160, 150 },
+	},
 	["serac_grand"] = {
 		Accent = { 34, 88, 190 },
 		Rock = { 128, 126, 134 },
@@ -2992,11 +3411,16 @@ return {
 		Foliage_B = { 90, 162, 60 },
 		Accent = { 236, 90, 70 },
 	},
-	["souche_fendue"] = { Rock = { 34, 30, 30 }, Ash = { 132, 128, 126 }, RockB = { 84, 78, 76 }, Glow = {
-		255,
-		98,
-		20,
-	} },
+	["souche_fendue"] = {
+		Rock = { 34, 30, 30 },
+		Ash = { 132, 128, 126 },
+		RockB = { 84, 78, 76 },
+		Glow = {
+			255,
+			98,
+			20,
+		},
+	},
 	["souche_noyee"] = {
 		Trunk = { 84, 66, 52 },
 		Wood = { 150, 112, 70 },
@@ -3053,18 +3477,26 @@ return {
 		RockB = { 96, 96, 108 },
 		Glow = { 128, 226, 255 },
 	},
-	["statue_cavalier"] = { Stone = { 146, 139, 128 }, Wall = { 208, 200, 180 }, Trim = {
-		150,
-		110,
-		60,
-	} },
+	["statue_cavalier"] = {
+		Stone = { 146, 139, 128 },
+		Wall = { 208, 200, 180 },
+		Trim = {
+			150,
+			110,
+			60,
+		},
+	},
 	["statue_deesse"] = {
 		Stone = { 142, 136, 126 },
 		Trim = { 158, 118, 60 },
 		Wall = { 228, 224, 212 },
 		Glow = { 255, 198, 106 },
 	},
-	["statue_heros"] = { Stone = { 138, 132, 122 }, Wall = { 218, 212, 196 }, Trim = { 150, 108, 56 } },
+	["statue_heros"] = {
+		Stone = { 138, 132, 122 },
+		Wall = { 218, 212, 196 },
+		Trim = { 150, 108, 56 },
+	},
 	["statue_lion"] = {
 		Stone = { 146, 139, 128 },
 		Wall = { 204, 190, 160 },
@@ -3078,7 +3510,11 @@ return {
 		Rock = { 118, 108, 92 },
 		Trim = { 110, 114, 122 },
 	},
-	["statue_titan"] = { Stone = { 132, 128, 120 }, Accent = { 84, 114, 56 }, Glow = { 120, 220, 255 } },
+	["statue_titan"] = {
+		Stone = { 132, 128, 120 },
+		Accent = { 84, 114, 56 },
+		Glow = { 120, 220, 255 },
+	},
 	["steppes_angle"] = {
 		Stone = { 142, 130, 110 },
 		Wood = { 112, 78, 48 },
@@ -3105,7 +3541,11 @@ return {
 		Accent = { 172, 50, 38 },
 		Trim = { 54, 48, 44 },
 	},
-	["steppes_escalier"] = { Wood = { 112, 78, 48 }, Trim = { 54, 48, 44 }, Stone = { 142, 130, 110 } },
+	["steppes_escalier"] = {
+		Wood = { 112, 78, 48 },
+		Trim = { 54, 48, 44 },
+		Stone = { 142, 130, 110 },
+	},
 	["steppes_grande_tente"] = {
 		Wood = { 126, 88, 54 },
 		Wall = { 234, 226, 206 },
@@ -3161,16 +3601,24 @@ return {
 		Trim = { 54, 48, 44 },
 		Accent = { 172, 50, 38 },
 	},
-	["steppes_toit_faitage"] = { Roof = { 156, 108, 68 }, Wood = { 112, 78, 48 }, Accent = {
-		172,
-		50,
-		38,
-	} },
-	["steppes_toit_pente"] = { Roof = { 156, 108, 68 }, Wood = { 112, 78, 48 }, Accent = {
-		172,
-		50,
-		38,
-	} },
+	["steppes_toit_faitage"] = {
+		Roof = { 156, 108, 68 },
+		Wood = { 112, 78, 48 },
+		Accent = {
+			172,
+			50,
+			38,
+		},
+	},
+	["steppes_toit_pente"] = {
+		Roof = { 156, 108, 68 },
+		Wood = { 112, 78, 48 },
+		Accent = {
+			172,
+			50,
+			38,
+		},
+	},
 	["steppes_yourte"] = {
 		Wood = { 126, 88, 54 },
 		Wall = { 234, 226, 206 },
@@ -3187,17 +3635,25 @@ return {
 		Glass = { 156, 204, 198 },
 		Accent = { 92, 132, 58 },
 	},
-	["sylvestres_cheminee"] = { Wood = { 66, 44, 30 }, Stone = { 108, 104, 98 }, Accent = {
-		92,
-		132,
-		58,
-	} },
+	["sylvestres_cheminee"] = {
+		Wood = { 66, 44, 30 },
+		Stone = { 108, 104, 98 },
+		Accent = {
+			92,
+			132,
+			58,
+		},
+	},
 	["sylvestres_cloture"] = { Wood = { 66, 44, 30 }, Accent = { 92, 132, 58 } },
-	["sylvestres_enseigne"] = { Wood = { 66, 44, 30 }, Stone = { 108, 104, 98 }, Accent = {
-		92,
-		132,
-		58,
-	} },
+	["sylvestres_enseigne"] = {
+		Wood = { 66, 44, 30 },
+		Stone = { 108, 104, 98 },
+		Accent = {
+			92,
+			132,
+			58,
+		},
+	},
 	["sylvestres_escalier"] = { Wood = { 66, 44, 30 } },
 	["sylvestres_fenetre"] = {
 		Wood = { 66, 44, 30 },
@@ -3243,11 +3699,15 @@ return {
 		Stone = { 108, 104, 98 },
 		Accent = { 92, 132, 58 },
 	},
-	["sylvestres_mur_angle_etage"] = { Wall = { 218, 198, 156 }, Wood = { 66, 44, 30 }, Stone = {
-		108,
-		104,
-		98,
-	} },
+	["sylvestres_mur_angle_etage"] = {
+		Wall = { 218, 198, 156 },
+		Wood = { 66, 44, 30 },
+		Stone = {
+			108,
+			104,
+			98,
+		},
+	},
 	["sylvestres_mur_droit"] = {
 		Wall = { 218, 198, 156 },
 		Wood = { 66, 44, 30 },
@@ -3291,7 +3751,11 @@ return {
 		Glass = { 156, 204, 198 },
 		Accent = { 92, 132, 58 },
 	},
-	["sylvestres_porte"] = { Roof = { 104, 76, 54 }, Wood = { 66, 44, 30 }, Stone = { 108, 104, 98 } },
+	["sylvestres_porte"] = {
+		Roof = { 104, 76, 54 },
+		Wood = { 66, 44, 30 },
+		Stone = { 108, 104, 98 },
+	},
 	["sylvestres_souche"] = { Wood = { 66, 44, 30 }, Accent = { 92, 132, 58 } },
 	["sylvestres_toit_angle_16"] = { Roof = { 104, 76, 54 }, Wood = { 66, 44, 30 } },
 	["sylvestres_toit_croupe_16"] = { Roof = { 104, 76, 54 }, Wood = { 66, 44, 30 } },
@@ -3326,11 +3790,15 @@ return {
 		Sand = { 226, 200, 146 },
 		Moss = { 150, 140, 84 },
 	},
-	["termitiere_cathedrale"] = { Rock = { 176, 112, 74 }, RockB = { 132, 80, 54 }, Sand = {
-		226,
-		200,
-		146,
-	} },
+	["termitiere_cathedrale"] = {
+		Rock = { 176, 112, 74 },
+		RockB = { 132, 80, 54 },
+		Sand = {
+			226,
+			200,
+			146,
+		},
+	},
 	["terrasse_bambou_a"] = {
 		Wood = { 178, 170, 96 },
 		Accent = { 196, 60, 52 },
@@ -3380,17 +3848,31 @@ return {
 		Trim = { 112, 116, 124 },
 		Stone = { 128, 122, 110 },
 	},
-	["trilithe_dolmen"] = { Rock = { 128, 124, 118 }, RockB = { 90, 87, 85 }, Moss = { 84, 124, 52 } },
-	["tronc_calcine_a"] = { Rock = { 34, 30, 30 }, Ash = { 132, 128, 126 }, RockB = { 84, 78, 76 }, Glow = {
-		255,
-		98,
-		20,
-	} },
-	["tronc_calcine_b"] = { Ash = { 132, 128, 126 }, Rock = { 34, 30, 30 }, RockB = { 84, 78, 76 }, Glow = {
-		255,
-		98,
-		20,
-	} },
+	["trilithe_dolmen"] = {
+		Rock = { 128, 124, 118 },
+		RockB = { 90, 87, 85 },
+		Moss = { 84, 124, 52 },
+	},
+	["tronc_calcine_a"] = {
+		Rock = { 34, 30, 30 },
+		Ash = { 132, 128, 126 },
+		RockB = { 84, 78, 76 },
+		Glow = {
+			255,
+			98,
+			20,
+		},
+	},
+	["tronc_calcine_b"] = {
+		Ash = { 132, 128, 126 },
+		Rock = { 34, 30, 30 },
+		RockB = { 84, 78, 76 },
+		Glow = {
+			255,
+			98,
+			20,
+		},
+	},
 	["tronc_couche_a"] = {
 		Trunk = { 92, 64, 44 },
 		Moss = { 72, 128, 50 },
@@ -3415,26 +3897,42 @@ return {
 		Foliage_B = { 90, 162, 60 },
 		Accent = { 236, 150, 60 },
 	},
-	["tronc_petrifie_a"] = { RockB = { 168, 148, 124 }, Rock = { 112, 98, 86 }, Accent = {
-		214,
-		120,
-		96,
-	} },
-	["tronc_petrifie_b"] = { RockB = { 168, 148, 124 }, Rock = { 112, 98, 86 }, Accent = {
-		214,
-		120,
-		96,
-	} },
-	["tronc_petrifie_c"] = { RockB = { 168, 148, 124 }, Rock = { 112, 98, 86 }, Accent = {
-		214,
-		120,
-		96,
-	} },
-	["tronc_petrifie_d"] = { Rock = { 112, 98, 86 }, RockB = { 168, 148, 124 }, Accent = {
-		214,
-		120,
-		96,
-	} },
+	["tronc_petrifie_a"] = {
+		RockB = { 168, 148, 124 },
+		Rock = { 112, 98, 86 },
+		Accent = {
+			214,
+			120,
+			96,
+		},
+	},
+	["tronc_petrifie_b"] = {
+		RockB = { 168, 148, 124 },
+		Rock = { 112, 98, 86 },
+		Accent = {
+			214,
+			120,
+			96,
+		},
+	},
+	["tronc_petrifie_c"] = {
+		RockB = { 168, 148, 124 },
+		Rock = { 112, 98, 86 },
+		Accent = {
+			214,
+			120,
+			96,
+		},
+	},
+	["tronc_petrifie_d"] = {
+		Rock = { 112, 98, 86 },
+		RockB = { 168, 148, 124 },
+		Accent = {
+			214,
+			120,
+			96,
+		},
+	},
 	["tunnel_glace"] = {
 		Ice = { 150, 206, 242 },
 		Glow = { 128, 226, 255 },
@@ -3443,11 +3941,15 @@ return {
 		Rock = { 128, 126, 134 },
 		RockB = { 96, 96, 108 },
 	},
-	["verte_angle_bambou"] = { Wood = { 186, 168, 84 }, Trim = { 200, 152, 66 }, Stone = {
-		108,
-		112,
-		100,
-	} },
+	["verte_angle_bambou"] = {
+		Wood = { 186, 168, 84 },
+		Trim = { 200, 152, 66 },
+		Stone = {
+			108,
+			112,
+			100,
+		},
+	},
 	["verte_angle_pierre"] = {
 		Stone = { 108, 112, 100 },
 		Wall = { 150, 154, 130 },
@@ -3484,11 +3986,15 @@ return {
 		Stone = { 108, 112, 100 },
 		Trim = { 200, 152, 66 },
 	},
-	["verte_faitage_palmes"] = { Wood = { 186, 168, 84 }, Roof = { 70, 124, 50 }, Accent = {
-		54,
-		120,
-		44,
-	} },
+	["verte_faitage_palmes"] = {
+		Wood = { 186, 168, 84 },
+		Roof = { 70, 124, 50 },
+		Accent = {
+			54,
+			120,
+			44,
+		},
+	},
 	["verte_fenetre_natte"] = {
 		Wood = { 186, 168, 84 },
 		Trim = { 200, 152, 66 },
@@ -3512,7 +4018,11 @@ return {
 		Accent = { 226, 92, 118 },
 		Roof = { 76, 130, 54 },
 	},
-	["verte_mur_natte"] = { Wood = { 186, 168, 84 }, Trim = { 200, 152, 66 }, Wall = { 150, 154, 130 } },
+	["verte_mur_natte"] = {
+		Wood = { 186, 168, 84 },
+		Trim = { 200, 152, 66 },
+		Wall = { 150, 154, 130 },
+	},
 	["verte_mur_pierre"] = {
 		Stone = { 108, 112, 100 },
 		Wall = { 150, 154, 130 },

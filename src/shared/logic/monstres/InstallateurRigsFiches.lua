@@ -15,7 +15,7 @@ local Installateur = {}
 
 -- Studs par mètre de modèle. Choisi pour que la médiane des fiches (2,2 m) approche celle du catalogue (3,6 studs).
 Installateur.ECHELLE = 1.7
-local TOLERANCE = 0.1 -- écart maximal (mètres du modèle) entre une pièce et sa place attendue
+local _TOLERANCE = 0.1 -- écart maximal (mètres du modèle) entre une pièce et sa place attendue
 
 local function point(t)
 	return Vector3.new(t[1], t[2], t[3])

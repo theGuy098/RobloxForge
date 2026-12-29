@@ -18,7 +18,7 @@ local WorldPlaces = require(Shared.logic.WorldPlaces)
 local MaterialData = require(Shared.data.MaterialData)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local DestinyService = require(script.Parent.DestinyService)
-local ForgeService = require(script.Parent.ForgeService)
+local _ForgeService = require(script.Parent.ForgeService)
 local LootService = require(script.Parent.LootService)
 local GameEvents = require(script.Parent.GameEvents)
 

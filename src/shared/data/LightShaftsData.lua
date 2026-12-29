@@ -158,14 +158,14 @@ LightShaftsData.FOREST_EASE = 0.06
 LightShaftsData.OPENING_TAG = "OrreRayon"
 LightShaftsData.POINT_TAG = "PointCarte"
 -- lift : hauteur du centre de l'ouverture au-dessus du point (posé au seuil).
-LightShaftsData.OPENING_POINTS = {
-	porte = { width = 5, height = 8.5, length = 22, lift = 4.5, force = 0.7 },
-	fenetre = { width = 3.2, height = 4.5, length = 18, lift = 0, force = 1 },
-	clocher = { width = 5, height = 9, length = 30, lift = 0, force = 0.9 },
-	grotte = { width = 12, height = 12, length = 60, lift = 5, force = 1 },
-} :: { [string]: { width: number, height: number, length: number, lift: number, force: number } }
-LightShaftsData.OPENING_DEFAULT =
-	{ width = 4, height = 6, length = 20, lift = 0, force = 1 }
+LightShaftsData.OPENING_POINTS =
+	{
+		porte = { width = 5, height = 8.5, length = 22, lift = 4.5, force = 0.7 },
+		fenetre = { width = 3.2, height = 4.5, length = 18, lift = 0, force = 1 },
+		clocher = { width = 5, height = 9, length = 30, lift = 0, force = 0.9 },
+		grotte = { width = 12, height = 12, length = 60, lift = 5, force = 1 },
+	} :: { [string]: { width: number, height: number, length: number, lift: number, force: number } }
+LightShaftsData.OPENING_DEFAULT = { width = 4, height = 6, length = 20, lift = 0, force = 1 }
 LightShaftsData.OPENING_RADIUS = 90 -- studs autour du joueur
 -- Le soleil entre en plein si l'ouverture lui fait face ; sous SUN_FACING (cosinus), seule la clarté du ciel entre :
 -- un rayon plus pâle et bleuté, qui tombe de SKY_SLOPE degrés. La lune fait de même, plus faible encore.

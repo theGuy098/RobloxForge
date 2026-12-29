@@ -717,16 +717,13 @@ local function placerBatiments(
 	-- La place d'abord (ses façades sont les plus vues), puis les rues par rang.
 	local ordre = {}
 	for i, rue in ctx.rues do
-		table.insert(
-			ordre,
-			{
-				i = i,
-				cle = if rue.nom == TOUR_DE_PLACE
-					then 0
-					elseif rue.nom == TOUR_DE_PARVIS then 1
-					else rue.rang * 1000 + i,
-			}
-		)
+		table.insert(ordre, {
+			i = i,
+			cle = if rue.nom == TOUR_DE_PLACE
+				then 0
+				elseif rue.nom == TOUR_DE_PARVIS then 1
+				else rue.rang * 1000 + i,
+		})
 	end
 	table.sort(ordre, function(a, b)
 		return a.cle < b.cle

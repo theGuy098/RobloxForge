@@ -48,10 +48,10 @@ function PlateauDensity.at(x: number, z: number, base: number): Rule?
 	if sector == nil or sector.id == "capitale" then
 		return nil
 	end
-	local kind = sector.kind
+	local kind: string = sector.kind
 	if kind == "foret_dense" then
 		return {
-			kind = kind,
+			kind = kind :: string,
 			treeChance = math.min(0.95, base * 3),
 			scale = 1.3,
 			undergrowth = true,
@@ -65,7 +65,7 @@ function PlateauDensity.at(x: number, z: number, base: number): Rule?
 	elseif kind == "foret_claire" then
 		local clearing = PlateauDensity.isClearing(x, z)
 		return {
-			kind = kind,
+			kind = kind :: string,
 			treeChance = if clearing then 0 else base * 0.35,
 			scale = 1,
 			undergrowth = false,
@@ -78,7 +78,7 @@ function PlateauDensity.at(x: number, z: number, base: number): Rule?
 		}
 	elseif kind == "prairie" then
 		return {
-			kind = kind,
+			kind = kind :: string,
 			treeChance = base * 0.2,
 			scale = 0.9,
 			undergrowth = false,
