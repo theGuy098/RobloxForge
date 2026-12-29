@@ -180,7 +180,7 @@ local function construire(id, rig, squelette, trouve, sim, couleurs, ech)
 		moteur.Parent = part
 	end
 	for art, parRoles in rig.parties do
-		for role in parRoles do
+		for role, _centre in parRoles do
 			local source = trouve[art .. "__" .. role][1]
 			local mesh = source:Clone()
 			mesh.Name = source.Name

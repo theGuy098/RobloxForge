@@ -19,10 +19,10 @@
     104,
     74
    ],
-   "herbe": [
-    142,
-    164,
-    84
+   "tapis": [
+    206,
+    214,
+    128
    ],
    "biomes": [
     "falaises_calcaires",
@@ -44,10 +44,10 @@
     120,
     74
    ],
-   "herbe": [
-    176,
-    160,
-    92
+   "tapis": [
+    232,
+    206,
+    130
    ],
    "biomes": [
     "desert_rocheux",
@@ -70,7 +70,7 @@
     62,
     58
    ],
-   "herbe": [
+   "tapis": [
     104,
     100,
     72
@@ -94,10 +94,10 @@
     76,
     56
    ],
-   "herbe": [
-    116,
-    140,
-    70
+   "tapis": [
+    178,
+    194,
+    108
    ],
    "biomes": [
     "foret_feuillus",
@@ -119,7 +119,7 @@
     104,
     102
    ],
-   "herbe": [
+   "tapis": [
     196,
     206,
     204
@@ -1088,23 +1088,23 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 267,
-    "Terre": 84,
-    "Herbe": 183
+    "total": 272,
+    "Terre": 76,
+    "Tapis": 196
    },
    "taille": [
-    2.8,
-    2.2,
+    2.49,
+    2.4,
     1.49
    ],
    "emprise": {
     "min": [
-     -1.11,
-     -0.98,
+     -1.25,
+     -1.18,
      -0.47
     ],
     "max": [
-     1.69,
+     1.24,
      1.22,
      1.02
     ]
@@ -1115,31 +1115,31 @@
      107,
      76
     ],
-    "Herbe": [
-     143,
-     165,
-     84
+    "Tapis": [
+     210,
+     219,
+     131
     ]
    },
    "couleurs_moyennes": {
     "Terre": [
-     75,
-     59,
-     41
+     74,
+     58,
+     40
     ],
-    "Herbe": [
-     103,
-     119,
-     60
+    "Tapis": [
+     153,
+     159,
+     94
     ]
    },
    "matieres": {
     "Terre": "Ground",
-    "Herbe": "Grass"
+    "Tapis": "Grass"
    },
    "textures": {
     "Terre": "RF_terre",
-    "Herbe": "RF_gazon"
+    "Tapis": "RF_gazon"
    },
    "notes": "Motte d'herbe ronde, bord de talus.",
    "collisions": [],
@@ -1152,25 +1152,25 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 275,
-    "Terre": 92,
-    "Herbe": 183
+    "total": 272,
+    "Terre": 80,
+    "Tapis": 192
    },
    "taille": [
-    3.13,
-    2.26,
-    1.6
+    3.05,
+    1.94,
+    1.56
    ],
    "emprise": {
     "min": [
      -1.53,
      -1.11,
-     -0.5
+     -0.52
     ],
     "max": [
-     1.6,
-     1.15,
-     1.09
+     1.52,
+     0.83,
+     1.04
     ]
    },
    "couleurs_defaut": {
@@ -1179,31 +1179,31 @@
      107,
      76
     ],
-    "Herbe": [
-     145,
-     166,
-     85
+    "Tapis": [
+     209,
+     216,
+     129
     ]
    },
    "couleurs_moyennes": {
     "Terre": [
-     73,
-     57,
-     39
+     74,
+     58,
+     40
     ],
-    "Herbe": [
-     106,
-     119,
-     60
+    "Tapis": [
+     151,
+     153,
+     89
     ]
    },
    "matieres": {
     "Terre": "Ground",
-    "Herbe": "Grass"
+    "Tapis": "Grass"
    },
    "textures": {
     "Terre": "RF_terre",
-    "Herbe": "RF_gazon"
+    "Tapis": "RF_gazon"
    },
    "notes": "Motte longue, tapis qui pend d'un côté.",
    "collisions": [],
@@ -1267,15 +1267,15 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 277,
-    "Terre": 92,
-    "Herbe": 115,
+    "total": 276,
+    "Terre": 84,
+    "Tapis": 122,
     "Bois": 70
    },
    "taille": [
     2.3,
     1.83,
-    1.76
+    1.65
    ],
    "emprise": {
     "min": [
@@ -1286,7 +1286,7 @@
     "max": [
      0.98,
      0.99,
-     1.24
+     1.13
     ]
    },
    "couleurs_defaut": {
@@ -1295,10 +1295,10 @@
      102,
      72
     ],
-    "Herbe": [
-     143,
-     165,
-     84
+    "Tapis": [
+     208,
+     215,
+     128
     ],
     "Bois": [
      168,
@@ -1312,25 +1312,25 @@
      61,
      42
     ],
-    "Herbe": [
-     103,
-     115,
-     57
+    "Tapis": [
+     146,
+     147,
+     86
     ],
     "Bois": [
-     128,
-     103,
-     78
+     123,
+     99,
+     75
     ]
    },
    "matieres": {
     "Terre": "Ground",
-    "Herbe": "Grass",
+    "Tapis": "Grass",
     "Bois": "Wood"
    },
    "textures": {
     "Terre": "RF_terre",
-    "Herbe": "RF_gazon",
+    "Tapis": "RF_gazon",
     "Bois": "RF_bois"
    },
    "notes": "Motte retournée par une chute : l'herbe sur le flanc, les radicelles en l'air.",
@@ -1344,9 +1344,9 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 278,
+    "total": 300,
     "Terre": 82,
-    "Herbe": 152,
+    "Tapis": 174,
     "Rock": 44
    },
    "taille": [
@@ -1372,10 +1372,10 @@
      104,
      73
     ],
-    "Herbe": [
-     145,
-     168,
-     86
+    "Tapis": [
+     211,
+     219,
+     130
     ],
     "Rock": [
      216,
@@ -1389,10 +1389,10 @@
      54,
      38
     ],
-    "Herbe": [
-     102,
-     116,
-     59
+    "Tapis": [
+     147,
+     150,
+     89
     ],
     "Rock": [
      122,
@@ -1402,12 +1402,12 @@
    },
    "matieres": {
     "Terre": "Ground",
-    "Herbe": "Grass",
+    "Tapis": "Grass",
     "Rock": "Limestone"
    },
    "textures": {
     "Terre": "RF_terre",
-    "Herbe": "RF_gazon",
+    "Tapis": "RF_gazon",
     "Rock": "RF_pierre_lisse"
    },
    "notes": "Deux mottes d'herbe et un caillou pris entre elles.",
@@ -1421,25 +1421,25 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 274,
-    "Terre": 110,
-    "Herbe": 164
+    "total": 282,
+    "Terre": 96,
+    "Tapis": 186
    },
    "taille": [
-    4.58,
-    2.1,
-    2.14
+    4.97,
+    1.96,
+    2.01
    ],
    "emprise": {
     "min": [
      -2.45,
-     -0.96,
+     -0.82,
      -0.5
     ],
     "max": [
-     2.13,
+     2.53,
      1.14,
-     1.65
+     1.51
     ]
    },
    "couleurs_defaut": {
@@ -1448,10 +1448,10 @@
      106,
      75
     ],
-    "Herbe": [
-     139,
-     162,
-     83
+    "Tapis": [
+     207,
+     217,
+     131
     ]
    },
    "couleurs_moyennes": {
@@ -1460,34 +1460,34 @@
      63,
      44
     ],
-    "Herbe": [
-     108,
-     124,
-     63
+    "Tapis": [
+     158,
+     161,
+     95
     ]
    },
    "matieres": {
     "Terre": "Ground",
-    "Herbe": "Grass"
+    "Tapis": "Grass"
    },
    "textures": {
     "Terre": "RF_terre",
-    "Herbe": "RF_gazon"
+    "Tapis": "RF_gazon"
    },
    "notes": "Tête de talus : lèvre d'herbe de 5 studs au-dessus d'une coupe de terre, façade vers -Y.",
    "collisions": [
     {
      "centre": [
-      -0.17,
-      0.28,
+      -0.18,
+      0.32,
       0.33
      ],
      "taille": [
-      3.79,
-      1.47,
-      1.85
+      3.8,
+      1.42,
+      1.87
      ],
-     "rot_z": -174.33,
+     "rot_z": -174.36,
      "pente": 0.0
     }
    ],
@@ -1884,9 +1884,9 @@
     "Bois": 196
    },
    "taille": [
-    6.38,
+    6.37,
     2.48,
-    1.42
+    1.43
    ],
    "emprise": {
     "min": [
@@ -1895,9 +1895,9 @@
      -0.72
     ],
     "max": [
-     3.19,
+     3.18,
      1.84,
-     0.7
+     0.71
     ]
    },
    "couleurs_defaut": {
@@ -1935,9 +1935,9 @@
     "Bois": 196
    },
    "taille": [
-    4.63,
-    2.01,
-    2.04
+    4.62,
+    2.0,
+    2.05
    ],
    "emprise": {
     "min": [
@@ -1946,9 +1946,9 @@
      -0.73
     ],
     "max": [
-     2.27,
+     2.26,
      1.55,
-     1.31
+     1.32
     ]
    },
    "couleurs_defaut": {
@@ -1982,37 +1982,37 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 312,
-    "Bois": 312
+    "total": 258,
+    "Bois": 258
    },
    "taille": [
-    4.46,
+    4.44,
     3.87,
-    1.43
+    1.47
    ],
    "emprise": {
     "min": [
      -2.08,
      -2.54,
-     -0.4
+     -0.41
     ],
     "max": [
-     2.38,
-     1.33,
-     1.02
+     2.36,
+     1.32,
+     1.06
     ]
    },
    "couleurs_defaut": {
     "Bois": [
      178,
      141,
-     107
+     106
     ]
    },
    "couleurs_moyennes": {
     "Bois": [
-     98,
-     80,
+     99,
+     81,
      59
     ]
    },
@@ -2037,14 +2037,14 @@
     "Bois": 212
    },
    "taille": [
-    5.89,
+    5.9,
     2.29,
     1.12
    ],
    "emprise": {
     "min": [
      -2.96,
-     -1.04,
+     -1.05,
      -0.64
     ],
     "max": [
@@ -2062,7 +2062,7 @@
    },
    "couleurs_moyennes": {
     "Bois": [
-     81,
+     80,
      65,
      48
     ]
@@ -2084,38 +2084,38 @@
    "facade": "-Y",
    "visitable": false,
    "triangles": {
-    "total": 396,
-    "Bois": 396
+    "total": 296,
+    "Bois": 296
    },
    "taille": [
-    3.88,
+    3.74,
     1.02,
-    3.52
+    3.54
    ],
    "emprise": {
     "min": [
-     -1.99,
-     -0.47,
+     -1.85,
+     -0.48,
      -0.32
     ],
     "max": [
      1.89,
-     0.54,
-     3.2
+     0.55,
+     3.22
     ]
    },
    "couleurs_defaut": {
     "Bois": [
-     173,
+     171,
      138,
      104
     ]
    },
    "couleurs_moyennes": {
     "Bois": [
-     126,
-     103,
-     76
+     129,
+     105,
+     78
     ]
    },
    "matieres": {
@@ -2146,7 +2146,7 @@
    "emprise": {
     "min": [
      -2.53,
-     -1.64,
+     -1.65,
      -0.5
     ],
     "max": [

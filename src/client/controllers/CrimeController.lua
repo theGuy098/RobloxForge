@@ -1,12 +1,11 @@
 --!strict
 -- Crime, primes et prison, côté joueur : une phrase quand le statut change, et un panneau ouvert à la demande
--- (garde, tableau des primes, cellule, touche L ou `CrimeController.open()`). Le client demande, le serveur juge.
+-- (garde, tableau des primes, cellule, ou roue du menu par `CrimeController.open()`). Le client demande, le serveur juge.
 
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local CrimeData = require(Shared.data.CrimeData)
@@ -283,15 +282,6 @@ function CrimeController.start()
 		return
 	end
 	started = true
-	UserInputService.InputBegan:Connect(function(input: InputObject, processed: boolean)
-		if not processed and input.KeyCode == Enum.KeyCode.L then
-			if panel then
-				CrimeController.close()
-			else
-				CrimeController.open()
-			end
-		end
-	end)
 	ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt)
 		local parent = prompt.Parent
 		for _, tag in TAGS do

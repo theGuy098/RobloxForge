@@ -140,6 +140,27 @@ function RadialMenu.safeArea(screen: Screen): Rect
 	}
 end
 
+-- Ordinateur : la roue s'ouvre sous le pointeur, mais reste au-dessus des barres de compétences du bas.
+RadialMenu.DESKTOP_BAR_RESERVE = 190
+-- Hauteur que la réserve ne prend jamais à la roue (petite fenêtre).
+RadialMenu.MIN_HEIGHT = 400
+
+-- Même écran avec `reserve` pixels interdits en bas, tant qu'il reste assez de haut pour le menu.
+function RadialMenu.reserveBelow(screen: Screen, reserve: number): Screen
+	local insets = screen.insets
+	local most = screen.height - insets.top - RadialMenu.MIN_HEIGHT
+	return {
+		width = screen.width,
+		height = screen.height,
+		insets = {
+			top = insets.top,
+			left = insets.left,
+			right = insets.right,
+			bottom = math.max(insets.bottom, math.min(reserve, most)),
+		},
+	}
+end
+
 -- Place `count` entrées autour du point (x, y), en le déplaçant juste assez pour que tout reste à l'écran.
 -- Ordre des sacrifices quand la place manque : rayon, taille des entrées, puis un deuxième anneau.
 function RadialMenu.layout(

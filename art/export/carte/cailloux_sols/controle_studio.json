@@ -1,0 +1,218 @@
+{
+ "caillou_enfonce_a": {
+  "pieces": 1,
+  "triangles": 190,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "caillou_enfonce_b": {
+  "pieces": 1,
+  "triangles": 170,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "caillou_enfonce_c": {
+  "pieces": 1,
+  "triangles": 250,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "caillou_enfonce_d": {
+  "pieces": 1,
+  "triangles": 210,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "caillou_enfonce_e": {
+  "pieces": 1,
+  "triangles": 240,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "caillou_enfonce_f": {
+  "pieces": 1,
+  "triangles": 280,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "eclat_falaise_a": {
+  "pieces": 1,
+  "triangles": 220,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "eclat_falaise_b": {
+  "pieces": 1,
+  "triangles": 200,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "eclat_falaise_c": {
+  "pieces": 1,
+  "triangles": 290,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "eclat_falaise_d": {
+  "pieces": 1,
+  "triangles": 260,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "eclat_falaise_e": {
+  "pieces": 1,
+  "triangles": 286,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "eclat_falaise_f": {
+  "pieces": 1,
+  "triangles": 290,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "galet_long": {
+  "pieces": 1,
+  "triangles": 150,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "galet_paire": {
+  "pieces": 1,
+  "triangles": 210,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "galet_plat": {
+  "pieces": 1,
+  "triangles": 130,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "galet_rond": {
+  "pieces": 1,
+  "triangles": 150,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "galet_semis": {
+  "pieces": 1,
+  "triangles": 286,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "galet_trio": {
+  "pieces": 1,
+  "triangles": 260,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "motte_a": {
+  "pieces": 2,
+  "triangles": 272,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "motte_b": {
+  "pieces": 2,
+  "triangles": 272,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "motte_c": {
+  "pieces": 1,
+  "triangles": 220,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "motte_d": {
+  "pieces": 3,
+  "triangles": 276,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "motte_e": {
+  "pieces": 3,
+  "triangles": 300,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "motte_f": {
+  "pieces": 2,
+  "triangles": 282,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "plaque_a": {
+  "pieces": 1,
+  "triangles": 166,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "plaque_b": {
+  "pieces": 1,
+  "triangles": 198,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "plaque_c": {
+  "pieces": 1,
+  "triangles": 162,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "plaque_d": {
+  "pieces": 1,
+  "triangles": 298,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "plaque_e": {
+  "pieces": 1,
+  "triangles": 250,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "plaque_f": {
+  "pieces": 1,
+  "triangles": 222,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "racine_a": {
+  "pieces": 1,
+  "triangles": 196,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "racine_b": {
+  "pieces": 1,
+  "triangles": 196,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "racine_c": {
+  "pieces": 1,
+  "triangles": 258,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "racine_d": {
+  "pieces": 1,
+  "triangles": 212,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "racine_e": {
+  "pieces": 1,
+  "triangles": 296,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "racine_f": {
+  "pieces": 1,
+  "triangles": 256,
+  "envers": 0.0,
+  "erreurs": []
+ }
+}

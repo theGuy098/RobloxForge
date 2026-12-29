@@ -9,6 +9,29 @@
 -- Atelier d'écriture : mêmes formes que Chapitre1 (voir shared/data/histoire/Ecriture).
 local Chapitre2 = {}
 
+local ServerConfig: any = (require :: any)(
+	if game ~= nil
+		then (game :: any)
+			:GetService("ReplicatedStorage")
+			:WaitForChild("Shared")
+			:WaitForChild("data")
+			:WaitForChild("ServerConfig")
+		else "../../shared/data/ServerConfig"
+)
+
+-- La traversée des Galeries (c2_06). Drapeau `dungeons` allumé : seul `dungeonCleared` la valide. Éteint : une chasse
+-- de 12 la remplace, pour que personne ne reste devant une porte fermée. `lien` sert le jour où le serveur dit quels
+-- domaines sont prêts (StoryFlow.effective).
+function Chapitre2.traversee(donjonsAllumes: boolean): any
+	return {
+		type = "dungeon",
+		target = "galeries_du_phare",
+		lien = if donjonsAllumes then nil else "donjons",
+		standIn = if donjonsAllumes then nil else { type = "kill", target = "*", count = 12 },
+		label = { "Traverser les Galeries", "Make your way through" },
+	}
+end
+
 Chapitre2.chapter = {
 	id = "c2",
 	title = { "La marée ne rend pas tout", "The Tide Keeps Some" },
@@ -167,12 +190,7 @@ local quests: { any } = {
 				target = "galeries_du_phare",
 				label = { "Descendre sous le phare", "Go down beneath the lighthouse" },
 			},
-			{
-				type = "dungeon",
-				target = "galeries_du_phare",
-				standIn = { type = "kill", target = "*", count = 12 },
-				label = { "Traverser les Galeries", "Make your way through" },
-			},
+			Chapitre2.traversee(ServerConfig.features.dungeons == true),
 			{
 				type = "interact",
 				target = "registre_des_livraisons",

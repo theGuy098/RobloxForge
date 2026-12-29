@@ -183,10 +183,10 @@ end
 
 local function tickStatuses()
 	local now = os.clock()
-	local afflicted = Statuts.avancer(statusBoard, now, function(foe: CombatService.Foe): boolean
+	local reports = Statuts.avancer(statusBoard, now, function(foe: CombatService.Foe): boolean
 		return foe.alive()
 	end)
-	for _, state in afflicted do
+	for _, state in reports do
 		local foe: CombatService.Foe = state.cible
 		for _, hurt in state.degats do
 			if hurt.auteur.Parent == Players and foe.alive() then

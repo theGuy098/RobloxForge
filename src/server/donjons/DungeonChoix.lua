@@ -53,4 +53,29 @@ return {
 			},
 		},
 	},
+	-- Choix du lieu seul. Il fait écho à la lumière sans écrire aucun drapeau de l'histoire : les textes du donjon
+	-- sont lisibles par le client, la grande décision reste à sa quête.
+	galeries_du_phare = {
+		flag = "lueur_galeries",
+		quest = "c2_06",
+		after = "c2_05",
+		values = { "allumee", "noire" },
+		spots = { allumee = "gate", noire = "boss" },
+		gives = {
+			allumee = {},
+			noire = { { id = "fer_brut", count = 4 } },
+		} :: { [string]: { { id: string, count: number } } },
+		labels = {
+			allumee = {
+				action = "donjon_phare_choix_allumee",
+				object = "donjon_phare_lanterne",
+				after = "donjon_phare_apres_allumee",
+			},
+			noire = {
+				action = "donjon_phare_choix_noire",
+				object = "donjon_phare_crabe",
+				after = "donjon_phare_apres_noire",
+			},
+		},
+	},
 }

@@ -65,6 +65,15 @@ Les branches n'avaient pas bougé depuis 1 h UTC. Les travaux « en cours » not
 Première vague : `docs/analyse/JEU.md` (porte 1), fiches des lots 23 à 40, 3D du mobilier des services (`mobilier_services`) et des objets tenus (`objets_tenus`), contrôle GitHub.
 Deuxième vague, dès que `JEU.md` existe : barres vivantes, page unique, stats et arbre, monstres retirés, combat, animations, geste de la marque, forge, histoire, son.
 
+## Première session du nuage, reprise à 5 h 46 UTC
+Rien n'est perdu de son côté : ses travaux en cours sont maintenant sur cette branche. Elle finit ses quatre fronts réservés et n'en ouvre pas d'autre sans l'écrire ici :
+1. donjon des Galeries du Phare, relié au chapitre 2 ;
+2. avis à l'écran, page Serments (maître et apprenti), roue du menu (corrige InterfaceMobile à 1280x720) ;
+3. services posés dans les villes (`ServicesVille*`), marché sur la vraie carte ;
+4. petites pièces de sol (`cailloux_sols`), puis les objets d'histoire du prologue et de l'ouverture. La troisième session garde `mobilier_services` et `objets_tenus`.
+
+Livré depuis : chapitre 3 (côté serveur), 40 gestes de la vie (`gestesVie`, éteint ; reste du branchement dans `docs/animations/gestes_vie_branchement.md`), habitants du Val d'Aube branchés (`habitantsVal`, éteint), défauts Selene du contrôle GitHub corrigés.
+
 ## Prochaine action
 Relire et envoyer les livraisons de la première vague, puis lancer la deuxième.
 

@@ -55,10 +55,13 @@ return function()
 			for _, runs in RegionMap.rows do
 				local last = -1
 				for i = 1, #runs, 2 do
-					assert(runs[i] > last and runs[i + 1] >= 0 and runs[i + 1] <= 10, "runs[i] > last and runs[i + 1] >= 0 and runs[i + 1] <= 10")
+					assert(
+						runs[i] > last and runs[i + 1] >= 0 and runs[i + 1] <= 10,
+						"donnée attendue absente ou fausse"
+					)
 					last = runs[i]
 				end
-				assert(last == RegionMap.size - 1, "last == RegionMap.size - 1")
+				assert(last == RegionMap.size - 1, "donnée attendue absente ou fausse")
 			end
 		end)
 
@@ -68,7 +71,7 @@ return function()
 			for _ = 1, 5000 do
 				local id = Region.regionAt(random() * 70000 - 35000, random() * 70000 - 35000)
 				if id ~= nil then
-					assert(Region.get(id) ~= nil, "Region.get(id) ~= nil")
+					assert(Region.get(id) ~= nil, "donnée attendue absente ou fausse")
 					land += 1
 				end
 			end

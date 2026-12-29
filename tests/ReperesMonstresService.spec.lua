@@ -38,7 +38,7 @@ local function charger(reglages)
 		wait = function()
 			coroutine.yield()
 		end,
-		delay = function() end, -- réapparitions : jamais jouées ici
+		delay = function() end, -- les rappels différés ne servent à aucun de ces essais
 	}
 	-- Un tour de chaque boucle, cinq secondes plus tard.
 	function essai.tourne(fois)

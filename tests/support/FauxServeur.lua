@@ -11,8 +11,8 @@ local Faux = { Vector3 = Vector3, CFrame = CFrame }
 
 local function signal()
 	local list = {}
-	local self = {}
-	function self.Connect(_, callback)
+	local event = {}
+	function event:Connect(callback)
 		local entry = { callback = callback }
 		table.insert(list, entry)
 		return {
@@ -24,12 +24,12 @@ local function signal()
 			end,
 		}
 	end
-	function self.Fire(_, ...)
+	function event:Fire(...)
 		for _, entry in table.clone(list) do
 			entry.callback(...)
 		end
 	end
-	return self
+	return event
 end
 
 local PARTS = { Part = true, SpawnLocation = true, MeshPart = true }

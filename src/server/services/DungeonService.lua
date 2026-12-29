@@ -20,6 +20,7 @@ local DungeonRooms = require(Shared.logic.DungeonRooms)
 local DungeonRun = require(Shared.logic.DungeonRun)
 local DungeonChoix = require(script.Parent.Parent.donjons.DungeonChoix) :: any
 local Sylve = require(script.Parent.Parent.donjons.SouterrainsDeLaSylve) :: any
+local Phare = require(script.Parent.Parent.donjons.GaleriesDuPhare) :: any
 local AuditLog = require(script.Parent.AuditLog)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
@@ -93,8 +94,8 @@ type Live = {
 
 local DungeonService = {}
 
-local all: { any } = { Cave, Sylve }
-local defs: { [string]: any } = { [Cave.id] = Cave, [Sylve.id] = Sylve }
+local all: { any } = { Cave, Sylve, Phare }
+local defs: { [string]: any } = { [Cave.id] = Cave, [Sylve.id] = Sylve, [Phare.id] = Phare }
 local deps: Deps
 local started = false
 local lives: { [string]: Live } = {}

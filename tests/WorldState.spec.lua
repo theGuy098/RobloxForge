@@ -233,7 +233,7 @@ return function()
 				local minutes = ticks * 5 / 60
 				assert(store.reads / 50 / minutes < 8, `lectures {store.reads / 50 / minutes}`)
 				assert(store.writes / 50 / minutes < 3, `écritures {store.writes / 50 / minutes}`)
-				assert(published / 50 / minutes <= 1, "published / 50 / minutes <= 1")
+				assert(published / 50 / minutes <= 1, "donnée attendue absente ou fausse")
 			end
 		)
 

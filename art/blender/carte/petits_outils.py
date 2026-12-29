@@ -130,10 +130,14 @@ def tube_irregulier(m, cle, pts, r, n=6, aplat=1.0, bosse=.18, graine=0.0):
     """Tube fermé à section bosselée (racine, corde, doigt de terre). r = rayon par point."""
     P = [Vector(p) for p in pts]
     V, haut = [], Vector((0, 0, 1))
+    s = None
     for i, p in enumerate(P):
         d = (P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]).normalized()
-        s = d.cross(haut)
-        s = s.normalized() if s.length > .05 else Vector((1, 0, 0))
+        if s is None:
+            s = d.cross(haut)
+            s = s.normalized() if s.length > .05 else Vector((1, 0, 0))
+        else:                                                       # repère transporté : la section ne se retourne jamais
+            s = (s - d * s.dot(d)).normalized()
         u = s.cross(d).normalized()
         for k in range(n):
             a = TAU * k / n

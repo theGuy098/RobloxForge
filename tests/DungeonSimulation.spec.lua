@@ -16,6 +16,7 @@ local Cave = data("CaveQuiRespire")
 local Reglages = data("Reglages")
 -- La Sylve est côté serveur : seule la suite hors Studio la lit.
 local Sylve = if game == nil then require("../src/server/donjons/SouterrainsDeLaSylve") else nil
+local Phare = if game == nil then require("../src/server/donjons/GaleriesDuPhare") else nil
 local DungeonRun = Loader.load("logic", "DungeonRun")
 local DungeonRooms = Loader.load("logic", "DungeonRooms")
 local DungeonBreath = Loader.load("logic", "DungeonBreath")
@@ -513,79 +514,93 @@ return function()
 		end)
 	end)
 
-	describe("Souterrains de la Sylve", function()
-		if Sylve == nil then
-			return
-		end
-		local function sylve(options)
-			options.def, options.level = Sylve, 24
-			options.values = { "veille", "bois" }
-			return options
-		end
+	local cas = {}
+	if Sylve ~= nil and Phare ~= nil then
+		cas = {
+			{
+				nom = "Souterrains de la Sylve",
+				court = "sylve",
+				def = Sylve,
+				level = 24,
+				way = "Vie",
+			},
+			{ nom = "Galeries du Phare", court = "phare", def = Phare, level = 36, way = "Pacte" },
+		}
+	end
+	local valeurs = { sylve = { "veille", "bois" }, phare = { "allumee", "noire" } }
 
-		for _, players in { 1, 3, 5 } do
-			it(`se finit à {players} en version Histoire, en 15 à 25 minutes`, function()
+	for _, lieu in cas do
+		describe(lieu.nom, function()
+			local function ici(options)
+				options.def, options.level = lieu.def, lieu.level
+				options.values = valeurs[lieu.court]
+				return options
+			end
+
+			for _, players in { 1, 3, 5 } do
+				it(`se finit à {players} en version Histoire, en 15 à 25 minutes`, function()
+					local r = series(
+						24,
+						ici({
+							players = players,
+							skill = "moyen",
+							difficulty = "histoire",
+							story = true,
+						})
+					)
+					show(`{lieu.court}, histoire, {players} joueur(s)`, r)
+					expect(r.lost).to.equal(0)
+					expect(r.low >= Reglages.targetMinutes.min).to.equal(true)
+					expect(r.high <= Reglages.targetMinutes.max).to.equal(true)
+				end)
+			end
+
+			it("reste tenable seul pour un débutant, et la Normale se finit", function()
 				local r = series(
-					24,
-					sylve({
-						players = players,
-						skill = "moyen",
-						difficulty = "histoire",
-						story = true,
-					})
+					40,
+					ici({ players = 1, skill = "novice", difficulty = "histoire", story = true })
 				)
-				show(`sylve, histoire, {players} joueur(s)`, r)
+				show(`{lieu.court}, débutant seul`, r)
 				expect(r.lost).to.equal(0)
-				expect(r.low >= Reglages.targetMinutes.min).to.equal(true)
-				expect(r.high <= Reglages.targetMinutes.max).to.equal(true)
+				expect(r.defeats <= 3).to.equal(true)
+				local normale = series(
+					30,
+					ici({ players = 3, skill = "moyen", difficulty = "normale", story = false })
+				)
+				show(`{lieu.court}, normale à 3`, normale)
+				expect(normale.lost).to.equal(0)
 			end)
-		end
 
-		it("reste tenable seul pour un débutant, et la Normale se finit", function()
-			local r = series(
-				40,
-				sylve({ players = 1, skill = "novice", difficulty = "histoire", story = true })
-			)
-			show("sylve, débutant seul", r)
-			expect(r.lost).to.equal(0)
-			expect(r.defeats <= 3).to.equal(true)
-			local normale = series(
-				30,
-				sylve({ players = 3, skill = "moyen", difficulty = "normale", story = false })
-			)
-			show("sylve, normale à 3", normale)
-			expect(normale.lost).to.equal(0)
-		end)
-
-		it("150 parties agitées : rien en double, jamais bloqué", function()
-			for i = 1, 150 do
-				local story = i % 2 == 0
-				local difficulty = if story then "histoire" else "normale"
-				local report = simulate(sylve({
-					id = "sylve" .. i,
-					rng = lua("sylve" .. i),
-					plan = DungeonRooms.build(Sylve, tostring(i), difficulty, story),
-					players = i % 5 + 1,
-					skill = ({ "novice", "moyen", "bon" })[i % 3 + 1],
-					difficulty = difficulty,
-					way = if i % 4 == 0 then "Vie" else nil,
-					chaos = true,
-				}))
-				expect(report.duplicates).to.equal(0)
-				for _, count in report.finals do
-					expect(count).to.equal(1)
-				end
-				for _, count in report.opened do
-					expect(count).to.equal(1)
-				end
-				if report.winners == 0 then
-					for _, member in report.run.members do
-						expect(member.status).to.equal("parti")
+			it("150 parties agitées : rien en double, jamais bloqué", function()
+				for i = 1, 150 do
+					local story = i % 2 == 0
+					local difficulty = if story then "histoire" else "normale"
+					local report = simulate(ici({
+						id = lieu.court .. i,
+						rng = lua(lieu.court .. i),
+						plan = DungeonRooms.build(lieu.def, tostring(i), difficulty, story),
+						players = i % 5 + 1,
+						skill = ({ "novice", "moyen", "bon" })[i % 3 + 1],
+						difficulty = difficulty,
+						way = if i % 4 == 0 then lieu.way else nil,
+						chaos = true,
+					}))
+					expect(report.duplicates).to.equal(0)
+					for _, count in report.finals do
+						expect(count).to.equal(1)
+					end
+					for _, count in report.opened do
+						expect(count).to.equal(1)
+					end
+					if report.winners == 0 then
+						for _, member in report.run.members do
+							expect(member.status).to.equal("parti")
+						end
 					end
 				end
-			end
+			end)
 		end)
-	end)
+	end
 
 	describe("parties agitées", function()
 		it("300 parties : rien en double, jamais bloqué, une seule pénalité chacun", function()

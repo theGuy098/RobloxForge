@@ -128,6 +128,7 @@ local ServerConfig: ServerConfig = {
 		prison = false, -- peine, travail, évasion : attend les pièces étiquetées dans le monde
 		mentor = false, -- maître et apprenti (plan §17, champ mentor) : sans écran pour l'instant
 		habitantsVal = false, -- les 43 habitants du Val d'Aube (NpcValDAubeService) ; demande NpcService, jamais vus dans Studio
+		gestesVie = false, -- récolte, cuisine, coffre, repos, marque : le corps fait le geste ; à voir en Studio
 		water = false, -- nappes d'eau : courant, écume, éclats (EauController)
 		verrouillage = false, -- bouton tactile de visée verrouillée : à voir sur téléphone
 		statuts = false, -- brûlure, gel, poison, saignement posés par les finishers : à régler en Studio

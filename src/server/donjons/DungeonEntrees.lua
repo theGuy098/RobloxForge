@@ -15,4 +15,9 @@ return {
 		-- À côté de l'entrée provisoire de la Cave (sol à vérifier dans Studio).
 		attente = { x = -600, z = 7095 },
 	},
+	galeries_du_phare = {
+		-- Au pied du Phare des Brisants, dans le repère « galeries_du_phare » du chapitre 2.
+		lieu = { x = -27000, z = 3530 },
+		attente = { x = -600, z = 7135 },
+	},
 } :: { [string]: { lieu: { x: number, z: number }, attente: { x: number, z: number } } }
