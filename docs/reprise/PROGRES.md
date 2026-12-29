@@ -59,8 +59,14 @@ Analyse : `docs/analyse/nuage/` (monde, joueur ; histoire et combat en cours). L
 
 En cours : effets et poses d'armes, forge en cinq gestes, cuisine, récolte et pêche, faune en 3D, icônes, guidage et marchand, corrections du monde (nuit, qualité), sauvegarde et butin, noms en anglais, mobilier 3D des services, commandes entre joueurs.
 
+## Troisième session du nuage (relance de 5 h 41 UTC, 29 décembre)
+Les branches n'avaient pas bougé depuis 1 h UTC. Les travaux « en cours » notés plus haut et jamais envoyés sont considérés comme perdus et repris ici. Les fiches du PC sont maintenant dans cette branche.
+
+Première vague : `docs/analyse/JEU.md` (porte 1), fiches des lots 23 à 40, 3D du mobilier des services (`mobilier_services`) et des objets tenus (`objets_tenus`), contrôle GitHub.
+Deuxième vague, dès que `JEU.md` existe : barres vivantes, page unique, stats et arbre, monstres retirés, combat, animations, geste de la marque, forge, histoire, son.
+
 ## Prochaine action
-Relire et assembler le travail des sous-agents, domaine par domaine.
+Relire et envoyer les livraisons de la première vague, puis lancer la deuxième.
 
 ---
 # Suivi de la session du PC (repris de `reprise/session-studio`)
