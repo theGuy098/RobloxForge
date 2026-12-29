@@ -55,6 +55,9 @@ export type Quest = {
 	reward: { xp: number, ecus: number, materials: any?, consumables: any? },
 	-- Quête annoncée mais pas encore écrite : l'histoire s'arrête devant, proprement.
 	coming: boolean?,
+	-- Domaine de chasse de la région de la quête : tant qu'il n'est pas prêt (rien à chasser à portée), la quête n'est
+	-- pas verrouillée par le niveau. Absent : la région du Val d'Aube (`ready.niveaux`).
+	chasse: string?,
 }
 
 export type Story = {
@@ -134,11 +137,12 @@ local DOMAIN_OF: { [string]: string } = {
 	class = "livres",
 }
 
--- Donjons que DungeonService sait ouvrir (un autre donjon n'est jamais prêt).
+-- Donjons que DungeonService sait ouvrir (un autre donjon n'est jamais prêt), avec le niveau qu'il demande pour les
+-- ouvrir (`levelMin` de leur plan, tenu égal par tests/ParcoursTranche).
 StoryFlow.DUNGEONS = {
-	cave_qui_respire = true,
-	souterrains_de_la_sylve = true,
-	galeries_du_phare = true,
+	cave_qui_respire = 8,
+	souterrains_de_la_sylve = 20,
+	galeries_du_phare = 30,
 }
 
 -- Vrai si le domaine de l'objectif est prêt. Un `lien` écrit demande `ready[lien] == true`. Le domaine déduit du
@@ -150,7 +154,9 @@ local function linked(objective: Objective, context: any): boolean
 	end
 	local domain = objective.lien or DOMAIN_OF[objective.type]
 	if objective.type == "dungeon" and ready.donjons == true then
-		return StoryFlow.DUNGEONS[objective.target] == true
+		local needed = StoryFlow.DUNGEONS[objective.target]
+		-- Trop bas pour ouvrir la porte : le remplaçant, jamais une impasse.
+		return needed ~= nil and (context.level or needed) >= needed
 	end
 	if objective.lien ~= nil then
 		return ready[domain] == true
@@ -175,13 +181,20 @@ function StoryFlow.readiness(features: any, profile: any): { [string]: boolean }
 		artisanat = services.CraftingService == true,
 		livres = services.ClassService == true,
 		niveaux = monstres,
+		-- Loin du Val d'Aube : ni repaire de monstres (ReperesMonstresData) ni gisement (GatherRegions) pour l'instant.
+		-- À passer à vrai le jour où une région du nord en a.
+		chasse_loin = false,
+		bois_loin = false,
 	}
 end
 
 -- Niveau qui manque encore pour la quête.
 local function levelLocked(quest: Quest, context: any): boolean
 	local ready = context.ready
-	if type(ready) == "table" and ready.niveaux == false then
+	if
+		type(ready) == "table"
+		and (ready.niveaux == false or (quest.chasse ~= nil and ready[quest.chasse] ~= true))
+	then
 		return false
 	end
 	return (context.level or 1) < quest.level

@@ -325,6 +325,7 @@ ServerConfig.profiles = {
 			"butinEnAttente",
 			"mobilierServices",
 			"animMonstres",
+			"terrainContinent",
 			"dungeons",
 			"bossTelegraph",
 			"social",

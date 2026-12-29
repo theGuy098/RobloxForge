@@ -273,6 +273,7 @@ local quests: { Ecriture.Quest } = {
 		id = "c0_06",
 		title = { "La cave qui respire", "The Cellar That Breathes" },
 		level = 11,
+		chasse = "chasse_loin",
 		objectives = {
 			{
 				type = "talk",
@@ -295,7 +296,8 @@ local quests: { Ecriture.Quest } = {
 					target = "loup_gris",
 					also = BETES,
 					count = 8,
-					lien = "monstres",
+					-- Aucun repaire près du moulin : sans chasse à portée, la porte de la cave.
+					lien = "chasse_loin",
 					standIn = { type = "interact", target = "porte_de_la_cave" },
 				},
 				label = { "Dégager la cave", "Clear the cellar" },
@@ -307,6 +309,7 @@ local quests: { Ecriture.Quest } = {
 		id = "c0_07",
 		title = { "Le Dormeur", "The Sleeper" },
 		level = 12,
+		chasse = "chasse_loin",
 		objectives = {
 			{
 				type = "interact",
