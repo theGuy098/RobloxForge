@@ -122,6 +122,7 @@ local ServerConfig: ServerConfig = {
 		bossEchelle = false, -- boss plus solide avec plusieurs joueurs (BossScaling) : à valider en Studio
 		guilde = false, -- Tour de la Guilde : inscription, rangs, contrats ; jamais vue dans Studio
 		reputation = false, -- page Liens : villes, factions, amis (ReputationService)
+		amisPremieresHeures = false, -- douze amis de plus au Val et à Hautépine ; demande `reputation`
 		ouverture = false, -- scène d'arrivée de 4 minutes, jamais vue en Studio
 		pvp = false, -- combat entre joueurs selon la zone (plan §14.2) ; demande aussi `death`
 		crime = false, -- crime, primes, chasseurs (plan §14.3)
@@ -348,6 +349,7 @@ ServerConfig.profiles = {
 			"combatsVal",
 			"statuts",
 			"verrouillage",
+			"amisPremieresHeures",
 		},
 		services = with(
 			{ "AntiCheatService", "ErrorTelemetryService", "MarketService" },
