@@ -303,5 +303,14 @@ return function()
 			local flags = setOf(ServerConfig.profiles.val_daube.features)
 			expect(flags.story and flags.quests and flags.dialogue).to.equal(true)
 		end)
+
+		it("tranche allume tout val_daube, et écrit dans une sauvegarde à part", function()
+			local flags = setOf(ServerConfig.profiles.tranche.features)
+			for _, name in ServerConfig.profiles.val_daube.features do
+				expect(flags[name]).to.equal(true)
+			end
+			expect(ServerConfig.profiles.tranche.storeName).to.be.ok()
+			expect(ServerConfig.profiles.tranche.storeName).to.never.equal(ServerConfig.storeName)
+		end)
 	end)
 end

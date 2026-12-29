@@ -162,6 +162,22 @@ local function serveur(profil, envoyes, resultat)
 		return 1798000000 + monde.horloge
 	end
 
+	-- La carte posée dans la place : certains services l'attendent avant de démarrer.
+	local carte, village = env.Instance.new("Folder"), env.Instance.new("Folder")
+	carte.Name, village.Name = "Carte", "ValDAube"
+	village.Parent = carte
+	carte.Parent = jeu:GetService("Workspace")
+
+	-- Un corps R15 réduit à sa racine et à son Humanoid : de quoi habiller et poser un habitant.
+	jeu:GetService("Players").CreateHumanoidModelFromDescription = function()
+		local corps, racine = env.Instance.new("Model"), env.Instance.new("Part")
+		racine.Name = "HumanoidRootPart"
+		racine.Parent = corps
+		env.Instance.new("Humanoid").Parent = corps
+		corps.PrimaryPart = racine
+		return corps
+	end
+
 	-- Remotes créés par RemoteService : la file vers le client et l'évènement reçu du client.
 	local creer = env.Instance.new
 	local collection = jeu:GetService("CollectionService")

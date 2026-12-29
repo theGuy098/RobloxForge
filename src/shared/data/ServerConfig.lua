@@ -274,6 +274,36 @@ ServerConfig.profiles = {
 		slimeIntro = false,
 		oldWorld = false,
 	},
+	-- Profil d'essai (08_PLAN.md) : val_daube, plus une étape à la fois. Sauvegarde à part, jamais celle du jeu. Se choisit
+	-- avec l'attribut `Profil` = "tranche" dans une copie de la place.
+	tranche = {
+		storeName = "PlayerData_tranche_v1",
+		features = {
+			"dayNightWeather",
+			"lightShafts",
+			"water",
+			"settingsScreen",
+			"audioBalade",
+			"footsteps",
+			"quests",
+			"dialogue",
+			"story",
+			"guide",
+			"death",
+			"monsterModels",
+			"interfaceGestures",
+			"emotes",
+			"monstresVal",
+			"postesValDAube",
+			"habitantsVal",
+			"tutorialHints",
+		},
+		services = with({ "AntiCheatService", "ErrorTelemetryService" }, PLAYER_SERVICES),
+		controllers = PLAYER_CONTROLLERS,
+		menu = true,
+		slimeIntro = false,
+		oldWorld = false,
+	},
 	-- L'ancien jeu (version 251 de la place), tel qu'il démarrait avant la refonte. Refusé dans la place Orrevane.
 	ancien = {
 		features = {
