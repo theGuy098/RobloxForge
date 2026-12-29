@@ -77,6 +77,8 @@ Livré depuis : chapitre 3 (côté serveur), 40 gestes de la vie (`gestesVie`, �
 
 ## Quatrième session du nuage (relance de 10 h 41 UTC, 29 décembre)
 La pull request n° 2 est fusionnée. Les 14 fronts de la troisième session n'ont **jamais été envoyés** (rien sur GitHub) : cette session les reprend tous, sur la même branche et dans une nouvelle pull request. Aucune autre session du nuage n'est active. Départ : 6 756 tests verts, 0 échec.
+**En cas de coupure** : le travail non relu des sous-agents est sur la branche `claude/orrevane-encours-1229`, envoyée toutes les 6 minutes. La session suivante le reprend de là, puis relit, branche et teste sur la branche de la pull request n° 3.
+Ouverts en plus : 15 objets d'histoire en 3D ; 16 échanges et meubles sauvegardés (points contrôlés par le PC).
 Notes de branchement : `docs/reprise/branchement/`. État de chaque front : tableau ci-dessous, tenu à jour à chaque livraison.
 
 | Front | État |
