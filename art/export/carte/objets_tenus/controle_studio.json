@@ -25,33 +25,37 @@
  },
  "carnet_droit": {
   "pieces": 3,
-  "triangles": 404,
+  "triangles": 436,
   "envers": 0.0001,
   "erreurs": []
  },
  "carnet_gauche": {
   "pieces": 3,
-  "triangles": 444,
+  "triangles": 476,
   "envers": 0.0,
   "erreurs": []
  },
  "carnet_page": {
   "pieces": 1,
   "triangles": 36,
-  "envers": 0.0047,
-  "erreurs": [
-   "envers visible 0.5% vers x=-0 y=-0 z=0"
-  ]
+  "envers": 0.0015,
+  "erreurs": []
  },
  "carte_baton": {
   "pieces": 3,
-  "triangles": 684,
-  "envers": 0.0032,
+  "triangles": 708,
+  "envers": 0.0,
   "erreurs": []
  },
  "carte_feuille": {
   "pieces": 1,
   "triangles": 876,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "champignon": {
+  "pieces": 1,
+  "triangles": 468,
   "envers": 0.0,
   "erreurs": []
  },
@@ -79,6 +83,18 @@
   "envers": 0.0,
   "erreurs": []
  },
+ "epee_brisee": {
+  "pieces": 4,
+  "triangles": 468,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "epee_neuve": {
+  "pieces": 4,
+  "triangles": 616,
+  "envers": 0.0,
+  "erreurs": []
+ },
  "faucille": {
   "pieces": 3,
   "triangles": 592,
@@ -99,23 +115,21 @@
  },
  "grimoire_droit": {
   "pieces": 3,
-  "triangles": 500,
+  "triangles": 532,
   "envers": 0.0001,
   "erreurs": []
  },
  "grimoire_gauche": {
   "pieces": 4,
-  "triangles": 472,
+  "triangles": 504,
   "envers": 0.0001,
   "erreurs": []
  },
  "grimoire_page": {
   "pieces": 1,
   "triangles": 36,
-  "envers": 0.0055,
-  "erreurs": [
-   "envers visible 0.5% vers x=-0 y=-0 z=-0"
-  ]
+  "envers": 0.0014,
+  "erreurs": []
  },
  "hache": {
   "pieces": 4,
@@ -133,6 +147,12 @@
   "pieces": 5,
   "triangles": 658,
   "envers": 0.001,
+  "erreurs": []
+ },
+ "lingot": {
+  "pieces": 1,
+  "triangles": 40,
+  "envers": 0.0006,
   "erreurs": []
  },
  "louche": {
@@ -180,6 +200,24 @@
  "pioche": {
   "pieces": 4,
   "triangles": 852,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "plat_garni": {
+  "pieces": 3,
+  "triangles": 1426,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "poisson": {
+  "pieces": 1,
+  "triangles": 476,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pomme": {
+  "pieces": 2,
+  "triangles": 218,
   "envers": 0.0,
   "erreurs": []
  },

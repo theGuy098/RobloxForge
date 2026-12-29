@@ -22,6 +22,7 @@ export type Gesture = {
 
 -- Forme lâche de GestureTimeline.Object : les pièces n'ont pas toutes les mêmes champs.
 export type Object = {
+	modele: string?, -- vrai modèle (ObjetsTenusData.tenus), drapeau objets3D
 	appear: number,
 	gone: number?,
 	open: { number },
@@ -695,6 +696,7 @@ local objects: { [string]: Object } = {
 	},
 	-- Rouleau de parchemin : deux bâtons, la feuille se tend entre les poings.
 	scroll = {
+		modele = "carte",
 		appear = 0.14,
 		open = { 0.46, 0.72 },
 		stations = {
@@ -797,6 +799,7 @@ local objects: { [string]: Object } = {
 	},
 	-- Sacoche de cuir : de l'épaule au sol, le rabat bascule en arrière.
 	satchel = {
+		modele = "sac",
 		appear = 0.1,
 		open = { 0.62, 0.82 },
 		stations = {
@@ -882,6 +885,7 @@ local objects: { [string]: Object } = {
 		},
 	},
 	journal = {
+		modele = "carnet",
 		appear = 0.13,
 		open = { 0.34, 0.54 },
 		stations = {
@@ -893,6 +897,7 @@ local objects: { [string]: Object } = {
 		}),
 	},
 	grimoire = {
+		modele = "grimoire",
 		appear = 0.16,
 		open = { 0.4, 0.62 },
 		light = 6,
@@ -914,6 +919,7 @@ local objects: { [string]: Object } = {
 	},
 	-- Marteau posé sur l'établi : le fer rougit quand les mains se posent.
 	hammer = {
+		modele = "marteau_pose",
 		appear = 0.02,
 		open = { 0.4, 0.68 },
 		light = 7,
@@ -1020,6 +1026,7 @@ local objects: { [string]: Object } = {
 	},
 	-- Contrat : une feuille arrachée, son cachet de cire et le trou du clou.
 	sheet = {
+		modele = "contrat",
 		appear = 0.02,
 		open = { 0.48, 0.7 },
 		stations = {
@@ -1220,6 +1227,7 @@ do
 	sac({ size = { 0.14, 0.06, 1 }, at = { 0.5, 0.8, 0.02 }, color = "leatherDark" })
 	sac({ size = { 0.14, 0.06, 1 }, at = { -0.5, 0.8, 0.02 }, color = "leatherDark" })
 	objetsMarque.rouleauSac = {
+		modele = "carte_du_sac",
 		appear = 0,
 		open = { 0.52, 0.76 },
 		ecart = { 0.44, 0.52 },
