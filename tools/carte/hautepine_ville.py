@@ -166,6 +166,8 @@ def finir(v):
     v.escaliers = len(escaliers)
     # Grands arbres et pins, en attente dans le plan : le modèle livré, proche des rues ou lointain.
     for a in v.arbres:
+        if a[5] == "moyen" and v.acces[v.case(a[1], a[2])] >= 30:  # budget : le feuillu moyen pèse sept lointains
+            a[5] = "loin"
         if a[5] == "attend":
             a[0] = PIN if a[0] == "Arbre_pin_noir_v2_02" else a[0]
             a[5] = "moyen" if v.acces[v.case(a[1], a[2])] < 45 else "loin"

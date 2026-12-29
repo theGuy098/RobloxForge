@@ -200,4 +200,35 @@ scene("arbre_achat", function(w)
 	assert(#achats == 1, "achat par appui maintenu : " .. #achats)
 end)
 
+-- Une technique prise : la fiche nomme la compétence et dit dans quelle case elle est.
+scene("arbre_technique", function(w)
+	local list = {}
+	for anneau = 1, 6 do
+		table.insert(list, `{anneau}.1.2`)
+	end
+	monte(w, vue(list, 30), 30)
+	toucher(w, w.texte("arbre_proche"))
+	toucher(w, w.texte("arbre_recentrer"))
+	local case = string.format(w.texte("arbre_tech_case"), 1)
+	local function lu()
+		for _, e in w.controle.affiches(w) do
+			if e.node:IsA("TextLabel") and e.node.Text == case then
+				return true
+			end
+		end
+		return false
+	end
+	for _, e in w.controle.affiches(w) do
+		local parent = e.node.Parent
+		if e.node:IsA("TextButton") and parent.Parent and parent.Parent.Name == "Toile" then
+			w.fire(e.node, "Activated")
+			w.avance(0.3)
+			if lu() then
+				break
+			end
+		end
+	end
+	assert(lu(), "la fiche de la technique ne dit pas sa case")
+end)
+
 return noms

@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.noms.Noms)
 local CraftRecipeData = require(Shared.data.CraftRecipeData)
 local MaterialData = require(Shared.data.MaterialData)
 local ServerConfig = require(Shared.data.ServerConfig)
@@ -27,7 +28,7 @@ view.filter = "recipes"
 local messageFor = ""
 
 local function nameOf(kind: string, id: string): string
-	return Strings.get(kind .. "_" .. id)
+	return Noms.dire(Strings.get(kind .. "_" .. id))
 end
 
 -- Ligne avec un libellé à gauche et un bouton d'action à droite.

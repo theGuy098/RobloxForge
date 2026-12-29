@@ -141,16 +141,20 @@ return function()
 			end
 		end)
 
-		it("comptent un moment que le jeu signale vraiment", function()
-			local signales = {}
-			for _, fait in ReputationData.events do
-				signales[fait.act] = true
-			end
-			for id, personne in Nouveaux do
+		it("attendent, pour les vingt, un moment qu'on peut refaire à volonté", function()
+			-- Seuls ces faits de jeu reviennent sans fin et sont émis : monstre, repas à la table du Val, arme forgée.
+			local refaisables = { monster = true, shared_fire = true, fine_work = true }
+			for id, personne in amitie(true).people do
 				assert(
-					signales[personne.moment],
-					id .. " : moment jamais signalé " .. personne.moment
+					refaisables[personne.moment],
+					id .. " : moment hors d'atteinte " .. personne.moment
 				)
+				-- Une seule table signale un repas : au Val d'Aube.
+				if personne.moment == "shared_fire" then
+					expect(personne.city).to.equal("val_daube")
+				end
+			end
+			for _, personne in Nouveaux do
 				expect(personne.after).to.equal(nil)
 			end
 		end)

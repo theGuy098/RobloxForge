@@ -1,0 +1,99 @@
+--!strict
+-- Haches, gestes refaits : la lame monte, se suspend, puis tombe ; les deux mains restent devant le buste.
+
+local Temps = require("./Temps")
+
+return {
+	poses = {
+		w1 = {
+			hips = { yaw = -34, lean = -6, y = -0.42, z = 0.28 },
+			chest = { yaw = -42, lean = -8, tilt = 8 },
+			hand = { 1.15, 0.5, -0.35 },
+			blade = { 0.4, 0.85, 0.25 },
+			off = { grip = -0.65 },
+			feet = { L = { -0.6, -0.6, 5, 0.45 }, R = { 0.8, 0.7, -40, 0 } },
+		},
+		c1 = {
+			hips = { lean = -8, z = 0.34 },
+			hand = { 1.15, 0.7, -0.2 },
+			blade = { 0.4, 0.75, 0.5 },
+		},
+		s1 = {
+			hips = { yaw = 8, lean = 18, y = -0.92, z = -0.28 },
+			chest = { yaw = 10, lean = 24, tilt = -10 },
+			hand = { 0.2, -0.65, -1.35 },
+			blade = { -0.35, -0.35, -0.87 },
+			feet = { L = { -0.65, -1.4, 5, 0 }, R = { 0.8, 1.0, -45, 0 } },
+		},
+		f1 = {
+			hips = { yaw = 24 },
+			chest = { yaw = 32, lean = 28 },
+			hand = { -0.5, -1.15, -1.1 },
+			blade = { -0.6, -0.72, -0.35 },
+			feet = { L = { -0.65, -1.25, 5 } },
+		},
+		T1 = {
+			hips = { yaw = 16, lean = 12, y = -0.7, z = -0.1 },
+			chest = { yaw = 26, lean = 16, tilt = 0 },
+			hand = { -0.45, -0.85, -1.1 },
+			blade = { -0.75, -0.3, -0.5 },
+			feet = { L = { -0.6, -0.95, 5 }, R = { 0.75, 0.7, -35 } },
+		},
+		w2 = {
+			hips = { yaw = 32, lean = 8, y = -0.72, z = 0.15 },
+			chest = { yaw = 46, lean = 8 },
+			hand = { -0.65, -0.4, -1.0 },
+			blade = { -0.8, 0.1, 0.5 },
+			feet = { R = { 0.7, 0.1, -25, 0.4 }, L = { -0.6, -0.7, 12, 0 } },
+		},
+		c2 = { chest = { yaw = 52 }, hand = { -0.75, -0.35, -0.9 }, blade = { -0.75, 0.12, 0.65 } },
+		s2 = {
+			hips = { yaw = -8, lean = 14, y = -0.88, z = -0.28 },
+			chest = { yaw = -8, lean = 16 },
+			hand = { 0.4, -0.45, -1.35 },
+			blade = { 0.25, 0, -0.97 },
+			feet = { R = { 0.75, -1.05, -10, 0 }, L = { -0.65, 0.35, 25, 0 } },
+		},
+		f2 = {
+			hips = { yaw = -32 },
+			chest = { yaw = -48, lean = 12 },
+			hand = { 1.2, -0.45, -0.8 },
+			blade = { 0.8, 0.05, 0.55 },
+			feet = { R = { 0.75, -0.9, -10 }, L = { -0.65, 0.55, 30 } },
+		},
+		T2 = {
+			hips = { yaw = -24, lean = 8, y = -0.6, z = 0 },
+			chest = { yaw = -34, lean = 6 },
+			hand = { 1.1, -0.4, -0.7 },
+			blade = { 0.6, 0.45, 0.55 },
+			feet = { R = { 0.75, 0.15, -25 }, L = { -0.62, -0.2, 12 } },
+		},
+		-- Coup 3 : la hache passe au-dessus de la tête, jamais dedans, et s'enfonce devant.
+		w3 = {
+			hips = { yaw = -4, lean = -12, y = -0.22, z = 0.22 },
+			chest = { yaw = -6, lean = -16 },
+			hand = { 0.4, 1.3, -0.65 },
+			blade = { 0.05, 0.75, 0.6 },
+			off = { grip = -0.55 },
+			feet = { L = { -0.62, -0.5, 5, 0.5 }, R = { 0.8, 0.7, -35, 0 } },
+		},
+		w3h = {
+			hips = { lean = -15, z = 0.28 },
+			hand = { 0.4, 1.45, -0.45 },
+			blade = { 0.05, 0.35, 0.93 },
+		},
+		s3 = {
+			hips = { yaw = 0, lean = 24, y = -1.12, z = -0.3 },
+			chest = { yaw = 0, lean = 34 },
+			hand = { 0.2, -1.1, -1.4 },
+			blade = { 0, -0.75, -0.66 },
+			feet = { L = { -0.7, -1.3, 5, 0 }, R = { 0.8, 0.95, -40, 0 } },
+		},
+		f3 = { hips = { y = -1.2 }, chest = { lean = 38 }, hand = { 0.2, -1.2, -1.3 } },
+	},
+	combo = {
+		Temps.lourd(0.52, 0.24, "guard", "w1", "c1", "s1", "f1", "T1"),
+		Temps.lourd(0.56, 0.26, "T1", "w2", "c2", "s2", "f2", "T2"),
+		Temps.lourd(0.80, 0.42, "T2", "w3", "w3h", "s3", "f3", "guard"),
+	},
+}

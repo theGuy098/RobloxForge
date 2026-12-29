@@ -15,7 +15,7 @@ return {
 		name = line("Boulangère Mahaut", "Mahaut the Baker"),
 		loves = { "cereale_orge", "fruit_melon_des_rives" },
 		dislikes = { "os" },
-		moment = "delivery",
+		moment = "shared_fire",
 		scenes = {
 			line(
 				"Tiens, ta tête me revient. C'est celle de quelqu'un qui n'a pas déjeuné !",
@@ -40,7 +40,7 @@ return {
 		name = line("Vieux Bastien", "Old Bastien"),
 		loves = { "cereale_ble", "legume_poireau" },
 		dislikes = { "plume" },
-		moment = "quest",
+		moment = "shared_fire",
 		scenes = {
 			line(
 				"Ninon t'a regardé sans crier. Tu peux rester.",
@@ -90,7 +90,7 @@ return {
 		name = line("Aubergiste Rosamonde", "Innkeeper Rosamonde"),
 		loves = { "champi_pleurote", "legume_navet" },
 		dislikes = { "monstre" },
-		moment = "delivery",
+		moment = "shared_fire",
 		scenes = {
 			line(
 				"Essuie tes pieds et assieds-toi. Ici, les nouveaux ont droit au bon bout du banc.",
@@ -140,7 +140,7 @@ return {
 		name = line("Marchande Isaure", "Merchant Isaure"),
 		loves = { "fibre_lin_brut", "gemme_amethyste_brute" },
 		dislikes = { "viande" },
-		moment = "delivery",
+		moment = "monster",
 		scenes = {
 			line(
 				"Toi, tu regardes avant de toucher. Mes abricots te disent merci.",
@@ -165,7 +165,7 @@ return {
 		name = line("Herboriste Anselme", "Herbalist Anselme"),
 		loves = { "herbe_achillee_des_rives", "herbe_millepertuis_des_rives" },
 		dislikes = { "gemme" },
-		moment = "quest",
+		moment = "monster",
 		scenes = {
 			line(
 				"Ah, un patient, non ? Dommage, j'avais un nom latin tout neuf.",
@@ -190,7 +190,7 @@ return {
 		name = line("Charpentier Aldéric", "Carpenter Aldéric"),
 		loves = { "bois_bois_de_chene_des_rives", "bois_bois_de_frene_des_rives" },
 		dislikes = { "fleur" },
-		moment = "quest",
+		moment = "fine_work",
 		scenes = {
 			line(
 				"Tends la main. Un empan et demi : bonne main pour tenir une poutre.",
@@ -237,7 +237,7 @@ return {
 		name = line("Veuve Armelle", "Widow Armelle"),
 		loves = { "fleur_violette", "herbe_melisse_des_rives" },
 		dislikes = { "monstre" },
-		moment = "quest",
+		moment = "shared_fire",
 		scenes = {
 			line(
 				"Prends une prune, mon petit. On se présentera après.",
@@ -263,7 +263,7 @@ return {
 		name = line("Bûcheron Maëlis", "Maëlis the Woodcutter"),
 		loves = { "champi_pleurote", "herbe_thym_de_la_sylve_grise" },
 		dislikes = { "gemme" },
-		moment = "quest",
+		moment = "monster",
 		scenes = {
 			line(
 				"Attention à la branche. Bon, tu t'es baissé, tu apprends vite.",

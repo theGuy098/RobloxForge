@@ -519,7 +519,7 @@ function ForgeService.start()
 			local result = forgeFree(player, category, text, level)
 			-- Seules les armes comptent pour le succès « armes forgées » : les armures ont leur propre préfixe.
 			if result.ok and string.sub(category, 1, #ARMOR_PREFIX) ~= ARMOR_PREFIX then
-				pcall(GameEvents.emit, player, "weaponForged")
+				pcall(GameEvents.emit, player, "weaponForged", { rarity = result.rarity })
 			end
 			return result
 		end

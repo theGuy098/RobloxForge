@@ -12,6 +12,7 @@ local CoffresData = require(Shared.data.CoffresData)
 local CarteNoms = require(Shared.data.carte.CarteNoms)
 local ServerConfig = require(Shared.data.ServerConfig)
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.noms.Noms)
 local Textes = require(Shared.data.textes.Marche)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
 local ItemIcon = require(script.Parent.Parent.ItemIcon)
@@ -48,10 +49,10 @@ local function nameOf(itemKey: string, detail: any): string
 	if kind == "material" then
 		return ItemIcon.materialName(id :: string)
 	elseif kind == "consumable" then
-		return Strings.get("consumable_" .. (id :: string))
+		return Noms.dire(Strings.get("consumable_" .. (id :: string)))
 	elseif kind == "item" and detail ~= nil then
 		local armor = ArmorData.byId[detail.defId]
-		return if armor then armor.name else Strings.get("weapon_" .. detail.defId)
+		return Noms.dire(if armor then armor.name else Strings.get("weapon_" .. detail.defId))
 	end
 	return itemKey
 end

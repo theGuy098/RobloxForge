@@ -304,10 +304,17 @@ local function settle(story: Story, state: State, context: any, changes: { Chang
 			state.current = nextQuest(story, state.done, position + 1)
 			continue
 		end
+		local objective = quest.objectives[state.index]
+		-- L'embranchement fermé est passé même sous verrou de niveau : quand la récompense qui lève le verrou est versée,
+		-- l'objectif montré est déjà le bon.
+		if objective ~= nil and not DialogueTree.meets(objective.when, context) then
+			state.index += 1
+			state.count = 0
+			continue
+		end
 		if levelLocked(quest, context) then
 			return
 		end
-		local objective = quest.objectives[state.index]
 		if objective == nil then
 			state.done[quest.id] = true
 			table.insert(changes, { kind = "questDone", questId = quest.id, reward = quest.reward })
@@ -320,9 +327,7 @@ local function settle(story: Story, state: State, context: any, changes: { Chang
 			if following ~= nil then
 				table.insert(changes, { kind = "questStarted", questId = following })
 			end
-		elseif
-			not DialogueTree.meets(objective.when, context) or unplayable(objective, context)
-		then
+		elseif unplayable(objective, context) then
 			state.index += 1
 			state.count = 0
 		elseif alreadyMet(objective, context) then

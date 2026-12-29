@@ -150,6 +150,7 @@ local ServerConfig: ServerConfig = {
 		butinEnAttente = false, -- sac plein : l'équipement gagné est gardé de côté au lieu d'être perdu
 		animMonstres = false, -- poses vivantes des monstres (logic/monstres/poses/Vivant) : à voir en Studio
 		mobilierServices = false, -- meubles 3D autour des repères des services ; demande les modèles importés
+		nomsAnglais = false, -- noms d'objets, de monstres, de gens et de quêtes en anglais (noms/NomsTables)
 		reglagesSauves = false, -- langue, volumes, accessibilité et qualité gardés dans le profil (ReglagesService)
 		repairesRoute = false, -- monstres vers Brèchemoulin et la capitale ; à allumer avec repairesSylve et monstresVal
 		repairesSylve = false, -- monstres et bois autour de Hautépine
@@ -353,6 +354,7 @@ ServerConfig.profiles = {
 			"atelier",
 			"gestesVie",
 			"fauneAmbiance",
+			"nomsAnglais",
 		},
 		services = with(
 			{ "AntiCheatService", "ErrorTelemetryService", "MarketService" },

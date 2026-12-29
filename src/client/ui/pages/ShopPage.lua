@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ArmorData = require(Shared.data.ArmorData)
+local Noms = require(Shared.data.noms.Noms)
 local ItemCompare = require(Shared.logic.ItemCompare)
 local PageListe = require(Shared.logic.PageListe)
 local ServerConfig = require(Shared.data.ServerConfig)
@@ -65,15 +66,15 @@ end
 
 local function nameOf(offer: any): string
 	if offer.kind == "consumable" then
-		return Strings.get("consumable_" .. offer.ref)
+		return Noms.dire(Strings.get("consumable_" .. offer.ref))
 	elseif offer.kind == "material" then
 		return ItemIcon.materialName(offer.ref)
 	elseif offer.kind == "armor" then
 		local piece = ArmorData.byId[offer.ref]
-		return if piece then piece.name else offer.ref
+		return if piece then Noms.dire(piece.name) else offer.ref
 	end
 	local weapon = weaponById[offer.ref]
-	return if weapon then weapon.name else offer.ref
+	return if weapon then Noms.dire(weapon.name) else offer.ref
 end
 
 local function subtitle(offer: any): string
@@ -87,7 +88,7 @@ local function subtitle(offer: any): string
 				"ui_boutique_armure_sous_titre",
 				slotName,
 				piece.material,
-				piece.skillName
+				Noms.dire(piece.skillName)
 			)
 		end
 	end
