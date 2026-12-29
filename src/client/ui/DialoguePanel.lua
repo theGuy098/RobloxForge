@@ -459,7 +459,7 @@ function DialoguePanel.start()
 	-- Onglet de cuir avec le nom du PNJ, posé sur le bord haut.
 	nameTab = Theme.frame(window, LEATHER, UDim2.fromOffset(160, 30))
 	nameTab.AnchorPoint = Vector2.new(0, 1)
-	nameTab.Position = UDim2.new(0, 18, 0, -6)
+	nameTab.Position = UDim2.fromOffset(18, -6)
 	Theme.corner(nameTab, 8)
 	Theme.stroke(nameTab, INK, 1.5)
 	nameLabel = Theme.title(nameTab, "")
@@ -511,16 +511,16 @@ function DialoguePanel.start()
 	footer.Parent = window
 
 	footerBack =
-		Theme.button(footer, Texte.get("interfaces_retour"), LEATHER, UDim2.new(0.3, 0, 1, 0))
+		Theme.button(footer, Texte.get("interfaces_retour"), LEATHER, UDim2.fromScale(0.3, 1))
 	footerBack.Visible = false
 	footerNext =
-		Theme.button(footer, Texte.get("interfaces_suite"), LEATHER, UDim2.new(0.3, 0, 1, 0))
+		Theme.button(footer, Texte.get("interfaces_suite"), LEATHER, UDim2.fromScale(0.3, 1))
 	footerNext.AnchorPoint = Vector2.new(1, 0)
-	footerNext.Position = UDim2.new(1, 0, 0, 0)
+	footerNext.Position = UDim2.fromScale(1, 0)
 	footerNext.Visible = false
-	footerClose = Theme.button(footer, Strings.get("npc_bye"), LEATHER, UDim2.new(0.3, 0, 1, 0))
+	footerClose = Theme.button(footer, Strings.get("npc_bye"), LEATHER, UDim2.fromScale(0.3, 1))
 	footerClose.AnchorPoint = Vector2.new(1, 0)
-	footerClose.Position = UDim2.new(1, 0, 0, 0)
+	footerClose.Position = UDim2.fromScale(1, 0)
 	footerClose.Visible = false
 
 	footerNext.Activated:Connect(function()

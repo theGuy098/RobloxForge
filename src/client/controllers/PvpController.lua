@@ -1,11 +1,10 @@
 --!strict
 -- Combat entre joueurs, côté joueur : l'entrée dans une zone, un refus, « en combat ». Un bandeau court, avec le
 -- bouton du mode attaque, puis plus rien à l'écran. Le serveur décide de tout ; on n'envoie qu'un choix.
--- Touche U ou `PvpController.toggle()` (depuis un menu) pour changer de mode à tout moment.
+-- `PvpController.toggle()` (entrée de la roue du menu, drapeau « pvp ») change de mode à tout moment.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Textes = require(Shared.data.textes.Crime)
@@ -63,7 +62,7 @@ local function show(lines: { string })
 	Theme.listLayout(panel, 6)
 	for _, line in lines do
 		local label = Theme.label(panel, line, 15)
-		label.Size = UDim2.new(1, 0, 0, 0)
+		label.Size = UDim2.fromScale(1, 0)
 		label.AutomaticSize = Enum.AutomaticSize.Y
 		label.TextWrapped = true
 		label.TextXAlignment = Enum.TextXAlignment.Center
@@ -135,11 +134,6 @@ function PvpController.start()
 		return
 	end
 	started = true
-	UserInputService.InputBegan:Connect(function(input: InputObject, processed: boolean)
-		if not processed and input.KeyCode == Enum.KeyCode.U then
-			PvpController.toggle()
-		end
-	end)
 	task.spawn(function()
 		RemoteClient.listen("PvpState", onState)
 	end)

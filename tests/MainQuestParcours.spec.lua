@@ -129,7 +129,7 @@ local function play(world)
 	local current = world.current()
 	local objective = current.objective
 	local player = world.player
-	if objective.type == "talk" then
+	if objective.type == "talk" or objective.type == "deliver" then
 		world.emit("npcConversation", { target = objective.target })
 	elseif objective.type == "reach" then
 		local city = world.city(objective.target)
@@ -138,8 +138,6 @@ local function play(world)
 		-- Filon du village : deux morceaux par récolte (WorldData.harvest), ajoutés avant le fait.
 		player.materials[objective.target] = (player.materials[objective.target] or 0) + 2
 		world.emit("resourceGathered", { target = objective.target, amount = 2, kind = "minerai" })
-	elseif objective.type == "deliver" then
-		world.emit("npcConversation", { target = objective.target })
 	elseif objective.type == "craft" then
 		world.emit("itemCrafted", { target = objective.target, amount = 1 })
 	elseif objective.type == "kill" then

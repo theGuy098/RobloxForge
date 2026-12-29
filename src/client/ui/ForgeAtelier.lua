@@ -640,7 +640,7 @@ local function construirePanneau()
 		ligne.Size = UDim2.new(1, -M * 2, 0, LIGNE)
 		ligne.Parent = panneau
 		local mot = etiquette(ligne, texte("forge5_q_" .. qualite), 14, Theme.night.text)
-		mot.Size = UDim2.new(0, 72, 0, 18)
+		mot.Size = UDim2.fromOffset(72, 18)
 		local effet = etiquette(ligne, texte("forge5_e_" .. qualite), 12, Theme.night.muted)
 		effet.TextTruncate = Enum.TextTruncate.AtEnd
 		effet.Position = UDim2.fromOffset(72, 0)

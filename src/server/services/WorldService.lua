@@ -499,7 +499,7 @@ local function fillCell(folder: Instance, params: RaycastParams, cx: number, cz:
 		return
 	end
 	local seed = (cx * 73856093 + cz * 19349663) % 2147483647
-	local random = Random.new(seed)
+	local dice = Random.new(seed)
 	local spawns: { any } = {}
 	-- Faune sauvage (niveaux 10 à 25), plus présente en prairie, champs et forêt.
 	local habitat = (WildlifeData.habitat :: any)[zone.region] or 0.3
@@ -507,16 +507,16 @@ local function fillCell(folder: Instance, params: RaycastParams, cx: number, cz:
 	for _, species in WildlifeData.species do
 		totalWeight += species.weight
 	end
-	for _ = 1, random:NextInteger(0, math.ceil(habitat * 3)) do
-		local at = random:NextNumber() * totalWeight
+	for _ = 1, dice:NextInteger(0, math.ceil(habitat * 3)) do
+		local at = dice:NextNumber() * totalWeight
 		for _, species in WildlifeData.species do
 			at -= species.weight
 			if at <= 0 then
 				table.insert(spawns, {
 					species = species,
-					level = random:NextInteger(species.minLevel, species.maxLevel),
+					level = dice:NextInteger(species.minLevel, species.maxLevel),
 					boss = false,
-					altitude = random:NextNumber(
+					altitude = dice:NextNumber(
 						WildlifeData.skyAltitude[1],
 						WildlifeData.skyAltitude[2]
 					),
@@ -532,14 +532,14 @@ local function fillCell(folder: Instance, params: RaycastParams, cx: number, cz:
 		local bosses = spawning.bosses(zone.id)
 		table.insert(spawns, bosses[1 + seed % #bosses])
 	else
-		for i = 1, random:NextInteger(2, 4) do
+		for i = 1, dice:NextInteger(2, 4) do
 			table.insert(spawns, spawning.roll(zone.id, seed + i))
 		end
 	end
 	local pack = { x = centerX, z = centerZ, list = {} :: { Monster } }
 	for _, spawn in spawns do
-		local x = centerX + random:NextNumber(-45, 45)
-		local z = centerZ + random:NextNumber(-45, 45)
+		local x = centerX + dice:NextNumber(-45, 45)
+		local z = centerZ + dice:NextNumber(-45, 45)
 		local hit = Workspace:Raycast(Vector3.new(x, 900, z), Vector3.new(0, -1100, 0), params)
 		if hit == nil or hit.Material == Enum.Material.Water then
 			continue
@@ -551,7 +551,7 @@ local function fillCell(folder: Instance, params: RaycastParams, cx: number, cz:
 			local away = math.sqrt((x - start.x) ^ 2 + (z - start.z) ^ 2)
 			level = math.min(level, math.max(3, math.floor(away / 350)))
 		end
-		local monster = makeWild(spawn, level, hit.Position, random:NextNumber(0, math.pi * 2))
+		local monster = makeWild(spawn, level, hit.Position, dice:NextNumber(0, math.pi * 2))
 		monster.part.Parent = folder
 		table.insert(monsters, monster)
 		table.insert(pack.list, monster)
@@ -1266,11 +1266,11 @@ function WorldService.start(world: Instance)
 						+ f.altitude
 						+ math.sin(t * 0.7 + f.phase) * 2
 						+ monster.part.Size.Y / 2
-					local position =
+					local flying =
 						Vector3.new(f.cx + math.cos(a) * f.radius, y, f.cz + math.sin(a) * f.radius)
 					local sign = if f.speed < 0 then -1 else 1
-					local ahead = position + Vector3.new(-math.sin(a) * sign, 0, math.cos(a) * sign)
-					monster.part:PivotTo(CFrame.lookAt(position, ahead))
+					local ahead = flying + Vector3.new(-math.sin(a) * sign, 0, math.cos(a) * sign)
+					monster.part:PivotTo(CFrame.lookAt(flying, ahead))
 				end
 			end
 		end

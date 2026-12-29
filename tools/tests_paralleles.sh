@@ -14,13 +14,14 @@ un() {
 	f=$(date +%s.%N); awk -v a="$d" -v b="$f" -v n="$1" 'BEGIN { printf "%.1f %s\n", b - a, n }' >"$T/$1.duree"
 }
 export -f un
-ls tests/*.spec.lua | sed 's#tests/##; s#\.spec\.lua$##' | awk -v f="$DUREES" '
+LISTE="$(ls tests/*.spec.lua | sed 's#tests/##; s#\.spec\.lua$##')" # figée : un fichier ajouté pendant l'essai attend le suivant
+echo "$LISTE" | awk -v f="$DUREES" '
 	BEGIN { while ((getline l < f) > 0) { split(l, c, " "); d[c[2]] = c[1] } }
 	{ print (($1 in d) ? d[$1] : 9999), $1 }' | sort -rn | cut -d' ' -f2 | xargs -P "$N" -I{} bash -c 'un {}'
 [ "${ECRIRE_DUREES:-}" = 1 ] && cat "$T"/*.duree | sort -rn >"$DUREES"
 cat "$T"/*.txt | awk '/^Total/ { p += $3; e += $5; n++ } END { printf "Total : %d passés, %d échoués (%d fichiers)\n", p, e, n }'
-[ "$(ls "$T"/*.txt | wc -l)" = "$(ls tests/*.spec.lua | wc -l)" ] || { echo "Des fichiers de test n'ont pas été lancés."; exit 1; }
 if ls "$T"/*.echec >/dev/null 2>&1; then
 	for e in "$T"/*.echec; do n="$(cat "$e")"; echo "ÉCHEC : $n"; grep -A3 '^ÉCHEC' "$T/$n.txt" || tail -15 "$T/$n.txt"; done
 	exit 1
 fi
+[ "$(ls "$T"/*.txt | wc -l)" = "$(echo "$LISTE" | wc -l)" ] || { echo "Des fichiers de test n'ont pas été lancés."; exit 1; }

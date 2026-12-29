@@ -190,7 +190,7 @@ function ForgePage.build(content: ScrollingFrame)
 	if #state.materials == 0 then
 		add(Theme.label(content, Strings.get("forge_empty"), 15, Theme.colors.text))
 	else
-		local grid = add(Theme.frame(content, nil, UDim2.new(1, 0, 0, 0))) :: Frame
+		local grid = add(Theme.frame(content, nil, UDim2.fromScale(1, 0))) :: Frame
 		grid.BackgroundTransparency = 1
 		grid.AutomaticSize = Enum.AutomaticSize.Y
 		local layout = Instance.new("UIGridLayout")
@@ -277,7 +277,7 @@ function ForgePage.build(content: ScrollingFrame)
 	if #state.items == 0 then
 		add(Theme.label(content, Strings.get("forge_empty"), 15, Theme.colors.text))
 	end
-	local grid = add(Theme.frame(content, nil, UDim2.new(1, 0, 0, 0))) :: Frame
+	local grid = add(Theme.frame(content, nil, UDim2.fromScale(1, 0))) :: Frame
 	grid.BackgroundTransparency = 1
 	grid.AutomaticSize = Enum.AutomaticSize.Y
 	local itemLayout = Instance.new("UIGridLayout")

@@ -3,6 +3,28 @@
 -- Ne tourne pas dans Studio (le service y a ses vraies dépendances).
 local HORS_ROBLOX = game == nil
 local SYLVE = "souterrains_de_la_sylve"
+local PHARE = "galeries_du_phare"
+-- Les donjons côté serveur, joués par les mêmes règles.
+local CAS = {
+	{
+		nom = "Sylve",
+		id = SYLVE,
+		niveau = 24,
+		apres = "c1_05",
+		flag = "cerf_sylve",
+		prend = "bois",
+		autre = "veille",
+	},
+	{
+		nom = "Phare",
+		id = PHARE,
+		niveau = 36,
+		apres = "c2_05",
+		flag = "lueur_galeries",
+		prend = "noire",
+		autre = "allumee",
+	},
+}
 
 local function charger(hote)
 	local fs = require("@lune/fs")
@@ -120,7 +142,9 @@ local function charger(hote)
 		chant = function(_, cles)
 			monde.chant = cles
 		end,
-		breath = vide,
+		breath = function(_, phase)
+			monde.souffle = phase
+		end,
 		push = vide,
 		boss = vide,
 	}
@@ -453,63 +477,118 @@ return function()
 			expect(m.service.request(joueur, "cave_qui_respire", "histoire").ok).to.equal(true)
 		end)
 
-		for _, nombre in { 1, 3, 5 } do
-			it(
-				`Sylve à {nombre} : défaite, reprise, départ, récompense et choix une fois`,
-				function()
-					local m = charger()
-					m.groupe = {}
-					local joueurs = {}
-					for i = 1, nombre do
-						m.groupe[i] = "g"
-						joueurs[i] = m.arrive(i, {
-							level = 24,
-							storyFlags = {},
-							consumables = {},
-							mainQuest = { done = { c1_05 = true } },
-						})
-						expect(m.service.request(joueurs[i], SYLVE, "histoire").ok).to.equal(true)
+		for _, cas in CAS do
+			for _, nombre in { 1, 3, 5 } do
+				it(
+					`{cas.nom} à {nombre} : défaite, coupure, reprise, départ, récompense et choix une fois`,
+					function()
+						local m = charger()
+						m.groupe = {}
+						local joueurs = {}
+						for i = 1, nombre do
+							m.groupe[i] = "g"
+							joueurs[i] = m.arrive(i, {
+								level = cas.niveau,
+								storyFlags = {},
+								consumables = {},
+								mainQuest = { done = { [cas.apres] = true } },
+							})
+							expect(m.service.request(joueurs[i], cas.id, "histoire").ok).to.equal(
+								true
+							)
+						end
+						-- Tout le monde tombe dans la première salle de combat.
+						m.avance(1)
+						for _, joueur in joueurs do
+							m.ou[joueur.UserId] = m.plan.path[2]
+						end
+						m.avance(2)
+						expect(next(m.ennemis) ~= nil).to.equal(true)
+						for _, joueur in joueurs do
+							m.service.deathCounts(joueur, "corps" .. joueur.UserId)
+						end
+						expect(next(m.ennemis)).to.equal(nil)
+						expect(m.service.salleFinie(m.id, m.plan.path[2])).to.equal(false)
+						m.avance(8)
+						expect(m.ou[1]).to.equal(m.plan.path[1])
+						-- Une coupure : le premier revient dans la même partie avec son profil.
+						local partie, profil = m.id, m.data[1]
+						m.quitte(joueurs[1])
+						m.avance(2)
+						joueurs[1] = m.arrive(1, profil)
+						m.ou[1] = nil
+						m.service.onReady(joueurs[1])
+						m.avance(2)
+						expect(m.service.isInside(joueurs[1])).to.equal(true)
+						expect(m.id).to.equal(partie)
+						-- Le dernier s'en va (à plusieurs) ; les autres reprennent et finissent.
+						if nombre > 1 then
+							m.service.leave(table.remove(joueurs), "abandon")
+						end
+						m.finir(joueurs)
+						if cas.id == SYLVE then
+							expect(m.chant ~= nil and #m.chant == 4).to.equal(true)
+						else
+							expect(m.marques.vanne_1).to.be.ok()
+						end
+						for _, joueur in joueurs do
+							local id = joueur.UserId
+							expect(m.compte("dungeonCleared", id)).to.equal(1)
+							expect(m.butin(id, "donjon")).to.equal(1)
+							m.appels.used(joueur, "choix", "tue") -- issue d'un autre donjon
+							expect(m.data[id].storyFlags[cas.flag]).to.equal(nil)
+							m.appels.used(joueur, "choix", cas.prend)
+							m.appels.used(joueur, "choix", cas.autre)
+							expect(m.data[id].storyFlags[cas.flag]).to.equal(cas.prend)
+							expect(m.butin(id, "donjon_choix")).to.equal(1)
+							expect(m.data[id].storyFlags.dormeur).to.equal(nil)
+							expect(m.data[id].storyFlags.phare).to.equal(nil)
+						end
+						if nombre > 1 then
+							expect(m.compte("dungeonCleared", nombre)).to.equal(0)
+						end
+						m.avance(5)
+						expect(m.compte("dungeonCleared")).to.equal(#joueurs)
 					end
-					-- Tout le monde tombe dans la première salle de combat.
-					m.avance(1)
-					for _, joueur in joueurs do
-						m.ou[joueur.UserId] = m.plan.path[2]
+				)
+			end
+		end
+
+		it("Phare : la vanne ne tient qu'à marée basse", function()
+			local m = charger()
+			local joueur = m.arrive(1)
+			m.data[1].level = 36
+			m.service.request(joueur, PHARE, "histoire")
+			m.avance(1)
+			for _, salle in m.plan.path do
+				m.ou[1] = salle
+				m.avance(1)
+				if m.plan.byId[salle].puzzle then
+					break
+				end
+				for _ = 1, 10 do
+					for cle in table.clone(m.ennemis) do
+						m.ennemis[cle] = nil
+						m.appels.foeDown(cle, { 1 })
 					end
 					m.avance(2)
-					expect(next(m.ennemis) ~= nil).to.equal(true)
-					for _, joueur in joueurs do
-						m.service.deathCounts(joueur, "corps" .. joueur.UserId)
-					end
-					expect(next(m.ennemis)).to.equal(nil)
-					expect(m.service.salleFinie(m.id, m.plan.path[2])).to.equal(false)
-					m.avance(8)
-					expect(m.ou[1]).to.equal(m.plan.path[1])
-					-- Le dernier s'en va (à plusieurs) ; les autres reprennent et finissent.
-					if nombre > 1 then
-						m.service.leave(table.remove(joueurs), "abandon")
-					end
-					m.finir(joueurs)
-					expect(m.chant ~= nil and #m.chant == 4).to.equal(true)
-					for _, joueur in joueurs do
-						local id = joueur.UserId
-						expect(m.compte("dungeonCleared", id)).to.equal(1)
-						expect(m.butin(id, "donjon")).to.equal(1)
-						m.appels.used(joueur, "choix", "tue") -- issue d'un autre donjon
-						expect(m.data[id].storyFlags.cerf_sylve).to.equal(nil)
-						m.appels.used(joueur, "choix", "bois")
-						m.appels.used(joueur, "choix", "veille")
-						expect(m.data[id].storyFlags.cerf_sylve).to.equal("bois")
-						expect(m.butin(id, "donjon_choix")).to.equal(1)
-						expect(m.data[id].storyFlags.dormeur).to.equal(nil)
-					end
-					if nombre > 1 then
-						expect(m.compte("dungeonCleared", nombre)).to.equal(0)
-					end
-					m.avance(5)
-					expect(m.compte("dungeonCleared")).to.equal(#joueurs)
 				end
-			)
-		end
+			end
+			local function jusqua(phase)
+				for _ = 1, 100 do
+					m.avance(0.25)
+					if m.souffle == phase then
+						return
+					end
+				end
+			end
+			jusqua("expire")
+			m.appels.used(joueur, "repere", "vanne_1")
+			expect(m.marques.vanne_1).to.equal("eteint")
+			jusqua("retient")
+			m.appels.used(joueur, "repere", "vanne_1")
+			expect(m.marques.vanne_1).to.equal("allume")
+		end)
 
 		it("Sylve : une fausse note éteint toutes les pierres", function()
 			local m = charger()

@@ -369,14 +369,14 @@ return function()
 					for frame = 0, 70 do
 						local reveal = GestureTimeline.step(run, frame / 60)
 						if reveal then
-							assert(not dead)
+							assert(not dead, "donnée attendue absente ou fausse")
 							opened += 1
 						end
 						if random() < 0.03 then
 							local outcome =
 								GestureTimeline.interrupt(run, reasons[math.ceil(random() * 5)])
 							if outcome == "reveal" then
-								assert(not dead)
+								assert(not dead, "donnée attendue absente ou fausse")
 								opened += 1
 							elseif outcome == "abort" then
 								expect(opened).to.equal(0)

@@ -28,8 +28,9 @@ return function()
 	local function batir(rect, vides)
 		outils.vides = vides or {}
 		local chantier = Morceau.ouvrir(outils, rect)
-		while not Morceau.avancer(chantier) do
-		end
+		repeat
+			local fini = Morceau.avancer(chantier)
+		until fini
 		return chantier.resultat
 	end
 	-- Surface d'une colonne, relue dans les voxels : dernière case pleine, plus sa part.

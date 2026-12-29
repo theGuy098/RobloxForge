@@ -1,6 +1,6 @@
 --!strict
--- Le récit que joue le serveur, chapitre 2 compris. Le chapitre 2 reste côté serveur (secret d'auteur) : le client
--- n'a donc pas ses textes. Ce module les lit ici et rend les scènes déjà traduites pour le joueur.
+-- Le récit que joue le serveur, chapitres 2 et 3 compris. Ils restent côté serveur (secret d'auteur) : le client
+-- n'a donc pas leurs textes. Ce module les lit ici et rend les scènes déjà traduites pour le joueur.
 
 local Recit: any
 local RecitComplet: any
@@ -9,6 +9,7 @@ local Histoire: any
 local Prologue: any
 local Chapitre1: any
 local Chapitre2: any
+local Chapitre3: any
 if game ~= nil then
 	local shared = (game :: any):GetService("ReplicatedStorage"):WaitForChild("Shared")
 	local here = (script :: any).Parent
@@ -20,6 +21,7 @@ if game ~= nil then
 	Chapitre1 = if module ~= nil then (require :: any)(module) else nil
 	RecitComplet = (require :: any)(here.RecitComplet)
 	Chapitre2 = (require :: any)(here.Chapitre2)
+	Chapitre3 = (require :: any)(here.Chapitre3)
 else
 	Recit = (require :: any)("../../shared/data/histoire/Recit")
 	Lieux = (require :: any)("../../shared/data/histoire/Lieux")
@@ -28,17 +30,20 @@ else
 	Chapitre1 = (require :: any)("../../shared/data/histoire/Chapitre1")
 	RecitComplet = (require :: any)("./RecitComplet")
 	Chapitre2 = (require :: any)("./Chapitre2")
+	Chapitre3 = (require :: any)("./Chapitre3")
 end
 
 local function assemble(): any
-	-- Sans le chapitre 1, le chapitre 2 ne se joue pas : l'histoire s'arrête devant.
+	-- Sans le chapitre 1, les chapitres 2 et 3 ne se joue pas : l'histoire s'arrête devant.
 	if Chapitre1 == nil then
 		return table.clone(RecitComplet)
 	end
-	for id, centre in Chapitre2.centres do
-		Lieux.centres[id] = centre
+	for _, chapitre in { Chapitre2, Chapitre3 } do
+		for id, centre in chapitre.centres do
+			Lieux.centres[id] = centre
+		end
 	end
-	return RecitComplet.complete(Recit.build({ Prologue, Chapitre1, Chapitre2 }))
+	return RecitComplet.complete(Recit.build({ Prologue, Chapitre1, Chapitre2, Chapitre3 }))
 end
 
 local Chapitre2Recit = assemble()

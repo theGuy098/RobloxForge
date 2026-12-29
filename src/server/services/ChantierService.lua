@@ -187,7 +187,7 @@ function ChantierService.crate(player: Player, chantierId: string, action: strin
 	)
 end
 
-function ChantierService.info(player: Player, chantierId: string): any
+function ChantierService.info(_player: Player, chantierId: string): any
 	local injected = deps
 	if injected == nil or Chantier.get(chantierId) == nil then
 		return { ok = false, reason = "unknown" }

@@ -84,9 +84,10 @@ do
 		return droite,
 			{ world = { lx, ly, lz }, f = { 0.45, -0.25, -0.85 }, p = { 0.1, -0.95, 0.25 } }
 	end
-	local r1, l1 = beche(0.24, 2.95, -1.6, 0.06, 3.8, -1.35)
-	local r2, l2 = beche(0.24, 2.45, -1.7, 0.06, 3.3, -1.45)
+	local r1, l1 = beche(0.44, 2.98, -1.6, 0.06, 3.8, -1.35)
+	local r2, l2 = beche(0.44, 2.5, -1.7, 0.06, 3.3, -1.45)
 	local r3, l3 = beche(0.3, 2.6, -1.85, -0.05, 2.9, -1.1)
+	local r5, l5 = beche(0.42, 2.95, -1.7, 0, 3.55, -1.15)
 	local r4, l4 = beche(-0.1, 3.1, -1.7, 0.1, 3.3, -0.95)
 	local debut = {
 		t = 0.5,
@@ -137,6 +138,14 @@ do
 				L = l4,
 			},
 			{ t = 2.4, ease = DOUX, chest = { yaw = 20 } },
+			{
+				t = 2.8,
+				ease = DOUX,
+				hips = { y = -0.16, yaw = 4 },
+				chest = { lean = 18, yaw = 8 },
+				R = r5,
+				L = l5,
+			},
 			pose(debut, 3.2, { hips = { y = -0.12, yaw = 0, z = 0 }, ease = DOUX }),
 		},
 	}
@@ -144,7 +153,7 @@ end
 
 -- SEMER : une poignée prise au tablier, jetée en éventail.
 do
-	local tablier = { -0.38, -1.12, -0.78, f = { 0.5, 0.1, -0.85 }, true, p = { 0.2, 0.95, 0.1 } }
+	local tablier = { -0.38, -1.12, -0.78, f = { 0.6, -0.1, -0.8 }, p = { 0.2, 0.95, 0.1 } }
 	local debut = {
 		t = 0.45,
 		ease = DOUX,

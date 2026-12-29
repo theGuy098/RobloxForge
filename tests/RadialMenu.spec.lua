@@ -148,6 +148,29 @@ return function()
 		end)
 	end)
 
+	describe("RadialMenu : barres du bas", function()
+		it("sur ordinateur, la roue reste au-dessus de la réserve, noms compris", function()
+			local base = screen({ "720p", 1280, 720, 0, 0, 58, 0 })
+			local room = RadialMenu.reserveBelow(base, RadialMenu.DESKTOP_BAR_RESERVE)
+			local limit = 720 - RadialMenu.DESKTOP_BAR_RESERVE
+			for count = 1, RadialMenu.MAX_ITEMS do
+				local layout = RadialMenu.layout(count, room, 600, 720)
+				for _, item in layout.items do
+					expect(item.y + item.size / 2 <= limit).to.equal(true)
+					if item.caption then
+						expect(item.caption.y + item.caption.h <= limit).to.equal(true)
+					end
+				end
+			end
+		end)
+
+		it("ne serre jamais une petite fenêtre", function()
+			local base = screen({ "bas", 800, 420, 0, 0, 58, 0 })
+			local room = RadialMenu.reserveBelow(base, RadialMenu.DESKTOP_BAR_RESERVE)
+			expect(room.insets.bottom).to.equal(0)
+		end)
+	end)
+
 	describe("RadialMenu : sélection", function()
 		it("vise l'entrée sous le pointeur, partout", function()
 			everywhere(function(layout, _, name)

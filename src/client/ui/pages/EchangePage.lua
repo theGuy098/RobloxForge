@@ -356,14 +356,14 @@ local function buildTrade(content: ScrollingFrame, state: any)
 	end
 	if pages > 1 then
 		local pager = wideRow(content, order + 2)
-		local function turn(order: number, key: string, step: number)
+		local function turn(rank: number, key: string, step: number)
 			local button = Theme.button(
 				pager,
 				Strings.get(key),
 				Theme.colors.accent,
 				UDim2.new(0.5, -Theme.gap, 0, Theme.touchSize)
 			)
-			button.LayoutOrder = order
+			button.LayoutOrder = rank
 			button.Activated:Connect(function()
 				bagPage += step
 				refresh()

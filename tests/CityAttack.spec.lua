@@ -4,7 +4,7 @@ local Loader = (require :: any)(
 )
 local CityAttackData = Loader.load("data", "CityAttackData")
 local CityAttack = Loader.load("logic", "CityAttack")
-local Region = Loader.load("logic", "Region")
+local _Region = Loader.load("logic", "Region")
 local Seeded = Loader.load("logic", "Seeded")
 
 local WEEK = CityAttackData.WEEK
@@ -23,8 +23,14 @@ local function play(players, roles, diligence, seed)
 				end
 			end
 		end
-		assert(battle.gate >= 0 and battle.gate <= CityAttackData.GATE_HEALTH)
-		assert(battle.monsters >= 0 and battle.wounded >= 0 and battle.fires >= 0)
+		assert(
+			battle.gate >= 0 and battle.gate <= CityAttackData.GATE_HEALTH,
+			"donnée attendue absente ou fausse"
+		)
+		assert(
+			battle.monsters >= 0 and battle.wounded >= 0 and battle.fires >= 0,
+			"donnée attendue absente ou fausse"
+		)
 	end
 	return battle
 end
@@ -48,9 +54,10 @@ return function()
 				expect(a.start).to.equal(b.start)
 				expect(a.town).to.equal(b.town)
 				assert(
-					a.start >= week * WEEK and a.start + CityAttackData.DURATION < (week + 1) * WEEK
+					a.start >= week * WEEK and a.start + CityAttackData.DURATION < (week + 1) * WEEK,
+					"donnée attendue absente ou fausse"
 				)
-				assert(a.town ~= "dernier_feu")
+				assert(a.town ~= "dernier_feu", "donnée attendue absente ou fausse")
 				services[a.service] = true
 			end
 			expect(services.forge and services.coffre and services.marche).to.equal(true)

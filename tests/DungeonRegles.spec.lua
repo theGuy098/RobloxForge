@@ -299,6 +299,7 @@ return function()
 		local tous = { Cave }
 		if game == nil then
 			table.insert(tous, require("../src/server/donjons/SouterrainsDeLaSylve"))
+			table.insert(tous, require("../src/server/donjons/GaleriesDuPhare"))
 		end
 
 		it("la Sylve a des plans sains, un boss lisible et ses deux textes par choix", function()
@@ -327,6 +328,60 @@ return function()
 				local choice = Choix[def.id]
 				for _, value in choice.values do
 					for _, key in choice.labels[value] do
+						expect(Textes.fr[key] ~= nil and Textes.en[key] ~= nil).to.equal(true)
+					end
+				end
+			end
+		end)
+
+		it("le Phare : plans sains, boss à trois temps lisibles, plafonds de la Sylve", function()
+			if game ~= nil then
+				return
+			end
+			local Sylve, Phare = tous[2], tous[3]
+			for i = 1, 100 do
+				local plan = DungeonRooms.build(Phare, tostring(i), "normale", i % 2 == 0)
+				expect(#DungeonRooms.problems(plan)).to.equal(0)
+				expect(table.find(plan.path, "vannes") ~= nil).to.equal(true)
+			end
+			expect(#BossPhases.problems({ id = Phare.boss.id, phases = Phare.boss.phases })).to.equal(
+				0
+			)
+			expect(#Phare.boss.phases).to.equal(3)
+			for _, phase in Phare.boss.phases do
+				for _, name in phase.attacks do
+					local skill = Phare.boss.skills[name]
+					expect(skill.gesture ~= nil and skill.sound ~= nil).to.equal(true)
+					expect(#skill.shapes > 0 and skill.windup >= 0.9).to.equal(true)
+				end
+			end
+			local function plafond(rows)
+				local total = 0
+				for _, row in rows do
+					total += row.max
+				end
+				return total
+			end
+			local a, b = Phare.rewards, Sylve.rewards
+			expect(a.kills <= b.kills and a.bossDelaySeconds >= b.bossDelaySeconds).to.equal(true)
+			for _, difficulty in Reglages.difficultyOrder do
+				expect(plafond(a.boss[difficulty]) <= plafond(b.boss[difficulty])).to.equal(true)
+			end
+			expect(plafond(a.chest) <= plafond(b.chest)).to.equal(true)
+			expect(plafond(a.way) <= plafond(b.way)).to.equal(true)
+		end)
+
+		it("chaque choix de donjon a ses textes dans les deux langues", function()
+			if game ~= nil then
+				return
+			end
+			local Choix = require("../src/server/donjons/DungeonChoix")
+			local Entrees = require("../src/server/donjons/DungeonEntrees")
+			local Textes = require("../src/shared/data/textes/Donjon")
+			for _, def in tous do
+				expect(Entrees[def.id]).to.be.ok()
+				for _, value in Choix[def.id].values do
+					for _, key in Choix[def.id].labels[value] do
 						expect(Textes.fr[key] ~= nil and Textes.en[key] ~= nil).to.equal(true)
 					end
 				end

@@ -119,12 +119,51 @@ local function send(name: string, ...: any): boolean
 	return ok and sent == true
 end
 
+-- Une invitation de groupe s'annonce par une bulle (accepter, refuser) ; la page Groupe reste là.
+local function announceInvites()
+	local ok, bubble = pcall(function()
+		return require(script.Parent.Parent.ui.AvisBulle)
+	end)
+	if not ok then
+		warn("[RobloxForge] SocialController : " .. tostring(bubble))
+		return
+	end
+	local Players = game:GetService("Players")
+	local Strings = require(game:GetService("ReplicatedStorage").Shared.data.Strings)
+	local inviter: number? = nil
+	SocialController.onPartyChanged(function(view: PartyView)
+		if view.invitedBy == inviter then
+			return
+		end
+		if inviter ~= nil then
+			bubble.remove("groupe:" .. inviter)
+		end
+		inviter = view.invitedBy
+		if inviter == nil then
+			return
+		end
+		local player = Players:GetPlayerByUserId(inviter)
+		local name = if player then player.DisplayName else Strings.get("groupe_joueur")
+		bubble.push({
+			id = "groupe:" .. inviter,
+			text = Strings.get("groupe_invitation", name),
+			accept = function()
+				SocialController.respond(true)
+			end,
+			refuse = function()
+				SocialController.respond(false)
+			end,
+		})
+	end)
+end
+
 -- Écoute les deux remotes serveur. Démarré en tâche séparée : RemoteClient attend le dossier des remotes.
 function SocialController.start()
 	if started then
 		return
 	end
 	started = true
+	announceInvites()
 	task.spawn(function()
 		local ok, err = pcall(function()
 			local partyConnection = RemoteClient.listen("PartyState", onPartyState)

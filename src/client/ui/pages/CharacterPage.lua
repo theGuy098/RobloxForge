@@ -44,7 +44,7 @@ local function note(parent: Instance, text: string, size: number, color: Color3)
 end
 
 local function card(parent: Instance, order: number): Frame
-	local box = Theme.frame(parent, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 0))
+	local box = Theme.frame(parent, Theme.colors.panelAlt, UDim2.fromScale(1, 0))
 	box.AutomaticSize = Enum.AutomaticSize.Y
 	box.LayoutOrder = order
 	Theme.corner(box, 10)
@@ -146,7 +146,7 @@ function CharacterPage.build(content: ScrollingFrame)
 		row.BackgroundTransparency = 1
 		row.LayoutOrder = 5
 		local amountLabel = note(row, Strings.get("stats_amount_label"), 14, Theme.colors.muted)
-		amountLabel.Size = UDim2.new(0.42, 0, 1, 0)
+		amountLabel.Size = UDim2.fromScale(0.42, 1)
 		amountLabel.AutomaticSize = Enum.AutomaticSize.None
 		amountLabel.TextXAlignment = Enum.TextXAlignment.Left
 		amountLabel.TextYAlignment = Enum.TextYAlignment.Center
@@ -173,10 +173,10 @@ function CharacterPage.build(content: ScrollingFrame)
 			row,
 			Strings.get("stats_allocate"),
 			Theme.colors.good,
-			UDim2.new(0, 104, 0, FIELD_HEIGHT)
+			UDim2.fromOffset(104, FIELD_HEIGHT)
 		)
 		button.AnchorPoint = Vector2.new(1, 0.5)
-		button.Position = UDim2.new(1, 0, 0.5, 0)
+		button.Position = UDim2.fromScale(1, 0.5)
 		button.Activated:Connect(function()
 			local amount = tonumber(input.Text)
 			if

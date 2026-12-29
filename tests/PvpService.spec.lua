@@ -328,7 +328,7 @@ return function()
 	end)
 
 	describe("PvpService : partir en plein combat", function()
-		local function bagarre(w, monde)
+		local function bagarre(w, _monde)
 			local a, da = w.joueur(1, 20, GUARDED)
 			local b, db = w.joueur(2, 20, GUARDED, { materials = { fer_brut = 4 } })
 			w.pret(a)

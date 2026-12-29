@@ -133,9 +133,57 @@ function TradeController.cancel(): (boolean, string?)
 	return request("TradeCancel")
 end
 
+-- Une demande d'échange s'annonce par une bulle ; accepter ouvre la page Échange.
+local function announceRequests()
+	local ok, bubble = pcall(function()
+		return require(script.Parent.Parent.ui.AvisBulle)
+	end)
+	if not ok then
+		warn("[RobloxForge] TradeController : " .. tostring(bubble))
+		return
+	end
+	local PageManager = require(script.Parent.Parent.ui.PageManager)
+	local Strings = require(game:GetService("ReplicatedStorage").Shared.data.Strings)
+	local seen: { [string]: true } = {}
+	TradeController.onChanged(function(state: TradeState)
+		local still: { [string]: true } = {}
+		for _, demand in state.incoming do
+			local requestId = demand.requestId
+			still[requestId] = true
+			if seen[requestId] then
+				continue
+			end
+			local name = if demand.fromName ~= ""
+				then demand.fromName
+				else Strings.get("groupe_joueur")
+			bubble.push({
+				id = "echange:" .. requestId,
+				text = Strings.get("echange_demande", name),
+				accept = function()
+					task.spawn(function()
+						if TradeController.respond(requestId, true) then
+							PageManager.open("echange")
+						end
+					end)
+				end,
+				refuse = function()
+					task.spawn(TradeController.respond, requestId, false)
+				end,
+			})
+		end
+		for requestId in seen do
+			if not still[requestId] then
+				bubble.remove("echange:" .. requestId)
+			end
+		end
+		seen = still
+	end)
+end
+
 function TradeController.start()
 	assert(not started, "TradeController already started")
 	started = true
+	announceRequests()
 
 	local listening, connection = pcall(RemoteClient.listen, "TradeState", applyPayload)
 	if not listening or connection == nil then

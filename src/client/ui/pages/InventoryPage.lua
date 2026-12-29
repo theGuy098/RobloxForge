@@ -36,7 +36,7 @@ end
 
 -- Carte de zone : parchemin plus foncé, bordure de cuir, titre en tête.
 local function zone(parent: Instance, title: string, order: number): Frame
-	local box = Theme.frame(parent, Theme.colors.panelAlt, UDim2.new(1, 0, 0, 0))
+	local box = Theme.frame(parent, Theme.colors.panelAlt, UDim2.fromScale(1, 0))
 	box.AutomaticSize = Enum.AutomaticSize.Y
 	box.LayoutOrder = order
 	Theme.corner(box, 10)
@@ -98,7 +98,7 @@ local function stackGrid(
 	picked: string?,
 	onPick: (string) -> ()
 )
-	local grid = Theme.frame(parent, nil, UDim2.new(1, 0, 0, 0))
+	local grid = Theme.frame(parent, nil, UDim2.fromScale(1, 0))
 	grid.BackgroundTransparency = 1
 	grid.AutomaticSize = Enum.AutomaticSize.Y
 	grid.LayoutOrder = 5

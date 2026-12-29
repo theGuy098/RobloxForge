@@ -48,7 +48,8 @@ for famille, gestes in AnimVieData.familles do
 				for index, p in GestureTimeline.place(objet, bones, key.t) do
 					local f: any = frame({ pos = p.pos, rot = p.rot })
 					f.size, f.color, f.clear = v(p.size), Palette.object[p.color], p.clear
-					f.glow, f.shape = objet.parts[index].glow == true, objet.parts[index].shape or "block"
+					f.glow, f.shape =
+						objet.parts[index].glow == true, objet.parts[index].shape or "block"
 					table.insert(shot.parts, f)
 				end
 			end

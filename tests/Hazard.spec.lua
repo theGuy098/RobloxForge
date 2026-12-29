@@ -81,8 +81,11 @@ local function walk(regionId, items, seed, haltEvery, haltSeconds)
 		}
 		local result = Hazard.step(state, regionId, ctx, items, 1)
 		state = result.state
-		assert(state.gauge >= 0 and state.gauge <= 100)
-		assert(result.moveSpeed >= 0.4 and result.moveSpeed <= 1.1)
+		assert(state.gauge >= 0 and state.gauge <= 100, "donnée attendue absente ou fausse")
+		assert(
+			result.moveSpeed >= 0.4 and result.moveSpeed <= 1.1,
+			"donnée attendue absente ou fausse"
+		)
 		if result.message ~= nil then
 			warnings += 1
 			assert(Texts.fr[result.message] and Texts.en[result.message], result.message)
@@ -113,13 +116,19 @@ return function()
 				local left = Tides.secondsUntilClose(now)
 				if left ~= nil then
 					assert(Tides.isOpen(now + left - 1))
-					assert(not Tides.isOpen(now + left + 1))
+					assert(not Tides.isOpen(now + left + 1), "donnée attendue absente ou fausse")
 					expect(Tides.secondsUntilOpen(now)).to.equal(0)
 				else
 					local wait = Tides.secondsUntilOpen(now)
-					assert(not Tides.isOpen(now + wait - 1) and Tides.isOpen(now + wait + 1))
+					assert(
+						not Tides.isOpen(now + wait - 1) and Tides.isOpen(now + wait + 1),
+						"donnée attendue absente ou fausse"
+					)
 				end
-				assert(not (Tides.isOpen(now) and Tides.isCovering(now)))
+				assert(
+					not (Tides.isOpen(now) and Tides.isCovering(now)),
+					"donnée attendue absente ou fausse"
+				)
 			end
 			expect(Tides.bellRings(0)).to.equal(false)
 		end)
@@ -135,10 +144,10 @@ return function()
 				local before = Wind.at(slot * 600 - 0.01)
 				local after = Wind.at(slot * 600 + 0.01)
 				local gap = math.abs((after - before + math.pi) % (2 * math.pi) - math.pi)
-				assert(gap < 0.01)
+				assert(gap < 0.01, "donnée attendue absente ou fausse")
 				local a, force = Wind.at(slot * 600 + 300)
 				expect((Wind.at(slot * 600 + 500))).to.equal(a)
-				assert(force >= 0.5 and force <= 1)
+				assert(force >= 0.5 and force <= 1, "donnée attendue absente ou fausse")
 			end
 		end)
 
@@ -182,7 +191,10 @@ return function()
 						table.insert(all, entry.id)
 					end
 					assert(#all >= 2 and Hazard.reduction(region.id, all) >= 0.6, region.id)
-					assert(Hazard.reduction(region.id, all) <= HazardData.MAX_REDUCTION)
+					assert(
+						Hazard.reduction(region.id, all) <= HazardData.MAX_REDUCTION,
+						"donnée attendue absente ou fausse"
+					)
 					for _, suffix in { "nom", "alerte", "plein" } do
 						local key = `monde_{rule.kind}_{suffix}`
 						assert(Texts.fr[key] and Texts.en[key], key)

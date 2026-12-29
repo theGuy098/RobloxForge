@@ -104,9 +104,9 @@ local function courte(geste: AnimVieData.Geste, complet: Def): (Def, number?)
 	else
 		utile = geste.boucle or complet.duration
 	end
+	-- Tenues : couché, assis, ou main tendue en attendant la suite.
 	local tenue = geste.tenu == true
-		or geste.vers ~= nil
-		or (geste.entier == true and geste.boucle ~= nil)
+		or (geste.boucle ~= nil and (geste.entier == true or geste.vers ~= nil))
 	local cible = if tenue
 		then (if geste.boucle ~= nil
 			then poseA(complet, geste.boucle)
@@ -116,7 +116,7 @@ local function courte(geste: AnimVieData.Geste, complet: Def): (Def, number?)
 	local keyposes = { vers(depart, 0, "Out"), vers(cible, aller, "InOut") }
 	local duree = aller
 	if not tenue then
-		local fin = if geste.depuis ~= nil or geste.boucle == 0
+		local fin = if geste.vers ~= nil or geste.boucle == 0
 			then complet.keyposes[#complet.keyposes].joints
 			else repos()
 		duree += AnimVie.COURTE_RETOUR
@@ -149,8 +149,8 @@ function AnimVie.clip(id: string): Clip?
 		GestureTimeline.compile({ id = "vie." .. id, duration = geste.duree, keys = geste.keys })
 	local entree: Def?, boucle: Def?, sortie: Def?
 	if geste.boucle == 0 then
-		boucle = table.clone(complet)
-		assert(boucle).looped = true
+		local _, tour = GestureTimeline.split(complet, 0)
+		boucle = tour
 	elseif geste.boucle ~= nil then
 		local avant, tour = GestureTimeline.split(complet, geste.boucle)
 		entree, boucle = avant, tour

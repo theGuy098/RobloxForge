@@ -224,7 +224,7 @@ end
 local LOCK_ON_SECONDS = 1.0
 local LOCK_ON_RANGE = 70
 
-local function lockOn(character: Model, root: BasePart): Vector3
+local function lockOn(_character: Model, root: BasePart): Vector3
 	local camera = Workspace.CurrentCamera
 	local center = if camera then camera.ViewportSize / 2 else Vector2.zero
 	if camera and UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse then

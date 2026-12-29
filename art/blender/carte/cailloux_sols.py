@@ -20,19 +20,19 @@ O, TAU, lerp = P.O, math.tau, P.lerp
 
 # mêmes couleurs et matières que rochers_regions.ROCHES
 ROCHES = dict(
-    calcaire=dict(couleur=[222, 212, 184], matiere="Limestone", texture="RF_pierre_lisse", terre=[134, 104, 74], herbe=[142, 164, 84], sol=(132, 146, 90),
+    calcaire=dict(couleur=[222, 212, 184], matiere="Limestone", texture="RF_pierre_lisse", terre=[134, 104, 74], tapis=[206, 214, 128], sol=(132, 146, 90),
                   biomes=["falaises_calcaires", "prairie_vallonnee", "bocage_agricole", "vallee_fluviale"]),
-    gres=dict(couleur=[214, 146, 90], matiere="Sandstone", texture="RF_gres_strates", terre=[176, 120, 74], herbe=[176, 160, 92], sol=(206, 166, 110),
+    gres=dict(couleur=[214, 146, 90], matiere="Sandstone", texture="RF_gres_strates", terre=[176, 120, 74], tapis=[232, 206, 130], sol=(206, 166, 110),
               biomes=["desert_rocheux", "canyons_mesas", "steppe", "desert_dunes", "savane"]),
-    basalte=dict(couleur=[96, 90, 94], matiere="Basalt", texture="RF_pierre_lisse", terre=[74, 62, 58], herbe=[104, 100, 72], sol=(78, 70, 68),
+    basalte=dict(couleur=[96, 90, 94], matiere="Basalt", texture="RF_pierre_lisse", terre=[74, 62, 58], tapis=[104, 100, 72], sol=(78, 70, 68),
                  biomes=["volcan_actif", "plaine_cendres", "champs_geothermiques"]),
-    granit=dict(couleur=[156, 152, 144], matiere="Granite", texture="RF_pierre_lisse", terre=[98, 76, 56], herbe=[116, 140, 70], sol=(96, 108, 70),
+    granit=dict(couleur=[156, 152, 144], matiere="Granite", texture="RF_pierre_lisse", terre=[98, 76, 56], tapis=[178, 194, 108], sol=(96, 108, 70),
                 biomes=["foret_feuillus", "foret_coniferes", "taiga", "lacs_altitude"]),
-    givre=dict(couleur=[134, 148, 170], matiere="Slate", texture="RF_pierre_lisse", terre=[110, 104, 102], herbe=[196, 206, 204], sol=(214, 222, 232),
+    givre=dict(couleur=[134, 148, 170], matiere="Slate", texture="RF_pierre_lisse", terre=[110, 104, 102], tapis=[196, 206, 204], sol=(214, 222, 232),
                biomes=["glacier", "hauts_pics_enneiges", "toundra", "foret_givree"]),
 )
-TEINTES = dict(Galet=((214, 206, 188), "Galet"), Rock=((222, 212, 184), "Rock"), Terre=((134, 104, 74), "Terre"), Herbe=((142, 164, 84), "Herbe"), Bois=((172, 138, 104), "Bois"),
-               _matieres=dict(Galet=("Limestone", "pierre_lisse"), Rock=("Limestone", "pierre_lisse"), Terre=("Ground", "terre"), Herbe=("Grass", "gazon"),
+TEINTES = dict(Galet=((214, 206, 188), "Galet"), Rock=((222, 212, 184), "Rock"), Terre=((134, 104, 74), "Terre"), Tapis=((206, 214, 128), "Tapis"), Bois=((172, 138, 104), "Bois"),
+               _matieres=dict(Galet=("Limestone", "pierre_lisse"), Rock=("Limestone", "pierre_lisse"), Terre=("Ground", "terre"), Tapis=("Grass", "gazon"),
                               Bois=("Wood", "bois")), _mousse=0.0, _usure=.35, _ao=.62)
 ARETES = dict(Galet=.10, Rock=.34, Terre=.22, Bois=.26)
 REGISTRE = []
@@ -311,9 +311,9 @@ def motte(m, c, t, tri, brins, rz=0.0, cap=.55, lg=.55):
             d = V[i] - Vector(c)
             A.append(V[i] + Vector((d.x * .05, d.y * .05, .03 if i in rive else .09)))
         B_ = [V[i] - (V[i] - Vector(c)) * .10 - Vector((0, 0, .08)) for i in num]
-        T = [tuple(num[i] for i in f) for f in dessus]
+        T = [tuple(num[i] for i in f) for f in dessus] + [tuple(num[i] + k for i in f)[::-1] for f in dessus]
         T += [(num[a] + k, num[b] + k, num[b], num[a]) for a, b in bord if (b, a) not in bord]
-        m.ajoute("Herbe", [tuple(v) for v in A + B_], T)
+        m.ajoute("Tapis", [tuple(v) for v in A + B_], T)
         hauts = [V[i] for i in num]
         for _ in range(brins):                                         # touffes de trois brins qui s'ouvrent
             p = m.rng.choice(hauts)
@@ -331,7 +331,7 @@ def brin(m, p, d, h, vers, w=.10):
     t = p + d * h * .92 + vers * h * .40
     n = s.cross(d).normalized() * .02
     b = p - d * .07
-    m.ajoute("Herbe", [tuple(v) for v in (b - s, b + s, e - s * .85 + n, e + s * .85 + n, t, e - s * .85 - n, e + s * .85 - n)],
+    m.ajoute("Tapis", [tuple(v) for v in (b - s, b + s, e - s * .85 + n, e + s * .85 + n, t, e - s * .85 - n, e + s * .85 - n)],
              [(0, 1, 3, 2), (2, 3, 4), (1, 0, 5, 6), (6, 5, 4), (0, 2, 5), (2, 4, 5), (1, 6, 3), (3, 6, 4)])
 
 
@@ -346,18 +346,18 @@ def peindre_motte(m, sec=False):
             j = max(0, noise.noise(Vector((x * .9, y * .9 + g, 3)))) * .5
             C[i] = (k * (1 + j * .35), k, k * (1 - j * .3))
         return C
-    m.post["Herbe"] = f
+    m.post["Tapis"] = f
 
 
 @modele("motte_a", "mottes", "Motte d'herbe ronde, bord de talus.")
 def mo_a(m):
-    motte(m, (0, 0, .1), (2.1, 1.8, 1.1), 84, 4)
+    motte(m, (0, 0, .1), (2.1, 1.8, 1.1), 76, 4)
     peindre_motte(m)
 
 
 @modele("motte_b", "mottes", "Motte longue, tapis qui pend d'un côté.")
 def mo_b(m):
-    motte(m, (0, 0, .1), (3.0, 1.5, 1.0), 92, 4, 8)
+    motte(m, (0, 0, .1), (3.0, 1.5, 1.0), 80, 4, 8)
     peindre_motte(m)
 
 
@@ -370,7 +370,7 @@ def mo_c(m):
 
 @modele("motte_d", "mottes", "Motte retournée par une chute : l'herbe sur le flanc, les radicelles en l'air.")
 def mo_d(m):
-    motte(m, (0, 0, .25), (1.9, 1.6, 1.4), 92, 1, 0, .5)
+    motte(m, (0, 0, .25), (1.9, 1.6, 1.4), 84, 1, 0, .5)
     for i in range(5):
         a = m.u(2.0, 4.4)
         p = Vector((.75 * math.cos(a), .65 * math.sin(a), .25 + m.u(0, .45)))
@@ -389,7 +389,7 @@ def mo_e(m):
 
 @modele("motte_f", "mottes", "Tête de talus : lèvre d'herbe de 5 studs au-dessus d'une coupe de terre, façade vers -Y.")
 def mo_f(m):
-    V = motte(m, (0, .3, .35), (5.0, 1.9, 2.0), 110, 3, 2, .5, .6)
+    V = motte(m, (0, .3, .35), (5.0, 1.9, 2.0), 96, 3, 2, .5, .6)
     boite(m, V)
     peindre_motte(m)
 
@@ -484,7 +484,7 @@ def ra_b(m):
 @modele("racine_c", "racines", "Patte de trois racines, à glisser au pied d'un tronc (départ en +Y).")
 def ra_c(m):
     for x, d, r in ((-.5, -1.5, .34), (.1, .15, .42), (.6, 1.7, .30)):
-        racine(m, [(x * .5, 1.2, .75), (x, .3, .42), (x + d * .45, -.8, .18), (x + d * .8, -1.7, .12), (x + d, -2.5, -.35)], r, .08, 6, .3)
+        racine(m, [(x * .5, 1.2, .75), (x, .3, .42), (x + d * .45, -.8, .18), (x + d * .8, -1.7, .12), (x + d, -2.5, -.35)], r, .08, 5, .3)
     peindre_racine(m)
 
 
@@ -498,9 +498,9 @@ def ra_d(m):
 
 @modele("racine_e", "racines", "Racines pendantes d'un talus ou d'une berge, à fixer contre une paroi en +Y.")
 def ra_e(m):
-    for x, h, d, e, r in ((-1.25, 2.5, -.45, -.25, .20), (-.5, 3.0, .15, -.35, .28), (.35, 2.8, .30, .55, .25), (1.2, 2.3, .15, .50, .15)):
+    for x, h, d, e, r in ((-1.1, 2.6, -.45, -.25, .22), (-.1, 3.0, .15, -.35, .30), (1.0, 2.7, .30, .55, .24)):
         racine(m, [(x, .5, h), (x + d * .3, -.05, h - .2), (x + d, -.28, h * .62), (x + d * .7 + e * .3, -.12, h * .32), (x + d + e, -.4, -.3)], r, .05, 5, .35)
-    racine(m, [(-.45, -.1, 2.3), (-.9, -.35, 1.7), (-1.0, -.3, 1.0), (-.75, -.45, .6)], .11, .03, 4)
+    racine(m, [(-.45, -.1, 2.3), (-.9, -.35, 1.7), (-1.0, -.3, 1.0), (-.75, -.45, .6)], .11, .03, 3)
     peindre_racine(m)
 
 
@@ -522,7 +522,7 @@ def rangee(noms, pas, sol, teinte=None, temoin=(0, 0), haut=6.5, recul=15.0, cib
             c, r = i % 3, i // 3
             v.poser(nom, (c - 1) * pas + (r % 2) * pas * .18, r * pas * .72, z, i * 23 % 40 - 20, rgb=teinte)
         if talus:
-            m = P.Modele("talus", {"Terre": ((134, 104, 74), "Terre"), "_ao": 0})
+            m = P.Modele("talus", {"Terre": ((134, 104, 74), "Terre"), "_ao": 0, "_matieres": dict(Terre=("Ground", "terre"))})
             m.prof = 1
             m.bx("Terre", (4 % 3 - 1) * pas + pas * .18 - 2.4, pas * .72 + .35, -.5, 4.8, 2, 3.7, .12)
             m.finir()
@@ -540,7 +540,7 @@ def situation(v):
     """Un bord de chemin sous la falaise calcaire : semis tourné, agrandi, recoloré comme en jeu."""
     O.ciel(False)
     O.sol("Terre", (132, 146, 90), tex="terre")
-    chemin = P.Modele("chemin", {"Terre": ((150, 124, 92), "Terre"), "_ao": 0})
+    chemin = P.Modele("chemin", {"Terre": ((150, 124, 92), "Terre"), "_ao": 0, "_matieres": dict(Terre=("Ground", "terre"))})
     chemin.prof = 1
     pts = [(-40 + i * 4, -6 + 2.2 * math.sin(i * .5)) for i in range(21)]
     chemin.ajoute("Terre", [(x, y + s * 4.2, .02) for x, y in pts for s in (-1, 1)], [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(20)])
@@ -579,7 +579,7 @@ def couleurs_regions(v):
         me.from_pydata([(x - 4, -60, 0), (x + 4, -60, 0), (x + 4, 300, 0), (x - 4, 300, 0)], [], [(0, 1, 2, 3)])
         me.materials.append(O.matiere_blender("Sol_vue", (q["sol"], "Ground", "terre"), False))
         P.bpy.context.scene.collection.objects.link(P.bpy.data.objects.new("sol", me))
-        rgb = dict(Galet=q["couleur"], Rock=q["couleur"], Terre=q["terre"], Herbe=q["herbe"])
+        rgb = dict(Galet=q["couleur"], Rock=q["couleur"], Terre=q["terre"], Tapis=q["tapis"])
         for n, dx, y, rz in (("eclat_falaise_c", -.6, 5.0, 20), ("caillou_enfonce_e", 0, 1.6, 10), ("galet_trio", -1.6, -1.6, 0), ("motte_a", 1.7, -1.9, 30)):
             v.poser(n, x + dx, y, 0, rz, rgb=rgb)
     v.temoin(0, 9.5)

@@ -173,12 +173,10 @@ return function()
 			function()
 				local problems = {}
 				for _, material in MaterialData.materials do
-					if
-						(material.source == nil or material.source == "")
+					local sourceless = (material.source == nil or material.source == "")
 						and not NO_SOURCE_YET[material.id]
-					then
-						table.insert(problems, material.id)
-					elseif material.source == "creature" and material.species == nil then
+					local anonymous = material.source == "creature" and material.species == nil
+					if sourceless or anonymous then
 						table.insert(problems, material.id)
 					end
 				end

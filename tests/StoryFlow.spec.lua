@@ -145,7 +145,7 @@ return function()
 		it("prend la bonne branche et rejoint le tronc", function()
 			local a = { level = 9, flags = { choix = "a" } }
 			local state = feed(at("c0_b"), nil, a)
-			local changes
+			local _changes
 			state, changes = feed(state, { type = "talk", target = "x" }, a)
 			expect(state.current).to.equal("c1_a") -- c0_c est réservée à « b »
 			expect(state.done.c0_c).to.equal(nil)

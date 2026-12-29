@@ -1,5 +1,5 @@
 --!nocheck
--- Un joueur simulé joue le prologue et les chapitres 1 et 2 en entier, avec toutes les combinaisons de choix qui
+-- Un joueur simulé joue le prologue et les chapitres 1 à 3 en entier, avec toutes les combinaisons de choix qui
 -- comptent (drapeaux, classes). Il passe par les mêmes fonctions que le serveur : faits de jeu
 -- (GameEventMap), conversations (DialogueFlow), effets écrits dans un vrai profil, avancement (StoryFlow.apply).
 -- Seuls manquent Roblox et les services : le déplacement, l'affichage et les combats sont remplacés par leurs faits.
@@ -380,6 +380,14 @@ local function newGame(plan)
 			game_.data.materials.fer_brut -= 3 -- le fer donné par Haldren sert vraiment
 			assert(game_.data.materials.fer_brut >= 0, "pas de quoi forger")
 			game_.emit("weaponForged", { target = "epee" })
+		elseif objective.type == "craft" then
+			-- Les herbes données par Ysmé servent vraiment.
+			game_.data.materials.herbe_pale -= 2
+			assert(game_.data.materials.herbe_pale >= 0, "pas de quoi préparer")
+			game_.emit(
+				"itemCrafted",
+				{ target = objective.target, amount = 1, kind = "consumable" }
+			)
 		elseif objective.type == "class" then
 			for bookId in game_.data.books do
 				books.equip(game_.data, bookId, NOW)
@@ -439,12 +447,15 @@ local function combinations()
 		for _, dormeur in { "tue", "libre" } do
 			for _, cachette in { "dite", "tue" } do
 				for _, phare in { "rallume", "noir" } do
-					table.insert(list, {
-						lanterne = lanterne,
-						dormeur = dormeur,
-						cachette = cachette,
-						phare = phare,
-					})
+					for _, oreille in { "pretee", "refusee" } do
+						table.insert(list, {
+							lanterne = lanterne,
+							dormeur = dormeur,
+							cachette = cachette,
+							phare = phare,
+							oreille = oreille,
+						})
+					end
 				end
 			end
 		end
@@ -471,8 +482,8 @@ return function()
 		end
 	end
 	local function checkEnd(run, flags)
-		expect(run.current().quest.id).to.equal("c3_01")
-		expect(table.concat(run.chapters, ",")).to.equal("c0,c1,c2")
+		expect(run.current().quest.id).to.equal("c4_01")
+		expect(table.concat(run.chapters, ",")).to.equal("c0,c1,c2,c3")
 		local count = 0
 		for _, times in run.paid do
 			expect(times).to.equal(1)
@@ -484,8 +495,8 @@ return function()
 		end
 	end
 
-	describe("simulation du prologue et des chapitres 1 et 2", function()
-		it("va au bout avec les 32 combinaisons de choix et les 12 classes", function()
+	describe("simulation du prologue et des chapitres 1 à 3", function()
+		it("va au bout avec les 64 combinaisons de choix et les 12 classes", function()
 			local seed = 0
 			for _, flags in combinations() do
 				for _, class in CLASSES do
@@ -504,14 +515,14 @@ return function()
 					remember(run)
 				end
 			end
-			expect(seed).to.equal(384)
+			expect(seed).to.equal(768)
 		end)
 
 		it(
 			"supporte un joueur qui quitte les conversations au milieu et reçoit des faits parasites",
 			function()
 				for seed = 1, 60 do
-					local flags = combinations()[seed % 32 + 1]
+					local flags = combinations()[seed % 64 + 1]
 					local run = newGame({
 						flags = flags,
 						class = CLASSES[seed % 12 + 1],
@@ -573,7 +584,7 @@ return function()
 				-- Parties de plus pour le hasard des petites réponses.
 				for seed = 1, 60 do
 					local run = newGame({
-						flags = combinations()[seed % 32 + 1],
+						flags = combinations()[seed % 64 + 1],
 						class = CLASSES[seed % 12 + 1],
 						seed = 9000 + seed,
 						secret = seed % 6 + 1,
@@ -625,7 +636,7 @@ return function()
 			expect(run.data.mainQuest.done.prologue_port).to.equal(true)
 		end)
 
-		it("s'arrête proprement au bord du chapitre 3", function()
+		it("s'arrête proprement au bord du chapitre 4", function()
 			local run = newGame({ flags = combinations()[3], class = "clerc", seed = 7 })
 			run.finish()
 			run.raise(200)

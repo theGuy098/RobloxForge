@@ -439,7 +439,7 @@ local function toolbar(content: Instance)
 		filtersOpen = not filtersOpen
 		refresh()
 	end)
-	local sorter = Theme.button(line, sortLabel, Theme.colors.accent, UDim2.new(0.25, 0, 1, 0))
+	local sorter = Theme.button(line, sortLabel, Theme.colors.accent, UDim2.fromScale(0.25, 1))
 	sorter.LayoutOrder = 3
 	sorter.Activated:Connect(function()
 		for index, entry in SORTS do

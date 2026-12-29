@@ -20,9 +20,12 @@ return function()
 		it("compte les quatre chantiers du plan", function()
 			expect(#ChantierData.list).to.equal(4)
 			for _, chantier in ChantierData.list do
-				assert(Chantier.get(chantier.id) == chantier)
+				assert(Chantier.get(chantier.id) == chantier, "donnée attendue absente ou fausse")
 				for _, need in chantier.needs do
-					assert(need.target > 0 and need.points > 0)
+					assert(
+						need.target > 0 and need.points > 0,
+						"donnée attendue absente ou fausse"
+					)
 				end
 			end
 		end)
@@ -127,7 +130,7 @@ return function()
 				if gift then
 					local before = bags[player][choice[2]]
 					local ok, after = Transaction.apply(bags[player], gift.ops)
-					assert(ok)
+					assert(ok, "donnée attendue absente ou fausse")
 					bags[player] = after
 					totals[choice[1]] = (totals[choice[1]] or 0) + gift.accepted
 					taken += before - after[choice[2]]
@@ -140,11 +143,11 @@ return function()
 			expect(taken).to.equal(given)
 			for _, bag in bags do
 				for _, count in bag do
-					assert(count >= 0)
+					assert(count >= 0, "donnée attendue absente ou fausse")
 				end
 			end
 			for _, need in Chantier.get(ID).needs do
-				assert((totals[need.key] or 0) <= need.target)
+				assert((totals[need.key] or 0) <= need.target, "donnée attendue absente ou fausse")
 			end
 		end)
 	end)

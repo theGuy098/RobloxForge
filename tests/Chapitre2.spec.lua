@@ -131,6 +131,62 @@ return function()
 		end)
 	end)
 
+	describe("Chapitre 2 - les Galeries du Phare", function()
+		-- Une histoire d'une seule quête avec l'objectif tel que le serveur le bâtit, drapeau allumé ou éteint.
+		local function jouer(allume, faits, ready)
+			local objectif = table.clone(Chapitre2.traversee(allume))
+			objectif.label = "x"
+			local quest = {
+				id = "q",
+				chapter = "c2",
+				title = "x",
+				level = 1,
+				objectives = { objectif },
+				reward = { xp = 1, ecus = 1 },
+			}
+			local story =
+				{ quests = { quest }, byId = { q = quest }, order = { q = 1 }, chapters = {} }
+			local data = { level = 38, storyFlags = {}, materials = {}, consumables = {} }
+			local finies = 0
+			for _, fait in faits do
+				local changes = StoryFlow.apply(story, data, fait, nil, ready)
+				for _, change in changes do
+					finies += if change.kind == "questDone" then 1 else 0
+				end
+			end
+			return finies
+		end
+		local chasse = {}
+		for i = 1, 12 do
+			chasse[i] = { type = "kill", target = "crabe_de_roche" }
+		end
+		local victoire = { type = "dungeon", target = "galeries_du_phare" }
+
+		it("drapeau allumé : seul le donjon compte, une fois", function()
+			expect(jouer(true, chasse)).to.equal(0)
+			expect(jouer(true, { { type = "dungeon", target = "souterrains_de_la_sylve" } })).to.equal(
+				0
+			)
+			expect(jouer(true, { victoire, victoire })).to.equal(1)
+			expect(jouer(true, { victoire }, {})).to.equal(1)
+		end)
+		it("drapeau éteint : la chasse de 12 le remplace", function()
+			expect(jouer(false, chasse)).to.equal(1)
+			expect(jouer(false, chasse, {})).to.equal(1)
+			local onze = table.clone(chasse)
+			table.remove(onze)
+			expect(jouer(false, onze)).to.equal(0)
+		end)
+		it("le récit joué suit le drapeau du serveur", function()
+			local ServerConfig = if game ~= nil
+				then require(game:GetService("ReplicatedStorage").Shared.data.ServerConfig)
+				else require("../src/shared/data/ServerConfig")
+			local objectif = Recit.byId.c2_06.objectives[2]
+			expect(objectif.type).to.equal("dungeon")
+			expect(objectif.standIn == nil).to.equal(ServerConfig.features.dungeons == true)
+		end)
+	end)
+
 	describe("Chapitre 2 - le monde", function()
 		local reader = CarteRelief.new(Carte)
 		local function dry(problems, id, x, z)
