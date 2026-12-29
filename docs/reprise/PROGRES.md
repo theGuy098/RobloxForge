@@ -121,8 +121,27 @@ Branchés : `forgeGestes`, `arbreMarque`, `butinEnAttente`, `mobilierServices`, 
 | arbre de la marque | `arbreMarque` | page livrée ; effets sans classe et montée de niveau en cours |
 | forge et qualité, animations des monstres, objets tenus et d'histoire, écrans téléphone, équilibrage 1 à 20, repaires hors du Val, Brèchemoulin | | en cours |
 
+## Sixième session du nuage (relance de 20 h 41 UTC, 29 décembre)
+La cinquième session a été coupée : sa copie de secours est relue, corrigée, fusionnée et envoyée (`3b580ca6`), sur la même branche `claude/orrevane-relance-1229` et la même pull request n° 3. Aucune autre session active. Départ : 7 008 tests, 0 échec.
+Outils du nuage en une commande : `bash tools/nuage/installer.sh`.
+
+| Front (un sous-agent chacun) | Drapeaux | État (rien n'a été vu dans Studio) |
+|---|---|---|
+| 1 Hautépine prête à poser | aucun | en cours |
+| 2 services des villes : coffres, passeurs, guilde, réputation, marché | `coffres`, `passeurs`, `guilde`, `reputation` | en cours |
+| 3 scène d'ouverture et maître | `ouverture`, `mentor` | en cours |
+| 4 gestes de la vie, animaux d'ambiance | `gestesVie`, `fauneAmbiance` | en cours |
+| 5 combat : statuts, visée, durée des combats, meutes | `statuts`, `verrouillage` | en cours |
+| 6 musique et mixage | `music`, `audioMix` | en cours |
+| 7 pages en liste et fiche | `pageUnique` | en cours |
+| 8 arbre : les nœuds « technique » donnent une compétence | `arbreMarque` | en cours |
+| 9 repaires de la Côte et des Basses-Fanges, chapitres 2 et 3 | à venir | en cours |
+| 10 deux monstres manquants en 3D : contremaître de fer, statue veilleuse | hors `prets` | en cours |
+| 11 fluidité sur téléphone | aucun | en cours |
+| 12 textes et noms en anglais | aucun | en cours |
+
 ## Prochaine action
-Cinquième session : relire chaque livraison, la brancher, lancer les tests, envoyer. En cas de coupure : partir de `claude/orrevane-encours-1229` (copie de secours) et comparer avec la branche de la pull request.
+Sixième session : relire chaque livraison, la brancher, lancer les tests, envoyer. En cas de coupure : partir de `claude/orrevane-encours-1229` (copie de secours, toutes les 8 minutes) et comparer avec la branche de la pull request.
 
 ---
 # Suivi de la session du PC (repris de `reprise/session-studio`)
