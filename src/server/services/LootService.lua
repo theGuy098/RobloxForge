@@ -2,11 +2,14 @@
 -- Distribue le butin : écus, matériaux et équipements (boss, coffres). La logique de tirage vient de
 -- shared/logic/Loot ; ce service l'applique aux données du joueur et prévient le client (LootReceived).
 
+local HttpService = game:GetService("HttpService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Bestiary = require(Shared.data.Bestiary)
 local BossScaling = require(Shared.logic.BossScaling)
+local DataSchema = require(Shared.logic.DataSchema)
+local DeathDrops = require(Shared.logic.DeathDrops)
 local LootShare = require(Shared.logic.LootShare)
 local CreatureLoot = require(Shared.logic.CreatureLoot)
 local Loot = require(Shared.logic.Loot)
@@ -44,6 +47,20 @@ local function lootTuningEnabled(): boolean
 	return ok and enabled
 end
 
+-- Sac plein : garde l'équipement de côté (drapeau `butinEnAttente`). Faux : il est perdu comme avant.
+local function holdDrop(data: any, drop: Loot.Drop): boolean
+	if (ServerConfig :: any).features.butinEnAttente ~= true then
+		return false
+	end
+	return DeathDrops.hold(data, HttpService:GenerateGUID(false), {
+		defId = drop.defId,
+		itemLevel = drop.itemLevel,
+		rarity = drop.rarity,
+		power = ItemStats.power(drop.itemLevel, drop.rarity, drop.variant or 1),
+		damaged = false,
+	})
+end
+
 -- Applique une récompense (ecus, materials, equipment) et renvoie ce qui a réellement été donné.
 function LootService.apply(
 	player: Player,
@@ -51,13 +68,16 @@ function LootService.apply(
 	reward: Loot.ChestReward
 ): { [string]: any }
 	local data = DataService.get(player)
-	local given = { source = source, ecus = 0, materials = {}, items = {}, full = false }
+	-- `waiting` : nombre d'équipements de `items` gardés de côté (absent : aucun).
+	local given: { [string]: any } =
+		{ source = source, ecus = 0, materials = {}, items = {}, full = false }
 	if data == nil then
 		return given
 	end
 	if reward.ecus > 0 then
+		local before = data.ecus
 		ProgressionService.grant(player, 0, reward.ecus)
-		given.ecus = reward.ecus
+		given.ecus = data.ecus - before
 	end
 	for _, material in reward.materials do
 		-- Chaque exemplaire tire sa rareté (99 % commun, 0,6 % rare, 0,3 % épique, 0,1 % légendaire).
@@ -71,15 +91,28 @@ function LootService.apply(
 			local n = byRarity[rarity]
 			if n and n > 0 then
 				local key = ItemStats.materialKey(material.id, rarity)
-				if ForgeService.addMaterial(player, key, n) then
+				-- La pile ne dépasse jamais le plafond du profil.
+				n = math.min(n, DataSchema.LIMITS.counter - (data.materials[key] or 0))
+				if n > 0 and ForgeService.addMaterial(player, key, n) then
 					table.insert(given.materials, { id = key, count = n })
 				end
 			end
 		end
 	end
+	-- Ce qui attendait revient d'abord, s'il y a de la place.
+	if DeathDrops.release(data) > 0 then
+		ForgeService.pushInitial(player)
+	end
 	for _, drop in reward.equipment do
-		if ForgeService.grantDrop(player, drop) then
+		-- Les coffres de ville comptent dans le plafond d'objets.
+		if
+			DataSchema.bagCount(data) < DataSchema.MAX_ITEMS
+			and ForgeService.grantDrop(player, drop)
+		then
 			table.insert(given.items, drop)
+		elseif holdDrop(data, drop) then
+			table.insert(given.items, drop)
+			given.waiting = (given.waiting or 0) + 1
 		else
 			given.full = true
 		end

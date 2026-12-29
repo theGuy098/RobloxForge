@@ -1,0 +1,158 @@
+{
+ "bac_trempe": {
+  "pieces": 3,
+  "triangles": 1459,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "bac_trempe_LOD1": {
+  "pieces": 3,
+  "triangles": 655,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "cellule_prison": {
+  "pieces": 4,
+  "triangles": 2675,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "cellule_prison_LOD1": {
+  "pieces": 4,
+  "triangles": 1202,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "coffre_de_ville": {
+  "pieces": 4,
+  "triangles": 2085,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "coffre_de_ville_LOD1": {
+  "pieces": 4,
+  "triangles": 935,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "comptoir_marche": {
+  "pieces": 5,
+  "triangles": 2367,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "comptoir_marche_LOD1": {
+  "pieces": 5,
+  "triangles": 1059,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "enclume_forge": {
+  "pieces": 3,
+  "triangles": 715,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "enclume_forge_LOD1": {
+  "pieces": 3,
+  "triangles": 316,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "etabli_artisan": {
+  "pieces": 4,
+  "triangles": 1965,
+  "envers": 0.0011,
+  "erreurs": []
+ },
+ "etabli_artisan_LOD1": {
+  "pieces": 4,
+  "triangles": 863,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "foyer_forge": {
+  "pieces": 4,
+  "triangles": 1787,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "foyer_forge_LOD1": {
+  "pieces": 4,
+  "triangles": 799,
+  "envers": 0.0012,
+  "erreurs": []
+ },
+ "grille_egout": {
+  "pieces": 4,
+  "triangles": 1205,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "grille_egout_LOD1": {
+  "pieces": 4,
+  "triangles": 532,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "guerite_garde": {
+  "pieces": 6,
+  "triangles": 1607,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "guerite_garde_LOD1": {
+  "pieces": 4,
+  "triangles": 723,
+  "envers": 0.0012,
+  "erreurs": []
+ },
+ "guichet_guilde": {
+  "pieces": 6,
+  "triangles": 1952,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "guichet_guilde_LOD1": {
+  "pieces": 5,
+  "triangles": 878,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "meule_aiguiser": {
+  "pieces": 4,
+  "triangles": 885,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "meule_aiguiser_LOD1": {
+  "pieces": 4,
+  "triangles": 397,
+  "envers": 0.001,
+  "erreurs": []
+ },
+ "poste_passeur": {
+  "pieces": 6,
+  "triangles": 1986,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "poste_passeur_LOD1": {
+  "pieces": 6,
+  "triangles": 891,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "tableau_primes": {
+  "pieces": 5,
+  "triangles": 1246,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "tableau_primes_LOD1": {
+  "pieces": 5,
+  "triangles": 559,
+  "envers": 0.0003,
+  "erreurs": []
+ }
+}

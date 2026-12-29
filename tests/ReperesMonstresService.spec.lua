@@ -136,7 +136,9 @@ local function charger(reglages)
 				return 100
 			end,
 		},
+		-- Les fichiers de ces modèles sont de la première génération : ils ne se chargent que dans l'ancien monde.
 		["src/shared/data/ServerConfig"] = {
+			profile = reglages.profil or "ancien",
 			features = { monsterModels = reglages.modeles ~= false },
 		},
 	}
@@ -286,6 +288,17 @@ return function()
 			essai.pres(essai.liste[1])
 			essai.tourne(4)
 			expect(next(essai.charges)).to.equal(nil)
+		end)
+
+		it("hors de l'ancien monde, ne charge ni ne publie aucun fichier", function()
+			local essai = charger({ profil = "tranche" })
+			essai.modeles.start()
+			essai.service.start()
+			essai.pres(essai.liste[1])
+			essai.tourne(4)
+			expect(next(essai.charges)).to.equal(nil)
+			expect(essai.modeles.publier(essai.liste[1].vfxId)).to.equal(false)
+			expect(essai.repliquee:FindFirstChild("MonsterModels")).to.equal(nil)
 		end)
 
 		it("à l'arrêt, retire ses monstres et ses traces", function()

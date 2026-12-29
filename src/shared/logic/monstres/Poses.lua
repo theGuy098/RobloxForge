@@ -2,6 +2,7 @@
 -- Répartit les poses par morphotype et aplanit les écarts de convention entre les modules,
 -- pour que le moteur les traite tous pareil. Sans API Roblox.
 
+local Equilibrage = require("../../data/monstres/equilibrage")
 local Performance = require("../../data/monstres/performance")
 local Types = require("../../data/monstres/types")
 local Amorphe = require("./poses/Amorphe")
@@ -11,6 +12,7 @@ local Flottant = require("./poses/Flottant")
 local Generique = require("./poses/Generique")
 local Quadrupede = require("./poses/Quadrupede")
 local Serpentiforme = require("./poses/Serpentiforme")
+local Vivant = require("./poses/Vivant")
 local Volant = require("./poses/Volant")
 
 type PoseModule = Types.PoseModule
@@ -29,6 +31,7 @@ export type Entree = {
 	vitesse: number, -- studs par seconde, mesurée
 	mort: number?, -- secondes depuis la mort ; nil : vivant
 	reaction: { depuis: number, numero: number }?, -- dernier coup reçu
+	vivant: boolean?, -- poses vivantes (drapeau animMonstres)
 	attaque: {
 		genre: string, -- m1, charge ou cone
 		depuis: number,
@@ -40,9 +43,23 @@ export type Entree = {
 }
 
 -- Animation à jouer. `cle` change à chaque nouvelle prise, `bref` demande un fondu court.
-export type Choix = { anim: AnimName, t: number, duree: number?, cle: string, bref: boolean }
+-- `prep`, `coups`, `intervalle`, `traine` : instants du M1 des poses vivantes, à recopier dans les paramètres.
+export type Choix = {
+	anim: AnimName,
+	t: number,
+	duree: number?,
+	cle: string,
+	bref: boolean,
+	prep: number?,
+	coups: number?,
+	intervalle: number?,
+	traine: number?,
+}
 
 local Poses = {}
+
+-- Retour du M1 vivant (s) après la fin de l'attaque du serveur, seulement tant que le monstre ne se déplace pas.
+Poses.TRAINE_M1 = 0.3
 
 local ANIMATIONS: { [string]: boolean } = {
 	repos = true,
@@ -145,6 +162,12 @@ function Poses.compute(
 	if not ANIMATIONS[anim] then
 		anim = "repos"
 	end
+	if (params :: any).vivant == true then
+		local pose, echelle = Vivant.sample(morphotype, anim, math.max(0, t), params)
+		if pose then
+			return pose, echelle
+		end
+	end
 	if anim == "mort" and MORT_SUR_LE_DOS[morphotype] then
 		return Arthropode.pattesMort(morphotype, math.max(0, t), morSurLeDos(math.max(0, t))), nil
 	end
@@ -155,10 +178,22 @@ function Poses.compute(
 	return module.sample(anim :: AnimName, math.max(0, t), params)
 end
 
--- Longueur d'une foulée (studs) de la marche ou de la course d'un morphotype.
-function Poses.foulee(morphotype: string, anim: string, hauteur: number): number
+-- Longueur d'une foulée (studs) de la marche ou de la course d'un morphotype. `params` : utile aux poses vivantes, dont
+-- le pas suit la longueur des pattes et l'allure.
+function Poses.foulee(
+	morphotype: string,
+	anim: string,
+	hauteur: number,
+	params: PoseParams?
+): number
 	if anim ~= "marche" and anim ~= "course" then
 		return 0
+	end
+	if params and (params :: any).vivant == true then
+		local studs = Vivant.foulee(morphotype, anim, hauteur, params)
+		if studs then
+			return studs
+		end
 	end
 	return Poses.pour(morphotype).foulee(anim :: AnimName, hauteur)
 end
@@ -204,7 +239,24 @@ local function choixAttaque(morphotype: string, e: Entree): Choix?
 	end
 	local numero = tostring(a.numero)
 	local prep = a.preparation
-	if a.genre == "m1" then
+	if a.genre == "m1" and e.vivant and Vivant.coupJuste(morphotype) then
+		-- Le geste connaît les instants du serveur : rien à accélérer ni à retarder. L'enchaînement se déduit de la
+		-- durée (préparation, intervalles, récupération), même quand le ralenti les étire tous.
+		local m1 = Equilibrage.m1
+		local reste = a.duree - prep
+		local coups = math.clamp(1 + math.round((reste - m1.recuperation) / m1.intervalle), 1, 3)
+		return {
+			anim = "m1",
+			t = a.depuis,
+			duree = a.duree,
+			cle = "m1" .. numero,
+			bref = true,
+			prep = prep,
+			coups = coups,
+			intervalle = m1.intervalle,
+			traine = Poses.TRAINE_M1,
+		}
+	elseif a.genre == "m1" then
 		local duree, coup, fin = Poses.decoupeM1(morphotype, prep, a.duree)
 		local t = Poses.instantM1(prep, coup, a.depuis)
 		if t < 0 or t > fin then
@@ -258,6 +310,11 @@ function Poses.choisir(morphotype: string, e: Entree): Choix
 		return { anim = "etourdi", t = e.depuisEtat, cle = "etourdi", bref = false }
 	end
 	local reaction = e.reaction
+	-- Vivant : un coup reçu n'efface pas une attaque que le serveur n'a pas annulée. Sans cela le joueur était
+	-- touché par un geste qu'il ne voyait pas.
+	if e.vivant and e.attaque and e.attaque.depuis < e.attaque.duree then
+		reaction = nil
+	end
 	if reaction and reaction.depuis < Performance.reaction then
 		return {
 			anim = "reaction",
@@ -268,7 +325,11 @@ function Poses.choisir(morphotype: string, e: Entree): Choix
 		}
 	end
 	local attaque = e.attaque
-	if attaque and attaque.depuis < attaque.duree then
+	local traine = 0
+	if e.vivant and attaque and attaque.genre == "m1" and Vivant.coupJuste(morphotype) then
+		traine = if Poses.animDeplacement(e.etat, e.vitesse) then 0 else Poses.TRAINE_M1
+	end
+	if attaque and attaque.depuis < attaque.duree + traine then
 		local choix = choixAttaque(morphotype, e)
 		if choix then
 			return choix

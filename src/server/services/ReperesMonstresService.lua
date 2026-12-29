@@ -11,7 +11,6 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local BalanceTuningApply = require(Shared.logic.BalanceTuningApply)
 local Bestiary = require(Shared.data.Bestiary)
 local BossScaling = require(Shared.logic.BossScaling)
 local Carte = require(Shared.data.carte)
@@ -21,6 +20,7 @@ local ContinentData = require(Shared.data.ContinentData)
 local DungeonLedger = require(Shared.logic.DungeonLedger)
 local Reapparition = require(Shared.data.donjons.Reapparition)
 local ReperesData = require(Shared.data.ReperesMonstresData)
+local Retires = require(Shared.data.monstres.retires)
 local ReperesMonstres = require(Shared.logic.ReperesMonstres)
 local Activite = require(Shared.logic.ReperesMonstresActivite)
 local ServerConfig = require(Shared.data.ServerConfig)
@@ -123,21 +123,15 @@ local function makeBody(spawn: any, level: number, ground: Vector3, yaw: number)
 	part:SetAttribute("Boss", spawn.boss == true)
 	part:SetAttribute("Silhouette", species.silhouette)
 	part:SetAttribute("DisplayName", species.name)
-	local baseHealth = math.floor(
+	-- Pas de BalanceTuningApply ici : les 8 espèces du Val sont réglées telles quelles (MonstresValSimulation) ;
+	-- la table générée donnait 8 à 20 % de vie en plus à trois d'entre elles.
+	local maxHealth = math.floor(
 		ProgressionService.referenceDamage(level)
 				* CombatConfig.killSecondsTarget
 				/ CombatConfig.attackCooldown
 				* species.healthFactor
 			+ 0.5
 	)
-	local maxHealth, damageFactor = baseHealth, species.damageFactor
-	local okTuned, tuned = pcall(BalanceTuningApply.scaledStats, species.id, {
-		hp = baseHealth,
-		damage = species.damageFactor,
-	})
-	if okTuned then
-		maxHealth, damageFactor = tuned.hp, tuned.damage
-	end
 	local monster: Monster = {
 		part = part,
 		name = species.name,
@@ -145,7 +139,7 @@ local function makeBody(spawn: any, level: number, ground: Vector3, yaw: number)
 		health = maxHealth,
 		maxHealth = maxHealth,
 		vfxId = species.id,
-		body = MonsterService.newBody(part, spawn.boss == true, damageFactor),
+		body = MonsterService.newBody(part, spawn.boss == true, species.damageFactor),
 	}
 	refreshAttributes(monster)
 	return monster
@@ -573,7 +567,7 @@ function ReperesMonstresService.start(options: Options?): { ReperesMonstres.Repa
 		for _, member in repaire.membres do
 			local ground = groundAt(member.x, member.y, member.z)
 			local species = spawning.species(repaire.espece)
-			if ground and species then
+			if ground and species and not Retires.refuse(species.id, repaire.id) then
 				local stats = spawning.statsFor(repaire.espece, level)
 				local spawn = {
 					species = species,
@@ -594,6 +588,15 @@ function ReperesMonstresService.start(options: Options?): { ReperesMonstres.Repa
 	end
 	folder.Parent = Workspace
 
+	-- Sans gabarit dans la place, le client dessine un monstre de secours en Parts : le journal d'audit le dit.
+	local gabarits = ReplicatedStorage:FindFirstChild(PLACE_TEMPLATES)
+	local sansModele: { string } = {}
+	for _, id in region.especes do
+		if gabarits == nil or gabarits:FindFirstChild(id) == nil then
+			table.insert(sansModele, id)
+		end
+	end
+
 	if not ciblesBranchees then
 		ciblesBranchees = true
 		CombatService.registerFoes(foes)
@@ -608,10 +611,12 @@ function ReperesMonstresService.start(options: Options?): { ReperesMonstres.Repa
 	if ServerConfig.features.monsterModels then
 		streamModeles()
 	end
-	AuditLog.record(
-		"monstres_val_ready",
-		{ repaires = #placed, monstres = #monsters, traces = #traces }
-	)
+	AuditLog.record("monstres_val_ready", {
+		repaires = #placed,
+		monstres = #monsters,
+		traces = #traces,
+		sansModele = table.concat(sansModele, ","),
+	})
 	return placed
 end
 

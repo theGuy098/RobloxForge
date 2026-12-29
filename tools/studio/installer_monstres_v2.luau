@@ -54,7 +54,7 @@ local LOTS = {
 	lot_b_01 = { assetId = 140703328072413 },
 	lot_b_02 = { assetId = 106121605720308 },
 	lot_c_01 = { assetId = 138542958893700 },
-	lot_c_02 = { assetId = 0 },
+	lot_c_02 = { assetId = 109757664748458 },
 	lot_e_01 = { assetId = 0 },
 	lot_p_01 = { assetId = 117846313425162 },
 }

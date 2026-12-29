@@ -12,6 +12,7 @@ local ProgressionData = require(Shared.data.ProgressionData)
 local Coffres = require(Shared.logic.Coffres)
 local MarketLedger = require(Shared.logic.MarketLedger)
 local Stats = require(Shared.logic.Stats)
+local StatsAuto = require(Shared.logic.StatsAuto)
 local Transport = require(Shared.logic.Transport)
 local AuditLog = require(script.Parent.AuditLog)
 local ClassService = require(script.Parent.ClassService)
@@ -42,7 +43,7 @@ end
 
 local function bonusOf(data: any): number
 	return Transport.statBonus(
-		data.stats.Force,
+		StatsAuto.stats(data).Force,
 		stats.maxPointsPerStat(data.level),
 		MarketData.transport.maxStatBonus
 	)

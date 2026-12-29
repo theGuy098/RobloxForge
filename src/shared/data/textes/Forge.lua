@@ -56,7 +56,7 @@ return {
 		forge5_e_durete = "dégâts",
 		forge5_e_souplesse = "s'use moins",
 		forge5_e_poids = "repousse",
-		forge5_e_eclat = "éblouit, se vend",
+		forge5_e_eclat = "éblouit",
 		-- Choix
 		forge5_chauffe_sombre = "Rouge sombre",
 		forge5_chauffe_vif = "Rouge vif",
@@ -105,6 +105,8 @@ return {
 		forge5_err_autre = "Rien n'a été pris. Réessaie.",
 		forge5_vide = "Rien dans ton sac ne va ici.",
 		forge5_reprise = "Ton travail t'attendait.",
+		-- Anciennes voies fermées (drapeau forgeGestes)
+		forge_err_forge_gestes = "Ici, les armes se forgent à la main.",
 	},
 	en = {
 		forge5_titre = "The forge",
@@ -155,7 +157,7 @@ return {
 		forge5_e_durete = "damage",
 		forge5_e_souplesse = "wears less",
 		forge5_e_poids = "pushes back",
-		forge5_e_eclat = "dazzles, sells",
+		forge5_e_eclat = "dazzles",
 		forge5_chauffe_sombre = "Dark red",
 		forge5_chauffe_vif = "Bright red",
 		forge5_chauffe_blanc = "White",
@@ -199,5 +201,6 @@ return {
 		forge5_err_autre = "Nothing was taken. Try again.",
 		forge5_vide = "Nothing in your bag fits here.",
 		forge5_reprise = "Your work was waiting.",
+		forge_err_forge_gestes = "Weapons are forged by hand here.",
 	},
 }

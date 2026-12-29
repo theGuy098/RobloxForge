@@ -12,7 +12,11 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Performance = require(Shared.data.monstres.performance)
 local Poses = require(Shared.logic.monstres.Poses)
+local ServerConfig = require(Shared.data.ServerConfig)
 local Types = require(Shared.data.monstres.types)
+
+-- Poses vivantes (drapeau animMonstres, éteint) : voir logic/monstres/poses/Vivant.
+local VIVANT = (ServerConfig.features :: any).animMonstres == true
 
 type Pose = Types.Pose
 type Transform = Types.Transform
@@ -94,9 +98,13 @@ function Lecteur.nouveau(
 	hauteur: number,
 	phase: number
 ): Lecteur
+	local params = Poses.params(morphotype, animParams, phase)
+	if VIVANT then
+		(params :: any).vivant = true -- `mesures` : posé par MonsterVisuals d'après le modèle
+	end
 	return {
 		morphotype = morphotype,
-		params = Poses.params(morphotype, animParams, phase),
+		params = params,
 		hauteur = hauteur,
 		cle = "",
 		pose = {},
@@ -169,7 +177,8 @@ local function nombre(valeur: unknown, defaut: number): number
 end
 
 -- Prend en compte les changements d'attributs depuis la dernière image.
-local function observer(l: Lecteur, anchor: BasePart)
+-- `facteur` : vitesse de lecture du monstre (1 : normale).
+local function observer(l: Lecteur, anchor: BasePart, facteur: number)
 	local etat = anchor:GetAttribute("AnimState")
 	local voulu = if type(etat) == "string" then etat else "idle"
 	if voulu ~= l.etat then
@@ -193,11 +202,14 @@ local function observer(l: Lecteur, anchor: BasePart)
 				0,
 				Workspace:GetServerTimeNow() - nombre(anchor:GetAttribute("AttackStart"), 0)
 			)
+			-- Le serveur a déjà étiré ces durées pour un monstre ralenti ; l'horloge du monstre l'est aussi. Compter
+			-- deux fois le ralenti montrait le coup après les dégâts (poses vivantes seulement).
+			local lecture = if VIVANT and facteur > 0 then facteur else 1
 			l.attaque = {
 				genre = genre,
-				debut = l.horloge - math.min(ecoule, 1),
-				preparation = nombre(anchor:GetAttribute("AttackPrepare"), 0.5),
-				duree = nombre(anchor:GetAttribute("AttackDuration"), 1),
+				debut = l.horloge - math.min(ecoule, 1) * lecture,
+				preparation = nombre(anchor:GetAttribute("AttackPrepare"), 0.5) * lecture,
+				duree = nombre(anchor:GetAttribute("AttackDuration"), 1) * lecture,
 				numero = compte,
 				variante = (function()
 					local v = anchor:GetAttribute("AttackVariant")
@@ -239,25 +251,29 @@ function Lecteur.mettreAJour(
 		then 0
 		else math.max(0, nombre(anchor:GetAttribute("SpeedFactor"), 1))
 	local avance = dt * facteur
+	if VIVANT and l.attaque then
+		l.gel = 0 -- l'arrêt à l'impact retarderait le coup du monstre par rapport aux dégâts du serveur
+	end
 	if l.gel > 0 then
 		local perdu = math.min(l.gel, avance)
 		l.gel -= perdu
 		avance -= perdu
 	end
 	l.horloge += avance
-	observer(l, anchor)
+	observer(l, anchor, facteur)
 
 	-- Foulées parcourues : la cadence suit la vitesse réelle, pas une horloge.
 	local deplacement = Poses.animDeplacement(l.etat, vitesse)
 	if deplacement then
-		local longueur = Poses.foulee(l.morphotype, deplacement, l.hauteur)
+		local longueur = Poses.foulee(l.morphotype, deplacement, l.hauteur, l.params)
 		if longueur > 0 then
 			l.cycles += vitesse * avance / longueur
 		end
 	end
 
 	local attaque = l.attaque
-	if attaque and l.horloge - attaque.debut >= attaque.duree then
+	local traine = if VIVANT and attaque and attaque.genre == "m1" then Poses.TRAINE_M1 else 0
+	if attaque and l.horloge - attaque.debut >= attaque.duree + traine then
 		l.attaque = nil
 		attaque = nil
 	end
@@ -273,6 +289,7 @@ function Lecteur.mettreAJour(
 		horloge = l.horloge,
 		cycles = l.cycles,
 		vitesse = vitesse,
+		vivant = VIVANT,
 		mort = if l.mortHorloge then l.horloge - l.mortHorloge else nil,
 		reaction = if coup then { depuis = l.horloge - coup, numero = l.coups } else nil,
 		attaque = if attaque
@@ -287,6 +304,11 @@ function Lecteur.mettreAJour(
 			else nil,
 	})
 	l.params.variante = if attaque then attaque.variante else nil
+	if VIVANT then
+		local params = l.params :: any
+		params.prep, params.coups = choix.prep, choix.coups
+		params.intervalle, params.traine = choix.intervalle, choix.traine
+	end
 	local fondu = if choix.bref then Performance.fonduBref else Performance.fondu
 	return Lecteur.jouer(l, choix.anim, choix.t, choix.duree, choix.cle, fondu, dt)
 end

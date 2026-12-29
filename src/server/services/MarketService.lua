@@ -30,6 +30,7 @@ local ServerConfig = require(Shared.data.ServerConfig)
 local ServicesVilleData = require(Shared.data.ServicesVilleData)
 local Textes = require(Shared.data.textes.Marche)
 local Stats = require(Shared.logic.Stats)
+local StatsAuto = require(Shared.logic.StatsAuto)
 local Transport = require(Shared.logic.Transport)
 local AuditLog = require(script.Parent.AuditLog)
 local ClassService = require(script.Parent.ClassService)
@@ -143,7 +144,7 @@ end
 
 local function carryStatus(data: DataService.PlayerData): (Transport.Status, number)
 	local bonus = Transport.statBonus(
-		data.stats.Force,
+		StatsAuto.stats(data).Force,
 		stats.maxPointsPerStat(data.level),
 		MarketData.transport.maxStatBonus
 	)

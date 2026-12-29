@@ -15,6 +15,10 @@ export type Defaults = {
 	startingStatPoints: number,
 }
 
+local StatsAuto = if script ~= nil
+	then require(script.Parent.StatsAuto)
+	else (require :: any)("./StatsAuto")
+
 -- Un objet unique. Tout ce qui suit `damaged` est facultatif (absent = valeur par défaut).
 export type Item = {
 	defId: string,
@@ -176,6 +180,18 @@ export type PlayerData = {
 	-- Pages du carnet trouvées et matériaux du livre de collection (identifiant -> vrai).
 	pages: { [string]: boolean },
 	collection: { [string]: boolean },
+	-- Version 12 : arbre de la marque. `converti` : stats automatiques (logic/StatsAuto).
+	arbre: {
+		converti: boolean,
+		noeuds: { [any]: any },
+		anciennesStats: any?,
+		anciensNoeuds: any?,
+	},
+	-- Objets et livres gardés de côté (sac plein, doublon) : rendus dès qu'il y a de la place. Facultatif.
+	attente: {
+		items: { [string]: Item },
+		books: { [string]: { classId: string, state: string } },
+	}?,
 }
 
 export type Schema = {
@@ -185,7 +201,7 @@ export type Schema = {
 	validate: (data: any) -> (boolean, string?),
 }
 
-local CURRENT_VERSION = 11
+local CURRENT_VERSION = 12
 
 local DataSchema = {}
 
@@ -265,7 +281,17 @@ DataSchema.LIMITS = {
 	collection = 3000,
 	options = 64,
 	optionText = 64,
+	-- Version 12. Objets hors du sac et des coffres : lots tombés et attente, comptés ensemble.
+	outsideItems = 2000,
+	-- Butin mis en attente sac plein.
+	waiting = 100,
+	fallenLots = 64,
+	-- Au moins ArbreMarque.MAX_NOEUDS.
+	treeNodes = 3000,
 }
+
+local GOOD_KINDS = { item = true, book = true, material = true, consumable = true }
+DataSchema.GOOD_KINDS = GOOD_KINDS
 
 -- États de crime possibles.
 DataSchema.CRIME_STATES = { innocent = true, suspect = true, criminel = true, prison = true }
@@ -384,6 +410,38 @@ local function worldDefaults(): { [string]: any }
 end
 
 DataSchema.worldDefaults = worldDefaults
+
+-- Contenu du champ de la version 12 pour un joueur neuf : arbre vide, rien de converti.
+local function treeDefaults(): { [string]: any }
+	return {
+		arbre = { converti = false, noeuds = {} },
+	}
+end
+
+DataSchema.treeDefaults = treeDefaults
+
+local function size(map: any): number
+	local count = 0
+	if type(map) == "table" then
+		for _ in map do
+			count += 1
+		end
+	end
+	return count
+end
+
+-- Objets du sac et des coffres de ville : c'est ce total que `MAX_ITEMS` borne.
+function DataSchema.bagCount(data: any): number
+	local total = size(data.items)
+	if type(data.townStorage) == "table" then
+		for _, vault in data.townStorage do
+			if type(vault) == "table" then
+				total += size(vault.items)
+			end
+		end
+	end
+	return total
+end
 
 -- Déplace l'ancien coffre personnel dans le coffre du Val d'Aube, sans rien perdre ni rien juger : une
 -- quantité anormale est déplacée telle quelle, DataHealth la traite ensuite. Un coffre qui n'est pas une
@@ -823,7 +881,102 @@ local function worldProblem(d: { [string]: any }): string?
 	if total > DataSchema.MAX_ITEMS then
 		return "too many items"
 	end
+
+	-- Lots d'objets tombés et attente : mêmes objets, donc mêmes règles, et aucun à deux endroits.
+	for uid in d.items do
+		seen[uid] = true
+	end
+	local outside = 0
+	local function unique(uid: any, item: any): boolean
+		if not isId(uid) or seen[uid] or not isItem(item) then
+			return false
+		end
+		seen[uid] = true
+		outside += 1
+		return true
+	end
+	local fallen = crime.fallen
+	if fallen ~= nil then
+		if type(fallen) ~= "table" or countEntries(fallen) > L.fallenLots then
+			return "invalid fallen"
+		end
+		for lotId, lot in fallen :: { [any]: any } do
+			if
+				not isId(lotId)
+				or type(lot) ~= "table"
+				or type(lot.goods) ~= "table"
+				or type(lot.killer) ~= "number"
+				or type(lot.at) ~= "number"
+			then
+				return "invalid fallen lot"
+			end
+			for _, good in lot.goods :: { [any]: any } do
+				if type(good) ~= "table" or not GOOD_KINDS[good.kind] or not isId(good.id) then
+					return "invalid fallen good"
+				end
+				if good.kind == "item" then
+					if not unique(good.id, good.item) then
+						return "invalid fallen item"
+					end
+				elseif good.kind == "book" then
+					if type(good.book) ~= "table" or type(good.book.classId) ~= "string" then
+						return "invalid fallen book"
+					end
+				elseif not isIntegerIn(good.count, 1, L.counter) then
+					return "invalid fallen count"
+				end
+			end
+		end
+	end
+	local waiting = d.attente
+	if waiting ~= nil then
+		if
+			type(waiting) ~= "table"
+			or type(waiting.items) ~= "table"
+			or type(waiting.books) ~= "table"
+		then
+			return "invalid attente"
+		end
+		for uid, item in waiting.items :: { [any]: any } do
+			if not unique(uid, item) then
+				return "invalid attente item"
+			end
+		end
+		for bookId, book in waiting.books :: { [any]: any } do
+			if not isId(bookId) or type(book) ~= "table" or type(book.classId) ~= "string" then
+				return "invalid attente book"
+			end
+		end
+	end
+	if outside > L.outsideItems then
+		return "too many items outside the bag"
+	end
 	return nil
+end
+
+-- Renvoie le nom du problème de l'arbre (version 12), ou nil.
+local function treeProblem(tree: any): string?
+	if
+		type(tree) ~= "table"
+		or type(tree.converti) ~= "boolean"
+		or type(tree.noeuds) ~= "table"
+		or countEntries(tree.noeuds) > DataSchema.LIMITS.treeNodes
+		or (tree.anciennesStats ~= nil and type(tree.anciennesStats) ~= "table")
+	then
+		return "invalid arbre"
+	end
+	return nil
+end
+
+-- Faux seulement si l'arbre est présent et refuse ces nœuds. Une erreur de l'arbre n'est pas un refus : elle
+-- ne doit ni bloquer un joueur ni vider son arbre.
+function DataSchema.nodesAccepted(noeuds: any): boolean
+	local module = StatsAuto.arbre()
+	if module == nil then
+		return true
+	end
+	local ran, ok = pcall(module.valider, noeuds)
+	return not ran or ok ~= false
 end
 
 -- Renvoie le nom du premier champ de la version 7 invalide, ou nil si tous sont valides.
@@ -929,6 +1082,9 @@ function DataSchema.new(defaults: Defaults): Schema
 			profile[key] = value
 		end
 		for key, value in worldDefaults() do
+			profile[key] = value
+		end
+		for key, value in treeDefaults() do
 			profile[key] = value
 		end
 		return profile :: PlayerData
@@ -1076,6 +1232,18 @@ function DataSchema.new(defaults: Defaults): Schema
 			moveStorage(upgraded)
 			return upgraded
 		end,
+		-- Version 12 : arbre de la marque. Seul le champ absent est ajouté, rien d'autre ne change : la
+		-- conversion aux stats automatiques se fait en jeu (StatsAuto.convertir).
+		[12] = function(data: any, _now: number): any
+			local upgraded = data :: { [string]: any }
+			upgraded.schemaVersion = 12
+			for key, value in treeDefaults() do
+				if upgraded[key] == nil then
+					upgraded[key] = value
+				end
+			end
+			return upgraded
+		end,
 	}
 
 	local function migrate(raw: any, now: number): (PlayerData?, { string }, string?)
@@ -1138,7 +1306,7 @@ function DataSchema.new(defaults: Defaults): Schema
 		if not isNonNegativeInteger(d.xp) then
 			return false, "invalid xp"
 		end
-		if not isNonNegativeInteger(d.ecus) then
+		if not isCounter(d.ecus) then
 			return false, "invalid ecus"
 		end
 		if not isNonNegativeInteger(d.unspentPoints) then
@@ -1152,6 +1320,11 @@ function DataSchema.new(defaults: Defaults): Schema
 		local expectedTotal = defaults.pointsPerLevel * (d.level :: number)
 			+ defaults.startingStatPoints * #defaults.statNames
 		local cap = math.floor(expectedTotal * defaults.maxStatShare)
+		local treeError = treeProblem(d.arbre)
+		if treeError ~= nil then
+			return false, treeError
+		end
+		local converted = d.arbre.converti == true
 		for _, name in defaults.statNames do
 			local points = (d.stats :: { [string]: any })[name]
 			if not isNonNegativeInteger(points) then
@@ -1162,7 +1335,20 @@ function DataSchema.new(defaults: Defaults): Schema
 			end
 			total += points :: number
 		end
-		if total ~= expectedTotal then
+		if converted then
+			-- Stats automatiques : rien n'est réparti à la main, et c'est l'arbre qui contrôle les nœuds.
+			if d.unspentPoints ~= 0 then
+				return false, "inconsistent point total"
+			end
+			for _, name in defaults.statNames do
+				if d.stats[name] ~= defaults.startingStatPoints then
+					return false, "allocated stat on converted profile: " .. name
+				end
+			end
+			if not DataSchema.nodesAccepted(d.arbre.noeuds) then
+				return false, "invalid arbre noeuds"
+			end
+		elseif total ~= expectedTotal then
 			return false, "inconsistent point total"
 		end
 		if d.classId ~= nil and (type(d.classId) ~= "string" or not knownClasses[d.classId]) then
@@ -1191,7 +1377,7 @@ function DataSchema.new(defaults: Defaults): Schema
 			return false, "invalid inventory"
 		end
 		for materialId, count in d.materials :: { [any]: any } do
-			if type(materialId) ~= "string" or not isNonNegativeInteger(count) then
+			if type(materialId) ~= "string" or not isCounter(count) then
 				return false, "invalid material"
 			end
 		end
@@ -1221,7 +1407,7 @@ function DataSchema.new(defaults: Defaults): Schema
 			end
 		end
 		for consumableId, count in d.consumables :: { [any]: any } do
-			if type(consumableId) ~= "string" or not isNonNegativeInteger(count) then
+			if type(consumableId) ~= "string" or not isCounter(count) then
 				return false, "invalid consumable"
 			end
 		end

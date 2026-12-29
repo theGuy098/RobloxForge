@@ -1,0 +1,194 @@
+{
+ "ardoise_a": {
+  "pieces": 3,
+  "triangles": 348,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "cuvette_a": {
+  "pieces": 3,
+  "triangles": 1032,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "echelle_a": {
+  "pieces": 2,
+  "triangles": 644,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "eclat_a": {
+  "pieces": 4,
+  "triangles": 760,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "eclat_b": {
+  "pieces": 4,
+  "triangles": 976,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "eclat_c": {
+  "pieces": 4,
+  "triangles": 650,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fleurs_mot_a": {
+  "pieces": 3,
+  "triangles": 2446,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fragment_a": {
+  "pieces": 2,
+  "triangles": 200,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fragment_b": {
+  "pieces": 2,
+  "triangles": 380,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fragment_c": {
+  "pieces": 2,
+  "triangles": 240,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fragment_petit": {
+  "pieces": 2,
+  "triangles": 176,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "fragment_plante": {
+  "pieces": 3,
+  "triangles": 680,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "gamelle_a": {
+  "pieces": 2,
+  "triangles": 1446,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "grand_tableau_a": {
+  "pieces": 4,
+  "triangles": 2152,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "gravats_a": {
+  "pieces": 3,
+  "triangles": 916,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "jouet_a": {
+  "pieces": 4,
+  "triangles": 752,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "latte_a": {
+  "pieces": 3,
+  "triangles": 152,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "livre_a": {
+  "pieces": 4,
+  "triangles": 524,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "livre_b": {
+  "pieces": 3,
+  "triangles": 460,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "livre_c": {
+  "pieces": 3,
+  "triangles": 500,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "livret_a": {
+  "pieces": 3,
+  "triangles": 1024,
+  "envers": 0.0009,
+  "erreurs": []
+ },
+ "montant_a": {
+  "pieces": 1,
+  "triangles": 660,
+  "envers": 0.0007,
+  "erreurs": []
+ },
+ "panier_a": {
+  "pieces": 3,
+  "triangles": 1674,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "planche_a": {
+  "pieces": 3,
+  "triangles": 282,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "poulailler_a": {
+  "pieces": 2,
+  "triangles": 1504,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "poule_a": {
+  "pieces": 1,
+  "triangles": 772,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "poule_b": {
+  "pieces": 1,
+  "triangles": 1094,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "poule_c": {
+  "pieces": 1,
+  "triangles": 1444,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tas_bardeaux_a": {
+  "pieces": 3,
+  "triangles": 1316,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "touffe_pale_a": {
+  "pieces": 2,
+  "triangles": 1716,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "touffe_pale_b": {
+  "pieces": 2,
+  "triangles": 1992,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "trace_a": {
+  "pieces": 1,
+  "triangles": 176,
+  "envers": 0.0014,
+  "erreurs": []
+ }
+}

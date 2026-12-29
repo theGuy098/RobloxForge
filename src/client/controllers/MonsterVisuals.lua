@@ -232,8 +232,12 @@ local function create(anchor: BasePart)
 		animParams.allure = "fuite" -- course = galop de fuite, tête haute (poses/Quadrupede)
 	end
 	local phase = random:NextNumber()
-	local lecteur =
-		Lecteur.nouveau(if def then def.morphotype else "Generique", animParams, rig.hauteur, phase)
+	-- Un modèle du nouveau bestiaire dit lui-même son morphotype : il peut différer de l'ancienne espèce.
+	local morphotype = model:GetAttribute("Morphotype")
+	if type(morphotype) ~= "string" then
+		morphotype = if def then def.morphotype else "Generique"
+	end
+	local lecteur = Lecteur.nouveau(morphotype :: string, animParams, rig.hauteur, phase)
 	-- Coup reçu : le serveur passe le Part en blanc (0,08 s), invisible ici ; on le reporte sur le modèle.
 	local highlight = Instance.new("Highlight")
 	highlight.FillColor = WHITE

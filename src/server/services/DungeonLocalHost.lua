@@ -17,6 +17,7 @@ local CombatConfig = require(Shared.data.CombatConfig) :: any
 local ServerConfig = require(Shared.data.ServerConfig) :: any
 local Strings = require(Shared.data.Strings)
 local Reglages = require(Shared.data.donjons.Reglages) :: any
+local Retires = require(Shared.data.monstres.retires)
 local BalanceTuningApply = require(Shared.logic.BalanceTuningApply) :: any
 local DungeonEntrees = require(script.Parent.Parent.donjons.DungeonEntrees)
 local AntiCheatService = require(script.Parent.AntiCheatService)
@@ -737,8 +738,13 @@ function host.foes(id: string, event: any)
 	if space == nil or room == nil then
 		return
 	end
-	for i, foe in event.foes do
-		local angle = i / #event.foes * math.pi * 2
+	local gardes, refuses = Retires.trier(event.foes, ServerConfig.profile)
+	for _, key in refuses do
+		-- Espèce retirée : rien n'apparaît, et la salle avance comme si la place était vide.
+		task.defer(space.callbacks.foeDown, key, {})
+	end
+	for i, foe in gardes do
+		local angle = i / #gardes * math.pi * 2
 		local x = room.x + math.cos(angle) * room.w * 0.28
 		local z = room.z + room.d * 0.6 + math.sin(angle) * room.d * 0.22
 		local boost = if foe.elite then ELITE else { health = 1, damage = 1 }
