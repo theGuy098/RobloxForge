@@ -210,6 +210,46 @@ local events: { [string]: Event } = {
 		cooldown = 1,
 		group = "effects",
 	},
+	-- Voix des bêtes (une seule pour tous, hauteur et volume dans `betes`).
+	["monstre.alerte"] = {
+		files = { "act_bete_alerte" },
+		fallback = { sound = "groan", volume = 0.6, pitch = 0.9 },
+		volume = 0.9,
+		cooldown = 0.4,
+		group = "effects",
+	},
+	["monstre.attaque"] = {
+		files = { "act_bete_attaque" },
+		fallback = { sound = "groan", volume = 0.35, pitch = 1.3 },
+		volume = 0.7,
+		cooldown = 0.2,
+		group = "effects",
+	},
+	["monstre.mort"] = {
+		files = { "act_bete_mort" },
+		fallback = { sound = "groan", volume = 0.45, pitch = 0.75 },
+		volume = 0.8,
+		cooldown = 0.1,
+		group = "effects",
+	},
+	["marque.ouvrir"] = {
+		fallback = { sound = "aura", volume = 0.4, pitch = 0.75 },
+		volume = 0.4,
+		cooldown = 0.2,
+		group = "ui",
+	},
+	["arbre.noeud"] = {
+		fallback = { sound = "aura", volume = 0.55, pitch = 1.3 },
+		volume = 0.55,
+		cooldown = 0.3,
+		group = "ui",
+	},
+	["dialogue.replique"] = {
+		fallback = { sound = "paper", volume = 0.25, pitch = 1.35 },
+		volume = 0.25,
+		cooldown = 0.2,
+		group = "ui",
+	},
 	-- Actions (drapeau sonsActions) : jouées par SfxController.action. Sans fichier envoyé ni repli, muet.
 	["ui.interagir"] = {
 		fallback = { sound = "click", volume = 0.4, pitch = 0.8 },
@@ -651,4 +691,17 @@ local events: { [string]: Event } = {
 	},
 }
 
-return { events = events }
+-- Monstres du Val d'Aube : `pitch` et `volume` multiplient ceux de l'événement ; `repli` remplace le son
+-- de repli tant que la voix n'est pas envoyée.
+local betes: { [string]: { pitch: number, volume: number, repli: string? } } = {
+	gelatin = { pitch = 0.65, volume = 0.7 },
+	rainette_perlee = { pitch = 1.6, volume = 0.65 },
+	mulot_meunier = { pitch = 1.9, volume = 0.6 },
+	herisson_des_digues = { pitch = 1.35, volume = 0.75 },
+	corbeau_des_moulins = { pitch = 1.2, volume = 0.8, repli = "caw" },
+	faucon_des_digues = { pitch = 1.55, volume = 0.8, repli = "caw" },
+	loup_gris = { pitch = 0.8, volume = 1 },
+	epouvantail_cendre = { pitch = 0.55, volume = 0.95 },
+}
+
+return { events = events, betes = betes }

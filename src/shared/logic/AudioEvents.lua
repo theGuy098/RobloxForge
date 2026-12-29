@@ -33,6 +33,22 @@ function AudioEvents.names(): { string }
 	return out
 end
 
+-- Hauteur et volume propres à une espèce ; nil : pas de voix pour elle.
+function AudioEvents.bete(species: any): { pitch: number, volume: number, repli: string? }?
+	return if type(species) == "string" then Data.betes[species] else nil
+end
+
+-- Sons d'un combat de monstre quand sa voix remplace le bruit qui la doublerait.
+function AudioEvents.withoutSound(cue: { any }, sound: string): { any }
+	local out = {}
+	for _, part in cue do
+		if part.sound ~= sound then
+			table.insert(out, part)
+		end
+	end
+	return out
+end
+
 -- `roll` : nombre entre 0 et 1 (choix de la variante). Un nom inconnu donne kind = "none", jamais d'erreur.
 function AudioEvents.resolve(name: string, roll: number): Resolved
 	local event = Data.events[name]
@@ -188,6 +204,12 @@ function AudioEvents.reaction(remote: string, payload: any, memory: any): string
 		return "coffre.ouvrir"
 	elseif remote == "PlayFinisher" then
 		return "combat.finisher"
+	elseif remote == "DialogueNode" then
+		-- Une réplique affichée ; un refus ou une fin de conversation reste muet.
+		local shown = payload.ok == true
+			and payload.ended ~= true
+			and type(payload.text) == "string"
+		return if shown then "dialogue.replique" else nil
 	elseif remote == "PecheEtat" then
 		-- Le combat se répète à chaque image du serveur : seul un changement de phase sonne.
 		local changed = payload.phase ~= memory.fishing

@@ -10,6 +10,10 @@ Après l'envoi, ajouter dans src/shared/data/AudioAssets.lua, sous « AudioAsset
    act_grille      cuisine : griller       (aucun repli, muet)
    act_manger      repas : manger          (aucun repli, muet)
    act_trinquer    repas : trinquer        (aucun repli, muet)
+   act_bete_alerte   monstre qui prévient    (repli : râle Roblox, ou corbeau)
+   act_bete_attaque  monstre qui attaque     (repli : râle Roblox, ou corbeau)
+   act_bete_mort     monstre abattu          (repli : râle Roblox, ou corbeau)
+   Priorité d'envoi si la limite bloque : les trois voix d'abord.
 
 2. Déjà dans le dépôt, jamais envoyés (art/export/audio)
    bande_pas, bande_metier, bande_cloches      bandes/<clé>.ogg (20 pas, forge, gouttes, cloches)

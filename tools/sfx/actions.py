@@ -1,6 +1,6 @@
-"""Sept bruitages d'action courts (numpy seul, sans scipy) : art/export/audio/act_*.ogg.
-Usage : python -m tools.sfx.actions   (ffmpeg requis). Mesures : art/export/audio/mesures_actions.json."""
-import json, os, subprocess, tempfile, wave
+"""Bruitages d'action courts (numpy seul, sans scipy) : art/export/audio/act_*.ogg.
+Usage : python -m tools.sfx.actions [noms...]   (ffmpeg requis ; sans nom : tout refaire). Mesures : art/export/audio/mesures_actions.json."""
+import json, os, subprocess, sys, tempfile, wave
 import numpy as np
 
 SR = 44100
@@ -79,6 +79,29 @@ def trinquer():
     return place(0.55, [(0.0, verre(1580)), (0.025, 0.8 * verre(1970))])
 
 
+# Une seule voix de bête pour tous les monstres du Val : le jeu change hauteur et volume.
+def voix(dur, depart, arrivee, grain, seed):
+    f = np.geomspace(depart, arrivee, int(dur * SR))
+    gorge = sum(a * sine(f * k, dur) for k, a in ((1, 0.7), (2, 1), (3, 0.8), (4, 0.5), (5, 0.35), (7, 0.2)))
+    rale = 0.65 + 0.35 * np.sin(2 * np.pi * grain * t(dur))
+    souffle = noise(dur, seed, 500, 2500)
+    return (gorge / 2.5 + 0.35 * souffle) * rale
+
+
+def bete_alerte():
+    x = t(0.5)
+    return voix(0.5, 110, 175, 27, 11) * np.minimum(x / 0.02, 1) * np.minimum((0.5 - x) / 0.12, 1)
+
+
+def bete_attaque():
+    return voix(0.26, 250, 140, 42, 12) * hit(0.26, 0.11, 0.004)
+
+
+def bete_mort():
+    x = t(0.65)
+    return voix(0.65, 200, 62, 19, 13) * np.minimum(x / 0.008, 1) * np.exp(-x / 0.28)
+
+
 SONS = {
     "act_refus": refus,
     "act_boire": boire,
@@ -87,6 +110,9 @@ SONS = {
     "act_grille": grille,
     "act_manger": manger,
     "act_trinquer": trinquer,
+    "act_bete_alerte": bete_alerte,
+    "act_bete_attaque": bete_attaque,
+    "act_bete_mort": bete_mort,
 }
 
 
@@ -100,10 +126,15 @@ def mesure(x):
 
 
 def main():
+    chemin = f"{OUT}/mesures_actions.json"
+    noms = sys.argv[1:] or list(SONS)
     mesures = {}
+    if sys.argv[1:] and os.path.exists(chemin):
+        with open(chemin) as f:
+            mesures = json.load(f)
     with tempfile.TemporaryDirectory() as tmp:
-        for name, fn in SONS.items():
-            x = fn()
+        for name in noms:
+            x = SONS[name]()
             x = x / np.max(np.abs(x)) * PEAK
             fin = int(0.008 * SR)
             x[-fin:] *= np.linspace(1, 0, fin)
@@ -118,7 +149,7 @@ def main():
             raw = subprocess.run(["ffmpeg", "-v", "error", "-i", ogg, "-f", "f32le", "-"], check=True, capture_output=True).stdout
             mesures[name] = mesure(np.frombuffer(raw, "<f4"))
             print(name, mesures[name])
-    with open(f"{OUT}/mesures_actions.json", "w") as f:
+    with open(chemin, "w") as f:
         json.dump(mesures, f, indent=1, sort_keys=True)
 
 

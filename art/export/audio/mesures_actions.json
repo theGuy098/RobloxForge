@@ -1,4 +1,19 @@
 {
+ "act_bete_alerte": {
+  "duree_s": 0.497,
+  "pic_dbfs": -3.2,
+  "silence_debut_ms": 0.3
+ },
+ "act_bete_attaque": {
+  "duree_s": 0.257,
+  "pic_dbfs": -3.2,
+  "silence_debut_ms": 0.1
+ },
+ "act_bete_mort": {
+  "duree_s": 0.647,
+  "pic_dbfs": -3.1,
+  "silence_debut_ms": 0.2
+ },
  "act_boire": {
   "duree_s": 0.447,
   "pic_dbfs": -3.0,
