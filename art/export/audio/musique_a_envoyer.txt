@@ -1,0 +1,4 @@
+art/export/audio/musique_jour.ogg
+art/export/audio/musique_combat.ogg
+art/export/audio/musique_nuit.ogg
+art/export/audio/musique_cave.ogg

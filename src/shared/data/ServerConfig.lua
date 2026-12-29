@@ -338,6 +338,7 @@ ServerConfig.profiles = {
 			"social",
 			"repairesRoute",
 			"repairesSylve",
+			"music",
 		},
 		services = with({ "AntiCheatService", "ErrorTelemetryService" }, PLAYER_SERVICES),
 		controllers = PLAYER_CONTROLLERS,

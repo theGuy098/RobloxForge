@@ -18,6 +18,14 @@ local MusicData = (require :: any)(
 			:WaitForChild("MusicData")
 		else "../data/MusicData"
 )
+local RegionMap = (require :: any)(
+	if game ~= nil
+		then game:GetService("ReplicatedStorage")
+			:WaitForChild("Shared")
+			:WaitForChild("data")
+			:WaitForChild("RegionMap")
+		else "../data/RegionMap"
+)
 local Seeded = (require :: any)(
 	if game ~= nil
 		then game:GetService("ReplicatedStorage")
@@ -95,7 +103,10 @@ end
 -- Clé de piste d'un état. L'exploration dépend de la région ; une région inconnue prend la piste générique.
 function MusicDirector.trackFor(state: string, region: string?): string
 	if state == "exploration" then
-		local byRegion = if region then MusicData.exploration[region] else nil
+		-- `region` : une région de l'ancien continent, ou un lieu de la nouvelle carte (voir lieuAt).
+		local byRegion = if region
+			then MusicData.exploration[region] or MusicData.lieux[region]
+			else nil
 		return byRegion or MusicData.fallbackExploration
 	end
 	return MusicData.states[state] or MusicData.fallbackExploration
@@ -114,6 +125,24 @@ function MusicDirector.regionPoint(
 		return x, z
 	end
 	return x + start.x, z + start.z
+end
+
+-- Lieu de la nouvelle carte sous le point (x, z) : une des villes qui ont leur clé de piste, sinon « route ».
+function MusicDirector.lieuAt(x: number, z: number): string
+	for _, town in RegionMap.towns do
+		if
+			MusicData.lieux[town.id] ~= nil
+			and (x - town.x) ^ 2 + (z - town.z) ^ 2 <= town.radius ^ 2
+		then
+			return town.id
+		end
+	end
+	return "route"
+end
+
+-- Vrai dans la Cave qui respire (nouvelle carte).
+function MusicDirector.inCave(x: number, z: number): boolean
+	return x < MusicData.cave.maxX and z < MusicData.cave.maxZ
 end
 
 -- État demandé par le contexte, avant hystérésis. L'ordre est celui de la priorité du module.

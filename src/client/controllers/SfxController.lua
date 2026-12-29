@@ -386,7 +386,23 @@ local function watchWheel(object: Instance)
 	)
 end
 
+-- Une bête ou un corps détruit coupe ses écoutes : elles sortent de la liste de temps en temps, sinon elle grossit
+-- pendant toute la partie.
+local nextPrune = 200
+local function prune()
+	if #connections < nextPrune then
+		return
+	end
+	for index = #connections, 1, -1 do
+		if not connections[index].Connected then
+			table.remove(connections, index)
+		end
+	end
+	nextPrune = #connections + 200
+end
+
 local function watchSheath(character: Model)
+	prune()
 	table.insert(
 		connections,
 		character:GetAttributeChangedSignal("Sheathed"):Connect(function()
@@ -402,6 +418,7 @@ local function watchBeast(object: Instance)
 	if not object:IsA("BasePart") or parent == nil or parent.Name ~= "Greybox" then
 		return
 	end
+	prune()
 	table.insert(
 		connections,
 		object:GetAttributeChangedSignal("Annonce"):Connect(function()
@@ -634,7 +651,9 @@ local function runAmbience(playerGui: Instance)
 		-- Le réglage 0.5 par défaut correspond au volume prévu dans SfxData.
 		local musicVolume = setting("VolumeMusique") / SfxData.defaults.VolumeMusique
 		for name, entry in music do
-			updateTrack(entry, if name == current then 1 else 0, musicVolume)
+			local dirigee = name == "exploration"
+				and localPlayer:GetAttribute("MusiqueDirigee") == true
+			updateTrack(entry, if name == current and not dirigee then 1 else 0, musicVolume)
 		end
 
 		local now = os.clock()
