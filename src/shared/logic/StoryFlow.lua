@@ -18,6 +18,7 @@ end
 
 local DialogueFlow = load("logic", "DialogueFlow")
 local DialogueTree = load("logic", "DialogueTree")
+local Routes = load("data", "ReperesMonstresRoutes")
 
 -- Types d'objectif. Un objectif avec `scene` se termine quand la scène est jouée jusqu'au bout.
 --   talk (parler), reach (aller), kill (abattre), gather (récolter), craft (fabriquer), deliver (remettre),
@@ -181,10 +182,15 @@ function StoryFlow.readiness(features: any, profile: any): { [string]: boolean }
 		artisanat = services.CraftingService == true,
 		livres = services.ClassService == true,
 		niveaux = monstres,
-		-- Loin du Val d'Aube : ni repaire de monstres (ReperesMonstresData) ni gisement (GatherRegions) pour l'instant.
-		-- À passer à vrai le jour où une région du nord en a.
-		chasse_loin = false,
-		bois_loin = false,
+		-- Loin du Val d'Aube. Un seul domaine de chasse pour toutes ces quêtes : il faut les deux chantiers de
+		-- repaires (route et Sylve) et leurs espèces prêtes, sinon le remplaçant reste.
+		chasse_loin = features.monstresVal == true
+			and features.repairesRoute == true
+			and features.repairesSylve == true
+			and Routes.pret("repairesRoute")
+			and Routes.pret("repairesSylve"),
+		-- Bois de Hautépine : la récolte par région, avec la Sylve.
+		bois_loin = features.recolte == true and features.repairesSylve == true,
 	}
 end
 

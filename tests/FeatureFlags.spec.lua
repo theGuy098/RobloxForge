@@ -92,6 +92,8 @@ local RISKY_FLAGS = {
 	"butinEnAttente",
 	"mobilierServices",
 	"animMonstres",
+	"repairesRoute",
+	"repairesSylve",
 	"reglagesSauves",
 }
 
@@ -184,6 +186,8 @@ local EXPECTED_FLAGS = {
 	"butinEnAttente",
 	"mobilierServices",
 	"animMonstres",
+	"repairesRoute",
+	"repairesSylve",
 	"reglagesSauves",
 }
 
