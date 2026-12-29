@@ -319,7 +319,11 @@ local function progressFor(objective: Objective, count: number, event: Event): n
 		return if event.type == "scene" and event.target == objective.scene then 1 else 0
 	end
 	-- Donjon fini alors qu'il fallait encore « y aller » : on y est donc allé.
-	if objective.type == "reach" and event.type == "dungeon" and event.target == objective.target then
+	if
+		objective.type == "reach"
+		and event.type == "dungeon"
+		and event.target == objective.target
+	then
 		return 1
 	end
 	if event.type ~= objective.type then
@@ -607,10 +611,10 @@ function StoryFlow.validate(story: Story): { string }
 						report(where .. " : remplaçant de type inconnu")
 					end
 					for _, id in
-						step.path
-							or (if StoryFlow.GESTURES[step.type] and step.scene == nil
-								then { step.target }
-								else {})
+						step.path or (if StoryFlow.GESTURES[step.type]
+								and step.scene == nil
+							then { step.target }
+							else {})
 					do
 						if story.points[id] == nil then
 							report(where .. " : point absent « " .. id .. " »")

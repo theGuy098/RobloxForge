@@ -179,7 +179,9 @@ local function kill(monster: Monster, player: Player)
 	if monster.body.boss then
 		-- Boss : tous les participants sont récompensés, pas seulement l'auteur du dernier coup.
 		local ledger = ledgers[monster]
-		local winners: { number } = if ledger then DungeonLedger.close(ledger) else { player.UserId }
+		local winners: { number } = if ledger
+			then DungeonLedger.close(ledger)
+			else { player.UserId }
 		for _, userId in ipairs(winners) do
 			local winner = Players:GetPlayerByUserId(userId)
 			if winner then

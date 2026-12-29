@@ -18,5 +18,15 @@ Branche : `claude/orrevane-relance-1229` (part de `phase-0/setup`, avec les 11 c
 ## À demander au créateur
 1. `session_claude_code_reprise.jsonl` (32 Mo, commit `ca2c57ac`) est une conversation enregistrée, visible par tous sur ce dépôt public, avec une adresse e-mail personnelle. Aucune clé reconnue dedans. Rien n'a été supprimé. Choix : retirer le fichier (il restera dans l'historique), passer le dépôt en privé, ou nettoyer l'historique.
 
+## Relance de 0 h 41 UTC (deuxième session du nuage) : fronts réservés
+Pour ne pas se marcher dessus avec la session qui a poussé à 0 h 25 :
+- les 10 tests qui échouaient déjà, et le contrôle automatique GitHub ;
+- les branchements signalés par le PC : modèles de monstres, forge par gestes, cuisine, récolte et pêche, effets, chacun derrière un interrupteur éteint ;
+- les bugs signalés par le PC, vérifiés un par un avant correction ;
+- effets des arbalètes, arcs et bâtons ; apparence de la faune ;
+- textes en dur (étape 1.10), recettes, icônes ;
+- `docs/analyse/JEU.md` (porte 1), écrit depuis le dépôt ;
+- 3D : petites pièces de sol (demande 13), arcs et arbalètes si manquants.
+
 ## Prochaine action
 Relire et assembler le travail des sous-agents, domaine par domaine.

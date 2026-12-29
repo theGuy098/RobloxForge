@@ -88,7 +88,12 @@ export type Town = {
 	) -> Doc,
 	holds: (doc: Doc, player: string, now: number) -> boolean,
 	orderCount: (doc: Doc, player: string) -> number,
-	search: (docs: { Doc }, filter: Filter, player: string, now: number) -> ({ Market.Order }, number),
+	search: (
+		docs: { Doc },
+		filter: Filter,
+		player: string,
+		now: number
+	) -> ({ Market.Order }, number),
 	history: (docs: { Doc }, key: string, now: number) -> History,
 	totals: (doc: Doc) -> (number, { [string]: number }),
 }

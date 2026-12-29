@@ -847,13 +847,7 @@ Chapitre1.points = {
 	cerf_2 = at(-390, -11080, "suivre", "La bête blanche", "The white beast"),
 	cerf_3 = at(-310, -11170, "suivre", "La bête blanche", "The white beast"),
 	clairiere = at(-260, -11250, "regarder", "La clairière", "The clearing"),
-	refuge_sous_les_racines = at(
-		-230,
-		-11290,
-		"regarder",
-		"Sous les racines",
-		"Beneath the roots"
-	),
+	refuge_sous_les_racines = at(-230, -11290, "regarder", "Sous les racines", "Beneath the roots"),
 	vieille_souche = at(-1600, -9360, "regarder", "Vieille souche", "Old stump"),
 } :: { [string]: Lieux.Point }
 

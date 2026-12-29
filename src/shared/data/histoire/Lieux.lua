@@ -123,13 +123,7 @@ Lieux.points = {
 		"Toit du fournil",
 		"Bakehouse roof"
 	),
-	toit_de_nils = dans(
-		"maison_ronde",
-		{ 6, 0, 18 },
-		"travailler",
-		"Toit de Nils",
-		"Nils's roof"
-	),
+	toit_de_nils = dans("maison_ronde", { 6, 0, 18 }, "travailler", "Toit de Nils", "Nils's roof"),
 	enclume = dans("forge_haldren", { 5.2, 0.6, 2.6 }, "travailler", "Enclume", "Anvil"),
 	banc_de_la_place = at(-232, 7104, "asseoir", "Banc de la place", "Bench on the square"),
 	lit_de_la_forge = chambre(
