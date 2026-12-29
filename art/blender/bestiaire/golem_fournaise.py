@@ -6,7 +6,7 @@ import math
 
 from outils_express import *
 
-ID, MORPHOTYPE, HAUTEUR, TRIANGLES, RANG = "cendrier_premier", "Massif", 13, 5000, "boss"
+ID, MORPHOTYPE, HAUTEUR, TRIANGLES, RANG = "golem_fournaise", "Massif", 13, 5000, "boss"
 ARTICULATIONS_EN_PLUS = {"Marteau": "PoingD"}
 MATIERES = {
     "cendre": {"hex": "#9A8F8A", "matiere": "pierre", "force": .8},

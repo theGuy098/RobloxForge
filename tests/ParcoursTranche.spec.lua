@@ -42,6 +42,11 @@ return function()
 	local GatherRegions = Loader.load("data", "GatherRegions")
 	local NpcData = Loader.load("data", "NpcData")
 	local Carte = Loader.load("data", "carte")
+	local DONJONS = {
+		cave_qui_respire = Loader.load("data", "donjons/CaveQuiRespire"),
+		souterrains_de_la_sylve = (require :: any)("../src/server/donjons/SouterrainsDeLaSylve"),
+		galeries_du_phare = (require :: any)("../src/server/donjons/GaleriesDuPhare"),
+	}
 
 	local schema = DataSchema.new(PlayerDefaults)
 	local progression = Progression.new(ProgressionData.xp)
@@ -49,6 +54,7 @@ return function()
 	local SPAWN = { x = -250, z = 7150 } -- arrivée du Val d'Aube (ReperesMonstresData : `arrivees`)
 	local SPEED = 16 -- marche Roblox, studs par seconde
 	local FIGHT, SCENE, GESTURE, FORGE, GATHER = 6, 25, 5, 90, 4 -- secondes (estimations)
+	local DUNGEON = 17 * 60 -- visite de la Cave (docs/reprise/branchement/boss.md)
 	-- Au-delà, l'objectif n'est pas « à portée » : chasser et récolter se fait près de là où l'histoire se passe.
 	local NEAR = 2000
 	local DETAIL = false
@@ -76,15 +82,12 @@ return function()
 		local beasts = {}
 		for _, repaire in ReperesMonstres.placer(ReperesData.regions.val_d_aube, reader, nil, 4107) do
 			if not Retires.refuse(repaire.espece, repaire.id) then
-				table.insert(
-					beasts,
-					{
-						x = repaire.x,
-						z = repaire.z,
-						species = repaire.espece,
-						level = repaire.niveau,
-					}
-				)
+				table.insert(beasts, {
+					x = repaire.x,
+					z = repaire.z,
+					species = repaire.espece,
+					level = repaire.niveau,
+				})
 			end
 		end
 		local region = GatherRegions.get("val_d_aube")
@@ -148,6 +151,7 @@ return function()
 			problems = {},
 			long = {},
 			grind = {},
+			dungeons = {},
 			chapters = {},
 			-- Déconnexions en pleine scène : scène -> nombre de réponses données avant de quitter.
 			quits = nil,
@@ -493,6 +497,21 @@ return function()
 			elseif o.type == "forge" then
 				walk(npcAt("val_daube_forgeron"), where)
 				forge(where)
+			elseif o.type == "dungeon" then
+				local def = DONJONS[o.target]
+				local target = spot()
+				if def == nil or target == nil then
+					problem(where, "donjon sans plan ou sans entrée " .. o.target)
+					return false
+				end
+				if data.level < def.levelMin then
+					problem(where, "niveau " .. data.level .. " sous la barrière " .. def.levelMin)
+					return false
+				end
+				table.insert(game_.dungeons, { id = o.target, level = data.level })
+				walk(target, where)
+				game_.seconds += DUNGEON
+				fact("dungeonCleared", { target = o.target })
 			elseif o.type == "class" then
 				problem(where, "le livre de classe n'a pas été donné par la scène")
 				return false
@@ -605,6 +624,9 @@ return function()
 				for name, at in run.marks do
 					print("repère", name, minutes(at), "min")
 				end
+				for _, d in run.dungeons do
+					print("donjon", d.id, "au niveau", d.level)
+				end
 				for _, g in run.grind do
 					print(
 						"chasse forcée",
@@ -641,6 +663,25 @@ return function()
 			local run = play(true)
 			expect(table.concat(run.problems, " | ")).to.equal("")
 			expect(table.concat(run.chapters, ",")).to.equal("c0,c1")
+		end)
+
+		it("atteint chaque donjon au niveau demandé, ou passe par le remplaçant", function()
+			for id, def in DONJONS do
+				expect(StoryFlow.DUNGEONS[id]).to.equal(def.levelMin)
+				local objective = {
+					type = "dungeon",
+					target = id,
+					lien = "donjons",
+					standIn = { type = "interact", target = "porte_de_la_cave" },
+				}
+				local ready = { donjons = true }
+				local low = { ready = ready, level = def.levelMin - 1 }
+				local high = { ready = ready, level = def.levelMin }
+				expect(StoryFlow.effective(objective, low).type).to.equal("interact")
+				expect(StoryFlow.effective(objective, high).type).to.equal("dungeon")
+			end
+			local run = play(false)
+			expect(run.dungeons[1].id).to.equal("cave_qui_respire")
 		end)
 
 		it("la grande carte valide l'étape du tutoriel", function()

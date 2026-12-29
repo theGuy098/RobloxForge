@@ -1,7 +1,7 @@
 """Planche avant / après des animations d'un monstre, hors de Roblox, avec ses mesures.
 
 blender -b -P tools/monstres/planches_anim.py -- <id> <dossier_sortie> [--anims marche,course,m1,mort] [--vue trois_quarts]
-         [--mesures]   (mesures seules, sans rendu)
+         [--mesures]   (mesures seules, sans rendu)   [--apres] (sans la ligne « avant »)
 Les poses viennent du vrai code Luau (tools/monstres/lua/planches_anim.luau, avec lune) : mêmes appuis, mêmes suiveurs et
 même contact au sol que le client. « avant » : poses d'origine ; « apres » : drapeau animMonstres.
 """
@@ -265,7 +265,7 @@ def instants(v, anim):
 
 tuiles = []
 for anim in ANIMS:
-    for v in ("avant", "apres"):
+    for v in (("apres",) if "--apres" in args else ("avant", "apres")):
         ims = S[v][anim]["images"]
         for j, (t, titre) in enumerate(instants(v, anim)):
             im = ims[min(len(ims) - 1, round(t * 60))]

@@ -22,17 +22,36 @@ Faux.monde = function(ecran)
 			config.features[name] = true
 		end
 	end
-	setmetatable(world.retouches, {
-		__newindex = function(t, path, f)
-			rawset(t, path, if path == CONFIG
+	-- Un relais vide : chaque pose passe par __newindex, même la deuxième (un simple metatable la laisserait passer).
+	local poses = {}
+	world.retouches = setmetatable({}, {
+		__index = poses,
+		__newindex = function(_, path, f)
+			poses[path] = if path == CONFIG
 				then function(config)
 					f(config)
 					tranche(config)
 				end
-				else f)
+				else f
 		end,
 	})
 	world.retouches[CONFIG] = function() end
+	world.retouches[EXTRA] = function(extra)
+		for _, pack in packs do
+			for key, text in pack.fr do
+				extra.fr[key] = text
+			end
+			for key, text in pack.en do
+				extra.en[key] = text
+			end
+		end
+	end
+	-- Le bouton « Pêcher » dépend du relief : la scène dit elle-même s'il y a de l'eau devant.
+	world.retouches["src/shared/logic/Peche.lua"] = function(peche)
+		peche.findWater = function()
+			return if world.eau then {} else nil
+		end
+	end
 	-- Les écoutes de CombatController, pour pouvoir annoncer un ultime et un compteur de coups.
 	world.ecoutes = {}
 	world.retouches["src/client/controllers/combat/CombatController.lua"] = function(controller)
@@ -63,6 +82,10 @@ local function complete(w)
 		return
 	end
 	w.tranche = true
+	local config = w.module(CONFIG)
+	for _, name in config.profiles.tranche.features do
+		assert(config.features[name] == true, "drapeau de tranche éteint : " .. name)
+	end
 	for _, name in { "RetoursCombatController", "RecolteController" } do
 		w.fait(function()
 			w.module("src/client/controllers/" .. name .. ".lua").start()
@@ -76,7 +99,11 @@ local function scene(name, run, options)
 	entry.name = "tranche_" .. name
 	entry.run = function(w)
 		complete(w)
-		-- Le panneau de récolte et le bouton de pêche ne se ferment pas avec Scenes.repos.
+		w.character:SetAttribute("WeaponCategory", nil)
+		w.eau = false
+		-- Le panneau de récolte et le bouton de pêche ne se ferment pas avec Scenes.repos ; la chute du personnage
+		-- remet le contrôleur au repos (geste en cours oublié).
+		w.fire(w.player, "CharacterRemoving", w.character)
 		w.module("src/client/controllers/RecolteController.lua").stop()
 		w.fait(function()
 			w.module("src/client/controllers/RecolteController.lua").start()
@@ -100,6 +127,9 @@ local INDICE = {
 }
 
 local function arme(w)
+	-- scenes.luau pose une catégorie vide (categories[1].id n'existe pas) : sans ceci, CombatHud reste caché.
+	local catalogue = w.module("src/shared/data/WeaponCatalog.lua")
+	w.character:SetAttribute("WeaponCategory", catalogue.weapons[1].category)
 	w.character:SetAttribute("Sheathed", false)
 	w.player:SetAttribute("EnergyRatio", 0.5)
 	w.humanoid.Health = 34
@@ -178,6 +208,7 @@ scene("experience", function(w)
 end)
 
 local function annonce(w)
+	assert(#w.ecoutes > 0, "aucune écoute du combat")
 	for _, listener in w.ecoutes do
 		listener("combo", 128)
 		listener("ultimate", "Jugement de la cloche fêlée")
@@ -224,23 +255,16 @@ scene("recolte_refus", function(w)
 	recolte(w, { ok = false, reason = "plafond" })
 	w.avance(0.5)
 end)
-local function eau(w)
-	for _, node in w.playerGui:GetChildren() do
-		if node.Name == "PecheBouton" then
-			-- La recherche d'eau dépend du relief : on montre le bouton comme au bord du lac.
-			node:GetPropertyChangedSignal("Enabled"):Connect(function()
-				node.Enabled = true
-			end)
-			node.Enabled = true
-		end
-	end
-end
 scene("peche_bouton", function(w)
 	guide(w)
 	arme(w)
+	w.eau = true
 	w.avance(1)
-	eau(w)
-	w.avance(0.2)
+end)
+scene("peche_bouton_au_calme", function(w)
+	guide(w)
+	w.eau = true
+	w.avance(1)
 end)
 scene("peche_panneau", function(w)
 	guide(w)

@@ -12,6 +12,7 @@ local Hazard = require(Shared.logic.Hazard)
 local Region = require(Shared.logic.Region)
 local Wind = require(Shared.logic.Wind)
 local DayNight = require(Shared.logic.DayNight)
+local GameClock = require(Shared.logic.GameClock)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
 export type Deps = {
@@ -65,7 +66,7 @@ local function update(player: Player, dt: number, now: number)
 	local velocity = root.AssemblyLinearVelocity
 	local ctx: any = {
 		now = now,
-		isNight = DayNight.isNight(DayNight.clockTime(now)),
+		isNight = DayNight.isNight(GameClock.hour(true, now, 0)),
 		altitude = position.Y,
 		moveX = velocity.X,
 		moveZ = velocity.Z,

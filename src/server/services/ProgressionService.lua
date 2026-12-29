@@ -10,6 +10,8 @@ local ProgressionData = require(Shared.data.ProgressionData)
 local Classes = require(Shared.logic.Classes)
 local ClassData = require(Shared.data.ClassData)
 local Stats = require(Shared.logic.Stats)
+local ArbreEffets = require(Shared.logic.ArbreEffets)
+local ArbreMarque = require(Shared.logic.ArbreMarque)
 local StatsAuto = require(Shared.logic.StatsAuto)
 local DataSchema = require(Shared.logic.DataSchema)
 local DeathDrops = require(Shared.logic.DeathDrops)
@@ -74,6 +76,10 @@ local function prepare(player: Player, data: DataService.PlayerData)
 		AuditLog.record("stats_converted", { userId = player.UserId, level = data.level })
 	end
 	DeathDrops.release(data)
+	-- Effets de l'arbre sans classe : des attributs, relus par les services de combat.
+	if (ServerConfig :: any).features.arbreMarque == true then
+		ArbreEffets.poser(player, data)
+	end
 end
 
 -- Photographie publique de l'état de progression, envoyée au client.
@@ -95,6 +101,10 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 			else stats.maxPointsPerStat(data.level),
 		stats = points,
 		converti = converted,
+		-- Points de compétence encore à placer (profil converti seulement) : la marque pulse tant qu'il y en a.
+		pointsArbre = if converted
+			then math.max(0, ArbreMarque.disponibles(data.level, (data :: any).arbre.noeuds))
+			else nil,
 		values = values,
 		ecus = data.ecus,
 		introSeen = data.introSeen,
@@ -128,6 +138,8 @@ function ProgressionService.damageOf(player: Player): number
 		* (1 + destiny.bonus(data.destiny, "degats"))
 		-- Repas partagé (RepasService) : attribut posé par le serveur seul.
 		* (1 + (tonumber(player:GetAttribute("RepasForce")) or 0))
+		-- Clef de l'arbre (ArbreEffets).
+		* (1 + (tonumber(player:GetAttribute("ArbreDegats")) or 0))
 end
 
 function ProgressionService.levelOf(player: Player): number

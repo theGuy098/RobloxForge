@@ -137,6 +137,8 @@ local function jouer(vivant, anim, duree)
 	params.mesures = if vivant then rig.mesures else nil
 	local appuis = if vivant then Appuis.preparer(geo) else nil
 	if appuis then
+		rig.mesures.aile = rig.pivots.AileG ~= nil
+		rig.mesures.jambe = Appuis.jambe(geo)
 		rig.mesures.patte, rig.mesures.plie = Appuis.portee(appuis)
 	end
 	local suiveurs = if vivant
@@ -190,7 +192,13 @@ local function jouer(vivant, anim, duree)
 		else
 			if vivant and pose.Vie then
 				local membres = plusBas(monde, eprec, Appuis.compteMort)
-				local tronc = plusBas(monde, eprec, Appuis.estTronc)
+				local tronc = Appuis.porteCouche(
+					plusBas(monde, eprec, function(nom)
+						return Appuis.estTronc(nom) and not Appuis.estTete(nom)
+					end),
+					plusBas(monde, eprec, Appuis.estTete),
+					H
+				)
 				local couche = if derniere.Vie then derniere.Vie.y or 0 else 0
 				ecart = if tronc == math.huge then membres else membres + (tronc - membres) * couche
 			else

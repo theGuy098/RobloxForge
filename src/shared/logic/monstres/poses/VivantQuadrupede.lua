@@ -102,6 +102,8 @@ local STYLES_DEUX_PATTES: { [string]: boolean } = { ecrasement = true, pince = t
 
 -- Mort : au-delà de cette largeur (part de la hauteur) le corps s'écrase sur le ventre au lieu de basculer.
 local ENVERGURE_VENTRE = 1.02
+local GARDE_DOS = 0.2 -- vide sous le ventre en dessous duquel ce corps large finit sur le dos
+local MORT_DOS = 2.65 -- rad : pas tout à fait à plat sur le dos
 
 local ajoute, entre, lisse, sol = Outils.ajoute, Outils.entre, Outils.lisse, Outils.sol
 
@@ -253,7 +255,7 @@ local function coupTete(
 )
 	local arme, frappe = c.arme, c.frappe
 	local a = a0
-	local fente = 0.5 * L * a
+	local fente = (0.5 + 0.45 * (1 - grosse)) * L * a -- cou raide : c'est le corps qui bondit
 	local basse = style == "corne" or style == "coup_tete"
 	local cote = if c.numero % 2 == 1 then 1 else -1
 	ajoute(pose, "Racine", {
@@ -269,7 +271,7 @@ local function coupTete(
 		ajoute(pose, "Cou", { rx = a * (-0.75 * arme + 0.35 * frappe) })
 		ajoute(pose, "Tete", { rx = a * (-0.35 * arme + 0.4 * frappe) })
 	else
-		ajoute(pose, "Cou", { rx = a * (0.5 * arme - 0.42 * frappe), ry = 0.14 * cote * arme })
+		ajoute(pose, "Cou", { rx = a * (0.5 * arme - 0.2 * frappe), ry = 0.14 * cote * arme })
 		ajoute(pose, "Tete", {
 			rx = a * (0.02 * arme - 0.02 * frappe),
 			rz = 0.28 * a * cote * frappe,
@@ -414,13 +416,16 @@ local function mort(t: number, params: any): Pose
 	local pose: Pose = {}
 	pose.Vie = { x = Outils.borne((t - 0.15) / 0.8), y = chute }
 
-	if m.envergure > ENVERGURE_VENTRE then
+	-- Large, bas et sans ailes (grenouille, hérisson) : sur le dos. Sur le ventre, il aurait l'air au repos.
+	local dos = m.envergure > ENVERGURE_VENTRE and m.aile ~= true and m.garde < GARDE_DOS
+	local tour = if dos then MORT_DOS else PI / 2
+	if m.envergure > ENVERGURE_VENTRE and not dos then
 		-- Corps large ou ailé : les pattes s'écartent et le ventre s'écrase au sol.
 		local bas = math.max(m.garde, 0.25 * L)
 		ajoute(pose, "Racine", {
 			y = -0.35 * bas * cede - 0.65 * bas * chute + 0.05 * bas * rebond,
 			rx = -0.1 * cede * (1 - chute),
-			rz = cote * (0.05 * cede + 0.05 * chute),
+			rz = cote * (0.05 * cede + 0.23 * chute),
 		})
 		ajoute(pose, "Colonne", { rx = -0.06 * cede + 0.03 * chute })
 		ajoute(
@@ -438,22 +443,23 @@ local function mort(t: number, params: any): Pose
 			sol(pose, nom, s * 0.55 * L * k, 0, (if avant then -0.9 else 0.85) * L * k, 0, 1)
 		end
 	else
+		pose.Vie.y = math.min(1, 2 * chute) -- les pattes cèdent : le tronc porte dès la mi-chute, le corps ne flotte pas
 		ajoute(pose, "Racine", {
 			x = 0.3 * cote * chute,
 			y = -0.42 * L * cede * (1 - chute) + 0.1 * chute + 0.02 * rebond,
-			rx = -0.14 * cede * (1 - chute),
-			rz = cote * (0.1 * cede * (1 - chute) + PI / 2 * chute - 0.13 * rebond),
+			rx = 0.03 * cede * (1 - chute),
+			rz = cote * (0.1 * cede * (1 - chute) + tour * chute - 0.13 * rebond),
 		})
 		ajoute(pose, "Colonne", { rx = -0.1 * cede, ry = -0.05 * cote * chute })
 		-- La tête pend pendant la chute, traîne derrière le corps, puis se pose dans l'alignement du dos.
 		ajoute(pose, "Cou", {
-			rx = -0.4 * cede * (1 - 0.6 * relache),
+			rx = -0.16 * cede,
 			rz = cote * (-0.4 * chute * (1 - relache) + 0.06 * relache),
 		})
 		ajoute(
 			pose,
 			"Tete",
-			{ rx = -0.2 * cede * (1 - relache), rz = cote * (-0.25 * chute * (1 - relache)) }
+			{ rx = -0.08 * cede * (1 - relache), rz = cote * (-0.25 * chute * (1 - relache)) }
 		)
 		for _, nom in PATTES do
 			local avant = string.sub(nom, 1, 2) == "Av"
@@ -466,7 +472,7 @@ local function mort(t: number, params: any): Pose
 				0,
 				(if avant then -0.05 else 0.05) * cede,
 				0,
-				1 - lisse(chute * 1.6)
+				1 - lisse(chute * (if dos then 5 else 1.6))
 			)
 			local dessus = if s == cote then 1 else 0 -- la patte du dessus retombe vers le sol
 			-- Les pattes sont déjà pliées quand le corps bascule : il tombe, il ne se redresse pas.

@@ -89,7 +89,10 @@ return function()
 			expect(regles.bornesQualite(JUSTE, 1, 1).min).to.equal(40)
 			for faites = 1, 5 do
 				local apres = regles.bornesQualite(JUSTE, 1, faites)
-				assert(apres.min >= avant.min and apres.max <= avant.max)
+				assert(
+					apres.min >= avant.min and apres.max <= avant.max,
+					"la fourchette s'élargit"
+				)
 				avant = apres
 			end
 			expect(avant.min).to.equal(avant.max)
@@ -272,7 +275,7 @@ return function()
 			assert(#minerais >= 3, "trop peu de minerais au niveau 1")
 			assert(#bois >= 5, "trop peu de bois au niveau 1")
 			for _, minerai in minerais do
-				assert(MaterialData.byId[minerai])
+				assert(MaterialData.byId[minerai], minerai)
 				for _, essence in bois do
 					local data = schema.default(0)
 					data.materials = { [minerai] = 3, [essence] = 3 }
@@ -293,7 +296,7 @@ return function()
 					n += 1
 				end
 			end
-			assert(n >= 1)
+			assert(n >= 1, "aucun filon posé")
 		end)
 	end)
 end

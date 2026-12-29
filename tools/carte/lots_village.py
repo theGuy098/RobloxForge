@@ -231,7 +231,17 @@ def preparer(lot, cles):
         if m.get("vantail_de") or m.get("type") == "piece_mobile":
             continue
         groupe = famille(domaine, m)
-        dedans = [x for x in groupe[1:] if not x.get("vantail_de") and x.get("type") != "piece_mobile"]
+        pts = m.get("points")
+        if isinstance(pts, dict) and "moyeu_ailes" in pts and not m.get("mobiles"):
+            # Ancien format (moulin du Val d'Aube) : les ailes tournent au moyeu, elles ne sont pas un intérieur.
+            m["mobiles"] = [{"fichier": f"{m['nom']}_ailes.glb", "pivot": pts["moyeu_ailes"], "axe": "Y",
+                             "tours_minute": 4}]
+        tournants = {pathlib.Path(q["fichier"]).stem for q in m.get("mobiles", [])}
+        for x in groupe[1:]:
+            if x["nom"] in tournants:  # on ne se cogne pas aux ailes
+                x["sans_collision"] = list(x.get("couleurs_defaut") or x.get("matieres") or x.get("pieces") or [])
+        dedans = [x for x in groupe[1:] if not x.get("vantail_de") and x.get("type") != "piece_mobile"
+                  and x["nom"] not in tournants]
         ouvert = bool(m.get("visitable") or dedans or any(q.get("ouvrable") for q in cv.portes(m)))
         abri = []
         for x in groupe:

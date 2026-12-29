@@ -568,7 +568,7 @@ def carte_feuille(m):
 
 @modele("carte_baton", "+Y", "+X", "Un des deux bâtons de la carte. `Papier` : le rouleau, à amincir (x et z) quand la carte s'ouvre ; le bois ne change pas.")
 def carte_baton(m):
-    m.tour("Papier", [(.125, -.77), (.15, -.75), (.15, .75), (.125, .77)], 12)
+    m.tour("Papier", [(.125, -.77), (.146, -.75), (.152, .1), (.147, .75), (.125, .77)], 12)
     m.tour("PapierF", [(.09, -.775), (.10, -.78), (.10, .78), (.09, .775)], 10)
     trait_ = [(.150 * math.cos(a), .150 * math.sin(a)) for a in (.3, .5)]
     loft(m, "PapierF", [[(trait_[0][0] * k, trait_[0][1] * k, z) for k in (.98, 1.05)] + [(trait_[1][0] * k, trait_[1][1] * k, z) for k in (1.05, .98)] for z in (-.745, .745)])
@@ -583,7 +583,7 @@ def livre(nom, l, h, ep, cuir, gemme, notes):
     def plat(m, s):
         """Couverture à plat, côté s (+1 droite) ; dehors = +Y local, dedans = -Y."""
         y = ep / 2
-        bloc(m, cuir, s * (l / 2 + .02), y, 0, l, .055, h, .02)
+        bloc(m, cuir, s * (l / 2 + .02), y, 0, l, .057, h, .02)
         for z in (-1, 1):                                                          # coins et liseré
             bloc(m, "Laiton", s * (l - .035), y, z * (h / 2 - .055), .15, .08, .15, .02)
         for z in (-1, 1):
@@ -600,7 +600,7 @@ def livre(nom, l, h, ep, cuir, gemme, notes):
     @modele(nom + "_droit", "+Y", "+X", notes + " Moitié droite : dos, plat arrière, pages.")
     def droit(m):
         plat(m, 1)
-        loft(m, cuir, [[(ep * .55 * math.cos(a) * .55 - .0, ep * .5 * math.sin(a) * 1.0, z) for a in (math.radians(q) for q in (90, 125, 160, 200, 235, 270))] + [(.02, -ep * .36, z), (.02, ep * .36, z)] for z in (-h / 2, h / 2)])
+        loft(m, cuir, [[(ep * .55 * math.cos(a) * .55 - .004 * (z > 0), ep * .5 * math.sin(a) * 1.0, z) for a in (math.radians(q) for q in (90, 125, 160, 200, 235, 270))] + [(.02, -ep * .36, z), (.02, ep * .36, z)] for z in (-h / 2, h / 2)])
         for z in (-.30, 0, .30):
             loft(m, "CuirF", [[(ep * .60 * math.cos(a) * .55 - .006, ep * .54 * math.sin(a), zz) for a in (math.radians(q) for q in (90, 125, 160, 200, 235, 270))] for zz in (z * h - .025, z * h + .025)])
         for i in range(3):                                                         # tranches de pages, un peu décalées
@@ -626,7 +626,7 @@ def livre(nom, l, h, ep, cuir, gemme, notes):
     @modele(nom + "_page", "+Y", "+X", notes + " Une page qui tourne ; mêmes angles que la moitié gauche.", charniere=[0, 177, 0])
     def page(m):
         h2 = h * .45                                                              # bouts en quadrilatères : une tranche courbe d'un seul tenant se retourne
-        V = [(-l * .90 * t, .030 * math.sin(math.pi * t) + s * .012, z) for z in (-h2, h2) for s in (-1, 1) for t in (0, .25, .5, .75, 1)]
+        V = [(-l * .90 * t - .010 * (1 + z / h2 * (1 if t > .5 else -1)), .030 * math.sin(math.pi * t) + s * .020, z) for z in (-h2, h2) for s in (-1, 1) for t in (0, .22, .47, .76, 1)]
         q = lambda z, s, i: z * 10 + s * 5 + i
         F = [f for i in range(4) for f in ((q(0, 0, i), q(1, 0, i), q(1, 0, i + 1), q(0, 0, i + 1)), (q(0, 1, i), q(0, 1, i + 1), q(1, 1, i + 1), q(1, 1, i)),
                                            (q(0, 0, i), q(0, 0, i + 1), q(0, 1, i + 1), q(0, 1, i)), (q(1, 0, i), q(1, 1, i), q(1, 1, i + 1), q(1, 0, i + 1)))]

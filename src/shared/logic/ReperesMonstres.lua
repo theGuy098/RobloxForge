@@ -112,6 +112,11 @@ function ReperesMonstres.horsLieux(region: Data.Region, x: number, z: number): b
 			return false
 		end
 	end
+	for _, r in region.rectangles or {} do
+		if x >= r.x0 and x <= r.x1 and z >= r.z0 and z <= r.z1 then
+			return false
+		end
+	end
 	return true
 end
 
@@ -252,7 +257,8 @@ function ReperesMonstres.placer(
 	local repaires: { Repaire } = {}
 	local rapport: Rapport = { voulus = 0, poses = 0, parEspece = {} }
 	for rang, id in region.especes do
-		local espece = Data.especes[id]
+		local fiches: { [string]: Data.Espece } = region.fiches or Data.especes
+		local espece = fiches[id]
 		local sel = numero(id)
 		local voulus = espece.reperes[1]
 			+ math.floor(tirage(graine, sel, 0, 0) * (espece.reperes[2] - espece.reperes[1] + 1))

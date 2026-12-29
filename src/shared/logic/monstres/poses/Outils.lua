@@ -15,6 +15,7 @@ export type Mesures = {
 	tete: number, -- largeur de la tête : une très grosse tête empêche de tomber à plat
 	patte: Portee?, -- patte qui limite le pas (Appuis.portee)
 	plie: boolean?, -- pattes arrière repliées au repos (grenouille, lapin) : l'allure « bondissant » fait de vrais bonds
+	aile: boolean?, -- le modèle a des ailes : il ne finit pas sur le dos
 	queue: number?, -- longueur de la queue : trop courte, elle ne peut pas frapper
 }
 -- Patte au repos : longueur tendue, hauteur de la hanche au-dessus de la cheville, avance de la cheville.

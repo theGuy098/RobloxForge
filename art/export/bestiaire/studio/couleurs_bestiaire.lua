@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 127 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 129 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -180,6 +180,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 1, 0.898, 0.3608, "Neon", 0 },
 	},
+	forgeron_spectral = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_braise = { 1, 0.7059, 0.2353, "Neon", 0 },
+		lueur = { 1, 0.9647, 0.8157, "Neon", 0 },
+	},
 	forgeronne_infernale = {
 		lueur = { 1, 0.6902, 0.1216, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -200,6 +205,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_lilas = { 0.7529, 0.549, 1, "Neon", 0 },
 		lueur_rose = { 1, 0.2392, 0.498, "Neon", 0 },
+	},
+	golem_fournaise = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_braise = { 1, 0.4941, 0.1216, "Neon", 0 },
+		lueur_lave = { 1, 0.6941, 0.2314, "Neon", 0 },
 	},
 	golem_menhir = {
 		lueur_rune = { 0.2471, 0.8157, 0.9098, "Neon", 0 },

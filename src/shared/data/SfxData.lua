@@ -297,8 +297,8 @@ function SfxData.canPlay(
 	if own then
 		return active < limit.maxVoices + SfxData.limits.ownBonus
 	end
-	local voices = if ambient then limit.maxVoices // 2 else limit.maxVoices
-	return distance <= limit.maxDistance and active < voices
+	local allowed = if ambient then limit.maxVoices // 2 else limit.maxVoices
+	return distance <= limit.maxDistance and active < allowed
 end
 
 -- Avance d'un pas de fondu de `current` vers `target`.

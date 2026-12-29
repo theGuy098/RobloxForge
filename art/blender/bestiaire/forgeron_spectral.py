@@ -4,7 +4,7 @@ import math
 
 from outils_express import *
 
-ID, MORPHOTYPE, HAUTEUR, TRIANGLES, RANG = "souvenir_du_premier_forgeron", "Flottant", 13, 5000, "boss"
+ID, MORPHOTYPE, HAUTEUR, TRIANGLES, RANG = "forgeron_spectral", "Flottant", 13, 5000, "boss"
 ARTICULATIONS_EN_PLUS = {"Halo": "Corps", "AnneauBas": "Corps"}
 CENTRE = (0, .2)
 VUE = (24, 6)

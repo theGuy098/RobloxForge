@@ -115,6 +115,35 @@ scene("arbre_premier", function(w)
 	assert(achat, "aucun nœud du premier anneau achetable à l'écran")
 end)
 
+-- Montée de niveau : trois lignes, la pastille sur la marque, aucune fenêtre ouverte.
+scene("arbre_niveau", function(w)
+	local State = w.module("src/client/controllers/State.lua")
+	w.fait(function()
+		w.pages.close()
+		local player = table.clone(w.donnees.player)
+		player.converti, player.pointsArbre, player.level = true, 0, player.level
+		w.reponses.GetPlayerState = player
+		State.start()
+	end)
+	w.avance(0.5)
+	w.fait(function()
+		local player = table.clone(w.reponses.GetPlayerState)
+		player.level += 1
+		player.pointsArbre = 1
+		w.reponses.GetPlayerState = player
+		State.start()
+	end)
+	w.avance(0.5)
+	local annonce = false
+	for _, e in w.controle.affiches(w) do
+		if e.node.Name == "NiveauArbre" then
+			annonce = true
+		end
+	end
+	assert(annonce, "pas d'annonce de montée de niveau")
+	assert(w.pages.current() == nil, "une fenêtre s'est ouverte")
+end)
+
 -- L'achat par appui maintenu : un appui court ne fait rien, un appui long envoie l'identifiant du nœud.
 scene("arbre_achat", function(w)
 	monte(w, vue({ "1.1.2" }, 300), 300)

@@ -322,7 +322,16 @@ return function()
 			expect(r.achat.reason).to.equal("forge_gestes")
 			-- Butin accepté, avec une qualité d'objet trouvé.
 			expect(r.butin).to.equal(true)
-			expect(#etat.shop).to.equal(6)
+			assert(#etat.shop > 0, "le forgeron ne vend plus rien")
+			for _, offer in etat.shop do
+				local categorie = offer.category
+				assert(
+					categorie == "arcs"
+						or categorie == "arbaletes"
+						or string.find(categorie, "^batons_"),
+					categorie
+				)
+			end
 			expect(r.achatArc.ok).to.equal(true)
 			expect(r.arc.reason ~= "forge_gestes").to.equal(true)
 			expect(r.armure.reason ~= "forge_gestes").to.equal(true)

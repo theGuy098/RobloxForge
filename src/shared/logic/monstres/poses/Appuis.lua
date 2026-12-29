@@ -67,6 +67,8 @@ local SOUPLE = 0.965
 local BAISSE_MAX = 0.55
 -- Une patte ne se replie pas plus que cela (part de sa longueur) : au-delà la hanche se retourne d'une image à l'autre.
 local PLIEE = 0.3
+-- Patte plus courte que cela (part de la hauteur du monstre) : un moignon, elle reste fixe.
+local PATTE_MINI = 0.12
 -- Patte déjà pliée au repos (grenouille, rongeur) : elle ne se replie que jusqu'à cette part de sa distance de repos.
 local PLIEE_REPOS = 0.8
 -- Écart latéral : au-delà de cette hauteur manquante, la hanche ne bascule plus sur le côté (part de la longueur).
@@ -154,6 +156,9 @@ function Appuis.preparer(geo: Geometrie, exclure: { [string]: boolean }?): Appui
 			local b = { c[1] - g[1], c[2] - g[2], c[3] - g[3] }
 			local longueur = math.sqrt(a[1] ^ 2 + a[2] ^ 2 + a[3] ^ 2)
 				+ math.sqrt(b[1] ^ 2 + b[2] ^ 2 + b[3] ^ 2)
+			if longueur < PATTE_MINI * geo.hauteur then
+				continue
+			end
 			local repos = math.sqrt((a[1] + b[1]) ^ 2 + (a[2] + b[2]) ^ 2 + (a[3] + b[3]) ^ 2)
 			local plie = repos < 0.7 * longueur
 			local phi = math.atan2(a[3] * b[2] - a[2] * b[3], a[2] * b[2] + a[3] * b[3])
@@ -211,6 +216,15 @@ function Appuis.preparer(geo: Geometrie, exclure: { [string]: boolean }?): Appui
 	}
 end
 
+-- Hauteur des hanches (part de la hauteur du monstre) ; nil sans patte. Hanches de moignons : on prend les épaules.
+function Appuis.jambe(geo: Geometrie): number?
+	local h = geo.pivots.HancheArG or geo.pivots.HancheG
+	if h and h[2] < PATTE_MINI * geo.hauteur and geo.pivots.EpauleAvG then
+		h = geo.pivots.EpauleAvG
+	end
+	return if h then h[2] / geo.hauteur else nil
+end
+
 -- Patte qui limite le pas (en parts de la hauteur) et pattes arrière repliées au repos : voir Outils.Mesures.
 function Appuis.portee(app: Appuis): ({ longueur: number, haut: number, avance: number }?, boolean)
 	local choix, reste, plie = nil, math.huge, false
@@ -261,6 +275,19 @@ local TRONC: { [string]: boolean } = {
 }
 function Appuis.estTronc(articulation: string): boolean
 	return TRONC[articulation] == true
+end
+
+-- Mort, couché : le buste porte ; bois, cornes et chapeau s'enfoncent au plus de cette part de la hauteur, au lieu de
+-- tenir le corps en l'air.
+local TETE_ENFONCE = 0.18
+local TETE: { [string]: boolean } = { Cou = true, Tete = true, Machoire = true }
+function Appuis.estTete(articulation: string): boolean
+	return TETE[articulation] == true
+end
+
+-- Hauteur du point qui porte un corps couché. `buste`, `tete` : points les plus bas ; math.huge : aucune pièce.
+function Appuis.porteCouche(buste: number, tete: number, hauteur: number): number
+	return math.min(buste, tete + TETE_ENFONCE * hauteur)
 end
 
 -- Mort : le corps repose d'abord sur ses membres, puis, couché (Vie.y vers 1), sur son tronc seul. Un chapeau, une lance

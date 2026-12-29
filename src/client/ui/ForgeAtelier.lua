@@ -55,7 +55,7 @@ local marteau: TextButton
 local resultat: Frame?
 local jauges: { [string]: { plage: Frame, valeur: TextLabel } } = {}
 local chances: { [string]: TextLabel } = {}
-local qualite: TextLabel
+local noteQualite: TextLabel
 local actions: Actions
 local vue: any = nil
 local rubrique: string? = nil
@@ -311,7 +311,7 @@ local function peindreJauges()
 			else `{borne.min} – {borne.max}`
 	end
 	local q = vue.qualite
-	qualite.Text =
+	noteQualite.Text =
 		texte("forge5_qualite", if q.min == q.max then tostring(q.min) else `{q.min} – {q.max}`)
 	for _, rarete in RARETES do
 		chances[rarete].Text = texte(
@@ -694,10 +694,10 @@ local function construirePanneau()
 		label.Size = UDim2.new(0.5, -2, 0, 18)
 		chances[rarete] = label
 	end
-	qualite = etiquette(panneau, "", 14, Theme.night.text)
-	qualite.Name = "Qualite"
-	qualite.Position = UDim2.fromOffset(M, haut + 60)
-	qualite.Size = UDim2.new(1, -M * 2, 0, 18)
+	noteQualite = etiquette(panneau, "", 14, Theme.night.text)
+	noteQualite.Name = "Qualite"
+	noteQualite.Position = UDim2.fromOffset(M, haut + 60)
+	noteQualite.Size = UDim2.new(1, -M * 2, 0, 18)
 end
 
 local function construireBas()

@@ -137,14 +137,16 @@ end
 -- Oiseaux et volants : les ailes lâchent, le corps tombe, ailes ouvertes à plat. Jamais plus de 90 degrés.
 
 local OISEAU_CHOC = 0.62
+local GARDE_FLANC = 0.12 -- vide sous le ventre (part de la hauteur) à partir duquel l'oiseau tombe sur le flanc
 -- Un oiseau qui bat des ailes est en l'air : hauteur du vol (part de sa hauteur), serres repliées.
 local VOL_HAUT = { marche = 0.3, course = 0.38 }
 local VOL_SERRES = -0.75
 
--- Corps et Racine portent la même transformée (convention de Volant) : ModelAnimator n'en garde qu'une.
+-- Volant écrit la même transformée sur Corps et Racine et ModelAnimator n'en garde qu'une si elles sont égales. Ici
+-- Corps seul la porte : un envol ou un boss penché peut ajouter la sienne à Racine sans doubler la hauteur du vol.
 local function ajouteCorps(pose: Pose, d: Types.Transform)
 	ajoute(pose, "Corps", d)
-	pose.Racine = pose.Corps
+	pose.Racine = nil :: any
 end
 
 local function ailes(pose: Pose, haut: number, bout: number)
@@ -240,13 +242,18 @@ local function mortVolant(t: number, params: any): Pose
 	local rebond = math.sin(PI * Outils.borne((t - OISEAU_CHOC) / 0.28))
 	local mou = entre(t, OISEAU_CHOC, OISEAU_CHOC + 0.35)
 	local pose: Pose = { Vie = { x = Outils.borne((t - 0.1) / 0.8), y = chute } }
+	-- Un oiseau sur pattes finit sur le flanc, une aile à plat dessous, l'autre rabattue ; une raie reste à plat.
+	local flanc = if m.couche and m.garde >= GARDE_FLANC then 1 else 0
 	local bascule = if m.couche then 0.28 else PI / 2
 	ajoute(pose, "Racine", {
-		y = 0.06 * sursaut + (if m.couche then -m.garde else 0.12) * chute + 0.04 * rebond,
+		y = 0.06 * sursaut
+			+ (if m.couche then -m.garde * (1 - 0.8 * flanc) else 0.12) * chute
+			+ 0.04 * rebond,
 		z = (if m.couche then 0 else 0.3) * chute,
 		rx = 0.15 * sursaut - bascule * chute + 0.1 * rebond,
 		ry = 0.25 * cote * chute,
-		rz = 0.1 * cote * math.sin(PI * chute) + (if m.couche then 0.3 * cote * chute else 0),
+		rz = 0.1 * cote * math.sin(PI * chute)
+			+ (if m.couche then (0.2 + 0.9 * flanc) * cote * chute else 0),
 	})
 	-- Pendant la chute l'air soulève les ailes ; au sol elles s'étalent, l'une plus que l'autre.
 	local leve = 0.7 * math.sin(PI * Outils.borne(t / OISEAU_CHOC))
@@ -261,6 +268,12 @@ local function mortVolant(t: number, params: any): Pose
 		"AileD",
 		{ rz = leve - pend - (if cote == 1 then 0 else 0.12 * mou) + 0.15 * rebond }
 	)
+	if flanc == 1 then
+		-- rz positif : l'aile gauche descend. Aile du dessous relevée d'autant que le corps bascule, celle du dessus tombe.
+		local dessous, dessus = -1 * cote * chute, -1.45 * cote * chute
+		ajoute(pose, "AileG", { rz = if cote == 1 then dessous else dessus })
+		ajoute(pose, "AileD", { rz = if cote == 1 then dessus else dessous })
+	end
 	ajoute(pose, "BoutAileG", { rz = -0.4 * leve + 0.15 * mou })
 	ajoute(pose, "BoutAileD", { rz = 0.4 * leve - 0.15 * mou })
 	ajoute(pose, "Tete", {

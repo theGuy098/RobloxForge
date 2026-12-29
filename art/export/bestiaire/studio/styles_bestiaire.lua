@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 127 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 129 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -429,6 +429,17 @@ return {
 			variante = "bond",
 		},
 	},
+	forgeron_spectral = {
+		m1 = "ecrasement",
+		allure = "glissant",
+		cone = {
+			variante = "rayon",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	forgeronne_infernale = {
 		m1 = "lame",
 		allure = "standard",
@@ -482,6 +493,18 @@ return {
 		},
 		charge = {
 			variante = "bond",
+		},
+	},
+	golem_fournaise = {
+		m1 = "lame",
+		allure = "lourd",
+		cone = {
+			variante = "onde",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "plongeon",
+			effet = "repousse",
 		},
 	},
 	golem_menhir = {

@@ -14,11 +14,13 @@ local ServerConfig = require(Shared.data.ServerConfig)
 local HudLayout = require(Shared.logic.HudLayout)
 local RadialMenu = require(Shared.logic.RadialMenu)
 local TouchLayout = require(Shared.logic.TouchLayout)
+local State = require(script.Parent.Parent.controllers.State)
 local Fissure = require(script.Parent.Fissure)
 local LivingGold = require(script.Parent.LivingGold)
 local PageManager = require(script.Parent.PageManager)
 local RadialMenuView = require(script.Parent.RadialMenuView)
 local Texte = require(script.Parent.Texte)
+local Strings = require(Shared.data.Strings)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
 
@@ -46,6 +48,8 @@ local HINT_OPENINGS = 3
 local AVANT_BRAS = (ServerConfig.features :: any).marqueAvantBras == true
 -- Un appui dans les premiers instants de la roue visait encore l'animation : à côté, il ne ferme rien (s).
 local TROP_TOT = 0.08
+-- Montée de niveau (arbre de la marque) : durée des trois lignes (s).
+local ANNONCE = 6
 
 local wheels: { [string]: Wheel } = {}
 local state = RadialMenu.closed()
@@ -489,6 +493,96 @@ local function buildHint(parent: ScreenGui)
 	end)
 end
 
+-- Points de compétence à placer, d'après le serveur (0 sans arbre).
+local function pointsArbre(): number
+	local player = State.player
+	return if player and type(player.pointsArbre) == "number" then player.pointsArbre else 0
+end
+
+-- Arbre de la marque : trois lignes à la montée de niveau (sans fenêtre ni bouton, le jeu continue), et la marque
+-- qui pulse avec le nombre de points jusqu'à la dépense.
+local function buildPoints(parent: ScreenGui)
+	local button = parent:FindFirstChild("Mark") :: TextButton?
+	local badge: TextLabel? = nil
+	if button then
+		local disc = Theme.label(button, "", 15, Theme.gold.ink)
+		disc.Name = "Points"
+		disc.AutomaticSize = Enum.AutomaticSize.None
+		disc.AnchorPoint = Vector2.new(0.5, 0.5)
+		disc.Position = UDim2.fromScale(0.85, 0.15)
+		disc.Size = UDim2.fromOffset(24, 24)
+		disc.BackgroundColor3 = Theme.gold.core
+		disc.BackgroundTransparency = 0
+		disc.TextXAlignment = Enum.TextXAlignment.Center
+		disc.TextYAlignment = Enum.TextYAlignment.Center
+		disc.ZIndex = 3
+		disc.Visible = false
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(0.5, 0)
+		corner.Parent = disc
+		badge = disc
+	end
+
+	local notice = Theme.label(parent, "", 16, Theme.night.text)
+	notice.Name = "NiveauArbre"
+	notice.AnchorPoint = Vector2.new(0.5, 0)
+	notice.Position = UDim2.new(0.5, 0, 0, 64)
+	notice.Size = UDim2.fromOffset(320, 0)
+	notice.AutomaticSize = Enum.AutomaticSize.Y
+	notice.BackgroundColor3 = Theme.night.panel
+	notice.BackgroundTransparency = 0.3
+	notice.TextXAlignment = Enum.TextXAlignment.Center
+	notice.Visible = false
+
+	local level: number? = nil
+	local seen = 0
+	local function check()
+		local player = State.player
+		if player == nil then
+			return
+		end
+		local points = pointsArbre()
+		if badge then
+			badge.Text = tostring(points)
+			badge.Visible = points > 0
+		end
+		if level ~= nil and player.level > level and player.converti == true then
+			notice.Text = table.concat({
+				Strings.get("arbre_niveau", player.level),
+				Strings.get("arbre_niveau_stats"),
+				Strings.get("arbre_niveau_point", points),
+			}, "\n")
+			notice.Visible = true
+			seen += 1
+			local mine = seen
+			task.delay(ANNONCE, function()
+				if mine == seen then
+					notice.Visible = false
+				end
+			end)
+		end
+		level = player.level
+	end
+	State.onChange(check)
+	check()
+
+	if button then
+		local scale = Instance.new("UIScale")
+		scale.Parent = button
+		task.spawn(function()
+			while button.Parent ~= nil do
+				-- Mouvement réduit : la pastille suffit.
+				if pointsArbre() > 0 and not reducedMotion() then
+					scale.Scale = 1 + 0.08 * (0.5 + 0.5 * math.sin(os.clock() * 4))
+				else
+					scale.Scale = 1
+				end
+				task.wait(0.05)
+			end
+		end)
+	end
+end
+
 function MarkMenu.start()
 	if gui ~= nil then
 		return
@@ -576,6 +670,9 @@ function MarkMenu.start()
 		buildMark(full)
 	else
 		buildHint(full)
+	end
+	if (ServerConfig.features :: any).arbreMarque == true then
+		buildPoints(full)
 	end
 end
 

@@ -2,7 +2,7 @@
 
 **Drapeau** : aucun (décision du créateur). La règle vaut partout sauf profil `ancien`. **Aucune ligne à ajouter dans les fichiers réservés.**
 
-**Règle** : `data/monstres/retires.lua` (210 espèces de `premiere_generation.lua`, 199 reviennent quand leur modèle est dans `prets`, 11 jamais).
+**Règle** : `data/monstres/retires.lua` (210 espèces de `premiere_generation.lua`, 201 reviennent quand leur modèle est dans `prets`, 9 jamais).
 Verrous : `Spawning` (tirage et boss), `MonsterService.newBody` (dernier filet), `ReperesMonstresService`, `DungeonLocalHost.foes` (l'ennemi est compté abattu, la salle avance), `MonsterModelService` (plus aucun GLB de zone ni quadrupède). Les vieux gabarits restés dans la place partent au démarrage dans `ServerStorage.MonstresPremiereGeneration` (rien n'est enregistré).
 `DungeonGen` (aucun appelant dans le jeu) n'est pas filtré.
 
@@ -15,9 +15,9 @@ Verrous : `Spawning` (tirage et boss), `MonsterService.newBody` (dernier filet),
 | ch4_q8 | gardien_du_col_glace | roi_givre (prévu) |
 | ch8_q8 | cerf_blanc_des_brumes | cerf_lunaire (prévu) |
 | ch2_q8 | contremaitre_de_fer | proposé : tunnelier_adamantin |
-| ch5_q8 | cendrier_premier | à demander à Atelier ; en attendant, proposé : dragon_forge |
+| ch5_q8 | cendrier_premier | golem_fournaise (modèle fait le 29/12, à envoyer) |
 | ch6_q7 | statue_veilleuse | proposé : montagne_eveillee |
-| ch6_q8 | souvenir_du_premier_forgeron | à demander à Atelier ; en attendant, proposé : forgeronne_infernale |
+| ch6_q8 | souvenir_du_premier_forgeron | forgeron_spectral (modèle fait le 29/12, à envoyer) |
 
 Aussi : boss mondial `cerf_blanc_des_brumes` annoncé par `WorldEventFlow` ; boss de la grotte du plateau (souvenir) absent ; Souterrains de la Sylve presque vides (drapeau `dungeons` éteint). Les boss du continent se limitent à vieux_crabe_roi et meunier_fendu.
 

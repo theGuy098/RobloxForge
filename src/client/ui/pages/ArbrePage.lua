@@ -10,6 +10,7 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ArbreEffets = require(Shared.logic.ArbreEffets)
 local ArbreMarque = require(Shared.logic.ArbreMarque)
 local ArbreData = require(Shared.data.ArbreConstellations)
 local ProgressionData = require(Shared.data.ProgressionData)
@@ -63,6 +64,42 @@ end
 local function effet(points: number, stat: string): string
 	local signe = if points < 0 then "-" else "+"
 	return T("effet", signe .. nombre(math.abs(points)), Strings.get("stat_" .. stat))
+end
+
+local function pourcent(part: number): string
+	return nombre(math.floor(math.abs(part) * 1000 + 0.5) / 10)
+end
+
+-- Ce que change en jeu la stat `stat` en passant de `avant` à `apres` points venus des nœuds (nil : rien à dire).
+local function ligneEffet(stat: string, avant: number, apres: number): string?
+	if not table.find(ArbreEffets.STATS, stat) then
+		return nil
+	end
+	local delta = ArbreEffets.valeur(stat, apres) - ArbreEffets.valeur(stat, avant)
+	if math.abs(delta) < 0.0005 then
+		local plafond = ArbreEffets.plafond(stat)
+		if apres > avant and ArbreEffets.valeur(stat, avant) >= plafond then
+			return T("effet_max", Strings.get("stat_" .. stat), pourcent(plafond))
+		end
+		return nil
+	end
+	local key = "effet_" .. stat .. (if delta < 0 then "_moins" else "")
+	return T(key, pourcent(delta), ProgressionData.arbre.regen.periode)
+end
+
+-- La règle d'une clef et son défaut, avec les chiffres de ProgressionData.
+local function regle(secteur: number): string
+	local r = ProgressionData.arbre.clefs[secteur]
+	if r == nil then
+		return T("sans_regle")
+	end
+	local ordre: { [number]: { string } } = {
+		[1] = { "ArbreDegats", "ArbreGarde" },
+		[3] = { "ArbreEsquive", "ArbreSubis" },
+		[7] = { "ArbreGarde", "ArbreEsquive" },
+		[9] = { "ArbreRegenCombat", "ArbreSubis" },
+	}
+	return T("regle_" .. secteur, pourcent(r[ordre[secteur][1]]), pourcent(r[ordre[secteur][2]]))
 end
 
 local function colonne(secteur: number, voie: number): number
@@ -606,18 +643,28 @@ local function ficheChoisie(panneau: ScrollingFrame, id: string, libres: number)
 		else T("genre_" .. fiche.genre)
 	local heading = texte(panneau, 2, titre, 19)
 	heading.Font = Theme.fonts.title
+	-- Points déjà apportés par l'arbre, sans ce nœud.
+	local acquis = ArbreMarque.ensemble(noeuds())
+	local avant = ArbreMarque.totalStats(noeuds())
 	local lignes = {}
 	for _, stat in ProgressionData.stats.names do
 		local points = fiche.effets[stat]
 		if points then
 			table.insert(lignes, effet(points, stat))
+			local sans = avant[stat] - (if acquis[id] then points else 0)
+			local enJeu = ligneEffet(stat, sans, sans + points)
+			if enJeu then
+				table.insert(lignes, enJeu)
+			end
 		end
+	end
+	if fiche.genre == "clef" then
+		table.insert(lignes, regle(secteur))
 	end
 	texte(panneau, 3, table.concat(lignes, "\n"), 17)
 	texte(panneau, 4, T("cout", fiche.cout))
 	local principale = ProgressionData.stats.names[fiche.stat]
 
-	local acquis = ArbreMarque.ensemble(noeuds())
 	if acquis[id] then
 		texte(panneau, 5, T("acquis"))
 	elseif not ArbreMarque.accessible(acquis, id) then
@@ -661,7 +708,14 @@ local function remplirPanneau(panneau: ScrollingFrame)
 	for _, stat in ProgressionData.stats.names do
 		if total[stat] ~= 0 then
 			table.insert(lignes, effet(total[stat], stat))
+			local enJeu = ligneEffet(stat, 0, total[stat])
+			if enJeu then
+				table.insert(lignes, enJeu)
+			end
 		end
+	end
+	for secteur in ArbreEffets.clefs(noeuds()) do
+		table.insert(lignes, regle(secteur))
 	end
 	texte(panneau, 21, if #lignes == 0 then T("total_vide") else table.concat(lignes, "\n"))
 

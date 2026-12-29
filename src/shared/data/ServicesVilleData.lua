@@ -4,7 +4,8 @@
 -- `source` dit d'où vient chaque ville. « inventé » : aucun plan ne nomme ce point, position à revoir dans Studio.
 -- Hauteurs : relief de la ville écrit par son agent quand il existe (art/export/envoi), sinon data/carte.
 -- Coffre de Cantelame et de Croquevase, passeur de Hautépine et de Dernier-Feu : écartés de quelques studs du plan,
--- pour que leur meuble (et le comptoir du marché) ne traverse pas un bâtiment (tests/MobilierServices.spec).
+-- pour que leur meuble (et le comptoir du marché) ne traverse pas un bâtiment ; poste de l'Anse écarté du comptoir
+-- (tests/MobilierServices.spec).
 
 local CoffresData = require("./CoffresData")
 local PasseursData = require("./PasseursData")
@@ -48,11 +49,11 @@ ServicesVilleData.villes = {
 	anse_aux_mouettes = {
 		coffre = { -25312, 3.3, 11968 },
 		passeur = { -25526.7, 3.4, 11975.8 },
-		poste = { -25326, 3.3, 11952 },
+		poste = { -25326, 3.2, 11947 },
 		source = "cote_plan_anse.py : place et jetée ; coffre et poste inventés (aucun bâtiment prévu)",
 	},
 	croquevase = {
-		coffre = { 17614, 18.4, 16729 },
+		coffre = { 17614, 18.4, 16726 },
 		passeur = { 17702.6, 18.4, 16461.5 },
 		poste = { 17277.8, 28.9, 16516.5 },
 		source = "docs/plans_villes/croquevase : halle aux remèdes, passeuse, garde de la levée",
@@ -64,7 +65,7 @@ ServicesVilleData.villes = {
 		source = "docs/plans_villes/selvent : marché sous la voile, arrivée du passeur, sonneur de corne",
 	},
 	cantelame = {
-		coffre = { -1542, 38.8, 20414 },
+		coffre = { -1539, 39, 20415 },
 		passeur = { -1310.8, 36, 20098.3 },
 		poste = { -1668.5, 38.3, 20216.5 },
 		source = "docs/plans_villes/cantelame : souk des lentilles, arrivée du passeur, garde du péage",

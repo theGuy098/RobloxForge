@@ -25,28 +25,26 @@
  },
  "carnet_droit": {
   "pieces": 3,
-  "triangles": 404,
+  "triangles": 436,
   "envers": 0.0001,
   "erreurs": []
  },
  "carnet_gauche": {
   "pieces": 3,
-  "triangles": 444,
+  "triangles": 476,
   "envers": 0.0,
   "erreurs": []
  },
  "carnet_page": {
   "pieces": 1,
   "triangles": 36,
-  "envers": 0.0042,
-  "erreurs": [
-   "envers visible 0.4% vers x=-0 y=-0 z=-0"
-  ]
+  "envers": 0.0015,
+  "erreurs": []
  },
  "carte_baton": {
   "pieces": 3,
-  "triangles": 684,
-  "envers": 0.0032,
+  "triangles": 708,
+  "envers": 0.0,
   "erreurs": []
  },
  "carte_feuille": {
@@ -117,23 +115,21 @@
  },
  "grimoire_droit": {
   "pieces": 3,
-  "triangles": 500,
+  "triangles": 532,
   "envers": 0.0001,
   "erreurs": []
  },
  "grimoire_gauche": {
   "pieces": 4,
-  "triangles": 472,
+  "triangles": 504,
   "envers": 0.0001,
   "erreurs": []
  },
  "grimoire_page": {
   "pieces": 1,
   "triangles": 36,
-  "envers": 0.0045,
-  "erreurs": [
-   "envers visible 0.4% vers x=-0 y=-0 z=-0"
-  ]
+  "envers": 0.0014,
+  "erreurs": []
  },
  "hache": {
   "pieces": 4,

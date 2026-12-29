@@ -54,6 +54,8 @@ export type Region = {
 	order: { string },
 	-- Gisements posés à la main, en plus de ceux de la graine : là où le hasard en laisserait trop loin du village.
 	spots: { { kind: string, x: number, z: number } }?,
+	-- Drapeau à allumer, en plus de `recolte`, pour que la région serve. Absent : toujours.
+	drapeau: string?,
 }
 
 local GatherRegions = {}
@@ -259,6 +261,68 @@ local regions: { [string]: Region } = {
 				},
 			},
 		},
+	},
+}
+
+-- Marches Sylvestres, autour de Hautépine (drapeau `repairesSylve`) : le bois de l'histoire et de quoi cueillir.
+-- Mêmes gestes et mêmes outils qu'au Val d'Aube, matières de la Sylve.
+local val = regions.val_d_aube.kinds
+local function sylve(model: Kind, biomes: { [string]: number }, pool: { Entry }): Kind
+	local kind = table.clone(model) :: any
+	kind.biomes = biomes
+	kind.pool = pool
+	return kind
+end
+
+regions.marches_sylvestres = {
+	region = "marches_sylvestres",
+	drapeau = "repairesSylve",
+	center = { -1000, -10750 },
+	levelStep = 450,
+	levels = { 15, 30 },
+	cell = 150,
+	attempts = 3,
+	chance = 0.5,
+	roadMargin = 10,
+	waterMargin = 3,
+	-- Le cœur de Hautépine ; ailleurs en ville, le service écarte les gisements pris dans un bâtiment.
+	keepOut = { { -1000, -10750, 420 } },
+	-- Quatre arbres à une demi-minute de Maëlis, pour que la quête ne fasse pas chercher.
+	spots = {
+		{ kind = "arbre", x = -560, z = -10700 },
+		{ kind = "arbre", x = -520, z = -10820 },
+		{ kind = "arbre", x = -600, z = -10560 },
+		{ kind = "arbre", x = -470, z = -10640 },
+	},
+	order = { "arbre", "herbe", "champignon" },
+	kinds = {
+		arbre = sylve(
+			val.arbre,
+			{ foret_feuillus = 4, marais_tempere = 2, bois_feerique = 2, vallee_fluviale = 1 },
+			{
+				entry("bois_cendre", 8),
+				entry("bois_bois_de_chene_de_la_sylve_grise", 4, 6),
+				entry("bois_bois_de_pin_de_la_sylve_grise", 4, 6),
+				entry("bois_bois_de_bouleau_de_la_sylve_grise", 3, 6),
+				entry("bois_bois_de_frene_de_la_sylve_grise", 3, 6),
+				entry("bois_bois_de_if_de_la_sylve_grise", 0.5, 6),
+			}
+		),
+		herbe = sylve(
+			val.herbe,
+			{ foret_feuillus = 2, marais_tempere = 3, bois_feerique = 2, vallee_fluviale = 1.5 },
+			{
+				entry("herbe_fougere_de_la_sylve_grise", 5, 6),
+				entry("herbe_bardane_de_la_sylve_grise", 4, 6),
+				entry("herbe_thym_de_la_sylve_grise", 3, 6),
+				entry("herbe_sauge_des_rives", 2),
+			}
+		),
+		champignon = sylve(
+			val.champignon,
+			{ foret_feuillus = 4, marais_tempere = 2, bois_feerique = 2 },
+			{ entry("champi_lycoperdon", 4), entry("champi_pleurote", 4) }
+		),
 	},
 }
 GatherRegions.regions = regions

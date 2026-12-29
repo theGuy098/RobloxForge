@@ -152,8 +152,8 @@ return function()
 		it("facultative, entière de 0 à 100", function()
 			local data = schema.default(1000)
 			data.items.a1 = item()
-			for _, good in { 0, 57, 100 } do
-				data.items.a1.quality = good
+			for _, value in { 0, 57, 100 } do
+				data.items.a1.quality = value
 				expect(schema.validate(data)).to.equal(true)
 				expect(#select(2, loaded(data))).to.equal(0)
 			end

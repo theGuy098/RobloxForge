@@ -18,6 +18,7 @@ end
 
 local DialogueFlow = load("logic", "DialogueFlow")
 local DialogueTree = load("logic", "DialogueTree")
+local Routes = load("data", "ReperesMonstresRoutes")
 
 -- Types d'objectif. Un objectif avec `scene` se termine quand la scène est jouée jusqu'au bout.
 --   talk (parler), reach (aller), kill (abattre), gather (récolter), craft (fabriquer), deliver (remettre),
@@ -137,11 +138,12 @@ local DOMAIN_OF: { [string]: string } = {
 	class = "livres",
 }
 
--- Donjons que DungeonService sait ouvrir (un autre donjon n'est jamais prêt).
+-- Donjons que DungeonService sait ouvrir (un autre donjon n'est jamais prêt), avec le niveau qu'il demande pour les
+-- ouvrir (`levelMin` de leur plan, tenu égal par tests/ParcoursTranche).
 StoryFlow.DUNGEONS = {
-	cave_qui_respire = true,
-	souterrains_de_la_sylve = true,
-	galeries_du_phare = true,
+	cave_qui_respire = 8,
+	souterrains_de_la_sylve = 20,
+	galeries_du_phare = 30,
 }
 
 -- Vrai si le domaine de l'objectif est prêt. Un `lien` écrit demande `ready[lien] == true`. Le domaine déduit du
@@ -153,7 +155,9 @@ local function linked(objective: Objective, context: any): boolean
 	end
 	local domain = objective.lien or DOMAIN_OF[objective.type]
 	if objective.type == "dungeon" and ready.donjons == true then
-		return StoryFlow.DUNGEONS[objective.target] == true
+		local needed = StoryFlow.DUNGEONS[objective.target]
+		-- Trop bas pour ouvrir la porte : le remplaçant, jamais une impasse.
+		return needed ~= nil and (context.level or needed) >= needed
 	end
 	if objective.lien ~= nil then
 		return ready[domain] == true
@@ -178,10 +182,15 @@ function StoryFlow.readiness(features: any, profile: any): { [string]: boolean }
 		artisanat = services.CraftingService == true,
 		livres = services.ClassService == true,
 		niveaux = monstres,
-		-- Loin du Val d'Aube : ni repaire de monstres (ReperesMonstresData) ni gisement (GatherRegions) pour l'instant.
-		-- À passer à vrai le jour où une région du nord en a.
-		chasse_loin = false,
-		bois_loin = false,
+		-- Loin du Val d'Aube. Un seul domaine de chasse pour toutes ces quêtes : il faut les deux chantiers de
+		-- repaires (route et Sylve) et leurs espèces prêtes, sinon le remplaçant reste.
+		chasse_loin = features.monstresVal == true
+			and features.repairesRoute == true
+			and features.repairesSylve == true
+			and Routes.pret("repairesRoute")
+			and Routes.pret("repairesSylve"),
+		-- Bois de Hautépine : la récolte par région, avec la Sylve.
+		bois_loin = features.recolte == true and features.repairesSylve == true,
 	}
 end
 
