@@ -52,8 +52,53 @@ Légende : **vu** = ligne lue dans le fichier, citée `fichier:ligne** ; **suppo
 - `PLAN_DIRECTEUR.md`, `GUIDE_INTERFACES_ET_JEU.md`, `08_PLAN.md` : non lus, hors lot. Écart non prouvé.
 - Les en-têtes de `TerrainContinentMorceau.lua` et `TerrainContinentFile.lua` citent des outils (`tools/monde_gen/40_zone_terrain.luau`, service `TerrainContinent`) : non lus.
 
-## 7. Non lu ou non vérifié
-- Les 11 fichiers `src/shared/logic` ont été lus en entier (voir les lignes vues ci-dessus).
-- Tests : 35 fichiers à lire (§8, à compléter).
-- Hors lot, seulement cités : `Seeded`, `WeatherData`, `ContinentData`, `LocalWorldData`, `VegetationContinentData`, `tools/monde_gen/*.luau`, `services` appelants (`TerrainContinent`, météo, plantes).
-- Non prouvé : qu'un service de la place appelle ces modules ; la liste des appelants est à faire par Grep sur `src` (à faire).
+## 7. Tests (35 fichiers, structure seulement : titres `describe`/`it` relevés par Grep)
+Vu : chaque test suit `describe("...", function() it("...", ...)`. Les titres sont dans la sortie Grep du lot (fichiers `tests/*.spec.lua`, lignes citées ci-dessous). Un test sur deux environ teste un module hors de ce lot (liste en bas).
+| Test | Ce qu'il vérifie (titres, vu) | Module testé |
+|---|---|---|
+| `SemisContinent.spec.lua` | déterminisme, interdits, niveaux, plafonds (l.42-120) | `SemisContinent.lua` (lot) |
+| `AmbientParticles.spec.lua` | données, plafond par qualité, heure, lucioles, pollen (l.77-647) | hors lot |
+| `ArbresLod.spec.lua` | niveau de détail des arbres selon distance (l.33-68) | hors lot |
+| `AudioAmbiance.spec.lua` | couches sonores, niveaux, cloche (l.18-104) | hors lot |
+| `AudioEvents.spec.lua` | événements sonores et replis (l.11-34) | hors lot |
+| `AudioMix.spec.lua` | mixage, ducking des voix, focus de fenêtre (l.13-235) | hors lot |
+| `BiomeTint.spec.lua` | palettes par biome, mélange (l.33-113) | hors lot |
+| `Biomes.spec.lua` | 35+ biomes, slimes, lisibilité (l.14-48) | hors lot |
+| `Bridge.spec.lua` | géométrie et assemblage du pont (l.11-87) | hors lot |
+| `Buildings.spec.lua` | kit de bâtiments, plan de ville, remparts (l.10-126) | hors lot |
+| `CarteRelief.spec.lua` | villes à leur altitude, rivières, mer, routes (l.32-232) | hors lot |
+| `CarteSols.spec.lua` | matières du sol par biome (l.24-119) | hors lot |
+| `CarteVue.spec.lua` | grande carte, minicarte, secret d'auteur (l.17-205) | hors lot |
+| `CaveAmbience.spec.lua` | ambiance des grottes (l.26-184) | hors lot |
+| `CavePlan.spec.lua` | plan de grotte, galeries, cristaux (l.26-227) | hors lot |
+| `CliffWall.spec.lua` | parois de falaise (l.71-280) | hors lot |
+| `ColorationArbres.spec.lua` | palettes d'arbres (l.49-121) | hors lot |
+| `DayNight.spec.lua` | horloge, phases, éclairage, lisibilité (l.31-439) | hors lot |
+| `Eau.spec.lua` | calculs de l'eau (l.10-40) | hors lot |
+| `FootstepPlan.spec.lua` | cadence et garde-fous des pas (l.29-131) | hors lot |
+| `Footsteps.spec.lua` | familles sonores des pas, volume (l.12-203) | hors lot |
+| `ForestGlows.spec.lua` | lueurs de forêt la nuit (l.29-101) | hors lot |
+| `Horizon.spec.lua` | montagnes lointaines (l.16-54) | hors lot |
+| `LightShafts.spec.lua` | rayons entre arbres, budget (l.32-326) | hors lot |
+| `LightingMoods.spec.lua` | ambiances par région (l.29-191) | hors lot |
+| `MusicDirector.spec.lua` | priorité des états, hystérésis, pistes (l.48-491) | hors lot |
+| `NightLights.spec.lua` | lumières du soir, lampes (l.13-307) | hors lot |
+| `PerfBudget.spec.lua` | budget de Parts, rapport (l.9-143) | hors lot |
+| `PlanArbres.spec.lua` | plan de plantation (l.43-107) | hors lot |
+| `PlanVegetation.spec.lua` | plan du Val d'Aube (l.44-96) | hors lot |
+| `Plateau.spec.lua` | données et relief du plateau (l.16-160) | hors lot |
+| `PlateauContent.spec.lua` | corniches, villages, végétation du plateau (l.35-241) | hors lot |
+| `QualityProfile.spec.lua` | détection de qualité, adaptation FPS (l.31-302) | hors lot |
+| `Region.spec.lua` | 10 régions, 14 villes, 42 lieux (l.10-78) | hors lot |
+| `Relief.spec.lua` | relief dessiné, accessibilité des routes (l.55-110) | hors lot |
+| `Weather`, `Wind`, `WorldPlaces`, `VentVegetation`, `TerrainContinent*`, `VilleGeo`, `VillePlan`, `VilleControle`, `StreamingAudit` | aucun test de ces modules dans les 35 fichiers du lot (sauf SemisContinent) | non prouvé : tests ailleurs |
+
+Vu sur les flags (`ServerConfig.lua`) : `terrainContinent` (l.115) et `lightShafts` (l.113) sont à `false` par défaut ; le profil `balade` (l.209-219) les allume, avec `dayNightWeather`, `water`, `horizon`, `audioBalade`. Le profil `val_daube` (l.238-254) n'allume pas `terrainContinent` ni `horizon`... sauf `dayNightWeather`, `lightShafts`, `water`, `audioBalade`. Le profil `ancien` est refusé dans Orrevane (l.261).
+Vu : `ServerConfig.lua` l.166-190 : `AmbientParticlesController` et `MapAnimController` sont dans `PLAYER_CONTROLLERS` (profil `val_daube`). `SfxController` et `MusicController` sont dans la liste de `ServerConfig.lua` (l.188), `MusicController` ne l'est pas (non prouvé).
+
+## 8. Non lu ou non vérifié
+- Les 11 fichiers `src/shared/logic` ont été lus en entier.
+- Les 35 tests : titres lus seulement (pas le corps). Aucun test n'a été lancé.
+- Callers trouvés par Grep (non lus en détail) : `src/server/services/TerrainContinent.lua`, `VegetationContinent.lua`, `WorldService.lua`, `MapTeleportService.lua`, `GatherService.lua`, `NpcService.lua`, `MonsterService.lua`, `QuestService.lua` ; contrôleurs `VentController.lua`, `VilleLodController.lua`, `VegetationController.lua`, `LightShaftsController.lua`, `AmbientParticlesController.lua`, `AtmosphereController.lua`, `MusicController.lua`, `AudioBaladeController.lua`, `MapAnimController.lua` ; interfaces `Minimap.lua`, `WorldMode.lua`, `ZoneTitle.lua`, `Cinematic.lua`. Leur lancement réel n'est vérifié que pour `terrainContinent`, `lightShafts`, `audioBalade` (drapeaux, voir ci-dessus).
+- Hors lot, seulement cités : `Seeded`, `WeatherData`, `ContinentData`, `LocalWorldData`, `VegetationContinentData`, `tools/monde_gen/*.luau`, `init.server.lua` et `init.client.lua` (non lus, non vérifiés).
+- Non prouvé : qu'un service de la place appelle `VillePlan.generer` ou `TerrainContinentFile` ; que les tests passent aujourd'hui.

@@ -33,7 +33,6 @@ Légende : **vu** = ligne lue dans le code ou trouvée par Grep ; **supposé** =
 | `Ouverture.lua` | Déroulé de l'ouverture, pur : `avancer` (l.159), `reussi` (l.133), `entrer` (l.110), `lieux` (l.223), `trajectoire` (l.252), `compte` (l.301), `problemes` (l.323). | aucun appelant trouvé dans le lot ni dans `src/server` ; client non vérifié | À CONFIRMER |
 | `OuvertureSession.lua` | Suivi serveur de l'ouverture : `recevoir` (l.52-108), `surveiller` (l.111-127). | `OuvertureService.lua:16` ; `OuvertureService` absent de `init.server.lua` | DORMANT |
 | `Rift.lua` | La Fêlure : `ofWeek` (l.30), `current` (l.47), `phase` (l.60), `claim` (l.74), `isHot` (l.99). | `RiftService.lua:10` ; drapeau `rifts` éteint (`ServerConfig.lua:89`) | DORMANT |
-| `Rift`, `RiftData` | voir ci-dessus ; `RiftService` attend encore la place des éclats (`ServerConfig.lua:88`) | | |
 
 ### Tests (6)
 | Fichier | Ce qu'il vérifie (vu) | État |
@@ -83,7 +82,7 @@ Côté joueur : `NpcDetailController` règle le détail (`NpcDetail.plan`, l.48-
 8. **Protection d'ouverture renouvelable** (vu) : `OuvertureSession.lua:61-65` accepte `pret` à tout moment hors « finie », remet `debut`, `protege = true` et `ruban = nil` ; `surveiller` (l.116-125) peut donc être contournée. Ce module est dormant ; à corriger avant de le brancher.
 9. **Commentaire mal placé** (vu) : `QuestGuide.lua:67-68` décrit `sideTarget` (l.79) mais est au-dessus de `lairOf`.
 10. **Succès sans palier** (vu, risque) : `QuestViewModel.lua:467` lit `def.tiers[tierCount].target` ; une définition sans palier fait échouer `achievements`.
-11. **Clé sans préfixe** (vu) : `QuestViewModel.lua:339` appelle `tr("quests_ready")` ; les autres clés ont le préfixe `ui_quetes_vm_`. Présence dans `Strings` non vérifiée.
+11. **Clé de statut sans préfixe** (vu) : `QuestViewModel.lua:339` appelle `tr("quests_ready")` ; les autres clés ont le préfixe `ui_quetes_vm_`. Présence dans `Strings` non vérifiée.
 12. **Chasse nommée sans espèce** (vu, supposé) : `SideQuests.lua:139-141` ne compte rien si `species` est nil.
 13. **Récompense partagée** (vu, mineur) : `SideQuests.lua:194` renvoie la table de données `quest.reward` telle quelle.
 14. **Récompenses non contrôlées** (vu, mineur) : `QuestFlow.lua:114-115` additionne `xp` et `ecus` sans vérifier type ni signe.

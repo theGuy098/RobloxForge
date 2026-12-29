@@ -51,5 +51,75 @@ Légende : **vu** = ligne lue dans le fichier ; **supposé** = non prouvé, à v
 | `tests/DungeonAbus.spec.lua` | Trois tests de **régression** d'abus signalés le 24 décembre : aucun coffre dans une partie rouverte pour le seul choix (l.39-55, contrôle `onlyChoice` de `DungeonRun.lua` l.505), relecture de la fiche au retour (l.57-63), butin de boss payé une fois par délai (l.65-79, `DungeonProgress.atPayment`). Lit `data/donjons/CaveQuiRespire` (l.7-11, hors lot). | lanceur de tests | SANS OBJET (test) |
 | `tests/DungeonGen.spec.lua` | Teste `DungeonGen` et `DungeonData` (l.1-558) : cinq donjons valides et rattachés à une zone et un boss réels, niveaux, groupe 1-5, butins vers `MaterialData`, énigmes connues, plans en normal et héroïque, déterminisme, 7 à 14 salles, boss unique, repos avant boss, couloirs rectilignes, pas de cul-de-sac, connexité, 200 graines validées. Certaines assertions dépendent de `DungeonData` (hors lot) : l'entrée sans monstre (l.230-235), pas d'élite sur le donjon 3 (l.321-327). Concorde avec `DungeonGen.lua` ; la validation du champ `playersMax` manquant n'est pas testée. | lanceur de tests | SANS OBJET (test) |
 
-<!-- SUITE -->
+| `tests/DungeonRegles.spec.lua` | Règles pures des donjons (l.1-397) : 200 graines sans chevauchement, entrée « escalier », boss « chambre » (l.42-57), souffle (l.86), énigmes (l.98-131), participation (l.135-146), phases du boss et réveil (l.152-227), progrès (l.242-261), choix figé (l.263-270), faits émis (l.272-284), cohérence de la Cave avec bestiaire et matériaux (l.298-325), délais de réapparition (l.327-334), dix fiches (l.336-357, côté serveur seulement), textes fr/en (l.359-394). Lit `BossPhases`, `DungeonBoss`, `GameEventMap`, `Reapparition`, `ConsumableData` (hors lot). | lanceur de tests | SANS OBJET (test) |
+| `tests/DungeonService.spec.lua` | Teste le vrai `src/server/services/DungeonService.lua` sous Lune avec un hôte factice (l.1-447) : première visite jusqu'au choix écrit une fois, retour devant le choix, choix déjà fait par l'histoire non rejoué, préparation Héroïque consommée, une seule construction par demande, part d'un joueur coupé versée une fois au retour, deux parts de suite avec un seul butin de boss, mort comptée une fois, libération hors des lieux. Ne tourne pas dans Studio (l.4, l.231). `DungeonService.lua` est hors lot (voir §7). | lanceur de tests | SANS OBJET (test) |
+| `tests/DungeonSimulation.spec.lua` | Simulation de la Cave qui respire avec des joueurs simulés, 1 à 5, niveaux novice, moyen, bon (l.44-48). Assertions : rien en double (l.520-532), chaque partie rendue une fois (l.538), 300 parties agitées dont 240 gagnées au moins (l.552), durées dans `Reglages.targetMinutes` (l.457-458), Normale et Héroïque (l.476-498), donjon généré joué par le même moteur (l.555-575). Lit `Telegraph`, `CombatConfig`, `MonsterAIData`, `Bestiary` (hors lot). Affiche des durées en Lune (l.429-443). | lanceur de tests | SANS OBJET (test) |
+
+## 2. Comment ça marche ensemble (vu, dans les modules du lot)
+
+- **Donjon, du geste à la récompense** : le serveur appelle `DungeonRooms.build` (plan) puis `DungeonRun.new` (l.108). Chaque joueur entre (`join` l.173), passe une porte (`enterRoom` l.361) ; une salle de combat lance une vague (`startWave` l.304), les ennemis tombent par `foeDown` (l.455, qui crédite `DungeonLedger`). Une énigme passe par `usePuzzle` (l.422) puis `DungeonPuzzle.act`. La salle du boss appelle `startBoss` (l.337) puis `hitBoss` (l.602). `DungeonRun.tick` (l.665) gère vagues, réveil du boss, retours, absences et fermeture.
+- **Victoire** : `victory` (l.554) ferme le registre (`DungeonLedger.close`, l.80), répartit le butin via `DungeonRewards.final` (l.41, seulement si `bossReady`), puis passe en phase `choix`. Le choix (`choose` l.625) est écrit par `DungeonProgress.choose` (l.147). Le butin payé passe par `DungeonProgress.atPayment` (l.83), qui relit le délai du boss au moment de verser.
+- **Monstres et monture** : `MountFlow.requestSummon` (l.150) → `stepSummon` (l.181, 2 s) → `Mounts.mountUp` (l.120). Le planeur : `toggleGlide` (l.250) → `stepGlide` (l.281) → `Glider.step` (l.167) et `Glider.landing` (l.187).
+- **Monde vivant** : `WorldEventFlow.snapshot` (l.146) annonce les boss et les saisons (`SeasonEvents.active` l.166) ; `WorldState.newNode` (l.176) regroupe les ajouts par serveur et les envoie par `flush` (l.239).
+- Les serveurs `DungeonService`, `MountService`, `HazardService`, `WorldStateService`, `WorldEventService`, `RespawnService`, `PoiService` ne sont **pas** lus ici (hors lot). Seule la mention de leur nom dans le code du lot a été vue (grep).
+
+## 3. État, un mot par système
+
+Tous les drapeaux de ces services sont **éteints** dans `src/shared/data/ServerConfig.lua` : `mounts` l.73, `hazards` l.81, `worldState` l.82, `chantiers` l.83, `cityAttacks` l.84, `worldEvents` l.109, `dungeons` l.118 (commentaire : « jamais vue dans Studio »). Par défaut tout est faux (l.297-298). Le profil `val_daube` (l.238-260) n'allume que `death` (l.250) parmi les systèmes proches. `death` est donc en ligne, et `DeathService` appelle `DungeonService` par son nom (`DeathService.lua:52, 106`).
+
+- DangerZones : **PRÊT À BRANCHER** (aucun appelant trouvé par grep hors du lot : supposé à vérifier).
+- DuelRules : **PRÊT À BRANCHER** (aucun appelant trouvé par grep : supposé dormant).
+- DungeonBreath, DungeonLedger, DungeonPuzzle, DungeonRewards, DungeonRooms, DungeonRun, DungeonProgress : **PRÊT À BRANCHER**. Utilisés par `DungeonRun`, appelé par `DungeonService` (hors lot). Derrière le drapeau `dungeons` éteint.
+- DungeonGen : **PRÊT À BRANCHER** (utilisé par `DungeonRooms.fromGenerated`, non relu).
+- Glider, Mounts, MountFlow : **PRÊT À BRANCHER** derrière `mounts` (champ de profil `mounts` à créer, l.73). `Mounts.lua` a le défaut de chargement en l.12.
+- Hazard, Tides : **PRÊT À BRANCHER** derrière `hazards` ; `HazardController` (client) existe.
+- Prison, Pvp : **PRÊT À BRANCHER** (appelants serveur non lus ; Pvp a le défaut l.5).
+- RelicFlow : **PRÊT À BRANCHER** (aucun appelant trouvé par grep).
+- RespawnPoint : **ANCIEN JEU SEUL** (registre), mais `RespawnService` est un `service()` lancé sans drapeau (`init.server.lua:288`) : **supposé à vérifier**.
+- PoiPlan, PoiBuilder : **DÉPASSÉ** (ancien jeu). `PoiService` est lancé sans drapeau (`init.server.lua:248`) ; s'il dépend de ces modules, ce n'est pas prouvé ici.
+- PoiExtra : **PRÊT À BRANCHER** (données `PoiExtraData` hors lot).
+- SeasonEvents, Travel, WorldEventFlow : **PRÊT À BRANCHER** derrière `worldEvents`, `voyageLibre` (balade l.218 : allumé) pour Travel.
+- WorldState : **PRÊT À BRANCHER** derrière `worldState` ; `chantiers` et `cityAttacks` en dépendent (l.82-84).
+- Tests (12) : **SANS OBJET**.
+
+## 4. Pour brancher (sans rien faire ici)
+
+- Donjons : allumer `dungeons` (l.118) dans un profil, après avoir relu `DungeonService` (hors lot). Textes `Donjon` (`textes/Donjon`, hors lot). Fiches : `src/server/donjons/DungeonFiches.lua` (hors lot).
+- Monture et planeur : champ de profil `mounts` à définir (l.73), puis allumer `mounts`. Données `data/MountData` (hors lot).
+- Régions (chaleur, vent, marée, brume) : allumer `hazards` (l.81). `Wind` (hors lot) est requis par `Hazard.lua` l.9.
+- Monde partagé : allumer `worldState` (l.82) avant `chantiers` (l.83) et `cityAttacks` (l.84). Les DataStores sont à confirmer (commentaire l.82).
+- Évènements mondiaux : `worldEvents` (l.109). Le planning des boss est en dur dans `WorldEventFlow.lua:55-64`, « pas encore validé par le design » (l.52-53).
+- Objets attendus dans la place : non vérifié, hors de la lecture de ces modules (les services le disent, non lus).
+
+## 5. Pièges et bugs vus (fichier:ligne)
+
+1. **`require` à chaîne sans garde Roblox** : `Mounts.lua:12` (`require("../data/MountData")`), `PoiBuilder.lua:6` (`require("./Seeded")`), `PoiExtra.lua:7`, `PoiPlan.lua:5`, `Prison.lua:5` (`require("./Crime")`), `Pvp.lua:5` (`require("./Region")`). Les autres modules écrivent `if game ~= nil then ... else ...`. Supposé : erreur à l'exécution dans Roblox ; à vérifier, car `Mounts` est appelé derrière un drapeau éteint.
+2. **Contradiction de promesse** : `WorldState.lua:7` dit « un lot qui n'est pas passé est renvoyé tel quel : rien n'est perdu ». Or `flush` l.244-249 abandonne le lot en attente après 80 % de la rétention (compteur `droppedBatches`).
+3. **Envoi bloqué si l'écriture échoue** : `WorldState.lua:268-271` pose `busy = true` puis appelle `store.update` sans `pcall`. Une erreur laisse `busy` vrai, et `flush` le refuse ensuite (l.241).
+4. **Champ `playersMax` manquant** : `DungeonGen.lua:212-216` compare `def.playersMax > 5` après une garde sur `playersMin` seulement. Si `playersMax` est nil, erreur de comparaison au lieu d'un message (non testé, `tests/DungeonGen.spec.lua`).
+5. **Départage sans les soutiens** : `DungeonLedger.lua:56-64` ne classe le « meilleur » que par dégâts. Si personne n'a frappé, le plus petit identifiant gagne l.61, même s'il n'a que soigné. Le commentaire l.51-52 parle du meilleur contributeur.
+6. **Champ `owed` surchargé** : `Prison.lua:42` et `:51` (bounty gardée pour l'évasion), `:238` et `:247` (reste de peine). Le même champ a deux sens selon l'étape. À vérifier avec `Crime`.
+7. **Salles d'énigme non remises** : `DungeonRun.lua:234` ne remet pas à zéro une salle à énigme après une défaite (`state.puzzle == nil` est exigé pour fermer). Intentionnel ? Non vérifié.
+8. **Plan vide ou branche mal placée** : `DungeonRun.lua:122` (`rooms[first].status`) plante si `plan.path` est vide. `DungeonRooms.lua:142` (`path[math.min(branch.on, #path - 2)]`) donne nil si `branch.on < 1`.
+9. **Balayage trop large** : `PoiPlan.lua:61-64` parcourt ±60 000 studs case par case, soit des dizaines de milliers de cases (`all`). Coût non mesuré.
+10. **Date de mois non entier** : `SeasonEvents.lua:88` (`DAYS_IN_MONTH[month]` vaut nil pour 1,5). Données seulement.
+11. **Boss en dur** : `WorldEventFlow.lua:55-64` (planning dans le code, pas dans un fichier de données, l.52-53).
+
+## 6. Écarts avec le plan et le guide
+
+- `PLAN_DIRECTEUR.md`, `08_PLAN.md` et `GUIDE_INTERFACES_ET_JEU.md` n'ont pas été lus (hors lot). Les commentaires citent « PD §14.2, §14.3, §13.4, §19, §24 » (`Pvp.lua:2`, `Prison.lua:2`, `DungeonRegles` l.336, `WorldState.lua:2`). Écart non prouvé.
+- `WorldEventFlow.lua:52-53` : planning des boss non validé par le design. Écart avec le plan à trancher.
+- `DeathService` et `death` sont allumés dans `val_daube` (`ServerConfig.lua:250`), alors que la mort des donjons dépend de `DungeonService` (drapeau éteint). À vérifier.
+
+## 7. Non lu ou non vérifié
+
+- Lu en entier : les 26 modules `src/shared/logic/` du lot et les 12 tests. Lecture par Read, pas de commande.
+- Hors lot, cités mais non lus : `WorldBossSchedule`, `Crime`, `Bounty`, `Region`, `Wind`, `DungeonBoss`, `BossPhases`, `Telegraph`, `GameEventMap`, `Transaction`, `Chantier`, `CityAttack`, `ChestPlan`, `Seeded`, `DataSchema`, `DataHealth`, `Validators`, `LootShare`, `Reglages`, `Reapparition`, `CaveQuiRespire`, `DungeonData`, `SeasonEventData`, `MountData`, `HazardData`, `ArenaConfig`, `PoiExtraData`, `ConsumableData`, `MaterialData`, `Bestiary`, `CombatConfig`, `MonsterAIData`, `textes/Donjon`.
+- Services serveur non lus : `DungeonService`, `DungeonLocalHost`, `DungeonFiches`, `MountService`, `HazardService`, `WorldStateService`, `WorldEventService`, `RespawnService`, `PoiService`, `DeathService`, `ChantierService`.
+- `ServerConfig.lua` lu partiellement : l.9-29, 64-118, 205-260, 297-302 (grep sur les drapeaux et lecture du profil `balade` et `val_daube`). Profils `ancien` et les autres non lus.
+- Non prouvé : qu'aucun autre fichier n'appelle `DangerZones` ou `DuelRules` (grep limité à `src/`, sans lecture des appelants).
+
+SANS COMMANDE : aucune commande lancée. Journal non écrit (consigne).
+
+<!-- FIN -->
 

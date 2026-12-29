@@ -34,8 +34,15 @@ Colonne « profil » = valeur du registre (`en ligne`, `ancien jeu seulement`, `
 | `NightLights.lua` | Lumières du soir : niveau d'allumage selon l'heure (`level` l.43), lanternes et vitres par rôle ou matériau Neon (`classify` l.115), exclusion eau et feu par mot entier (`exclusion` l.175), choix des lampes les plus proches (`pick` l.240). Require à chemin relatif, l.5. | en ligne | EN LIGNE (logique) |
 | `PerfBudget.lua` | Budgets de Parts par préréglage et par zone (`partBudget` l.42), plafond d'une demande (`clampCount` l.49), liste des dépassements (`report` l.58), plafonds par modèle de créature (l.88-98). | charge par aucun profil | PRÊT À BRANCHER (rien ne l'appelle dans ce lot) |
 | `PlanArbres.lua` | Plan de plantation du monde local : biome par point (`lieu` l.130, ancres l.22-30), essence et modèle (`choisir` l.170), sous-bois dense par région (`sousBois` l.214). La pose est faite ailleurs (l.3-4, non lu). | charge par aucun profil | PRÊT À BRANCHER ; doublon possible, voir §5 |
+| `PlanVegetation.lua` | Où pousse chaque arbre d'un pays : champ de densité (`brut` l.267, `densite` l.307), grands arbres et vergers, rives, bois et lisières, haies, bords de route, arbres isolés, rochers, jardins (`plan` l.225-693). Le sol est fourni par l'appelant (l.6, `tools/studio/planter_zone.luau`, non lu). | aucun profil cité (registre : non lu) | PRÊT À BRANCHER ; chevauche `PlanArbres`, voir §5 |
+| `PlateauDensity.lua` | Densité de végétation sur le plateau par secteur : règle d'une case (`at` l.43), clairières (`isClearing` l.37). Renvoie nil dans la capitale. Appelant `VegetationController` (l.3, non lu). | en ligne | EN LIGNE (logique) |
+| `PlateauPlan.lua` | Plans des villages du plateau : puits, étals, maisons en couronne, grange, moulin, champs et enclos (`village` l.69-211), tous les villages (`all` l.214). Require à chemin relatif, l.7. Serveur `PlateauService` (l.5, non lu). | ancien jeu seulement | DORMANT |
+| `QualityProfile.lua` | Choix du préréglage de qualité (`detect` l.90) et baisse ou hausse d'un cran selon les FPS avec hystérésis (`adapt` l.115-166). Logique pure. | en ligne | EN LIGNE (logique) |
+| `Region.lua` | Région au point (x, z) par une grille lue ligne par ligne (`regionAt` l.25), ville et lieu nommé (`townAt` l.54, `placeNear` l.65), anciens identifiants (`fromOld` l.49). | prepare (val_daube) | PRÊT À BRANCHER (profil val_daube seulement) |
+| `Relief.lua` | Altitude et matériau en tout point du continent : régions mêlées (`relief.sample` l.373-665), massif et chaînes (`ridged` l.72), vallées, dunes, falaises, côtes, rivière, lacs, routes et villes qui aplanissent, chemins et passerelles (`relief.bridges` l.669). Requires à chemin garde, l.9-24. | prepare (val_daube) | PRÊT À BRANCHER (profil val_daube seulement) |
+| `ReliefLocal.lua` | Relief analytique du monde local de la place (3072 studs), copie de la fonction `sample` de `tools/monde_gen/01_terrain.lua` (l.2, hors lot). `hauteur` l.48-70. | charge par aucun profil | PRÊT À BRANCHER ; copie, voir §5 |
 
-Lignes du lot 38 non encore lues : voir §7 (mise à jour à chaque tranche).
+Les 32 fichiers du lot sont dans ce tableau et ont été lus en entier.
 
 ## 2. Comment ça marche ensemble
 **Carte (en ligne, supposé)** : `CarteRelief.new(data)` reçoit la grille et les tracés (`data` : `hauteurs`, `biomes`, `eaux`, `routes`, `figes`, `calmes`, `nomsBiomes`, l.14-36). `sample(x, z)` donne la hauteur, le niveau d'eau, la nature de l'eau, la pente, la distance à la rive, et la route la plus proche (l.41-51). `CarteSols.pick` reçoit ces valeurs et choisit la matière (l.113-124). Le code qui appelle ces fonctions (`TerrainService`, `40_zone_terrain.luau`) est hors de ce lot pour l'instant : à confirmer par grep.
@@ -76,11 +83,19 @@ Lignes du lot 38 non encore lues : voir §7 (mise à jour à chaque tranche).
 22. **Doublon possible** : `PlanArbres.lua` (sous-bois et essences du monde local) et `PlanVegetation.lua` (où pousse chaque arbre d'un pays, lu plus tard dans ce lot). Décision à prendre après lecture de `PlanVegetation.lua`.
 23. **Renvois non vérifiés** : `PerfBudget.lua:80` dit que `tests/BudgetCreatures.spec.lua` contrôle les manifestes ; `PlanArbres.lua:3-4` dit que `tools/studio/installer_arbres.luau` pose les arbres. À vérifier par grep.
 24. **Plafonds sans appelant dans le lot** : `PerfBudget.lua:88-98` définit les plafonds de créatures. Le registre dit « charge par aucun profil ». Supposé : la vérification passe seulement par les tests.
+25. **require à chemin relatif** : `PlateauPlan.lua:7` fait `require("./Seeded")`, même cas que le point 8.
+26. **Helpers recopiés** : `finite` ou `positive` recopiés dans `Footsteps.lua:80`, `PerfBudget.lua:31`, `NightLights.lua:28`, `MusicDirector.lua:77`, `Region.lua:20`, `QualityProfile.lua:53`. Sans gravité.
+27. **Deux « régions »** : `Region.lua:25` (`regionAt`, grille du continent) et `LocalZones.lua:65` (`regionAt`, région de récolte de la place). Même nom, deux sens : risque de mauvais appel.
+28. **Zone de départ recopiée** : `Relief.lua:270-288` (`startSample`) et `ReliefLocal.lua:48-69` (`hauteur`) recopient la même formule. Écart vu : `ReliefLocal.lua:50-51` et `:67` ajoutent un terme de bord (`edge`) absent de `Relief.lua:287`. Supposé : écart voulu ; à confirmer.
+29. **Doublon de plantation** : `PlanVegetation.lua:225-693` (arbres d'un pays) et `PlanArbres.lua:214-258` (sous-bois du monde local) plantent des arbres. `PlanVegetation.lua:6` renvoie le sol à `tools/studio/planter_zone.luau` (hors lot). À trancher.
+30. **Coût de `sample`** : `Relief.lua:373-665` parcourt toutes les régions, routes et villes à chaque appel ; `relief.bridges` (`Relief.lua:669`) l'appelle à chaque pas de 4 studs. Non mesuré.
+31. **Clé de préréglage supposée** : `QualityProfile.lua:96-99` suppose que `QualityPresets.order` contient `bas` et `haut` ; sinon `detect` plante sur `index - 1`. Supposé : les données le contiennent.
 
 ## 6. Écarts avec le plan et le guide
 Non vérifiés : `PLAN_DIRECTEUR.md` et `GUIDE_INTERFACES_ET_JEU.md` ne sont pas dans ce lot.
 
 ## 7. Non lu ou non vérifié
-- Lus à ce jour (25) : `BiomeTint`, `BridgeGeometry`, `Buildings`, `CarteRelief`, `CarteSols`, `CarteVue`, `CaveAmbience`, `CavePlan`, `CityPlan`, `CliffLedges`, `CliffWall`, `ColorationArbres`, `DayNight`, `Eau`, `FootstepPlan`, `Footsteps`, `ForestGlows`, `Horizon`, `LightShafts`, `LightingMoods`, `LocalZones`, `MusicDirector`, `NightLights`, `PerfBudget`, `PlanArbres`.
-- Reste à lire (7 fichiers) : `PlanVegetation`, `PlateauDensity`, `PlateauPlan`, `QualityProfile`, `Region`, `Relief`, `ReliefLocal`.
+- Lus à ce jour (32, tous) : `BiomeTint`, `BridgeGeometry`, `Buildings`, `CarteRelief`, `CarteSols`, `CarteVue`, `CaveAmbience`, `CavePlan`, `CityPlan`, `CliffLedges`, `CliffWall`, `ColorationArbres`, `DayNight`, `Eau`, `FootstepPlan`, `Footsteps`, `ForestGlows`, `Horizon`, `LightShafts`, `LightingMoods`, `LocalZones`, `MusicDirector`, `NightLights`, `PerfBudget`, `PlanArbres`.
+- Reste à lire : aucun. Les 32 fichiers sont lus. Les sept derniers : `PlanVegetation`, `PlateauDensity`, `PlateauPlan`, `QualityProfile`, `Region`, `Relief`, `ReliefLocal`.
+- Non lus, hors lot, cités seulement : `PlateauData`, `Seeded`, `Footsteps` (déjà lu), `CliffWallService`, `PlateauService`, `VegetationController`, `HorizonController`, `CaveService`, `CaveAmbienceController`, `Spawning`, `MusicData`, `LightingData`, `QualityPresets`, `RegionMap`, `tools/studio/planter_zone.luau`, `tools/studio/installer_arbres.luau`, `tests/Eau.spec.lua`, `tests/BudgetCreatures.spec.lua`, `docs/direction_audio.md`. Aucun grep fait : les appelants et les renvois restent supposés.
 - Non prouvé : qui appelle chacun de ces modules (aucun grep fait à ce stade).

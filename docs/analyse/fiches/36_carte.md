@@ -1,6 +1,6 @@
 # Fiche lot 36 : carte, lumière, son
 
-Date : 29 décembre 2026. Périmètre : 31 fichiers du lot 36 (source : `docs/analyse/REGISTRE.csv`, lignes 1001 à 1031, préfixe `36 carte lumiere son`). État de cette fiche : **lecture en cours** (voir la liste « Non lu » en fin de fiche). Aucune commande lancée : lecture par Read et Grep seuls.
+Date : 29 décembre 2026. Périmètre : 31 fichiers du lot 36 (source : `docs/analyse/REGISTRE.csv`, lignes 1001 à 1031, préfixe `36 carte lumiere son`). État de cette fiche : **lecture terminée**, tables générées en structure seule (voir §7). Aucune commande lancée : lecture par Read et Grep seuls.
 
 Légende : **vu** = ligne lue dans le fichier, cité fichier:ligne ; **supposé** = non prouvé, à vérifier.
 
@@ -43,7 +43,11 @@ Légende : **vu** = ligne lue dans le fichier, cité fichier:ligne ; **supposé*
 | `PlantationData.lua` (93 l.) | Pays à planter, par région. | charge par aucun profil (registre) |
 | `PlateauData.lua` (461 l.) | Plateau central de Valdrenne (région `antique_couronne`, capitale Aureval) : villages, rampes, falaise. Lu par `PlateauService.lua:13`. | DORMANT (ancien) |
 | `QualityPresets.lua` (103 l.) | Préréglages de qualité graphique. | EN LIGNE (supposé : `LightQualityController`) |
-| `RegionMap.lua` (1127 l., structure) | FICHIER GÉNÉRÉ par `tools/gen/gen_regions.py` (en-tête, vu). Non lu en entier. | structure seule (voir §7) |
+| `RegionMap.lua` (1127 l., structure) | FICHIER GÉNÉRÉ par `tools/gen/gen_regions.py` (en-tête l.2, vu). Liste `regions` l.15-25 : dix régions avec `oldId` (ancien continent). Structure lue (en-tête, 25 premières lignes). | structure seule |
+| `AmbientParticlesData.lua` (463 l.) | Dix types de particules (cheminée `OrreChimney` l.126, forge `Forge` l.153, poussière l.196, pollen l.227, fontaine, éclaboussures, lucioles désactivées l.314 `enabled = false`, lueurs du soir `OrreLueurs` l.347, embruns, brume l.403). Ancres de ville `places` l.436-460. | EN LIGNE (balade, `AmbientParticlesController`) |
+| `LightingData.lua` (669 l.) | Source unique de la lumière : saturation `saturationMonde = 1.18` (l.69), `BASE_HOUR = 16.6` (l.78), `sunShift` (l.127), `static` (l.143), terrain et eau (l.188-216), dix-huit images clés `keyframes` (l.223-666). Lu par `SceneryStyle` et `AtmosphereController`. | EN LIGNE |
+| `LightingMoodsData.lua` (459 l.) | Ambiances par région (dix plus `cruxmont`, l.45-179), correspondance `legacy` (l.182-192), climats (l.195-207), météo (l.210-281), arrière-pluie (l.284), intérieurs (l.300-456). | EN LIGNE (`LightingRig.goals` et `AtmosphereController`, supposé : non vérifié) |
+| `PlateauData.lua` (461 l.) | Géométrie du plateau (topY 144, footY 24, l.36-40), quatre rampes `ramp()` (l.80-104), sept villages (l.154-176), huit entrées de grottes et tunnels (l.180-293), chambre boss `souvenir_du_premier_forgeron` (l.295-302), `validate()` (l.327-458). | DORMANT (ancien) ; `validate` : aucun appelant dans `src` (supposé : outil) |
 
 ## 2. Comment ça marche ensemble (état vu)
 
@@ -90,9 +94,12 @@ Légende : **vu** = ligne lue dans le fichier, cité fichier:ligne ; **supposé*
 - Non lus ici : `PLAN_DIRECTEUR.md`, `GUIDE_INTERFACES_ET_JEU.md`. Écart non prouvé.
 - Le registre dit « ancien jeu seulement » pour `TerrainService`, `SceneryStyle`, `HighVillageService`, `PlateauService` : la lecture confirme (§2).
 
+22. **Deux correspondances d'anciens identifiants qui se contredisent** : `LightingMoodsData.lua:187` range `col_noir` vers `couronne_blanche`, alors que `RegionMap.lua:24` range `verte_demesure` (oldId) sous `col_noir`. `LightingMoodsData.lua:182-192` (`legacy`) et `RegionMap.lua:16-25` (`oldId`) ne disent pas la même chose. Choix à trancher avant d'activer la carte.
+23. **Commentaire périmé** : `LightingData.lua:5-6` cite `tools/monde_gen/05_lumiere.lua` (Studio) comme lecteur ; même source que `SceneryStyle.lua:17-19`. Double chemin, voir point 5.
+
 ## 7. Non lu ou non vérifié
-- **Lus en entier** : `HighVillageService.lua`, `PlateauService.lua`, `SceneryStyle.lua`, `TerrainContinent.lua`, `TerrainService.lua` (5 fichiers).
-- **À lire** (à la suite de cette fiche) : `VegetationContinent.lua`, `VoyageLibreService.lua`, `WorldService.lua` (1140 l.), et les données listées §1.
-- **Structure seule prévue** (tables générées) : `CarteCouleurs.lua`, `RegionMap.lua`, `BuildingKit.lua`.
+- **Lus en entier** (31 fichiers du registre, sauf ce qui suit) : `HighVillageService`, `PlateauService`, `SceneryStyle`, `TerrainContinent`, `TerrainService`, `VegetationContinent`, `VoyageLibreService`, `WorldService` (1140 l.), `BridgeData`, `LocalWorldData`, `AudioRegions`, `CarteModelIds`, `AudioAmbianceData`, `AudioAssets`, `CaveAmbienceData`, `ForestGlowsData`, `QualityPresets`, `PlantationData`, `ContinentData`, `NightLightsData`, `LightShaftsData`, `EauData`, `MusicData`, `AudioEventsData`, `LightingData`, `PlateauData`, `AmbientParticlesData`, `LightingMoodsData`.
+- **Structure seule** (tables générées, en-tête et premières lignes seulement) : `CarteCouleurs.lua` (3623 l.), `RegionMap.lua` (1127 l.), `BuildingKit.lua` (714 l.). Non lu : le reste des tables.
+- **Lu en partie** : `carte/` (dossier : seulement `init.lua` et `LieuxVisite.lua` vus par leur `require` ; les autres fichiers du dossier non ouverts).
 - **Hors lot, cité seulement** : `ContinentData`, `MapLayout`, `TerrainStyle`, `TerrainContinentData`, `CarteRelief`, `CarteSols`, `Relief`, `CliffLedges`, `PlateauPlan`, `LightingRig`, `DayNight`, `TerrainContinentFile`, `TerrainContinentMorceau`, `BridgeService`, `TrainingDummyService`, `ServerConfig` (l.60-121, 200-270 lus), `init.server.lua` (l.255-300 lus).
 - Non prouvé : que `relief.bridges()` et `relief.pathEdge` existent dans `Relief` (hors lot) ; que `Shared.data.carte` existe (voir §5.6).

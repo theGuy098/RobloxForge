@@ -49,6 +49,26 @@ Cette fiche s'écrit en plusieurs passes. Les sections 1 et 2 sont complétées 
 - **Tutoriel** : `TutorialService` construit `TutorialPlan` à partir de `TutorialData` (`TutorialService.lua:27`). Le client ne peut que passer l'étape ou le tutoriel et signaler trois gestes (`remotes/Quests.lua:31-42`).
 - **Histoire** : `StoryService` charge `histoire/RecitComplet` (`StoryService.lua:20`), qui charge `histoire/Recit`. Le client envoie `StoryInteract` avec un identifiant de point, le serveur vérifie (`remotes/Story.lua:3-4`).
 
+## 3. État, un seul mot par système (vu ou indiqué)
+- Quêtes, intrigue, tutoriel (`MainQuest.lua`, `TutorialData.lua`, `remotes/Quests.lua`) : **EN LIGNE** (`QuestService.lua:25-32`, drapeau `quests` dans `val_daube`, `ServerConfig.lua:246`).
+- Histoire et récit (`Recit.lua`, `Ecriture.lua`, `Gens.lua`, `RecitComplet.lua`) : **EN LIGNE** (`story` dans `val_daube`, `ServerConfig.lua:248`). La suite côté serveur est volontairement non envoyée (règle écrite `server/histoire/RecitComplet.lua:4-5`, contenu non lu ici). `Chapitre1` est absent de la liste d'envoi : **INCOMPLET** (`RecitComplet.lua:32`, `EN_ATTENTE`).
+- Dialogue à choix (`DialogueTree.lua`, `DialogueFlow.lua`, `Dialogue.lua`, `remotes/Dialogue.lua`) : **EN LIGNE** (`dialogue` dans `val_daube`, `ServerConfig.lua:247`).
+- Guidage vers l'objectif (`Guide.lua`) : **EN LIGNE** (`guide`, `ServerConfig.lua:249`).
+- Cinématiques (`CinematicPlan.lua`, `CinematicFlow.lua`, `remotes/Cinematics.lua`) : **PRÊT À BRANCHER**. Drapeau `cinematics = false` (`ServerConfig.lua:98`), absent du profil `val_daube`. `CinematicController` est en `startOptional` (`client/init.client.lua:288`), `CinematicService` en `startFeature` (`server/init.server.lua:163`).
+- Fêlure (`RiftData.lua`) : **DORMANT** (`ServerConfig.lua:88-89`, `RiftService` non lancé).
+- Ciel fendu (`CielFendu.lua`) : **DORMANT** (aucun `CielFenduController` dans `init.client.lua`, grep vu).
+- Ouverture (`OuvertureData.lua`, `textes/Ouverture.lua`) : **DORMANT** (`Ouverture` absent de `RemoteDefinitionsExtra.lua:16-44`, `OuvertureService` non requis par `init.server.lua`, `OuvertureEcran` non démarré par `init.client.lua`).
+- Journal de lore (`LoreJournal.lua`) : **DORMANT** (aucun `require` dans `src`, grep vu).
+- Histoire « StoryChapters » : **DORMANT** (aucun `require` trouvé ; seul `StoryProgress.lua`, hors lot et non appelé, le cite).
+- Habitants et voix (`NpcVoices.lua`) : **EN LIGNE** (`NpcVoiceController` démarré, `client/init.client.lua:169`, `ServerConfig.lua:187`). `NpcValDAubeLieux.lua` : **DORMANT** (aucun `require` dans `src`, grep vu).
+- Quêtes secondaires (`SideQuestData.lua`, 50 quêtes, comptées par `reward =` l.51-660) : **EN LIGNE** (`RemoteService.lua:15, 142`, `NpcService.lua:24, 510`).
+
+## 4. Pour brancher (sans rien faire ici)
+- Cinématiques : mettre `cinematics = true` dans le profil `val_daube` (`ServerConfig.lua:98` et liste l.239-254), puis tester en Studio (commentaire `ServerConfig.lua:98` : « à valider en Studio »).
+- Fêlure : brancher `RiftService` (non lancé) et le drapeau `rifts` (`ServerConfig.lua:89`) ; attendre la place des éclats (commentaire l.88).
+- Ouverture et ciel fendu : `OuvertureService` et `CielFenduController` ne sont démarrés nulle part ; à décider avec le créateur avant tout branchement.
+- Chapitre 1 : retirer ou garder `EN_ATTENTE` (`RecitComplet.lua:32`) quand le texte est envoyé au client.
+
 ## 5. Pièges et bugs vus (fichier:ligne)
 1. **Parité FR/EN non contrôlée à l'exécution** : `histoire/Ecriture.lua:4` promet « une langue ne peut pas oublier une phrase de l'autre », mais `Ecriture.put` (l.87-91) écrit `texts.en[full] = en` sans vérifier que `en` existe, et ne contrôle que les doublons (l.89). Même absence dans `Recit.lua:68-74` (`person.hello.en`) et `Ecriture.lua:116`. Une phrase sans anglais passe sans erreur : la clé anglaise reste vide. Le contrôle, s'il existe, est dans `tests/` (non lu).
 2. **Traduction sans garde** : `textes/Histoire.lua:39-42` copie `Recit.textes.fr` dans `fr` et fait `en[key] = Recit.textes.en[key]` (l.41), sans contrôle. Même cause que le point 1 : une clé française sans anglais donne `nil` sans erreur.
@@ -56,10 +76,17 @@ Cette fiche s'écrit en plusieurs passes. Les sections 1 et 2 sont complétées 
 3. **Étape « passer » sans garde côté client** : `remotes/Quests.lua:28-29` indique que le serveur refuse « step » tant que le bouton n'est pas proposé. Ce contrôle n'est pas dans le fichier de remote : à vérifier dans `TutorialPlan` (hors lot, non lu).
 4. **Remote à liste fermée** : `remotes/Cinematics.lua:22-24` construit `knownIds` une seule fois au chargement. Une cinématique ajoutée à `CinematicData` après ce chargement est refusée sans message : comportement voulu (le texte l.6-7 le dit), mais à savoir quand on ajoute une cinématique.
 
+3. **Valeur de tranche non vérifiée** : `logic/NpcComposer.lua:149` teste `face.age == "age"` et `"jeune"`. Ces valeurs doivent exister dans `NpcModules.faces` (hors lot, non lu). Sinon la couleur des cheveux ne change jamais.
+4. **Division par zéro possible** : `logic/CielFendu.lua:352` divise par `luminance(light.color) * light.opacity`. Si l'opacité vaut 0, `room` peut valoir inf ou NaN. Cas limite, non reproduit (supposé).
+5. **Ordre de contrôle** : `logic/MainQuest.lua:386-388` compare `objective.count < 1` avant de vérifier que `count` est un nombre. Une quantité texte provoque une erreur de comparaison au lieu d'un message.
+6. **Garde de type absente** : `logic/DialogueFlow.lua:539-541` compare `held ~= value` sans vérifier le type de `effect.value` avant la comparaison (la validation est faite plus tôt par `DialogueTree.validate`, `DialogueTree.lua:448-450`).
+
 ## 6. Écarts avec le plan et le guide
 - Non vérifiés : `docs/refonte/PLAN_DIRECTEUR.md` (l'en-tête `RiftData.lua:1` cite « PD §19.1 », `OuvertureData.lua` cite « plan directeur §4 » dans le registre). Écart non prouvé dans cette passe.
 - `GUIDE_INTERFACES_ET_JEU.md` : non lu dans cette passe.
 
 ## 7. Non lu ou non vérifié (à compléter)
-- Restent à lire dans ce lot : `textes/Ouverture.lua`, `textes/Habitants.lua`, `NpcValDAubeLieux.lua`, `NpcVoices.lua`, `OuvertureData.lua`, `SideQuestData.lua`, `StoryChapters.lua`, `histoire/Chapitre1.lua`, `histoire/Prologue.lua`, `histoire/Recit.lua`, `histoire/Ecriture.lua`, `histoire/Gens.lua`, `histoire/Lieux.lua`, `logic/CielFendu.lua`, `logic/CinematicFlow.lua`, `logic/CinematicPlan.lua`, `logic/DialogueFlow.lua`, `logic/DialogueTree.lua`, `logic/LoreJournal.lua`, `logic/MainQuest.lua`, `logic/NpcComposer.lua`.
+- **Lus en entier** : `RiftData`, `TutorialData`, `remotes/*` (5), `textes/Histoire`, `textes/Ouverture`, `histoire/Recit`, `histoire/Gens`, `histoire/Ecriture`, `logic/Dialogue`, `logic/DialogueTree`, `logic/DialogueFlow`, `logic/CinematicFlow`, `logic/CinematicPlan`, `logic/Guide`, `logic/LoreJournal`, `logic/NpcComposer`, `logic/MainQuest`, `logic/CielFendu`.
+- **Structure seulement (grep de titres, sans lecture du contenu)** : `histoire/Prologue` (chapitre c0, quêtes c0_00 à c0_10), `histoire/Chapitre1` (c1, quêtes c1_01 à c1_08), `StoryChapters` (chapitres et quêtes par identifiant), `SideQuestData` (50 quêtes), `NpcVoices` (2597 lignes, généré), `textes/Habitants`, `NpcValDAubeLieux`, `OuvertureData`, `histoire/Lieux`. Le contenu narratif n'a pas été lu : rien n'est affirmé sur le texte.
+- Ancienne liste, à titre d'historique : `textes/Ouverture.lua`, `textes/Habitants.lua`, `NpcValDAubeLieux.lua`, `NpcVoices.lua`, `OuvertureData.lua`, `SideQuestData.lua`, `StoryChapters.lua`, `histoire/Chapitre1.lua`, `histoire/Prologue.lua`, `histoire/Recit.lua`, `histoire/Ecriture.lua`, `histoire/Gens.lua`, `histoire/Lieux.lua`, `logic/CielFendu.lua`, `logic/CinematicFlow.lua`, `logic/CinematicPlan.lua`, `logic/DialogueFlow.lua`, `logic/DialogueTree.lua`, `logic/LoreJournal.lua`, `logic/MainQuest.lua`, `logic/NpcComposer.lua`.
 - Hors lot, à confirmer par Grep : `RemoteDefinitionsExtra.lua` (quels remotes du lot sont listés), `init.server.lua` et `ServerConfig.lua` (qui démarre `RiftService`, `TutorialService`, `StoryService`, `QuestService`, `NpcService`), `OuvertureSession`.
