@@ -1,6 +1,6 @@
 # Parcours de la tranche : menu, tutoriel, prologue, chapitre 1 (drapeau `histoireSecours`)
 
-Test : `lune run tools/lune/run_tests ParcoursTranche` (4 s ; `PARCOURS_DETAIL=1` affiche les durées).
+Test : `lune run tools/lune/run_tests ParcoursTranche` (moins de 10 s ; `PARCOURS_DETAIL=1` affiche les durées).
 
 ## Blocages corrigés (tous derrière `histoireSecours`, déjà dans `tranche`)
 - Tutoriel « Ouvrir la carte » : jamais validé (la carte du nouveau monde est `CartePage`, pas « Expanded »).
@@ -9,6 +9,11 @@ Test : `lune run tools/lune/run_tests ParcoursTranche` (4 s ; `PARCOURS_DETAIL=1
   remplaçant à toucher (domaines `chasse_loin`, `bois_loin` de `StoryFlow.readiness`, à passer à vrai plus tard).
 - Verrous de niveau loin du Val (moulin, tout le chapitre 1, niveaux 11 à 28) : levés (`chasse = "chasse_loin"`).
   **À dire au créateur** : sinon il fallait refaire des milliers de studs et des heures de chasse.
+
+## Donjons (`dungeons`, `bossTelegraph`, `social` allumés)
+- Cave (niveau 8 demandé) : atteinte au niveau 9 (le verrou de niveau 8 de `c0_05` le garantit). Sylve (20) : niveau 21,
+  marge d'un seul niveau. En dessous de la barrière, `StoryFlow` passe au remplaçant (jamais d'impasse).
+- La visite de la Cave compte 17 min ; son expérience n'est pas comptée dans les estimations.
 
 ## Lignes à ajouter (pilote)
 - `ServerConfig.lua`, profil `tranche` : `"terrainContinent",` (sol entre les villes ; ne touche pas les zones déjà
@@ -21,8 +26,8 @@ Test : `lune run tools/lune/run_tests ParcoursTranche` (4 s ; `PARCOURS_DETAIL=1
 ## Durées estimées (marche 16 studs/s, scène 25 s, combat 6 s ; non mesurées en jeu)
 - Premier niveau 4 min, premier combat 6 min, première arme 9 min. Aucun trajet de plus de 2 min avant le combat.
   L'ordre actuel tient donc la cible ; rien à déplacer dans le prologue.
-- Chasse imposée par les niveaux : environ 50 min (dont 40 entre les niveaux 10 et 17). Prologue fini vers 1 h 30,
-  chapitre 1 vers 2 h 20. À régler avec l'agent d'équilibrage (récompenses de quêtes ou niveaux demandés).
+- Chasse imposée par les niveaux : environ 50 min (dont 40 entre les niveaux 10 et 17). Prologue fini vers 1 h 50,
+  chapitre 1 vers 2 h 55 (donjons compris). À régler avec l'agent d'équilibrage (récompenses de quêtes ou niveaux demandés).
 - Trajets de plus de 2 min après le combat : vers la capitale (2 à 4 min), Hautépine vers Val d'Aube (17 min, c1_08).
   Un passeur ou un retour rapide manque.
 
