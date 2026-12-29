@@ -10,6 +10,7 @@ local Strings = require(ReplicatedStorage:WaitForChild("Shared").data.Strings)
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local HudLayout = require(Shared.logic.HudLayout)
+local ServerConfig = require(Shared.data.ServerConfig)
 local HudCurtain = require(script.Parent.HudCurtain)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
@@ -17,6 +18,8 @@ local TouchMode = require(script.Parent.TouchMode)
 local BossBar = {}
 
 local SHOW_RANGE = 70
+-- Le choix du boss relit tous les monstres : quatre fois par seconde suffisent, pas à chaque image.
+local SEARCH_SECONDS = 0.25
 
 local function findBoss(root: BasePart): BasePart?
 	local greybox = Workspace:FindFirstChild("Greybox")
@@ -90,11 +93,56 @@ function BossBar.start()
 	back.Position = UDim2.new(0, 10, 1, -20)
 	back.Size = UDim2.new(1, -20, 0, 14)
 
+	-- Barres vivantes : les arcs sont à côté du boss. Il ne reste qu'un petit rappel quand il sort de l'écran.
+	local discreet = (ServerConfig.features :: any).barresVivantes == true
+	if discreet then
+		holder.BackgroundTransparency = 1
+		local outline = holder:FindFirstChildOfClass("UIStroke")
+		if outline then
+			outline.Enabled = false
+		end
+		title.TextTransparency = 0.15
+		back.Position = UDim2.new(0.25, 0, 1, -14)
+		back.Size = UDim2.new(0.5, 0, 0, 6)
+	end
+
+	local function onScreen(part: BasePart): boolean
+		local camera = Workspace.CurrentCamera
+		if camera == nil then
+			return false
+		end
+		local _, visible = camera:WorldToViewportPoint(part.Position)
+		return visible
+	end
+
 	local player = Players.LocalPlayer
+	local found: BasePart? = nil
+	local nextSearch = 0
 	RunService.Heartbeat:Connect(function()
 		local character = Players.LocalPlayer.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart")
-		local boss = if root and root:IsA("BasePart") then findBoss(root) else nil
+		local now = os.clock()
+		if not (root and root:IsA("BasePart")) then
+			found, nextSearch = nil, 0
+		elseif now >= nextSearch then
+			found, nextSearch = findBoss(root), now + SEARCH_SECONDS
+		end
+		-- Entre deux recherches, un boss mort ou retiré disparaît tout de suite.
+		local boss = found
+		if boss then
+			local health = boss:GetAttribute("Health")
+			if
+				boss.Parent == nil
+				or boss.Transparency >= 0.5
+				or type(health) ~= "number"
+				or health <= 0
+			then
+				boss, found = nil, nil
+			end
+		end
+		if boss and discreet and onScreen(boss) then
+			boss = nil
+		end
 		holder.Visible = boss ~= nil
 		if player:GetAttribute("BossBarVisible") ~= (boss ~= nil) then
 			player:SetAttribute("BossBarVisible", boss ~= nil)

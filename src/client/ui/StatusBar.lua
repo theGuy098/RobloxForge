@@ -10,6 +10,7 @@ local RunService = game:GetService("RunService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
 local HudLayout = require(Shared.logic.HudLayout)
+local ServerConfig = require(Shared.data.ServerConfig)
 local State = require(script.Parent.Parent.controllers.State)
 local HudCurtain = require(script.Parent.HudCurtain)
 local HudFade = require(script.Parent.HudFade)
@@ -105,6 +106,11 @@ function StatusBar.start()
 		bar(health, Theme.gauge.health, UDim2.fromOffset(0, 0), UDim2.fromScale(1, 1))
 	local energyLabel, setEnergy =
 		bar(energyHolder, Theme.gauge.energy, UDim2.fromOffset(0, 0), UDim2.fromScale(1, 1))
+	-- Barres vivantes : vie et énergie sont à côté du personnage, jamais les deux à la fois.
+	if (ServerConfig.features :: any).barresVivantes == true then
+		health.Visible = false
+		energyHolder.Visible = false
+	end
 
 	-- Au doigt, la roue ouverte va jusqu'en bas de l'écran : la barre monte dans la bande du haut, à droite des boutons
 	-- de Roblox, et redescend quand la roue se ferme.
