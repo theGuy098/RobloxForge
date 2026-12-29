@@ -13,6 +13,7 @@ local PageListe = require(Shared.logic.PageListe)
 local ServerConfig = require(Shared.data.ServerConfig)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.textes.Noms)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.Parent.controllers.State)
 local InventoryDoll = require(script.Parent.Parent.InventoryDoll)
@@ -377,7 +378,9 @@ local function gearEntries(
 			end
 		end
 		local name = item.givenName
-			or (if entry.piece then entry.piece.name else weaponName[item.defId] or item.defId)
+			or Noms.dire(
+				if entry.piece then entry.piece.name else weaponName[item.defId] or item.defId
+			)
 		local verdict = if entry.worn or comparison == nil then nil else VERDICT[comparison.verdict]
 		local status: string?, tone: string? = nil, nil
 		if entry.worn then
@@ -465,7 +468,7 @@ local function otherEntries(rows: { PageListeFiche.Row }, fiches: { [string]: ()
 	for _, item in if crafting then crafting.consumables else {} do
 		if (item.count or 0) > 0 then
 			local id = "conso:" .. item.id
-			local name = Strings.get("consumable_" .. item.id)
+			local name = Noms.dire(Strings.get("consumable_" .. item.id))
 			local icon = iconOf({ kind = "consumable", id = item.id })
 			table.insert(rows, {
 				id = id,

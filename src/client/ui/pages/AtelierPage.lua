@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ArmorData = require(Shared.data.ArmorData)
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.textes.Noms)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local ItemHistory = require(Shared.logic.ItemHistory)
 local ItemStats = require(Shared.logic.ItemStats)
@@ -37,7 +38,7 @@ local listPage = 1
 
 local function itemName(item: any): string
 	local piece = ArmorData.byId[item.defId]
-	local base = if piece then piece.name else weaponNames[item.defId] or item.defId
+	local base = Noms.dire(if piece then piece.name else weaponNames[item.defId] or item.defId)
 	return if item.givenName then `{item.givenName} ({base})` else base
 end
 
@@ -70,7 +71,7 @@ local function condition(item: any): string
 end
 
 local function materialName(id: string): string
-	return Strings.get("material_" .. id)
+	return Noms.dire(Strings.get("material_" .. id))
 end
 
 local function owned(id: string): number

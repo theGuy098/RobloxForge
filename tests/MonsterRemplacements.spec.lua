@@ -5,9 +5,9 @@ local Loader = (require :: any)(
 local Bestiary = Loader.load("data", "Bestiary")
 local Remplacements = Loader.load("data", "monstres/remplacements")
 
--- Boss de l'histoire refaits à part : jamais remplacés par une fiche. `souvenir_du_premier_forgeron` n'y est plus :
--- son modèle `forgeron_spectral` n'est pas une fiche d'un autre monstre, il est fait exprès pour ce boss.
-local BOSS_GARDES = { "statue_veilleuse", "contremaitre_de_fer" }
+-- Boss de l'histoire refaits à part : jamais remplacés par une fiche. `souvenir_du_premier_forgeron` et
+-- `contremaitre_de_fer` n'y sont plus : leur modèle n'est pas une fiche d'un autre monstre, il est fait exprès pour eux.
+local BOSS_GARDES = { "statue_veilleuse" }
 
 local function especes()
 	local connues = {}

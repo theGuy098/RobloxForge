@@ -40,6 +40,12 @@ export type ProgressionData = {
 		regen: { periode: number, delai: number },
 		esquive: { min: number, max: number },
 		clefs: { [number]: { [string]: number } },
+		techniques: {
+			dernierAnneau: number,
+			sansClasse: { degats: number, soin: number, garde: number, recharge: number },
+			pas: { [string]: number },
+			branches: { { competence: string, stat: string?, ameliorations: { string } } },
+		},
 	},
 	advancements: {
 		firstLevel: number,
@@ -106,8 +112,40 @@ local ProgressionData: ProgressionData = {
 		clefs = {
 			[1] = { ArbreDegats = 0.1, ArbreGarde = -0.25 },
 			[3] = { ArbreEsquive = 0.25, ArbreSubis = 0.1 },
+			[4] = { TechRecharge = 0.15, TechCout = -0.2 },
+			[5] = { TechForce = 0.15, TechCout = -0.25 },
 			[7] = { ArbreGarde = 0.2, ArbreEsquive = -0.4 },
+			[8] = { ArbreSubis = -0.08, ArbreEsquive = -0.25 },
 			[9] = { ArbreRegenCombat = 0.5, ArbreSubis = 0.15 },
+			[10] = { TechDuree = 0.3, TechRecharge = -0.15 },
+			[11] = { TechPortee = 0.25, ArbreGarde = -0.15 },
+		},
+		-- Techniques (logic/ArbreTechniques) : par branche, la première technique prise (anneaux 1 à 20) donne une
+		-- compétence commune, chacune des trois suivantes l'améliore, dans l'ordre écrit.
+		techniques = {
+			dernierAnneau = 20,
+			-- Part de la puissance d'une compétence pour qui n'a pas sa classe (dégâts, soins et boucliers, garde), et combien de fois sa recharge est plus longue.
+			sansClasse = { degats = 0.6, soin = 0.12, garde = 0.4, recharge = 3 },
+			-- Ce que vaut une amélioration : force (dégâts, soins, garde), recharge et coût en moins, portée et durée.
+			pas = { force = 0.15, recharge = 0.15, cout = 0.2, portee = 0.2, duree = 0.25 },
+			branches = {
+				{ competence = "massier.cogne", ameliorations = { "recharge", "force", "duree" } },
+				{ competence = "massier.secousse", ameliorations = { "portee", "duree", "recharge" } },
+				{ competence = "archer.fleche", ameliorations = { "cout", "portee", "force" } },
+				{ competence = "assassin.piqure", ameliorations = { "recharge", "duree", "cout" } },
+				{ competence = "pyromancien.braise", ameliorations = { "force", "duree", "cout" } },
+				{ competence = "cryomancien.eclat", ameliorations = { "duree", "recharge", "portee" } },
+				{ competence = "epeiste.garde", ameliorations = { "duree", "recharge", "cout" } },
+				{
+					competence = "cryomancien.carapace",
+					stat = "Endurance",
+					ameliorations = { "force", "recharge", "cout" },
+				},
+				{ competence = "clerc.baume", ameliorations = { "recharge", "cout", "portee" } },
+				{ competence = "clerc.cantique", ameliorations = { "portee", "cout", "duree" } },
+				{ competence = "arbaletrier.carreau", ameliorations = { "force", "recharge", "portee" } },
+				{ competence = "arbaletrier.entrave", ameliorations = { "duree", "cout", "recharge" } },
+			},
 		},
 	},
 	advancements = {

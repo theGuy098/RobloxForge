@@ -12,6 +12,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ArmorData = require(Shared.data.ArmorData)
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.textes.Noms)
 local TradeController = require(script.Parent.Parent.Parent.controllers.TradeController)
 local ItemIcon = require(script.Parent.Parent.ItemIcon)
 local PageManager = require(script.Parent.Parent.PageManager)
@@ -68,14 +69,16 @@ local function lineName(line: any): string
 	if kind == "material" then
 		return ItemIcon.materialName(id :: string)
 	elseif kind == "consumable" then
-		return known("consumable_" .. (id :: string), id :: string)
+		return Noms.dire(known("consumable_" .. (id :: string), id :: string))
 	elseif kind == "book" and detail ~= nil then
 		return Strings.get("echange_livre", known("class_" .. detail.classId, detail.classId))
 	elseif kind == "item" and detail ~= nil then
 		local piece = ArmorData.byId[detail.defId]
-		local name = known(
-			"weapon_" .. detail.defId,
-			if piece ~= nil then (piece :: any).name or detail.defId else detail.defId
+		local name = Noms.dire(
+			known(
+				"weapon_" .. detail.defId,
+				if piece ~= nil then (piece :: any).name or detail.defId else detail.defId
+			)
 		)
 		local marks = {
 			known("item_rarity_" .. detail.rarity, detail.rarity),

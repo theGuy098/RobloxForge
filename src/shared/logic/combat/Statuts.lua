@@ -80,4 +80,24 @@ function Statuts.avancer(board: Board, now: number, vivant: (cible: any) -> bool
 	return states
 end
 
+-- Écrit le ralentissement dans les effets que les monstres lisent déjà (une seule entrée « statut »).
+-- Immobilisation complète : gel (`freeze`), qui arrête aussi les attaques et fige l'animation.
+function Statuts.ralentir(effects: { any }, lenteur: number, now: number, duree: number)
+	local index = #effects + 1
+	for i, active in effects do
+		if active.skillId == "statut" then
+			index = i
+		end
+	end
+	effects[index] = {
+		type = if lenteur >= 1 then "freeze" else "slow",
+		skillId = "statut",
+		magnitude = lenteur,
+		expiresAt = now + duree,
+		amount = 0,
+		interval = 0,
+		nextTickAt = 0,
+	}
+end
+
 return Statuts

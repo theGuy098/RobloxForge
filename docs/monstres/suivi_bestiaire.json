@@ -3161,5 +3161,30 @@
   },
   "date": "29/12",
   "note": ""
+ },
+ {
+  "id": "contremaitre_pilon",
+  "nom": "CONTREMAÎTRE DE FER",
+  "region": "Mines de Cruxmont",
+  "rang": "boss",
+  "morphotype": "Massif",
+  "hauteur": 12.5,
+  "triangles": 3328,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "repousse"
+   }
+  },
+  "date": "29/12",
+  "note": ""
  }
 ]

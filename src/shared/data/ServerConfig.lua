@@ -133,6 +133,7 @@ local ServerConfig: ServerConfig = {
 		verrouillage = false, -- bouton tactile de visée verrouillée : à voir sur téléphone
 		statuts = false, -- brûlure, gel, poison, saignement posés par les finishers : à régler en Studio
 		postesValDAube = false, -- repères invisibles : forge, atelier, boutique, livres, feu du Val d'Aube
+		combatsVal = false, -- bêtes des repaires : combats de 4 à 7 s, deux attaquants à la fois ; demande `monstresVal`
 		monstresVal = false, -- les 8 monstres du Val d'Aube (ReperesMonstresService) : à voir en Studio
 		sonsActions = false, -- un son net par action (SfxController)
 		barresVivantes = false, -- vie et énergie en rubans à côté des personnages (BarresVivantesController) : à voir en Studio
@@ -338,8 +339,20 @@ ServerConfig.profiles = {
 			"social",
 			"repairesRoute",
 			"repairesSylve",
+			"music",
+			"coffres",
+			"passeurs",
+			"guilde",
+			"reputation",
+			"ouverture",
+			"combatsVal",
+			"statuts",
+			"verrouillage",
 		},
-		services = with({ "AntiCheatService", "ErrorTelemetryService" }, PLAYER_SERVICES),
+		services = with(
+			{ "AntiCheatService", "ErrorTelemetryService", "MarketService" },
+			PLAYER_SERVICES
+		),
 		controllers = PLAYER_CONTROLLERS,
 		menu = true,
 		slimeIntro = false,

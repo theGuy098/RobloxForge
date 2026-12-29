@@ -14,6 +14,7 @@ local ItemStats = require(Shared.logic.ItemStats)
 local MaterialData = require(Shared.data.MaterialData)
 local MaterialIcons = require(Shared.data.MaterialIcons)
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.textes.Noms)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RarityFrame = require(script.Parent.RarityFrame)
 local WeaponPreview = require(script.Parent.WeaponPreview)
@@ -118,7 +119,7 @@ end
 -- Nom lisible d'un matériau, avec sa rareté si elle n'est pas commune.
 function ItemIcon.materialName(key: string): string
 	local base, rarity = ItemStats.parseMaterialKey(key)
-	local name = Strings.get("material_" .. base)
+	local name = Noms.dire(Strings.get("material_" .. base))
 	if rarity ~= "commun" then
 		name ..= " (" .. Strings.get("item_rarity_" .. rarity) .. ")"
 	end
@@ -166,12 +167,14 @@ local function armorView(parent: Instance, pieceId: string)
 	viewport.LightDirection = Vector3.new(-0.5, -1, -0.8)
 	viewport.Parent = parent
 	local model = ArmorBuilder.mannequin()
+	local folder = ArmorBuilder.attach(model, pieceId)
+	-- Les os ont servi à poser la pièce : invisibles, ils sont retirés (quinze Parts de moins par icône). Dans un
+	-- ViewportFrame rien n'est simulé, la pièce reste en place.
 	for _, bone in model:GetChildren() do
 		if bone:IsA("BasePart") then
-			bone.Transparency = 1
+			bone:Destroy()
 		end
 	end
-	local folder = ArmorBuilder.attach(model, pieceId)
 	model.Parent = viewport
 	local low, high = Vector3.one * math.huge, Vector3.one * -math.huge
 	if folder then

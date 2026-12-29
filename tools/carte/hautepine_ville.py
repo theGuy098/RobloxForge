@@ -22,6 +22,7 @@ from scipy import ndimage as ndi
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "villes"))
 import brechemoulin_ville as bm  # Rect, monde
+import couverture as cv
 import importer_modeles as imp
 import sylve_plan as sylve
 
@@ -288,9 +289,10 @@ def atteint(vu, x, z, rayon=3):
     return bool(vu[max(j - rayon, 0):j + rayon + 1, max(i - rayon, 0):i + rayon + 1].any())
 
 
-def chutes(boites, pas=0.5):
+def chutes(boites, pas=0.5, maille=None):
     """Bords de plancher sans garde-corps, à pied depuis le sol : (longueur en studs, hauteur, centre x, z) par bord.
-    Boîtes (centre, taille, rotation, genre) en repère du jeu, sol à y = 0."""
+    Boîtes (centre, taille, rotation, genre) en repère du jeu, sol à y = 0. `maille` : points semés sur les pièces en
+    collision de maillage (nx3) ; une rambarde visible sans boîte arrête ainsi le joueur, comme dans Studio."""
     coins = []
     for c, t, rot, _ in boites:
         e = np.abs(rot) @ (t / 2)
@@ -334,6 +336,12 @@ def chutes(boites, pas=0.5):
             r.append((fusion, [w for k, (_, w) in enumerate(fusion) if k + 1 == len(fusion) or fusion[k + 1][0] - w >= 4.5]))
         sols.append(r)
     nz, nx = len(gz), len(gx)
+    garde = {}
+    if maille is not None:
+        i = np.floor((maille[:, 0] - a[0]) / pas + 0.5).astype(int)
+        j = np.floor((maille[:, 2] - a[2]) / pas + 0.5).astype(int)
+        for q in np.nonzero((i >= 0) & (i < nx) & (j >= 0) & (j < nz))[0]:
+            garde.setdefault((int(j[q]), int(i[q])), []).append(float(maille[q, 1]))
     vu, file, bords = set(), deque(), {}
     for j in range(nz):
         for i in (0, nx - 1):
@@ -352,6 +360,10 @@ def chutes(boites, pas=0.5):
             elif not bloque:
                 n = max((w for w in hauts if w <= h + 1.25), default=0.0)
                 if h >= 3 and h - n >= 3:
+                    # Une rambarde à une case près (le personnage a 1 stud de rayon) empêche la chute.
+                    if any(h + 1.6 < y < h + 4.0 for u in (-1, 0, 1) for w in (-1, 0, 1)
+                           for y in garde.get((bj + u, bi + w), ())):
+                        continue
                     bords[(bj, bi)] = h
             else:
                 continue
@@ -367,22 +379,46 @@ def chutes(boites, pas=0.5):
     for k in range(1, n + 1):
         j, i = np.nonzero(ids == k)
         if len(j) * pas >= 1.5:
-            out.append((len(j) * pas, max(bords[(q, r)] for q, r in zip(j, i)), float(gx[i].mean()), float(gz[j].mean())))
+            out.append((len(j) * pas, max(bords[(q, r)] for q, r in zip(j, i)), float(gx[i].mean()), float(gz[j].mean()),
+                        [(float(gx[r]), float(bords[(q, r)]), float(gz[q])) for q, r in zip(j, i)]))
     return out
+
+
+def solides_maillage():
+    """{modèle: pièces en collision de maillage}, d'après les lots réellement fabriqués."""
+    out = {}
+    for f in sorted((R / "art/export/envoi/pose").glob("hautepine_[0-9].json")):
+        for x in json.loads(f.read_text(encoding="utf-8")):
+            out[x["nom"]] = {p["nom"] for p in x["pieces"] if p["solidite"] == "maillage"}
+    return out
+
+
+def maille(nom, solides):
+    """Points semés sur les pièces en maillage d'un modèle et de son intérieur."""
+    d, points = domaine_de(nom), []
+    for x in imp.manifeste(d)["modeles"]:
+        if x["nom"] in (nom, nom + "_interieur"):
+            for piece, t in cv.triangles(imp.CARTE / d / x.get("fichier", x["nom"] + ".glb")).items():
+                if piece in solides.get(x["nom"], ()):
+                    points.append(cv.semer(t, 150_000, np.random.default_rng(1))[1])
+    return np.concatenate(points) if points else np.empty((0, 3))
 
 
 def chutes_des_modeles():
     """Chaque modèle habité, puis chaque terrasse à raccord avec ses escaliers."""
-    out = {}
-    for nom in sorted(n for n in FICHES if domaine_de(n) == "hautepine"):
+    out, solides = {}, solides_maillage()
+    # L'escalier seul finit dans le vide par dessein : il n'est posé que contre un raccord, contrôlé avec son bâtiment.
+    for nom in sorted(n for n in FICHES if domaine_de(n) == "hautepine" and n != ESCALIER):
         boites = list(FICHES[nom]["boites"])
+        points = [maille(nom, solides)]
         if nom in RACCORDS:
             for (rx, rz), lacet, (nx, nz) in raccords_monde(nom, 0, 0, 0):
                 co, si = math.cos(math.radians(lacet)), math.sin(math.radians(lacet))
                 tour = np.array([[co, 0, si], [0, 1, 0], [-si, 0, co]])
                 o = np.array([rx + 8 * nx, 0, rz + 8 * nz])
                 boites += [(tour @ c + o, t, tour @ rot, g) for c, t, rot, g in fiche(ESCALIER)["boites"]]
-        out[nom] = chutes(boites)
+                points.append(maille(ESCALIER, solides) @ tour.T + o)
+        out[nom] = chutes(boites, maille=np.concatenate(points))
     return {n: c for n, c in out.items() if c}
 
 
@@ -569,7 +605,7 @@ def main():
         fautes, avis, vu, _, loin = controler(v, poses)
         for nom, c in chutes_des_modeles().items():
             fautes.append(f"plancher sans garde-corps, {nom} : "
-                          + ", ".join(f"{l:.1f} studs à {h:.1f} de haut vers ({x:.0f}, {z:.0f})" for l, h, x, z in c))
+                          + ", ".join(f"{l:.1f} studs à {h:.1f} de haut vers ({x:.0f}, {z:.0f})" for l, h, x, z, _ in c))
         vues = {"arrivée, vers le nord": ((-1245, -10300), 20), "Porte de la Sylve": ((-1180, -10420), 25),
                 "place, vers le nord": ((-1020, -10730), 0), "place, vers l'est": ((-1040, -10780), 90),
                 "place, vers l'ouest": ((-960, -10780), 270), "Allée, vers la tribune": ((-1100, -10820), 300)}

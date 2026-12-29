@@ -11,6 +11,7 @@ local ArmorData = require(Shared.data.ArmorData)
 local Market = require(Shared.logic.Market)
 local MarketData = require(Shared.data.MarketData)
 local Strings = require(Shared.data.Strings)
+local InviteTextes = require(Shared.data.textes.Marche)
 local Texts = require(Shared.data.MarketStrings)
 local TextsEn = require(Shared.data.MarketStringsEn)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
@@ -914,6 +915,16 @@ function MarketPage.start()
 	ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt)
 		if prompt.Name == "MarcheOuvrir" then
 			PageManager.open("market")
+		end
+	end)
+	-- L'invite est créée en français par le serveur : chaque joueur la lit dans sa langue.
+	ProximityPromptService.PromptShown:Connect(function(prompt: ProximityPrompt)
+		if prompt.Name == "MarcheOuvrir" then
+			local textes = if Strings.getLanguage() == "en"
+				then InviteTextes.en
+				else InviteTextes.fr
+			prompt.ActionText = textes.marche_ouvrir
+			prompt.ObjectText = textes.marche_objet
 		end
 	end)
 	PageManager.onChange(function(id: string?)

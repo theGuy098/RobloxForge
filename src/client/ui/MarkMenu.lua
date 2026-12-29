@@ -112,7 +112,12 @@ end
 
 local function blocked(): boolean
 	-- Une conversation réserve l'écran sous ce nom (DialoguePanel) ; le nom suffit, sans charger la boutique avec elle.
-	if PageManager.current() == DIALOGUE or UserInputService:GetFocusedTextBox() ~= nil then
+	-- `locked` : une scène tient l'écran, la roue reste fermée.
+	if
+		PageManager.current() == DIALOGUE
+		or PageManager.locked()
+		or UserInputService:GetFocusedTextBox() ~= nil
+	then
 		return true
 	end
 	local playerGui = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")

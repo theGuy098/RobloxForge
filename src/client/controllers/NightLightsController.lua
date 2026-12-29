@@ -9,7 +9,8 @@
 -- Coût :
 --   - un seul parcours du monde au démarrage, découpé en tranches (SCAN_CHUNK), puis DescendantAdded ;
 --   - aucune connexion par pièce : les pièces détruites sont retirées au passage de la mise à jour ;
---   - mise à jour à 4 Hz, et seulement quand le niveau d'allumage change ; choix des lumières 1 fois/s ;
+--   - mise à jour à 4 Hz, et seulement quand le niveau d'allumage peut changer (fondus, pièces neuves) ; choix des
+--     lumières 1 fois/s ;
 --   - la liste est traitée par tranches (APPLY_CHUNK pièces par image), jamais d'un seul coup.
 --
 -- L'heure vient de Lighting.ClockTime : le jour/nuit (AtmosphereController, drapeau dayNightWeather)
@@ -81,6 +82,8 @@ local accumulator = 0
 local tickCount = 0
 -- Prochaine pièce du passage en cours (parcours de la fin vers le début) ; 0 : aucun passage.
 local cursor = 0
+-- Heure du dernier passage commencé ; nil : des pièces neuves attendent le leur.
+local passHour: number? = nil
 local scanToken = 0
 local clock = 0
 local flickerClock = 0
@@ -236,6 +239,7 @@ local function consider(instance: Instance, root: Root)
 	}
 	table.insert(entries, entry)
 	known[instance] = entry
+	passHour = nil
 end
 
 -- Remet une pièce dans son état de jour.
@@ -324,10 +328,13 @@ end
 -- Demande un passage sur toute la liste. Un passage en cours se termine d'abord : la fin de liste
 -- repasse au suivant, le début n'est jamais oublié.
 local function startPass()
-	if cursor == 0 then
+	local hour = Lighting.ClockTime
+	-- En plein jour et en pleine nuit, rien ne peut avoir changé : la liste n'est pas relue.
+	if cursor == 0 and (passHour == nil or not NightLights.steady(passHour, hour)) then
 		cursor = #entries
+		passHour = hour
 	end
-	appliedLevel = NightLights.level(Lighting.ClockTime)
+	appliedLevel = NightLights.level(hour)
 end
 
 local function quality(): (string?, boolean)
@@ -600,6 +607,7 @@ function NightLightsController.stop()
 	accumulator = 0
 	tickCount = 0
 	cursor = 0
+	passHour = nil
 end
 
 -- Pour les tests et le diagnostic : niveau écrit sur les pièces et nombre de lumières allumées.

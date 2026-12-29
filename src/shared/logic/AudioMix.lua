@@ -205,6 +205,13 @@ end
 
 ---------------------------------------------------------------------------------------------------
 
+-- Facteur de la musique tiré des réglages du joueur, quand aucun SoundGroup « Music » ne les applique déjà :
+-- « VolumeMusique » vaut 1 à son réglage d'origine (comme SfxController), multiplié par le volume général.
+function AudioMix.musicFactor(music: any, master: any): number
+	local default = AudioMix.defaults.music
+	return clamp01(music, default) / default * clamp01(master, AudioMix.defaults.master)
+end
+
 -- Volume final d'un groupe : gain réglé × ducking (groupes baissés seulement) × focus. Résultat entre 0 et 1.
 function AudioMix.effective(settings: Settings, group: string, duck: number, focus: number): number
 	local factor = 1

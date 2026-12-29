@@ -51,7 +51,7 @@ end
 
 return function()
 	describe("Monstres retirés", function()
-		it("compte les 210 espèces, dont 201 avec un remplaçant prévu", function()
+		it("compte les 210 espèces, dont 202 avec un remplaçant prévu", function()
 			local prevus = 0
 			for id in Premiere do
 				if Remplacements.modeles[id] then
@@ -59,7 +59,7 @@ return function()
 				end
 			end
 			expect(compter(Premiere)).to.equal(210)
-			expect(prevus).to.equal(201)
+			expect(prevus).to.equal(202)
 		end)
 
 		if HORS_ROBLOX then

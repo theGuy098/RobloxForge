@@ -70,11 +70,38 @@ function ArbreEffets.attributs(profil: any): { [string]: number }
 	result.ArbreRegen = ArbreEffets.valeur("Esprit", stats.Esprit - base)
 	for secteur in ArbreEffets.clefs(profil.arbre.noeuds) do
 		for nom, valeur in regles.clefs[secteur] do
-			result[nom] += valeur
+			-- Les règles « Tech… » ne sont pas des attributs : ArbreTechniques les lit sur la compétence.
+			if result[nom] then
+				result[nom] += valeur
+			end
 		end
 	end
 	result.ArbreEsquive = math.clamp(result.ArbreEsquive, regles.esquive.min, regles.esquive.max)
 	return result
+end
+
+-- Les seuls nœuds qui changent une compétence : techniques des premiers anneaux et clefs à règle, dans l'ordre
+-- d'achat. Posés en texte sur le joueur (attribut « ArbreTechniques ») pour que sa barre calcule comme le serveur.
+function ArbreEffets.utiles(noeuds: any): { string }
+	local liste: { string } = {}
+	local set = ArbreMarque.ensemble(noeuds)
+	if type(noeuds) ~= "table" then
+		return liste
+	end
+	for _, id in noeuds do
+		if set[id] then
+			set[id] = nil -- une seule fois
+			local anneau, secteur, voie = ArbreMarque.lireId(id)
+			if anneau and secteur and voie then
+				local genre = ArbreMarque.fiche(anneau, secteur, voie).genre
+				local technique = genre == "technique" and anneau <= regles.techniques.dernierAnneau
+				if technique or (genre == "clef" and regles.clefs[secteur] ~= nil) then
+					table.insert(liste, id)
+				end
+			end
+		end
+	end
+	return liste
 end
 
 -- Pose (ou retire) les attributs sur le joueur. Serveur seulement.
@@ -82,6 +109,8 @@ function ArbreEffets.poser(player: any, profil: any)
 	for nom, valeur in ArbreEffets.attributs(profil) do
 		player:SetAttribute(nom, if valeur ~= 0 then valeur else nil)
 	end
+	local utiles = if StatsAuto.converti(profil) then ArbreEffets.utiles(profil.arbre.noeuds) else {}
+	player:SetAttribute("ArbreTechniques", if #utiles > 0 then table.concat(utiles, ",") else nil)
 end
 
 return ArbreEffets

@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.textes.Noms)
 local HudLayout = require(Shared.logic.HudLayout)
 local HudCurtain = require(script.Parent.HudCurtain)
 local Theme = require(script.Parent.Theme)
@@ -24,13 +25,13 @@ local function textOf(state: WorldEventController.WorldEventState): string?
 	local boss = state.boss
 	if boss ~= nil then
 		if boss.phase == "prealerte" then
-			return Strings.get("ui_evenement_prealerte", boss.minutesLeft, boss.name)
+			return Strings.get("ui_evenement_prealerte", boss.minutesLeft, Noms.dire(boss.name))
 		elseif boss.phase == "alerte" then
-			return Strings.get("ui_evenement_alerte", boss.name)
+			return Strings.get("ui_evenement_alerte", Noms.dire(boss.name))
 		elseif boss.phase == "apparition" then
-			return Strings.get("ui_evenement_apparition", boss.name, boss.minutesLeft)
+			return Strings.get("ui_evenement_apparition", Noms.dire(boss.name), boss.minutesLeft)
 		elseif boss.phase == "mort" then
-			return Strings.get("ui_evenement_mort", boss.name)
+			return Strings.get("ui_evenement_mort", Noms.dire(boss.name))
 		end
 	end
 	local season = state.seasons[1]

@@ -9,6 +9,7 @@ local TextService = game:GetService("TextService")
 local UserInputService = game:GetService("UserInputService")
 
 local Strings = require(ReplicatedStorage:WaitForChild("Shared").data.Strings)
+local Noms = require(ReplicatedStorage:WaitForChild("Shared").data.textes.Noms)
 local DialogueController = require(script.Parent.Parent.controllers.DialogueController)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local LootToast = require(script.Parent.LootToast)
@@ -94,7 +95,7 @@ local function questTitle(quest: any): string
 	if type(quest.titleKey) == "string" and Strings.has(quest.titleKey) then
 		return Strings.get(quest.titleKey)
 	end
-	return quest.title
+	return Noms.dire(quest.title)
 end
 
 function DialoguePanel.close()
@@ -234,7 +235,7 @@ render = function()
 	if view == nil then
 		return
 	end
-	setSpeaker(Strings.get("npc_title", view.name, view.place))
+	setSpeaker(Strings.get("npc_title", Noms.dire(view.name), view.place))
 	Theme.clear(pageText)
 	Theme.clear(pageReplies)
 
@@ -268,7 +269,7 @@ render = function()
 	end
 	for _, quest in view.quests do
 		line(pageText, questTitle(quest), 17, LEATHER)
-		line(pageText, quest.objective, 14, MUTED)
+		line(pageText, Noms.dire(quest.objective), 14, MUTED)
 		if quest.status ~= "available" and quest.status ~= "ready" and quest.status ~= "active" then
 			line(pageText, Strings.get("quest_locked", quest.level), 14, RED)
 		end

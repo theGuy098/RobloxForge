@@ -331,6 +331,115 @@ regions.marches_sylvestres = {
 		),
 	},
 }
+-- Côte des Brisants et Basses-Fanges (drapeau `repairesCote`) : mêmes gestes, matières du rivage et des brumes.
+-- Quelques gisements posés près des villages ; le reste vient de la graine.
+regions.cote_des_brisants = {
+	region = "cote_des_brisants",
+	drapeau = "repairesCote",
+	center = { -27450, 1000 },
+	levelStep = 600,
+	levels = { 25, 40 },
+	cell = 150,
+	attempts = 3,
+	chance = 0.5,
+	roadMargin = 10,
+	waterMargin = 3,
+	keepOut = { { -27450, 1000, 220 } },
+	spots = {
+		{ kind = "arbre", x = -27150, z = 1000 },
+		{ kind = "herbe", x = -27200, z = 1150 },
+		{ kind = "berge", x = -27250, z = 800 },
+		{ kind = "minerai", x = -27150, z = 850 },
+	},
+	order = { "arbre", "herbe", "berge", "minerai" },
+	kinds = {
+		arbre = sylve(
+			val.arbre,
+			{ prairie_vallonnee = 1, vallee_fluviale = 2, lande_bruyere = 0.5 },
+			{
+				entry("bois_bois_de_chene_des_rives", 5),
+				entry("bois_bois_de_orme_des_rives", 4),
+				entry("bois_ench_bois_de_orme_marin", 1, 6),
+			}
+		),
+		herbe = sylve(
+			val.herbe,
+			{ prairie_vallonnee = 2, lande_bruyere = 3, plages_dunes_cotieres = 1 },
+			{
+				entry("herbe_sauge_des_rives", 4),
+				entry("herbe_achillee_des_rives", 4),
+				entry("fleur_fleur_de_sel", 3),
+			}
+		),
+		berge = sylve(
+			val.berge,
+			{ plages_dunes_cotieres = 3, cote_rocheuse = 1, vallee_fluviale = 3 },
+			{
+				entry("fibre_lin_brut", 5),
+				entry("fibre_chanvre_brut", 3, 6),
+				entry("herbe_melisse_des_rives", 2),
+			}
+		),
+		minerai = sylve(
+			val.minerai,
+			{ cote_rocheuse = 3, lande_bruyere = 2, plages_dunes_cotieres = 0.3 },
+			{
+				entry("minerai_minerai_de_fer", 6),
+				entry("minerai_minerai_de_etain", 4),
+				entry("pierre_bloc_de_granit", 4),
+				entry("gemme_aigue_marine_brute", 0.4, 6),
+			}
+		),
+	},
+}
+-- La côte est basse : le minerai y vient aussi à plat.
+regions.cote_des_brisants.kinds.minerai.slope = { 0, 1.6 }
+
+regions.basses_fanges = {
+	region = "basses_fanges",
+	drapeau = "repairesCote",
+	center = { 17250, 16600 },
+	levelStep = 500,
+	levels = { 38, 58 },
+	cell = 150,
+	attempts = 3,
+	chance = 0.5,
+	roadMargin = 10,
+	waterMargin = 3,
+	keepOut = { { 17250, 16600, 220 } },
+	spots = {
+		{ kind = "herbe", x = 17000, z = 16500 },
+		{ kind = "herbe", x = 17050, z = 16750 },
+		{ kind = "champignon", x = 17000, z = 16620 },
+		{ kind = "arbre", x = 16980, z = 16350 },
+	},
+	order = { "arbre", "herbe", "champignon" },
+	kinds = {
+		arbre = sylve(
+			val.arbre,
+			{ marais_tempere = 3, mangrove = 2, foret_feuillus = 2, vallee_fluviale = 1 },
+			{
+				entry("bois_bois_de_saule_des_brumes", 5),
+				entry("bois_bois_de_frene_des_brumes", 4),
+				entry("bois_bois_de_if_des_brumes", 0.5, 6),
+			}
+		),
+		herbe = sylve(val.herbe, { marais_tempere = 4, mangrove = 3, vallee_fluviale = 2 }, {
+			entry("herbe_romarin_des_brumes", 4),
+			entry("herbe_sauge_des_brumes", 4),
+			entry("herbe_millepertuis_des_brumes", 3),
+			entry("reactif_tourbe", 2),
+		}),
+		champignon = sylve(
+			val.champignon,
+			{ marais_tempere = 3, mangrove = 2, foret_feuillus = 3 },
+			{
+				entry("champi_amanite_tue_mouches", 4),
+				entry("champi_pleurote", 4),
+			}
+		),
+	},
+}
 GatherRegions.regions = regions
 
 -- Région de récolte par identifiant de Region.regionAt ; nil si la région n'a pas de table (l'ancien plan reste).

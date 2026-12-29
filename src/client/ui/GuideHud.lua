@@ -13,6 +13,7 @@ local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.textes.Noms)
 local Guide = require(Shared.logic.Guide)
 local HudLayout = require(Shared.logic.HudLayout)
 local HudCurtain = require(script.Parent.HudCurtain)
@@ -83,9 +84,9 @@ local function updatePanelText()
 	local titleKey = guide.titleKey
 	parts.name.Text = if typeof(titleKey) == "string" and Strings.has(titleKey)
 		then Strings.get(titleKey)
-		elseif typeof(guide.title) == "string" then guide.title
+		elseif typeof(guide.title) == "string" then Noms.dire(guide.title)
 		else ""
-	parts.objective.Text = label
+	parts.objective.Text = Noms.dire(label)
 	local level = guide.level
 	if typeof(level) == "table" then
 		if level.kind == "above" then
@@ -227,6 +228,7 @@ local function renderFrame()
 		or guide == nil
 		or typeof(guide.target) ~= "table"
 		or menuOpen()
+		or PageManager.locked()
 		or (parts.compact and not parts.panel.Visible)
 	then
 		hideArrow()

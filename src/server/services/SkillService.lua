@@ -7,9 +7,11 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ArbreTechniques = require(Shared.logic.ArbreTechniques)
 local ArmorData = require(Shared.data.ArmorData)
 local SkillData = require(Shared.data.SkillData)
 local SkillTargeting = require(Shared.logic.SkillTargeting)
+local ServerConfig = require(Shared.data.ServerConfig)
 local Skills = require(Shared.logic.Skills)
 local AuditLog = require(script.Parent.AuditLog)
 local CombatService = require(script.Parent.CombatService)
@@ -49,6 +51,15 @@ local function use(player: Player, skillId: string, slot: string?): any
 	-- selene: allow(shadowing)
 	local casters = if armor then armorCasters else casters
 	local def = skills.get(skillId)
+	-- Technique de l'arbre de la marque : compétence donnée ou améliorée, relue du profil.
+	local arbre = if not armor
+			and data
+			and (ServerConfig.features :: any).arbreMarque == true
+		then ArbreTechniques.pour(data, skillId)
+		else nil
+	if arbre then
+		skills, def = ArbreTechniques.moteur(arbre), arbre
+	end
 	if armor and data then
 		-- La capacité doit être celle d'une pièce réellement portée à cet emplacement.
 		local uid = if data.equipment then data.equipment[slot :: string] else nil
@@ -116,8 +127,8 @@ local function use(player: Player, skillId: string, slot: string?): any
 	)
 	local casterEffects = CombatService.effectsOf(player)
 	local ok, reason = skills.use(caster, {
-		classId = if armor then "armure" else (data.classId or ""),
-		level = if armor then 1 else data.level,
+		classId = if armor then "armure" elseif arbre then arbre.classId else (data.classId or ""),
+		level = if armor or arbre then 1 else data.level,
 		skillId = skillId,
 		now = now,
 		distance = plan.distance,

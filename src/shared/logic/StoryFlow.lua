@@ -19,6 +19,7 @@ end
 local DialogueFlow = load("logic", "DialogueFlow")
 local DialogueTree = load("logic", "DialogueTree")
 local Routes = load("data", "ReperesMonstresRoutes")
+local Cote = load("data", "ReperesMonstresCote")
 
 -- Types d'objectif. Un objectif avec `scene` se termine quand la scène est jouée jusqu'au bout.
 --   talk (parler), reach (aller), kill (abattre), gather (récolter), craft (fabriquer), deliver (remettre),
@@ -189,6 +190,10 @@ function StoryFlow.readiness(features: any, profile: any): { [string]: boolean }
 			and features.repairesSylve == true
 			and Routes.pret("repairesRoute")
 			and Routes.pret("repairesSylve"),
+		-- La côte et les marais : drapeau `repairesCote` et ses espèces prêtes.
+		chasse_cote = features.monstresVal == true
+			and features.repairesCote == true
+			and Cote.pret(),
 		-- Auréval : les premières bêtes sont à trois minutes de la Tour, à l'opposé de la suite. Toujours le remplaçant.
 		chasse_aureval = false,
 		-- Bois de Hautépine : la récolte par région, avec la Sylve.

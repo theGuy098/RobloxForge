@@ -80,6 +80,7 @@ local Remplacements: { modeles: { [string]: string }, ajouts: { string }, prets:
 			-- Fosses du Col (cimes et mines)
 			gobelin_mineur = "kobold_prospecteur",
 			golem_de_schiste = "golem_menhir",
+			contremaitre_de_fer = "contremaitre_pilon", -- boss, modèle fait exprès
 			chauve_souris_de_fosse = "chauve_cristal",
 			scolopendre_de_veine = "tunnelier_adamantin",
 			bouquetin_ferreux = "bouquetin_gravelame",

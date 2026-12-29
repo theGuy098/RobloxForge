@@ -109,7 +109,8 @@ end
 
 -- Dégaine tout de suite ; le rengainage attend que la main atteigne le dos.
 local function setSheathed(character: Model, sheathed: boolean)
-	if (character:GetAttribute("Sheathed") == true) == sheathed then
+	-- Rien de posé au début de la vie : le premier geste compte aussi comme un changement.
+	if character:GetAttribute("Sheathed") == sheathed then
 		return
 	end
 	character:SetAttribute("Sheathed", sheathed)
@@ -196,23 +197,7 @@ local function tickStatuses()
 			end
 		end
 		if state.lenteur > 0 and foe.alive() then
-			-- Le ralentissement passe par les effets que les monstres lisent déjà.
-			local slow = {
-				type = "slow",
-				skillId = "statut",
-				magnitude = state.lenteur,
-				expiresAt = now + STATUS_PERIOD * 2,
-				amount = 0,
-				interval = 0,
-				nextTickAt = 0,
-			}
-			local index = #foe.effects + 1
-			for i, active in foe.effects do
-				if active.skillId == "statut" then
-					index = i
-				end
-			end
-			foe.effects[index] = slow
+			Statuts.ralentir(foe.effects :: any, state.lenteur, now, STATUS_PERIOD * 2)
 		end
 	end
 end

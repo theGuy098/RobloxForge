@@ -128,7 +128,9 @@ function Verrouillage.start(monsters: () -> { BasePart })
 	marker.AlwaysOnTop = true
 	marker.Size = UDim2.fromOffset(30, 30)
 	marker.Enabled = false
-	marker.Parent = gui
+	marker.ResetOnSpawn = false
+	-- Hors du ScreenGui : un BillboardGui rangé dedans ne s'affiche pas.
+	marker.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 	local mark = ring:Clone()
 	mark.Size = UDim2.fromOffset(26, 26)
 	mark.Parent = marker
@@ -166,7 +168,11 @@ function Verrouillage.start(monsters: () -> { BasePart })
 			and character ~= nil
 			and type(character:GetAttribute("WeaponCategory")) == "string"
 		elapsed += dt
-		if elapsed < 0.1 or etat.cible == nil then
+		if etat.cible == nil then
+			elapsed = 0
+			return
+		end
+		if elapsed < 0.1 then
 			return
 		end
 		local step = elapsed

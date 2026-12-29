@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Noms = require(Shared.data.textes.Noms)
 local ArmorData = require(Shared.data.ArmorData)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.controllers.State)
@@ -159,7 +160,7 @@ function ArmorSkillBar.start()
 				anyWorn = true
 				entry.stroke.Color = TINTS[piece.material] or Theme.night.text
 				local label = entry.button:FindFirstChild("Name") :: TextLabel
-				label.Text = piece.skillName
+				label.Text = Noms.dire(piece.skillName)
 			end
 		end
 		holder.Visible = anyWorn

@@ -60,6 +60,15 @@ return function()
 			expect(Statuts.avancer(board, 3, toujours)[1].lenteur).to.equal(1)
 		end)
 
+		it("écrit un ralentissement puis un gel, sans empiler les entrées", function()
+			local effects = {}
+			Statuts.ralentir(effects, 0.5, 0, 0.5)
+			expect(effects[1].type).to.equal("slow")
+			Statuts.ralentir(effects, 1, 1, 0.5)
+			expect(#effects).to.equal(1)
+			expect(effects[1].type).to.equal("freeze")
+		end)
+
 		it("oublie un monstre mort", function()
 			local board = Statuts.new()
 			Statuts.frapper(board, "a", "A", coup())

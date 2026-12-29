@@ -18,6 +18,7 @@ local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 local AuditLog = require(script.Parent.AuditLog)
 local CielFenduService = require(script.Parent.CielFenduService)
+local ServerConfig = require(Shared.data.ServerConfig)
 local PlayerService = require(script.Parent.PlayerService)
 local SafeTeleport = require(script.Parent.SafeTeleport)
 
@@ -171,6 +172,35 @@ local function bring(player: Player, session: OuvertureSession.Session, id: stri
 	end
 end
 
+-- L'histoire reprend après la fête : la redemander serait refaire la scène en moins bien.
+local function passerLaFete(player: Player, data: DataService.PlayerData)
+	local quete = Data.quete
+	local suivi = data.mainQuest
+	if (ServerConfig.features :: any).story ~= true or suivi.done[quete.id] then
+		return
+	end
+	suivi.done[quete.id] = true
+	suivi.current, suivi.index, suivi.count = nil, 0, 0
+	local ok, raison = pcall(function()
+		local quests = require(script.Parent.QuestService) :: any
+		quests.reward(player, { xp = quete.xp, ecus = quete.ecus })
+		quests.refresh(player)
+	end)
+	if not ok then
+		AuditLog.record(
+			"ouverture_recompense",
+			{ userId = player.UserId, raison = tostring(raison) },
+			"warn"
+		)
+	end
+end
+
+-- Joueur d'avant la scène (drapeau allumé après coup) : son histoire a commencé, on ne la lui rejoue pas.
+-- Pas le niveau : le tutoriel en donne pendant la scène, et une coupure doit la rendre neuve.
+local function dejaJoue(data: DataService.PlayerData): boolean
+	return data.storyFlags.lanterne ~= nil or next(data.mainQuest.done) ~= nil
+end
+
 local function finish(player: Player, session: OuvertureSession.Session)
 	local data = DataService.get(player)
 	if data == nil or session.rejouee then
@@ -190,6 +220,7 @@ local function finish(player: Player, session: OuvertureSession.Session)
 			)
 		end)
 	end
+	passerLaFete(player, data)
 	AuditLog.record("ouverture_vue", { userId = player.UserId, ruban = session.ruban })
 	CielFenduService.setSeen(player, true)
 end
@@ -257,6 +288,9 @@ function OuvertureService.isPlaying(player: Player): boolean
 end
 
 local function onReady(player: Player, data: DataService.PlayerData)
+	if not data.introSeen and dejaJoue(data) then
+		data.introSeen = true
+	end
 	CielFenduService.setSeen(player, data.introSeen)
 	if not data.introSeen then
 		open(player, false)

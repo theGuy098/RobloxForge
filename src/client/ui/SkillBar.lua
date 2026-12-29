@@ -8,9 +8,11 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ArbreTechniques = require(Shared.logic.ArbreTechniques)
 local SkillData = require(Shared.data.SkillData)
 local Skills = require(Shared.logic.Skills)
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.textes.Noms)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.controllers.State)
 local HudLayout = require(Shared.logic.HudLayout)
@@ -51,7 +53,12 @@ type Slot = {
 
 local function skillList(): { any }
 	local classes = State.classes
-	return skills.forClass(if classes then classes.classId else nil)
+	local classId = if classes then classes.classId else nil
+	local list = skills.forClass(classId)
+	if (ServerConfig.features :: any).arbreMarque ~= true then
+		return list
+	end
+	return ArbreTechniques.barreDe(Players.LocalPlayer, list, classId)
 end
 
 local function playerLevel(): number
@@ -143,7 +150,7 @@ function SkillBar.start()
 	local function use(index: number)
 		local skill = slots[index].skill
 		local classes = State.classes
-		if skill == nil or classes == nil or busy then
+		if skill == nil or (classes == nil and not skill.arbre) or busy then
 			return
 		end
 		-- Appeler une compétence fait apparaître la barre, même hors combat.
@@ -151,9 +158,10 @@ function SkillBar.start()
 		local now = os.clock()
 		skills.regen(caster, now)
 		-- Distance nulle : seul le serveur connaît les cibles.
-		local ok, reason = skills.canUse(caster, {
-			classId = classes.classId,
-			level = playerLevel(),
+		local rules = if skill.arbre then ArbreTechniques.moteur(skill) else skills
+		local ok, reason = rules.canUse(caster, {
+			classId = if skill.arbre then skill.classId else classes.classId,
+			level = if skill.arbre then 1 else playerLevel(),
 			skillId = skill.id,
 			now = now,
 			distance = 0,
@@ -175,7 +183,7 @@ function SkillBar.start()
 		end
 		if result.ok then
 			caster.readyAt[skill.id] = after + (result.cooldown or skill.cooldown)
-			say(skill.name)
+			say(Noms.dire(skill.name))
 		else
 			refuse(result.reason)
 		end
@@ -306,7 +314,7 @@ function SkillBar.start()
 				local color = skill.animation.color
 				local tint = Theme.rgb(color)
 				slot.stroke.Color = tint
-				slot.name.Text = skill.name
+				slot.name.Text = Noms.dire(skill.name)
 			end
 		end
 	end
@@ -363,6 +371,10 @@ function SkillBar.start()
 	end)
 
 	State.onChange(rebuild)
+	-- Arbre de la marque : un nœud pris ou une compétence choisie change la barre tout de suite.
+	for _, attribut in { "ArbreTechniques", "ArbreBarre" } do
+		Players.LocalPlayer:GetAttributeChangedSignal(attribut):Connect(rebuild)
+	end
 	rebuild()
 end
 

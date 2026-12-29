@@ -10,6 +10,7 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Noms = require(Shared.data.textes.Noms)
 local Categories = require(Shared.data.combat.Categories)
 local Profiles = require(Shared.logic.combat.Profiles)
 local CombatController = require(script.Parent.Parent.controllers.combat.CombatController)
@@ -285,8 +286,8 @@ function CombatHud.start()
 				)
 				else Texte.get("interfaces_combat_garde"),
 			dodge = Texte.get("interfaces_combat_esquive"),
-			skill1 = data.skills[1] and data.skills[1].name or "",
-			skill2 = data.skills[2] and data.skills[2].name or "",
+			skill1 = data.skills[1] and Noms.dire(data.skills[1].name) or "",
+			skill2 = data.skills[2] and Noms.dire(data.skills[2].name) or "",
 			ultimate = Texte.get("interfaces_combat_ultime"),
 		}
 		for action, slot in slots do

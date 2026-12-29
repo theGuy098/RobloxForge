@@ -25,7 +25,19 @@ local MORT = 0.5 -- durée des éclats (s)
 local TREMBLE, TREMBLE_DUREE = 0.08, 0.12
 local ECLATS = 5
 
-type Ruban = { beam: Beam, a0: Attachment, a1: Attachment, opacite: number, vu: number }
+-- `teinte` et `q0` à `q3` : ce qui est déjà écrit sur le ruban, pour ne rien recalculer à l'identique.
+type Ruban = {
+	beam: Beam,
+	a0: Attachment,
+	a1: Attachment,
+	opacite: number,
+	vu: number,
+	teinte: Color3?,
+	q0: Vector3?,
+	q1: Vector3?,
+	q2: Vector3?,
+	q3: Vector3?,
+}
 type Eclat = { rubans: { Ruban }, points: { Vector3 }, age: number }
 type Fiche = {
 	source: Instance, -- Part du monstre ou modèle du personnage
@@ -108,6 +120,11 @@ local function axes(position: Vector3, sens: Vector3): CFrame
 end
 
 local function poser(r: Ruban, q0: Vector3, q1: Vector3, q2: Vector3, q3: Vector3)
+	-- Les points sont relatifs à l'ancre : ils ne bougent que si la courbe change.
+	if r.q0 == q0 and r.q1 == q1 and r.q2 == q2 and r.q3 == q3 then
+		return
+	end
+	r.q0, r.q1, r.q2, r.q3 = q0, q1, q2, q3
 	r.a0.CFrame = axes(q0, q1 - q0)
 	r.a1.CFrame = axes(q3, q3 - q2)
 	r.beam.CurveSize0 = (q1 - q0).Magnitude
@@ -132,7 +149,8 @@ local function peindre(
 		r.opacite, r.vu = opacite, alpha
 		beam.Transparency = NumberSequence.new(1 - opacite * alpha)
 	end
-	if beam.Color.Keypoints[1].Value ~= teinte then
+	if r.teinte ~= teinte then
+		r.teinte = teinte
 		beam.Color = ColorSequence.new(teinte)
 	end
 	beam.Width0, beam.Width1 = largeur, largeur

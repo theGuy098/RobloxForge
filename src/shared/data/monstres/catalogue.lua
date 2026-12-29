@@ -1943,7 +1943,7 @@ local catalogue: { [string]: MonstreDef } = {
 		id = "contremaitre_de_fer",
 		morphotype = "Massif",
 		apparence = "contremaitre_de_fer",
-		taille = 11.5,
+		taille = 12.5,
 		vitesseMarche = 7,
 		vitesseCourse = 8,
 		animParams = { vitesse = 1.145, amplitude = 0.896, posture = 0.025 },

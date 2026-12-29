@@ -60,6 +60,15 @@ local ETATS = {
 		end,
 	},
 	{
+		-- Scène rejouée : le bouton « Passer » reste au coin pendant les répliques.
+		"replique_et_passer",
+		function(e, l)
+			e.coin("ouv_passer", function() end)
+			e.texte("replique", l("ouv_haldren_lanterne"), 60, l("ouv_nom_haldren"))
+			e.geste({ texte = l("ouv_geste_prendre"), touche = "E", bouton = true })
+		end,
+	},
+	{
 		"titre",
 		function(e, l)
 			e.texte("titre", l("ouv_titre"), 60)
