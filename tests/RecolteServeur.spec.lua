@@ -219,6 +219,53 @@ return function()
 		end)
 	end)
 
+	describe("pêche : la fin arrive pendant un appui", function()
+		-- Le temps simulé par PecheTirer peut finir le combat : l'écran doit l'apprendre.
+		local function combat()
+			local m, _, butins = monde()
+			local partage = m.service("GatherShared")
+			partage.reader = function()
+				return {
+					sample = function()
+						return 60, 65, "riviere"
+					end,
+				}
+			end
+			local joueur = m.joueur(2, Faux.profil(1), 0, 66, 0)
+			joueur.Character.HumanoidRootPart.CFrame = Faux.CFrame.new(0, 66, 0)
+			m.service("PecheService").start()
+			expect(m.appelle(joueur, "PecheLancer", false).ok).to.equal(true)
+			for _ = 1, 700 do
+				m.avance(0.1)
+				if m.dernier(joueur, "PecheEtat").phase == "touche" then
+					break
+				end
+			end
+			m.avance(0.3)
+			expect(m.appelle(joueur, "PecheFerrer").ok).to.equal(true)
+			return m, joueur, butins
+		end
+
+		it("annonce la ligne cassée", function()
+			avec({ "peche" }, function()
+				local m, joueur = combat()
+				m.appelle(joueur, "PecheTirer", true)
+				m.clock += 30
+				m.appelle(joueur, "PecheTirer", false)
+				expect(m.dernier(joueur, "PecheEtat").phase).to.equal("casse")
+			end)
+		end)
+
+		it("annonce le poisson échappé", function()
+			avec({ "peche" }, function()
+				local m, joueur = combat()
+				m.clock += 10
+				m.appelle(joueur, "PecheTirer", true)
+				expect(m.dernier(joueur, "PecheEtat").phase).to.equal("echappe")
+			end)
+		end)
+	end)
+
 	describe("cuisine et repas", function()
 		it("la soupe du panier se cuisine, se mange et sert", function()
 			avec({ "cuisine" }, function()

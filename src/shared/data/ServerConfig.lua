@@ -140,7 +140,7 @@ local ServerConfig: ServerConfig = {
 		retoursCombat = false, -- expérience qui vole vers la marque, gros impacts, recharges lisibles (RetoursCombatController)
 		recolte = false, -- gisements du Val d'Aube (GatherRegionService) ; jamais avec GatherService
 		peche = false, -- pêche au Val d'Aube (PecheService)
-		cuisine = false, -- cuisine et repas (RepasService) : seul le bonus de force agit pour l'instant
+		cuisine = false, -- cuisine et repas (RepasService) : dégâts, défense, expérience, vie rendue
 		fauneAmbiance = false, -- petits animaux d'ambiance ; sans leurs modèles, des boîtes et des boules
 		pageUnique = false, -- sac en liste et fiche, un seul bouton (PageListeFiche) : à voir sur téléphone
 		forgeGestes = false, -- forge en cinq gestes : seule façon de faire une arme (ForgeGestesService)
@@ -318,6 +318,7 @@ ServerConfig.profiles = {
 			"retoursCombat",
 			"recolte",
 			"peche",
+			"cuisine",
 			"pageUnique",
 			"marqueAvantBras",
 			"forgeGestes",

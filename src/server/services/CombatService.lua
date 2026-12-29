@@ -241,6 +241,7 @@ function CombatService.hitPlayer(
 	end
 	fraction *= multiplier * (1 - ProgressionService.destinyBonus(player, "defense"))
 	fraction *= 1 - CombatService.armorOf(player)
+	fraction *= 1 - (tonumber(player:GetAttribute("RepasEndurance")) or 0)
 	local effects = CombatService.effectsOf(player)
 	local now = os.clock()
 	local pool = CombatService.healthPool(player)
