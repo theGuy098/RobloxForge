@@ -339,8 +339,15 @@ ServerConfig.profiles = {
 			"repairesRoute",
 			"repairesSylve",
 			"music",
+			"coffres",
+			"passeurs",
+			"guilde",
+			"reputation",
 		},
-		services = with({ "AntiCheatService", "ErrorTelemetryService" }, PLAYER_SERVICES),
+		services = with(
+			{ "AntiCheatService", "ErrorTelemetryService", "MarketService" },
+			PLAYER_SERVICES
+		),
 		controllers = PLAYER_CONTROLLERS,
 		menu = true,
 		slimeIntro = false,

@@ -121,7 +121,8 @@ return function()
 			expect(compte[PasseursData.tag]).to.equal(villes)
 			expect(compte.PosteDeGarde).to.equal(villes)
 			expect(compte.TableauDesPrimes).to.equal(1)
-			expect(compte.GuichetGuilde).to.equal(1)
+			-- La Tour et le comptoir du Val d'Aube.
+			expect(compte.GuichetGuilde).to.equal(2)
 			expect(compte.SortieEgout).to.equal(1)
 			expect(compte.CellulePrison).to.equal(#PrisonData.cells)
 			for _, nom in PrisonData.cells do

@@ -107,6 +107,8 @@ ServicesVilleData.villes = {
 ServicesVilleData.tour = {
 	tableau = { -3790, 51.6, -5356 },
 	guichet = { -3812, 51.3, -5356 },
+	-- Comptoir de la Guilde au Val d'Aube, sur la place près de la halle : la Tour est à 12 000 studs du départ.
+	relais = { -178, 66.4, 7068 },
 }
 
 -- Prison : plan d'art/blender/batiments/cathedrale.py posé sur le centre de la cathédrale (9500, -16500), façade
