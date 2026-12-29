@@ -10,6 +10,7 @@ local RunService = game:GetService("RunService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local CombatConfig = require(Shared.data.CombatConfig)
 local Balance = require(Shared.data.combat.Balance)
+local ProgressionData = require(Shared.data.ProgressionData)
 local Bricks = require(Shared.data.combat.Bricks)
 local Categories = require(Shared.data.combat.Categories)
 local ComboMachine = require(Shared.logic.combat.ComboMachine)
@@ -565,7 +566,10 @@ local function dodge(actor: Actor, yaw: number, way: string, roll: boolean)
 	if now < (state.ready.dodge or 0) then
 		return
 	end
-	state.ready.dodge = now + Balance.dodge.cooldown
+	-- Arbre de la marque : l'esquive revient plus vite (ou plus lentement, selon la clef).
+	local cooldown = Balance.dodge.cooldown
+		* (1 - (tonumber(actor.player:GetAttribute("ArbreEsquive")) or 0))
+	state.ready.dodge = now + cooldown
 	state.invulnerableUntil = now + Balance.dodge.invulnerable
 	state.token += 1
 	state.busyUntil = now + Balance.dodge.duration
@@ -584,7 +588,7 @@ local function dodge(actor: Actor, yaw: number, way: string, roll: boolean)
 	RemoteService.push(
 		actor.player,
 		"CombatEvent",
-		{ type = "cooldown", slot = "dodge", duration = Balance.dodge.cooldown }
+		{ type = "cooldown", slot = "dodge", duration = cooldown }
 	)
 end
 
@@ -677,9 +681,14 @@ local function defend(player: Player, source: { part: BasePart, effects: any }?)
 	if not state.guarding then
 		return 1
 	end
+	local reduction = math.clamp(
+		Balance.guard.reduction + (tonumber(player:GetAttribute("ArbreGarde")) or 0),
+		0,
+		0.9
+	)
 	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 	if not root or not source then
-		return 1 - Balance.guard.reduction
+		return 1 - reduction
 	end
 	local offset = source.part.Position - (root :: BasePart).Position
 	local flat = Vector3.new(offset.X, 0, offset.Z)
@@ -698,7 +707,25 @@ local function defend(player: Player, source: { part: BasePart, effects: any }?)
 		"CombatEvent",
 		{ type = "blocked", parry = parried, position = source.part.Position }
 	)
-	return if parried then 0 else 1 - Balance.guard.reduction
+	return if parried then 0 else 1 - reduction
+end
+
+-- Arbre de la marque (Esprit) : un peu de vie rendue hors combat ; une clef en garde une part en combat.
+local function regenerate(player: Player, state: State, elapsed: number)
+	local rate = tonumber(player:GetAttribute("ArbreRegen"))
+	if rate == nil then
+		return
+	end
+	local rules = ProgressionData.arbre.regen
+	if os.clock() - state.lastCombat < rules.delai then
+		rate *= tonumber(player:GetAttribute("ArbreRegenCombat")) or 0
+	end
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if humanoid and rate > 0 and humanoid.Health < humanoid.MaxHealth then
+		local units = CombatService.healthPool(player) * rate * elapsed / rules.periode
+		CombatService.heal(player, humanoid, units)
+	end
 end
 
 function CombatActionService.start()
@@ -729,6 +756,7 @@ function CombatActionService.start()
 		if elapsed < 0.5 then
 			return
 		end
+		local step = elapsed
 		elapsed = 0
 		local now = os.clock()
 		for _, player in Players:GetPlayers() do
@@ -741,6 +769,7 @@ function CombatActionService.start()
 				state = newState()
 				states[player] = state
 			end
+			regenerate(player, state, step)
 			if not state.guarding and now - state.lastCombat >= Balance.sheathe.after then
 				setSheathed(character, true)
 			end

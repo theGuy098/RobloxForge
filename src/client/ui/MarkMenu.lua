@@ -14,11 +14,14 @@ local ServerConfig = require(Shared.data.ServerConfig)
 local HudLayout = require(Shared.logic.HudLayout)
 local RadialMenu = require(Shared.logic.RadialMenu)
 local TouchLayout = require(Shared.logic.TouchLayout)
+local State = require(script.Parent.Parent.controllers.State)
 local Fissure = require(script.Parent.Fissure)
 local LivingGold = require(script.Parent.LivingGold)
+local LootToast = require(script.Parent.LootToast)
 local PageManager = require(script.Parent.PageManager)
 local RadialMenuView = require(script.Parent.RadialMenuView)
 local Texte = require(script.Parent.Texte)
+local Strings = require(Shared.data.Strings)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
 
@@ -489,6 +492,75 @@ local function buildHint(parent: ScreenGui)
 	end)
 end
 
+-- Points de compétence à placer, d'après le serveur (0 sans arbre).
+local function pointsArbre(): number
+	local player = State.player
+	return if player and type(player.pointsArbre) == "number" then player.pointsArbre else 0
+end
+
+-- Arbre de la marque : trois lignes à la montée de niveau (sans fenêtre ni bouton, le jeu continue), et la marque
+-- qui pulse avec le nombre de points jusqu'à la dépense.
+local function buildPoints(parent: ScreenGui)
+	local button = parent:FindFirstChild("Mark") :: TextButton?
+	local badge: TextLabel? = nil
+	if button then
+		local disc = Theme.label(button, "", 15, Theme.gold.ink)
+		disc.Name = "Points"
+		disc.AutomaticSize = Enum.AutomaticSize.None
+		disc.AnchorPoint = Vector2.new(0.5, 0.5)
+		disc.Position = UDim2.fromScale(0.85, 0.15)
+		disc.Size = UDim2.fromOffset(24, 24)
+		disc.BackgroundColor3 = Theme.gold.core
+		disc.BackgroundTransparency = 0
+		disc.TextXAlignment = Enum.TextXAlignment.Center
+		disc.TextYAlignment = Enum.TextYAlignment.Center
+		disc.ZIndex = 3
+		disc.Visible = false
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(0.5, 0)
+		corner.Parent = disc
+		badge = disc
+	end
+
+	local level: number? = nil
+	local function check()
+		local player = State.player
+		if player == nil then
+			return
+		end
+		local points = pointsArbre()
+		if badge then
+			badge.Text = tostring(points)
+			badge.Visible = points > 0
+		end
+		if level ~= nil and player.level > level and player.converti == true then
+			-- Dans la file du butin : aucune fenêtre, aucun bouton, et elle attend qu'une page soit fermée.
+			LootToast.announce(Strings.get("arbre_niveau", player.level))
+			LootToast.announce(Strings.get("arbre_niveau_stats"))
+			LootToast.announce(Strings.get("arbre_niveau_point", points))
+		end
+		level = player.level
+	end
+	State.onChange(check)
+	check()
+
+	if button then
+		local scale = Instance.new("UIScale")
+		scale.Parent = button
+		task.spawn(function()
+			while button.Parent ~= nil do
+				-- Mouvement réduit : la pastille suffit.
+				if pointsArbre() > 0 and not reducedMotion() then
+					scale.Scale = 1 + 0.08 * (0.5 + 0.5 * math.sin(os.clock() * 4))
+				else
+					scale.Scale = 1
+				end
+				task.wait(0.05)
+			end
+		end)
+	end
+end
+
 function MarkMenu.start()
 	if gui ~= nil then
 		return
@@ -576,6 +648,9 @@ function MarkMenu.start()
 		buildMark(full)
 	else
 		buildHint(full)
+	end
+	if (ServerConfig.features :: any).arbreMarque == true then
+		buildPoints(full)
 	end
 end
 

@@ -35,6 +35,12 @@ export type ProgressionData = {
 		relativeGainPerPoint: number,
 		affinity: { specialty: number, hybrid: number, craftInCombat: number, outOfDomain: number },
 	},
+	arbre: {
+		effets: { [string]: { parPoint: number, plafond: number } },
+		regen: { periode: number, delai: number },
+		esquive: { min: number, max: number },
+		clefs: { [number]: { [string]: number } },
+	},
 	advancements: {
 		firstLevel: number,
 		stepLevels: number,
@@ -86,6 +92,23 @@ local ProgressionData: ProgressionData = {
 		baseGrowthPerLevel = 0.05,
 		relativeGainPerPoint = 0.0035,
 		affinity = { specialty = 1.0, hybrid = 0.7, craftInCombat = 0.6, outOfDomain = 0.4 },
+	},
+	-- Arbre de la marque, effets sans classe (logic/ArbreEffets) : par point de stat venu des nœuds, plafonnés.
+	arbre = {
+		effets = {
+			Endurance = { parPoint = 0.02, plafond = 0.12 }, -- coups reçus en moins
+			Agilite = { parPoint = 0.02, plafond = 0.15 }, -- recharge d'esquive en moins
+			Esprit = { parPoint = 0.02, plafond = 0.15 }, -- vie rendue par période, hors combat
+		},
+		regen = { periode = 10, delai = 5 }, -- secondes ; `delai` : sans geste ni coup avant « hors combat »
+		esquive = { min = -0.5, max = 0.35 },
+		-- Clefs à règle, par branche (ArbreConstellations.clefs). Les autres ne donnent que des points de stat.
+		clefs = {
+			[1] = { ArbreDegats = 0.1, ArbreGarde = -0.25 },
+			[3] = { ArbreEsquive = 0.25, ArbreSubis = 0.1 },
+			[7] = { ArbreGarde = 0.2, ArbreEsquive = -0.4 },
+			[9] = { ArbreRegenCombat = 0.5, ArbreSubis = 0.15 },
+		},
 	},
 	advancements = {
 		firstLevel = 100,
