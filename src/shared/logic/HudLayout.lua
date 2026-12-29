@@ -281,7 +281,7 @@ HudLayout.elements = list
 HudLayout.band = { left = GUIDE_X, width = GUIDE_WIDTH, top = MARGIN }
 -- Attributs du joueur posés par les bandeaux transitoires ; le guide s'efface tant que l'un est vrai.
 HudLayout.BANNER_ATTRIBUTES =
-	{ "BossBarVisible", "LootVisible", "WorldEventVisible", "TutorialHintVisible" }
+	{ "AvisVisible", "BossBarVisible", "LootVisible", "WorldEventVisible", "TutorialHintVisible" }
 -- Butin : il partage la bande, sous la barre du boss. Hauteur de cette barre, et d'une ligne qui passe sur deux rangs.
 HudLayout.BOSS_BAR_HEIGHT = 44
 HudLayout.LOOT_LINE = 38
