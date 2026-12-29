@@ -130,6 +130,10 @@ local ServerConfig: ServerConfig = {
 		habitantsVal = false, -- les 43 habitants du Val d'Aube (NpcValDAubeService) ; demande NpcService, jamais vus dans Studio
 		gestesVie = false, -- récolte, cuisine, coffre, repos, marque : le corps fait le geste ; à voir en Studio
 		water = false, -- nappes d'eau : courant, écume, éclats (EauController)
+		verrouillage = false, -- bouton tactile de visée verrouillée : à voir sur téléphone
+		statuts = false, -- brûlure, gel, poison, saignement posés par les finishers : à régler en Studio
+		postesValDAube = false, -- repères invisibles : forge, atelier, boutique, livres, feu du Val d'Aube
+		monstresVal = false, -- les 8 monstres du Val d'Aube (ReperesMonstresService) : à voir en Studio
 	},
 	kickMessages = {
 		sessionStartFailed = "Vos données sont momentanément indisponibles (sauvegarde en ligne injoignable ou session encore ouverte ailleurs). Réessayez dans quelques minutes.",

@@ -444,6 +444,8 @@ function Faux.monde(options)
 		local name = string.match(path, "([^/]+)$")
 		if services[path] then
 			return services[path]
+		elseif options.partages and options.partages[name] then
+			return options.partages[name] -- module partagé remplacé (ex. ce qui construit des pièces)
 		elseif options.doubles and options.doubles[name] then
 			-- Un double demandé par le test l'emporte aussi sur un module partagé (ceux qui veulent Color3).
 			return options.doubles[name]

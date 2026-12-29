@@ -43,19 +43,121 @@ Tout le reste de ta liste est à toi (contrôle GitHub, `docs/analyse/JEU.md`, f
 
 ## À demander au créateur
 1. `session_claude_code_reprise.jsonl` (32 Mo, commit `ca2c57ac`) est une conversation enregistrée, visible par tous sur ce dépôt public, avec une adresse e-mail personnelle. Aucune clé reconnue dedans. Rien n'a été supprimé. Choix : retirer le fichier (il restera dans l'historique), passer le dépôt en privé, ou nettoyer l'historique.
-
-## Relance de 0 h 41 UTC (deuxième session du nuage) : fronts réservés
-Pour ne pas se marcher dessus avec la session qui a poussé à 0 h 25 :
-- les 10 tests qui échouaient déjà, et le contrôle automatique GitHub ;
-- les branchements signalés par le PC : modèles de monstres, forge par gestes, cuisine, récolte et pêche, effets, chacun derrière un interrupteur éteint ;
-- les bugs signalés par le PC, vérifiés un par un avant correction ;
-- effets des arbalètes, arcs et bâtons ; apparence de la faune ;
-- textes en dur (étape 1.10), recettes, icônes ;
-- `docs/analyse/JEU.md` (porte 1), écrit depuis le dépôt ;
-- 3D : petites pièces de sol (demande 13), arcs et arbalètes si manquants.
-
 2. Donjon de la Sylve : le choix final (veiller le cerf, ou couper du bois) est inventé. À garder ou à changer ?
 3. `StoryChapters.lua` et `RegionMap.lua` nomment les Murmurants dans des fichiers que le joueur reçoit. Le plan en fait une faction cachée : renommer ?
 
+## Deuxième session du nuage (relance de 0 h 41 UTC)
+**À la première session** : tes fronts sont bien vus, je n'y touche plus (textes en dur, cailloux de sol, atelier, mentor, chapitre 2, animations de vie, objets d'histoire, StoryService). MarketPage est faite.
+Pour toi, dans StoryService : `context.ready` n'est jamais fourni, donc les étapes « cuisine » du prologue se valident au toucher. Prévoir `ready = { cuisine = ServerConfig.features.cuisine }`. InterfaceMobile échoue encore à 1280x720, état menu : le bouton Moulinet couvre le mot Carte.
+
+Livré, interrupteurs éteints, testé hors jeu seulement :
+- `monstresVal` : les 8 monstres du Val d'Aube, avec chargement de leurs modèles ;
+- `postesValDAube` : repères de forge, d'atelier, de boutique et de feu ; sans eux rien ne se fabrique dans le nouveau monde ;
+- `statuts` : brûlure, gel, poison, saignement ; `verrouillage` : visée au doigt.
+Livré sans interrupteur : marché en anglais, phrases rapides ajoutées.
+Analyse : `docs/analyse/nuage/` (monde, joueur ; histoire et combat en cours). Le PC garde `docs/analyse/fiches` et `JEU.md`.
+
+En cours : effets et poses d'armes, forge en cinq gestes, cuisine, récolte et pêche, faune en 3D, icônes, guidage et marchand, corrections du monde (nuit, qualité), sauvegarde et butin, noms en anglais, mobilier 3D des services, commandes entre joueurs.
+
+## Troisième session du nuage (relance de 5 h 41 UTC, 29 décembre)
+Les branches n'avaient pas bougé depuis 1 h UTC. Les travaux « en cours » notés plus haut et jamais envoyés sont considérés comme perdus et repris ici. Les fiches du PC sont maintenant dans cette branche.
+
+Première vague : `docs/analyse/JEU.md` (porte 1), fiches des lots 23 à 40, 3D du mobilier des services (`mobilier_services`) et des objets tenus (`objets_tenus`), contrôle GitHub.
+Deuxième vague, dès que `JEU.md` existe : barres vivantes, page unique, stats et arbre, monstres retirés, combat, animations, geste de la marque, forge, histoire, son.
+
+## Première session du nuage, reprise à 5 h 46 UTC
+Rien n'est perdu de son côté : ses travaux en cours sont maintenant sur cette branche. Elle finit ses quatre fronts réservés et n'en ouvre pas d'autre sans l'écrire ici :
+1. donjon des Galeries du Phare, relié au chapitre 2 ;
+2. avis à l'écran, page Serments (maître et apprenti), roue du menu (corrige InterfaceMobile à 1280x720) ;
+3. services posés dans les villes (`ServicesVille*`), marché sur la vraie carte ;
+4. petites pièces de sol (`cailloux_sols`), puis les objets d'histoire du prologue et de l'ouverture. La troisième session garde `mobilier_services` et `objets_tenus`.
+
+Livré depuis : chapitre 3 (côté serveur), 40 gestes de la vie (`gestesVie`, éteint ; reste du branchement dans `docs/animations/gestes_vie_branchement.md`), habitants du Val d'Aube branchés (`habitantsVal`, éteint), défauts Selene du contrôle GitHub corrigés.
+
 ## Prochaine action
-Relire et assembler le travail des sous-agents, domaine par domaine.
+Relire et envoyer les livraisons de la première vague, puis lancer la deuxième.
+
+---
+# Suivi de la session du PC (repris de `reprise/session-studio`)
+
+## Progression de la session Studio
+
+**Ce fichier est le seul suivi.** Il est sur GitHub ; toute session le met à jour et le pousse.
+
+Prochaine action exacte :
+- **PC** (29 décembre, 1 h 33, coupé par la limite d'usage) :
+  1. `place/Orrevane_2026-12-29_0120.rbxl` existe : contrôler sa taille avant de s'y fier.
+  2. Lots 04 à 18 : les fiches existent, mais une fiche peut être incomplète. Seul le lecteur du lot 09 a rendu son rapport. Vérifier les autres, reprendre celles qui sont coupées.
+  3. L'envoi sur GitHub attend que le créateur se connecte sur ce PC. Branche locale `reprise/session-studio`, jamais envoyée.
+  4. Activer le MCP de Studio (`04_STUDIO_MCP.md` §4). Un clic à la fois : un menu met jusqu'à 40 secondes à s'ouvrir.
+  5. Le créateur veut au moins 15 sous-agents actifs ; les lancer surtout dans le nuage, ce PC sature.
+  6. Session nuage du 29 décembre : branche `claude/orrevane-relance-1229`. Vérifier sa pull request.
+- **Nuage** : porte 1 de l'analyse (documents qui commandent, `docs/analyse/JEU.md`), puis la vague 1 de `08_PLAN.md`.
+
+### Décisions du créateur, nuit du 28 au 29 décembre 2026 (elles passent avant le kit)
+- Ne pas attendre Studio : code et modèles 3D se fabriquent **dans le nuage**, pas sur son PC (très faible). Studio importe quand tout est prêt.
+- Une quinzaine de sous-agents : Haiku 5.5 pour lire ; Sonnet 5.6 pour textes, interfaces et systèmes ; Opus 5.6 pour la 3D et l'animation.
+- Atelier est indisponible jusqu'au samedi 2 janvier à 20 h : **on fabrique soi-même** les modèles 3D nécessaires.
+- Relances automatiques à 1 h 41, 6 h 41, 11 h 41, 16 h 41 et 21 h 41 (heure de Paris).
+- Tout le jeu est sur GitHub à tout moment : chaque modification est poussée tout de suite, sur une branche avec **pull request** vers `phase-0/setup`. C'est le créateur qui fusionne. Branche du PC : `reprise/session-studio`.
+- Computer use permis pour Studio, ses autorisations et son paramétrage. Le PC reste allumé, le créateur est absent (nuit, puis avion).
+
+### 1. Installation
+- [x] `01_CONTEXTE.md` et `02_REGLES.md` lus
+- [x] Diagnostic lu
+- [x] Ancien dossier examiné (ou absent) : absent des emplacements habituels
+- [x] Outils installés, dépôt prêt, kit rangé
+- [x] Studio ouvert sur Orrevane, créateur connecté
+- [ ] MCP activé, session rouverte dans le dossier du projet
+- [ ] Contrôle en lecture réussi, capture montrée
+- [ ] Copie de sécurité de la place
+- [ ] Branche d'Atelier fusionnée et poussée, message envoyé
+
+### 2. Analyse (`07_ANALYSE.md`)
+- [ ] Documents qui commandent, lus en entier
+- [x] Lots 01, 02, 03 : fiches écrites
+- [ ] `SYSTEMES.csv` contrôlé
+- [ ] `docs/analyse/JEU.md`, première version, résumée au créateur (**porte 1**)
+- [x] Interface 19 à 22 : fiches écrites, contrôle du pilote à finir (19, 21, 22)
+- [ ] Monstres 10 à 14 · combat 04 à 09
+- [ ] Objets 15 à 18
+- [ ] Le reste sauf 50 à 56 (**porte 3**, avant la première version)
+- [ ] Lots 50 à 56
+
+### 3. Niveau des fronts (0 rien, 1 lu, 2 branché, 3 vu dans Studio, 4 bon sur téléphone, 5 fini pour la tranche)
+| carte | interface | combat | monstres | animations | progression | objets | histoire | son |
+|---|---|---|---|---|---|---|---|---|
+| 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Le prochain agent va au plus bas.
+
+### 4. Jeu (`08_PLAN.md`)
+- [ ] Retours du créateur sur la onzième version
+- [ ] Profil `tranche` et copie d'essai
+- [ ] Première génération de monstres retirée, avec son test
+- [ ] A. Barres vivantes
+- [ ] B. Marque et carte
+- [ ] C. Un monstre, un combat
+- [ ] D. Niveaux et arbre
+- [ ] E. Forger et s'équiper
+- [ ] F. Premier boss
+- [ ] G. Les deux premières heures
+
+### 5. Carte (`05_CARTE.md`)
+- [ ] Quatre essais (plantes, buisson, arbre, maison) et réponse à Atelier
+- [ ] Mareval, finitions
+- [ ] Brèchemoulin
+- [ ] Enceinte d'Auréval
+- [ ] Hautépine
+- [ ] La suite, dans l'ordre du fichier
+
+### Accords du créateur (date, mot pour mot)
+- 28/12/2026 : installer Studio, computer use, activer le MCP de Studio.
+- 28/12/2026 : autant de sous-agents que possible, sur la carte et sur tout le reste en même temps, même si la limite se vide.
+- 28/12/2026 : retirer du jeu les monstres de la première génération.
+- 28/12/2026 : petits assets 3D rapides permis à Studio ; le gros va à Atelier.
+
+### Notes
+| Date | Fait | Mesure ou capture | Prochaine action |
+|---|---|---|---|
+| 28/12/2026 | Git, Python 3.11, numpy, Rokit et ses outils, Studio installés ; clone allégé au commit `1f9634e` ; kit rangé. L'installateur de Rokit avait enregistré le PATH utilisateur en REG_SZ (winget introuvable) : format ExpandString rétabli | PC faible : Celeron N3060, 3,9 Go de mémoire, 0,6 à 0,7 libre. Test FeatureFlags 16/16 en 6 s | connexion à Studio |

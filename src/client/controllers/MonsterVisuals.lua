@@ -25,6 +25,7 @@ local Cadence = require(Shared.logic.monstres.Cadence)
 local ChoixGabarit = require(Shared.logic.monstres.ChoixGabarit)
 local Gestes = require(Shared.logic.monstres.Gestes)
 local GestesAnimaux = require(Shared.data.monstres.gestes_animaux)
+local MonsterModelLoader = require(Shared.logic.MonsterModelLoader)
 local Lecteur = require(script.Parent.monstres.Lecteur)
 local MonsterBuilder = require(script.Parent.monstres.MonsterBuilder)
 local ModelAnimator = require(script.Parent.ModelAnimator)
@@ -50,6 +51,7 @@ local MonsterVisuals = {}
 
 type Visuel = {
 	model: Model,
+	attend: string?, -- construit en Parts faute de mieux : espèce dont on guette le modèle 3D du serveur
 	rig: ModelAnimator.Rig,
 	lecteur: Lecteur.Lecteur,
 	highlight: Highlight,
@@ -156,6 +158,13 @@ local function restyle(model: Model, angry: boolean, rigge: boolean)
 	end
 end
 
+-- Modèle 3D publié par le serveur (MonsterModelService.publier), ou nil s'il n'est pas arrivé.
+local function modeleServeur(id: string): Model?
+	local dossier = ReplicatedStorage:FindFirstChild(MonsterModelLoader.dossier)
+	local modele = dossier and dossier:FindFirstChild(id)
+	return if modele and modele:IsA("Model") then modele else nil
+end
+
 local function create(anchor: BasePart)
 	local species = anchor:GetAttribute("Species")
 	-- Boss : variante agrandie d'une espèce normale (même modèle, plus grand, teinte plus chaude).
@@ -185,12 +194,17 @@ local function create(anchor: BasePart)
 		return
 	end
 	local model: Model? = nil
+	local attend: string? = nil
+	local serveur = modeleServeur(source)
 	if template ~= nil and template:IsA("Model") then
 		model = template:Clone()
+	elseif serveur then
+		model = serveur:Clone()
 	else
 		-- Pas de modèle importé : on le construit en Parts d'après le bestiaire (style des vidéos de référence).
 		local entry = Species[source]
 		model = if entry then MonsterBuilder.build(entry) else nil
+		attend = source
 	end
 	if model == nil then
 		skipped[anchor] = true
@@ -246,6 +260,7 @@ local function create(anchor: BasePart)
 	local now = os.clock()
 	visuals[anchor] = {
 		model = model,
+		attend = attend,
 		rig = rig,
 		lecteur = lecteur,
 		highlight = highlight,
@@ -272,7 +287,18 @@ local function create(anchor: BasePart)
 	}
 end
 
+local function retirer(anchor: BasePart, v: Visuel)
+	v.model:Destroy()
+	visuals[anchor] = nil
+end
+
 local function scan()
+	-- Le modèle 3D est arrivé après coup : on refait le visuel avec lui.
+	for anchor, v in visuals do
+		if v.attend and modeleServeur(v.attend) then
+			retirer(anchor, v)
+		end
+	end
 	local greybox = Workspace:FindFirstChild("Greybox")
 	if greybox == nil then
 		return
@@ -284,11 +310,6 @@ local function scan()
 			end
 		end
 	end
-end
-
-local function retirer(anchor: BasePart, v: Visuel)
-	v.model:Destroy()
-	visuals[anchor] = nil
 end
 
 -- Mort : le Part est transparent côté serveur. Le modèle s'effondre, reste au sol un moment,

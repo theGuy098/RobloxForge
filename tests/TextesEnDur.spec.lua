@@ -72,8 +72,7 @@ local CHAINES = {
 -- DETTE : fichiers d'autres chantiers, à traiter par leur propriétaire. Le nombre ne peut que baisser ; une
 -- nouvelle chaîne fait échouer le contrôle. Retirer la ligne quand le fichier est propre.
 local DETTE: { [string]: number } = {
-	-- Marché : libellés de la page et invite au monde.
-	["src/client/ui/pages/MarketPage.lua"] = 45,
+	-- Marché : invite au monde.
 	["src/server/services/MarketService.lua"] = 3,
 	-- Motifs et diagnostics (journal ou réponse au code), à confirmer par leur chantier.
 	["src/server/services/MonsterModelService.lua"] = 3,

@@ -18,6 +18,8 @@ local Glyphs = require(ui.Glyphs)
 local HeldObjects = require(ui.HeldObjects)
 local MarkMenu = require(ui.MarkMenu)
 local Texte = require(ui.Texte)
+local TouchMode = require(ui.TouchMode)
+local EmotePanel = require(script.Parent.EmotePanel)
 local AnimPlayer = require(script.Parent.combat.AnimPlayer)
 local InterfaceGestures = require(script.Parent.InterfaceGestures)
 local RemoteClient = require(script.Parent.RemoteClient)
@@ -238,15 +240,26 @@ local function onRelay(payload: any)
 	end
 end
 
-local function emoteEntries(): { MarkMenu.Entry }
-	local entries: { MarkMenu.Entry } = {
-		{
-			id = "phrases",
-			caption = Texte.get("interfaces_menu_phrases"),
-			shapes = Glyphs.get("phrase"),
-			wheel = "phrases",
-		},
+-- Au doigt, la roue n'a pas la place d'écrire les noms et toutes les phrases ont la même icône : les phrases
+-- s'ouvrent alors en liste de boutons lisibles.
+local function phrasesEntry(): MarkMenu.Entry
+	local entry: MarkMenu.Entry = {
+		id = "phrases",
+		caption = Texte.get("interfaces_menu_phrases"),
+		shapes = Glyphs.get("phrase"),
 	}
+	if TouchMode.isTouch() then
+		entry.choose = function()
+			EmotePanel.open(EmoteController.say)
+		end
+	else
+		entry.wheel = "phrases"
+	end
+	return entry
+end
+
+local function emoteEntries(): { MarkMenu.Entry }
+	local entries: { MarkMenu.Entry } = { phrasesEntry() }
 	for _, id in EmoteData.order do
 		local emote = EmoteData.emotes[id]
 		local main = clipsFor(id) :: Clips
@@ -321,6 +334,7 @@ function EmoteController.start()
 	})
 	MarkMenu.addWheel("phrases", { entries = phraseEntries })
 	CombatPulse.onHit(EmoteController.stop)
+	CombatPulse.onHit(EmotePanel.close)
 	RunService.PreRender:Connect(step)
 	-- `listen` attend le remote : jamais dans le fil de démarrage.
 	task.spawn(function()
