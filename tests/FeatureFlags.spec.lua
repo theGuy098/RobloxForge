@@ -71,6 +71,7 @@ local RISKY_FLAGS = {
 	"crime",
 	"prison",
 	"mentor",
+	"habitantsVal",
 }
 
 -- Drapeaux déjà considérés comme sûrs : ils peuvent être actifs.
@@ -141,6 +142,7 @@ local EXPECTED_FLAGS = {
 	"crime",
 	"prison",
 	"mentor",
+	"habitantsVal",
 }
 
 local function keysOf(map: { [string]: any }): { string }

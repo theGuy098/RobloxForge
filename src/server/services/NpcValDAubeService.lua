@@ -106,4 +106,9 @@ function NpcValDAubeService.open(): number
 	return #people
 end
 
+-- Drapeau « habitantsVal ».
+function NpcValDAubeService.start()
+	NpcValDAubeService.open()
+end
+
 return NpcValDAubeService
