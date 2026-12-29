@@ -428,7 +428,7 @@ return function()
 				for _ in noms do
 					count += 1
 				end
-				assert(count >= 4, `{count} lames se partagent les cinq situations`)
+				assert(count >= 4, `{count} lames se partagent les quatre situations`)
 			end
 		)
 

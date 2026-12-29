@@ -221,7 +221,10 @@ local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe 
 	if #targets == 0 then
 		return
 	end
-	local critical = random:NextNumber() < Balance.critical.chance
+	-- Les qualités de la lame : tranchant (critique), poids (recul), éclat (étourdissement du coup final).
+	local lame = ProgressionService.weaponEffects(actor.player)
+	local critical = random:NextNumber() < Balance.critical.chance + lame.critique
+	local stun = strike.stun * if strike.finisher then lame.eblouir else 1
 	local base = ProgressionService.damageOf(actor.player)
 		* strike.units
 		* (1 + ProgressionService.destinyBonus(actor.player, "degats", actor.category))
@@ -239,12 +242,12 @@ local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe 
 		end
 		local at = foe.part.Position
 		if strike.knockback > 0 and foe.player == nil then
-			push(foe, strike.origin, strike.knockback)
+			push(foe, strike.origin, strike.knockback * lame.recul)
 		end
-		if strike.stun > 0 then
+		if stun > 0 then
 			table.insert(
 				foe.effects,
-				{ type = "stun", expiresAt = os.clock() + strike.stun, magnitude = 1 } :: any
+				{ type = "stun", expiresAt = os.clock() + stun, magnitude = 1 } :: any
 			)
 		end
 		foe.damage(amount, actor.player)

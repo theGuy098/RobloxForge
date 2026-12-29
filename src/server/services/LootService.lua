@@ -17,6 +17,10 @@ local ItemStats = require(Shared.logic.ItemStats)
 local MaterialData = require(Shared.data.MaterialData)
 local MaterialDrops = require(Shared.data.MaterialDrops)
 local ServerConfig = require(Shared.data.ServerConfig)
+local Smithing = require(Shared.logic.Smithing)
+local EquipmentData = require(Shared.data.EquipmentData)
+local Forge = require(Shared.logic.Forge)
+local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local LootTuningGate = require(Shared.logic.LootTuningGate)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
@@ -45,6 +49,39 @@ end
 local function lootTuningEnabled(): boolean
 	local ok, enabled = pcall(LootTuningGate.isEnabled, (ServerConfig :: any).features)
 	return ok and enabled
+end
+
+local weaponById: { [string]: any } = {}
+for _, weapon in WeaponCatalog.weapons do
+	weaponById[weapon.id] = weapon
+end
+local forgeRules = Forge.new(EquipmentData)
+-- Niveau de la meilleure matière d'un métal : avec elle, un forgeron atteint son plus haut modèle.
+local bestMetal = 1
+for _, material in MaterialData.materials do
+	if material.family == "minerai" or material.family == "metal" then
+		bestMetal = math.max(bestMetal, material.level)
+	end
+end
+
+-- Drapeau `forgeGestes` : une arme trouvée ne dépasse pas, par son seul modèle, celle qu'un forgeron fait au même
+-- niveau. Ne touche que le butin neuf : rien de ce qui est déjà dans un sac.
+local function capModel(drop: Loot.Drop): Loot.Drop
+	local weapon = weaponById[drop.defId]
+	if weapon == nil or (ServerConfig :: any).features.forgeGestes ~= true then
+		return drop
+	end
+	local cap = forgeRules.itemLevel(bestMetal, drop.itemLevel)
+	if weapon.itemLevel <= cap then
+		return drop
+	end
+	local lower = Smithing.pickVariant(WeaponCatalog.weapons, weapon.category, cap)
+	return {
+		defId = lower.id,
+		itemLevel = drop.itemLevel,
+		rarity = drop.rarity,
+		variant = lower.itemLevel,
+	}
 end
 
 -- Sac plein : garde l'équipement de côté (drapeau `butinEnAttente`). Faux : il est perdu comme avant.
@@ -107,7 +144,8 @@ function LootService.apply(
 	if DeathDrops.release(data) > 0 then
 		ForgeService.pushInitial(player)
 	end
-	for _, drop in reward.equipment do
+	for _, found in reward.equipment do
+		local drop = capModel(found)
 		-- Les coffres de ville comptent dans le plafond d'objets.
 		if
 			DataSchema.bagCount(data) < DataSchema.MAX_ITEMS

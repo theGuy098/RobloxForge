@@ -25,6 +25,7 @@ export type Actions = {
 	nommer: (sorte: string, texte: string) -> (),
 	frapper: () -> (),
 	quitter: () -> (),
+	recommencer: () -> (),
 	equiper: () -> (),
 }
 
@@ -56,6 +57,7 @@ local resultat: Frame?
 local jauges: { [string]: { plage: Frame, valeur: TextLabel } } = {}
 local chances: { [string]: TextLabel } = {}
 local noteQualite: TextLabel
+local reprendre: TextButton
 local actions: Actions
 local vue: any = nil
 local rubrique: string? = nil
@@ -409,6 +411,8 @@ function ForgeAtelier.montrer(nouvelle: any, suivant: boolean?)
 	bas.Visible = true
 	panneau.Visible = true
 	marteau.Visible = false
+	-- Un geste est fait : on peut encore tout reprendre, rien n'est pris avant la fin.
+	reprendre.Visible = vue.index > 1
 	afficher()
 end
 
@@ -417,6 +421,7 @@ function ForgeAtelier.regarder(etape: string, coups: boolean)
 	titre.Text = texte("forge5_etape_" .. etape)
 	bas.Visible = false
 	panneau.Visible = false
+	reprendre.Visible = false
 	marteau.Visible = coups
 	if coups and manette() then
 		GuiService.SelectedObject = marteau
@@ -480,6 +485,7 @@ end
 -- L'arme finie : son nom, qui l'a faite, comment, et ses qualités.
 function ForgeAtelier.resultat(reponse: any)
 	bas.Visible, panneau.Visible, marteau.Visible = false, false, false
+	reprendre.Visible = false
 	parole.Text = ""
 	local card = plaque(corps, "Resultat")
 	resultat = card
@@ -770,6 +776,21 @@ function ForgeAtelier.ouvrir(callbacks: Actions)
 	PressFeedback.attach(marteau)
 	marteau.Activated:Connect(function()
 		actions.frapper()
+	end)
+	reprendre = Theme.button(
+		corps,
+		texte("forge5_recommencer"),
+		Theme.night.accent,
+		UDim2.fromOffset(COTE, Theme.touchSize)
+	)
+	reprendre.Name = "Recommencer"
+	reprendre.TextSize = 15
+	reprendre.AnchorPoint = Vector2.new(0, 1)
+	reprendre.Position = UDim2.fromScale(0, 1)
+	reprendre.Visible = false
+	PressFeedback.attach(reprendre)
+	reprendre.Activated:Connect(function()
+		actions.recommencer()
 	end)
 	bas.Visible, panneau.Visible = false, false
 	table.insert(

@@ -375,6 +375,25 @@ local function nommer(sorte: string, texte: string)
 	ForgeAtelier.resultat(reponse)
 end
 
+-- Tout reposer et rechoisir : rien n'a été pris.
+local function recommencer()
+	if occupe or vueCourante == nil then
+		return
+	end
+	if demander("Forge5Ouvrir", "abandonner") == nil then
+		return
+	end
+	local reponse = demander("Forge5Ouvrir", "ouvrir")
+	if reponse == nil then
+		return
+	end
+	if not reponse.ok then
+		ForgeAtelier.dire(erreur(reponse.raison), true)
+		return
+	end
+	installer(reponse.vue)
+end
+
 local function equiper()
 	local id = arme
 	if id ~= nil then
@@ -455,6 +474,7 @@ function ForgeController.ouvrir()
 			coup = true
 		end,
 		quitter = ForgeController.fermer,
+		recommencer = recommencer,
 		equiper = equiper,
 	})
 	brancherTouches()

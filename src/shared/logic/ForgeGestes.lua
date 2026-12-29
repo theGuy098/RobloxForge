@@ -33,7 +33,6 @@ export type Effets = {
 	usure: number, -- multiplicateur des points de durabilité perdus
 	recul: number,
 	eblouir: number,
-	vente: number,
 }
 export type Fiche = {
 	points: Points, -- valeur de chaque qualité, 0 à 20
@@ -170,7 +169,6 @@ function ForgeGestes.effets(points: Points): Effets
 		usure = 1 - e.usure * ecart("souplesse"),
 		recul = 1 + e.recul * ecart("poids"),
 		eblouir = 1 + e.eblouir * ecart("eclat"),
-		vente = 1 + e.vente * ecart("eclat"),
 	}
 end
 

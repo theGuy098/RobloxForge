@@ -14,6 +14,7 @@ local CarteVue = require(Shared.logic.CarteVue)
 local HudLayout = require(Shared.logic.HudLayout)
 local CartePage = require(script.Parent.CartePage)
 local CarteReglages = require(script.Parent.CarteReglages)
+local CombatPulse = require(script.Parent.CombatPulse)
 local CarteTexte = require(script.Parent.CarteTexte)
 local HudCurtain = require(script.Parent.HudCurtain)
 local PageManager = require(script.Parent.PageManager)
@@ -98,6 +99,8 @@ function CartePageMini.start()
 		TouchMode.place(bouton, "minicarte")
 		TouchMode.place(nom, "minicarte_nom")
 		nom.Size = TouchMode.size("minicarte_nom")
+		-- À gauche du rond : le nom se colle contre lui.
+		nom.TextXAlignment = Enum.TextXAlignment.Right
 	else
 		bouton.AnchorPoint = Vector2.new(1, 0)
 		bouton.Position = UDim2.new(1, -MARGE_BUREAU, 0, MARGE_BUREAU)
@@ -251,6 +254,7 @@ function CartePageMini.start()
 			else nil
 		-- Sur téléphone, les boutons de combat prennent ce coin.
 		local cachee = racine == nil
+			or tactile and CombatPulse.active()
 			or tactile
 				and ((personnage :: Model):GetAttribute("Sheathed") == false or joueur:GetAttribute(
 					HudLayout.DRAWER_ATTRIBUTE

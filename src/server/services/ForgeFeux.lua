@@ -6,6 +6,7 @@
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local ForgeGestes = require(Shared.logic.ForgeGestes)
 local ForgeGestesData = require(Shared.data.ForgeGestesData)
+local ServerConfig = require(Shared.data.ServerConfig)
 
 local ForgeFeux = {}
 
@@ -68,5 +69,21 @@ ForgeFeux.feux = {
 ForgeFeux.TECHNIQUE = "feu_"
 
 ForgeFeux.regles = ForgeGestes.new(ForgeFeux.feux :: any)
+
+-- Effets d'un objet en jeu. La signature d'un objet ne change jamais : lue une fois, gardée tant qu'il existe.
+local NEUTRE = ForgeGestes.effets({})
+local memoire: { [any]: ForgeGestes.Effets } = setmetatable({}, { __mode = "k" }) :: any
+
+function ForgeFeux.effetsDe(item: any): ForgeGestes.Effets
+	if (ServerConfig.features :: any).forgeGestes ~= true or type(item) ~= "table" then
+		return NEUTRE
+	end
+	local effets = memoire[item]
+	if effets == nil then
+		effets = ForgeFeux.regles.effetsDe(item)
+		memoire[item] = effets
+	end
+	return effets
+end
 
 return ForgeFeux

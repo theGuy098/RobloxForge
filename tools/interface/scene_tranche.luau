@@ -7,7 +7,7 @@ local Scenes = require("./scenes")
 local CONFIG = "src/shared/data/ServerConfig.lua"
 local EXTRA = "src/shared/data/StringsExtra.lua"
 -- Textes que la place n'inscrit peut-être pas encore dans StringsExtra.
-local PACKS = { "Recolte", "RetoursCombat", "PageUnique" }
+local PACKS = { "Recolte", "RetoursCombat", "PageUnique", "Forge", "Arbre" }
 local packs = {}
 for _, name in PACKS do
 	packs[name] = require("../../src/shared/data/textes/" .. name)
@@ -44,6 +44,26 @@ Faux.monde = function(ecran)
 			for key, text in pack.en do
 				extra.en[key] = text
 			end
+		end
+	end
+	-- Le corps et les outils 3D de la forge dépassent le faux moteur (comme dans tools/forge/controler) : des doubles.
+	world.retouches["src/client/controllers/ForgeScene.lua"] = function(forge)
+		forge.ouvrir = function(character)
+			return { character = character, chaleur = 0 }
+		end
+		forge.attendre = function(etat, etape)
+			etat.geste = etape
+		end
+		forge.chauffer = function(etat, chaleur)
+			etat.chaleur = chaleur
+		end
+		forge.tour = function()
+			world.env.task.wait(0.3)
+			return true
+		end
+		forge.arreter = function() end
+		forge.active = function()
+			return nil
 		end
 	end
 	-- Le bouton « Pêcher » dépend du relief : la scène dit elle-même s'il y a de l'eau devant.
@@ -93,12 +113,23 @@ local function complete(w)
 	end
 end
 
+local function pastille(w)
+	w.layout()
+	for _, node in w.playerGui:FindFirstChild("MarkMenu"):GetDescendants() do
+		if node.Name == "Points" then
+			return node.Visible
+		end
+	end
+	return false
+end
+
 local noms = {}
 local function scene(name, run, options)
 	local entry = options or {}
 	entry.name = "tranche_" .. name
 	entry.run = function(w)
 		complete(w)
+		w.module("src/client/controllers/ForgeController.lua").fermer()
 		w.character:SetAttribute("WeaponCategory", nil)
 		w.eau = false
 		-- Le panneau de récolte et le bouton de pêche ne se ferment pas avec Scenes.repos ; la chute du personnage
@@ -288,6 +319,196 @@ scene("peche_en_combat", function(w)
 		w.module("src/client/controllers/RecolteController.lua").openFishing()
 	end)
 	w.envoie("PecheEtat", { phase = "combat", tension = 0.6, fatigue = 0.4 })
+	w.avance(1)
+end)
+
+-- Arbre de la marque : pastille de points sur la marque, annonce de montée de niveau, page.
+local function marque(w, niveau, points)
+	local player = table.clone(w.donnees.player)
+	player.converti, player.level, player.pointsArbre = true, niveau, points
+	w.envoie("StateChanged", player)
+	w.avance(0.2)
+end
+scene("pastille", function(w)
+	guide(w)
+	marque(w, 128, 128)
+	w.avance(1)
+	-- Au bureau il n'y a pas de bouton de marque, donc pas de pastille.
+	assert(not w.options.touch or pastille(w), "pas de pastille sur la marque")
+end)
+scene("niveau_gagne", function(w)
+	guide(w, INDICE)
+	marque(w, 127, 0)
+	marque(w, 128, 3)
+	w.avance(2, 0.15)
+end)
+scene("niveau_gagne_en_combat", function(w)
+	arme(w)
+	boss(w)
+	marque(w, 127, 0)
+	marque(w, 128, 3)
+	w.avance(2, 0.15)
+end)
+scene("arbre", function(w)
+	local noeuds = {}
+	for anneau = 1, 12 do
+		table.insert(noeuds, `{anneau}.1.2`)
+	end
+	w.reponses.ArbreEtat = {
+		ok = true,
+		vue = {
+			noeuds = noeuds,
+			niveau = 128,
+			ecus = 999999,
+			prixTout = 98765,
+			prixBranche = 29630,
+		},
+	}
+	marque(w, 128, 116)
+	w.fait(function()
+		w.pages.open("arbre")
+	end)
+	w.avance(0.8)
+end, { fenetre = true, page = "arbre" })
+
+-- Forge en cinq gestes, avec le vrai déroulé du serveur (ForgeSeance) derrière les remotes.
+local function atelier(w)
+	local function m(path)
+		return w.module("src/shared/" .. path .. ".lua")
+	end
+	local data = m("logic/DataSchema").new(m("data/PlayerDefaults")).default(0)
+	data.materials = { fer_brut = 999, bois_cendre = 999, cuir_tanne = 12, braise_pure = 999 }
+	local n = 0
+	local seance = m("logic/ForgeSeance").new({
+		regles = m("logic/ForgeGestes").new({}),
+		forge = m("logic/Forge").new(m("data/EquipmentData")),
+		weapons = m("data/WeaponCatalog").weapons,
+		data = function()
+			return data
+		end,
+		lieu = function()
+			return "val_daube"
+		end,
+		effective = function()
+			return 0
+		end,
+		artisan = function()
+			return "Aldebert_de_Hautecombe"
+		end,
+		texte = function(cle)
+			return packs.Forge[w.langue][cle]
+		end,
+		filtrer = function(_, texte)
+			return texte
+		end,
+		maintenant = function()
+			return w.horloge
+		end,
+		jour = function()
+			return 20448
+		end,
+		rng = function()
+			return 0.9999
+		end,
+		uid = function()
+			n += 1
+			return "arme-" .. n
+		end,
+		decrireFeu = function()
+			return nil
+		end,
+	})
+	w.reponses.Forge5Ouvrir = function()
+		return seance.ouvrir("j")
+	end
+	w.reponses.Forge5Choisir = function(r, c)
+		return seance.choisir("j", r, c)
+	end
+	w.reponses.Forge5Valider = function(e)
+		return seance.valider("j", e)
+	end
+	w.reponses.Forge5Finir = function(t, s, x)
+		return seance.finir("j", t, s, x)
+	end
+end
+
+local function dans(w, nom)
+	local gui = w.playerGui:FindFirstChild("ForgeAtelier")
+	for _, node in if gui then gui:GetDescendants() else {} do
+		if node.Name == nom then
+			return node
+		end
+	end
+	return nil
+end
+local function toucher(w, nom)
+	local node = assert(dans(w, nom), "introuvable : " .. nom)
+	w.fire(node, "Activated")
+	w.avance(0.3)
+end
+local function forge(w, etape)
+	-- Pas de forge en plein combat : on attend que celui de la scène précédente soit fini.
+	w.avance(30, 0.25)
+	local controller = w.module("src/client/controllers/ForgeController.lua")
+	w.fait(function()
+		controller.start()
+		controller.fermer()
+	end)
+	atelier(w)
+	w.fait(function()
+		w.env.task.spawn(controller.ouvrir)
+	end)
+	w.avance(2.5)
+	assert(w.playerGui:FindFirstChild("ForgeAtelier"), "la forge ne s'ouvre pas")
+	for _ = 1, 30 do
+		if etape == nil or (dans(w, "Onglet_nom") and etape == "finir") then
+			break
+		end
+		local titre = dans(w, "Tete"):FindFirstChildOfClass("TextLabel").Text
+		if
+			titre == packs.Forge[w.langue]["forge5_etape_" .. etape] and dans(w, "Choix").Visible
+		then
+			break
+		end
+		if dans(w, "Geste"):GetAttribute("Inactive") then
+			toucher(w, "Carte2")
+		else
+			toucher(w, "Geste")
+			w.avance(12)
+		end
+	end
+end
+local function ferme(w)
+	w.fait(function()
+		w.module("src/client/controllers/ForgeController.lua").fermer()
+	end)
+end
+local function forgeScene(nom, etape, ensuite)
+	scene(nom, function(w)
+		guide(w, INDICE)
+		forge(w, etape)
+		if ensuite then
+			ensuite(w)
+		end
+	end, { fenetre = true })
+end
+forgeScene("forge_matieres")
+forgeScene("forge_marteau", "frapper", function(w)
+	toucher(w, "Carte1")
+	toucher(w, "Geste")
+	assert(dans(w, "Marteau").Visible, "pas de marteau")
+end)
+forgeScene("forge_resultat", "finir", function(w)
+	toucher(w, "Carte2")
+	toucher(w, "Carte1")
+	toucher(w, "Geste")
+	w.avance(12)
+	assert(dans(w, "Resultat"), "pas de résultat")
+end)
+-- La forge refermée rend l'écran de jeu.
+scene("forge_refermee", function(w)
+	ferme(w)
+	arme(w)
 	w.avance(1)
 end)
 
