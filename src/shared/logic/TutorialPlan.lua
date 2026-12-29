@@ -21,6 +21,8 @@ export type Step = {
 	trigger: string,
 	target: string?,
 	optional: boolean?,
+	-- Drapeau dont l'étape a besoin (voir Data.isAvailable).
+	feature: string?,
 	hint: string,
 	reward: Reward,
 }
@@ -30,6 +32,8 @@ export type Data = {
 	fixedTriggers: { string },
 	hintAfterSeconds: number,
 	skipAfterSeconds: number,
+	-- Faux : l'étape n'est ni montrée ni exigée (son système est éteint). Absent : toutes les étapes comptent.
+	isAvailable: ((step: Step) -> boolean)?,
 }
 
 export type SavedState = {
@@ -135,10 +139,14 @@ function TutorialPlan.new(data: Data, savedState: SavedState?, clock: () -> numb
 
 	local plan = {}
 
+	local function available(step: Step): boolean
+		return data.isAvailable == nil or data.isAvailable(step)
+	end
+
 	-- Position de la première étape non validée, nil quand toutes le sont.
 	local function firstUndoneIndex(): number?
 		for i, step in data.steps do
-			if not done[step.id] then
+			if not done[step.id] and available(step) then
 				return i
 			end
 		end
@@ -151,7 +159,7 @@ function TutorialPlan.new(data: Data, savedState: SavedState?, clock: () -> numb
 			return true
 		end
 		for _, step in data.steps do
-			if not done[step.id] and step.optional ~= true then
+			if not done[step.id] and step.optional ~= true and available(step) then
 				return false
 			end
 		end

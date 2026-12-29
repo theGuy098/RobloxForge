@@ -10,6 +10,8 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
+local RetoursCombat = require(ReplicatedStorage:WaitForChild("Shared").logic.RetoursCombat)
+local ServerConfig = require(ReplicatedStorage:WaitForChild("Shared").data.ServerConfig)
 local VfxRules = require(ReplicatedStorage:WaitForChild("Shared").logic.VfxRules)
 local VfxTexture = require(ReplicatedStorage:WaitForChild("Shared").logic.VfxTexture)
 local VfxPool = require(script.Parent.VfxPool)
@@ -960,10 +962,20 @@ local function startFlashFade()
 	end)
 end
 
+-- Drapeau `retoursCombat` : deux éclats d'écran par seconde au plus, tous confondus.
+local flashLimiter = RetoursCombat.newLimiter(RetoursCombat.FLASHES_PER_SECOND)
+
+local function retours(): boolean
+	return (ServerConfig.features :: any).retoursCombat == true
+end
+
 -- Bref éclaircissement de l'écran.
 local function screenFlash(color: Color3)
 	local camera = Workspace.CurrentCamera
 	if camera == nil or not comfort("VfxFlash") or VfxPool.reducedMotion() then
+		return
+	end
+	if retours() and not flashLimiter.allow(os.clock()) then
 		return
 	end
 	local previous = flashEffect
@@ -981,6 +993,42 @@ local function screenFlash(color: Color3)
 	current.Brightness = 0.14
 	current.Enabled = true
 	startFlashFade()
+end
+
+local bigEffect: ColorCorrectionEffect? = nil
+local bigToken = 0
+
+-- Gros impact (critique fort, arc de boss brisé) : éclat blanc et silhouettes sombres, un dixième de
+-- seconde. Coupé par le réglage VfxFlash et en mouvements réduits ; partage le plafond des éclats.
+function VfxPlayer.bigImpact()
+	local camera = Workspace.CurrentCamera
+	if camera == nil or not retours() then
+		return
+	end
+	if not comfort("VfxFlash") or VfxPool.reducedMotion() or not flashLimiter.allow(os.clock()) then
+		return
+	end
+	local previous = bigEffect
+	local effect: ColorCorrectionEffect
+	if previous and previous.Parent == camera then
+		effect = previous
+	else
+		effect = Instance.new("ColorCorrectionEffect")
+		effect.Name = "BigImpact"
+		effect.Parent = camera
+		bigEffect = effect
+	end
+	effect.Brightness = 0.22
+	effect.Contrast = 0.7
+	effect.Saturation = -0.85
+	effect.Enabled = true
+	bigToken += 1
+	local token = bigToken
+	task.delay(0.1, function()
+		if token == bigToken then
+			effect.Enabled = false
+		end
+	end)
 end
 
 -- Secousse et éclair réutilisés par le combat (mêmes réglages de confort).
@@ -1071,7 +1119,7 @@ function VfxPlayer.play(effect: any, context: Context, offset: number?)
 	local wait = offset or 0
 	local longest = 0
 	local function keep(instance: Instance, life: number)
-		Debris:AddItem(instance, math.min(life, 2.5))
+		Debris:AddItem(instance, RetoursCombat.debrisLife(life))
 	end
 	for _, layer in layers do
 		if type(layer) ~= "table" then

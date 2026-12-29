@@ -52,6 +52,8 @@ export type Region = {
 	keepOut: { { number } }, -- zones sans gisement : x, z, rayon
 	kinds: { [string]: Kind },
 	order: { string },
+	-- Gisements posés à la main, en plus de ceux de la graine : là où le hasard en laisserait trop loin du village.
+	spots: { { kind: string, x: number, z: number } }?,
 }
 
 local GatherRegions = {}
@@ -99,6 +101,13 @@ local regions: { [string]: Region } = {
 		waterMargin = 3,
 		-- Place du village et Colosse : on n'y plante rien.
 		keepOut = { { -250, 7150, 130 }, { -100, 7450, 90 } },
+		-- Le premier filon tiré par la graine est à 1 200 studs : quatre filons à 250-350 studs de la place.
+		spots = {
+			{ kind = "minerai", x = 40, z = 7000 },
+			{ kind = "minerai", x = 90, z = 7090 },
+			{ kind = "minerai", x = -480, z = 7000 },
+			{ kind = "minerai", x = -440, z = 7320 },
+		},
 		order = { "arbre", "verger", "herbe", "champignon", "champ", "berge", "minerai" },
 		kinds = {
 			arbre = {
@@ -184,6 +193,8 @@ local regions: { [string]: Region } = {
 				pool = {
 					entry("champi_lycoperdon", 5),
 					entry("champi_amanite_tue_mouches", 3),
+					-- Sans lui, les quatre plats aux champignons de la cuisine du Val d'Aube seraient impossibles.
+					entry("champi_pleurote", 3),
 				},
 			},
 			champ = {

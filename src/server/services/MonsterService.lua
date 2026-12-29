@@ -15,6 +15,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local MonsterAIData = require(Shared.data.MonsterAIData)
 local Catalogue = require(Shared.data.monstres.catalogue)
+local Retires = require(Shared.data.monstres.retires)
 local Equilibrage = require(Shared.data.monstres.equilibrage)
 local MonsterAI = require(Shared.logic.MonsterAI)
 local Comportements = require(Shared.logic.MonsterAIComportements)
@@ -232,6 +233,12 @@ function MonsterService.newBody(part: Part, boss: boolean, damageFactor: number)
 	part:SetAttribute("Frozen", false)
 	part:SetAttribute("SpeedFactor", 1)
 	bodies[part] = body
+	-- Dernier verrou, pour tout appelant : la pièce d'une espèce retirée disparaît dès qu'il l'a posée.
+	if type(species) == "string" and Retires.refuse(species, "MonsterService") then
+		task.defer(function()
+			part:Destroy()
+		end)
+	end
 	part.Destroying:Connect(function()
 		bodies[part] = nil
 		fighting[body] = nil
@@ -1100,12 +1107,43 @@ end
 
 local heartbeat: RBXScriptConnection? = nil
 
+-- Retire de ReplicatedStorage.MonsterVisuals les gabarits de première génération restés dans la place : le client
+-- ne les charge plus. Rien n'est détruit ni enregistré, le serveur les range seulement hors de vue.
+local function rangerAnciens()
+	local gabarits = ReplicatedStorage:FindFirstChild("MonsterVisuals")
+	if gabarits == nil then
+		return
+	end
+	local rangement: Instance? = nil
+	for _, gabarit in gabarits:GetChildren() do
+		local ancien = Retires.gabaritAncien(gabarit.Name, function(nom: string): any
+			return gabarit:GetAttribute(nom)
+		end, ServerConfig.profile)
+		if ancien then
+			if rangement == nil then
+				local dossier = Instance.new("Folder")
+				dossier.Name = "MonstresPremiereGeneration"
+				dossier.Parent = game:GetService("ServerStorage")
+				rangement = dossier
+			end
+			gabarit.Parent = rangement
+		end
+	end
+end
+
 local function launch_loops()
 	if started then
 		return
 	end
 	started = true
 	running = true
+	local range, erreur = pcall(function(): any
+		rangerAnciens()
+		return nil
+	end)
+	if not range then
+		warn(`[MonsterService] anciens gabarits : {tostring(erreur)}`)
+	end
 	CombatService.onFoeHit(onFoeHit)
 	heartbeat = RunService.Heartbeat:Connect(function()
 		local now = os.clock()

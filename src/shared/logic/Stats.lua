@@ -35,6 +35,8 @@ export type State = {
 	unspentPoints: number,
 	stats: { [string]: number },
 	ecus: number,
+	-- Profil converti aux stats automatiques : plus de répartition à la main (logic/StatsAuto).
+	arbre: any,
 }
 
 export type Stats = {
@@ -84,7 +86,14 @@ function Stats.new(config: Config, advancements: AdvancementConfig, economy: Eco
 	end
 
 	-- Répartit `amount` points non dépensés dans `stat`. Modifie `state` uniquement en cas de succès.
+	local function converted(state: State): boolean
+		return state.arbre ~= nil and state.arbre.converti == true
+	end
+
 	local function allocate(state: State, stat: string, amount: number): (boolean, string?)
+		if converted(state) then
+			return false, "converted"
+		end
 		if not known[stat] then
 			return false, "unknown_stat"
 		end
@@ -119,6 +128,9 @@ function Stats.new(config: Config, advancements: AdvancementConfig, economy: Eco
 
 	-- Réattribue une stat (si `stat` est donné) ou toutes ; les points de départ restent acquis. Renvoie (succès, raison, coût payé).
 	local function respec(state: State, stat: string?): (boolean, string?, number)
+		if converted(state) then
+			return false, "converted", 0
+		end
 		if stat ~= nil and not known[stat] then
 			return false, "unknown_stat", 0
 		end

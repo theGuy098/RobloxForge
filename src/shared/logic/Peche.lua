@@ -75,6 +75,35 @@ function Peche.habitat(waterKind: string, depth: number): string
 	return if depth >= 5 then "fosse" else "courant"
 end
 
+-- Eau dans l'axe du regard (lookX, lookZ) : le premier point de rivière ou de lac, du plus proche au plus loin, en
+-- balayant un cône étroit. `reader` : CarteRelief. Renvoie x, z, genre d'eau, profondeur ; rien sans eau.
+local ANGLES = { 0, 12, -12, 24, -24, 35, -35 } -- degrés autour du regard
+
+function Peche.findWater(
+	reader: any,
+	rules: any,
+	px: number,
+	pz: number,
+	lookX: number,
+	lookZ: number
+): (number?, number?, string?, number?)
+	local base = math.atan2(lookX, lookZ)
+	for _, degrees in ANGLES do
+		local angle = base + math.rad(degrees)
+		local dx, dz = math.sin(angle), math.cos(angle)
+		local d = rules.castMin
+		while d <= rules.castMax do
+			local x, z = px + dx * d, pz + dz * d
+			local h, level, kind = reader.sample(x, z)
+			if level ~= nil and (kind == "riviere" or kind == "lac") then
+				return x, z, kind, level - h
+			end
+			d += rules.castStep
+		end
+	end
+	return nil, nil, nil, nil
+end
+
 local function inWindows(hour: number, windows: { { number } }): boolean
 	for _, w in windows do
 		local from, to = w[1], w[2]

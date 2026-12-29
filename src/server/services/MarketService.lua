@@ -39,6 +39,7 @@ local ForgeService = require(script.Parent.ForgeService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 local ServicesVilleService = require(script.Parent.ServicesVilleService)
+local TradeGel = require(script.Parent.TradeGel)
 
 local EXPIRY_PERIOD = 60
 
@@ -419,10 +420,18 @@ local function trade(
 			else market.sellNow
 		local wallet = MarketLedger.wallet(data, itemKey)
 		local before = wallet.ecus
+		-- Ce qui est proposé dans un échange n'est ni vendable ni dépensable (zéro hors échange).
+		local heldEcus, heldGoods = MarketLedger.hold(
+			wallet,
+			itemKey,
+			TradeGel.frozenEcus(player),
+			TradeGel.frozenQuantity(player, itemKey)
+		)
 		local result = operation(book, wallet, trader, itemKey, quantity, unitPrice, now)
 		if not result.ok then
 			return false, result.reason, nil
 		end
+		MarketLedger.release(wallet, itemKey, heldEcus, heldGoods)
 		MarketLedger.apply(data, wallet, itemKey)
 
 		local affected = { [playerId] = true }

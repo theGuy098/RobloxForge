@@ -1,0 +1,2814 @@
+{
+ "version": 1,
+ "domaine": "objets_tenus",
+ "modeles": [
+  {
+   "nom": "pioche",
+   "fichier": "pioche.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 852,
+    "Bois": 120,
+    "Cuir": 300,
+    "Laiton": 216,
+    "Fer": 216
+   },
+   "taille": [
+    2.85,
+    2.24,
+    0.4
+   ],
+   "emprise": {
+    "min": [
+     -1.02,
+     -1.12,
+     -0.2
+    ],
+    "max": [
+     1.83,
+     1.12,
+     0.2
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     156,
+     107,
+     66
+    ],
+    "Cuir": [
+     97,
+     59,
+     37
+    ],
+    "Laiton": [
+     214,
+     168,
+     86
+    ],
+    "Fer": [
+     218,
+     226,
+     238
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     125,
+     85,
+     52
+    ],
+    "Cuir": [
+     91,
+     55,
+     34
+    ],
+    "Laiton": [
+     178,
+     139,
+     71
+    ],
+    "Fer": [
+     133,
+     138,
+     148
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Cuir": "Leather",
+    "Laiton": "Metal",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Cuir": "RF_cuir",
+    "Laiton": "RF_metal_brosse",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Pioche de mineur : une pointe, un pic plat. Deux mains.",
+   "collisions": [],
+   "axe_outil": "+X",
+   "axe_face": "+Z",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "hache",
+   "fichier": "hache.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 792,
+    "Bois": 120,
+    "Cuir": 300,
+    "Laiton": 164,
+    "Fer": 208
+   },
+   "taille": [
+    2.82,
+    0.33,
+    1.226
+   ],
+   "emprise": {
+    "min": [
+     -1.02,
+     -0.165,
+     -0.33
+    ],
+    "max": [
+     1.8,
+     0.165,
+     0.896
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     154,
+     105,
+     64
+    ],
+    "Cuir": [
+     94,
+     57,
+     35
+    ],
+    "Laiton": [
+     216,
+     170,
+     87
+    ],
+    "Fer": [
+     219,
+     226,
+     236
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     130,
+     88,
+     53
+    ],
+    "Cuir": [
+     89,
+     54,
+     33
+    ],
+    "Laiton": [
+     168,
+     131,
+     66
+    ],
+    "Fer": [
+     129,
+     134,
+     144
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Cuir": "Leather",
+    "Laiton": "Metal",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Cuir": "RF_cuir",
+    "Laiton": "RF_metal_brosse",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Cognée de bûcheron : manche courbe, fer barbu. Deux mains.",
+   "collisions": [],
+   "axe_outil": "+X",
+   "axe_face": "+Y",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "faucille",
+   "fichier": "faucille.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 584,
+    "Bois": 92,
+    "Laiton": 280,
+    "Fer": 212
+   },
+   "taille": [
+    1.225,
+    1.928,
+    0.196
+   ],
+   "emprise": {
+    "min": [
+     -1.041,
+     -0.36,
+     -0.098
+    ],
+    "max": [
+     0.184,
+     1.568,
+     0.098
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     162,
+     111,
+     68
+    ],
+    "Laiton": [
+     221,
+     173,
+     89
+    ],
+    "Fer": [
+     222,
+     229,
+     240
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     152,
+     104,
+     64
+    ],
+    "Laiton": [
+     195,
+     153,
+     78
+    ],
+    "Fer": [
+     147,
+     153,
+     163
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Laiton": "Metal",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Laiton": "RF_metal_brosse",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Faucille : le croissant revient devant le poing, fil à l'intérieur. Main droite.",
+   "collisions": [],
+   "axe_outil": "-Z",
+   "axe_face": "-X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "gerbe",
+   "fichier": "gerbe.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1216,
+    "Toile": 1216
+   },
+   "taille": [
+    0.996,
+    1.935,
+    1.029
+   ],
+   "emprise": {
+    "min": [
+     -0.478,
+     -0.688,
+     -0.491
+    ],
+    "max": [
+     0.518,
+     1.246,
+     0.538
+    ]
+   },
+   "couleurs_defaut": {
+    "Toile": [
+     245,
+     214,
+     133
+    ]
+   },
+   "couleurs_moyennes": {
+    "Toile": [
+     172,
+     146,
+     86
+    ]
+   },
+   "matieres": {
+    "Toile": "Fabric"
+   },
+   "textures": {},
+   "notes": "Brassée de blé liée d'une corde, tenue par le lien. Main gauche.",
+   "collisions": [],
+   "axe_outil": "-Z",
+   "axe_face": "-X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "panier",
+   "fichier": "panier.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1242,
+    "Toile": 396,
+    "Bois": 758,
+    "Cuir": 88
+   },
+   "taille": [
+    1.14,
+    1.12,
+    1.2
+   ],
+   "emprise": {
+    "min": [
+     -0.57,
+     -0.561,
+     0.0
+    ],
+    "max": [
+     0.57,
+     0.559,
+     1.2
+    ]
+   },
+   "couleurs_defaut": {
+    "Toile": [
+     191,
+     165,
+     116
+    ],
+    "Bois": [
+     204,
+     157,
+     104
+    ],
+    "Cuir": [
+     145,
+     87,
+     50
+    ]
+   },
+   "couleurs_moyennes": {
+    "Toile": [
+     159,
+     137,
+     96
+    ],
+    "Bois": [
+     146,
+     103,
+     65
+    ],
+    "Cuir": [
+     128,
+     77,
+     44
+    ]
+   },
+   "matieres": {
+    "Toile": "Fabric",
+    "Bois": "Wood",
+    "Cuir": "Leather"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Cuir": "RF_cuir"
+   },
+   "notes": "Panier de vannier, vide. Posé, ou pendu au bras.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "panier_garni",
+   "fichier": "panier_garni.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1708,
+    "Toile": 396,
+    "Bois": 782,
+    "Cuir": 88,
+    "Plat": 442
+   },
+   "taille": [
+    1.14,
+    1.12,
+    1.2
+   ],
+   "emprise": {
+    "min": [
+     -0.57,
+     -0.561,
+     0.0
+    ],
+    "max": [
+     0.57,
+     0.559,
+     1.2
+    ]
+   },
+   "couleurs_defaut": {
+    "Toile": [
+     200,
+     170,
+     119
+    ],
+    "Bois": [
+     193,
+     146,
+     95
+    ],
+    "Cuir": [
+     138,
+     83,
+     48
+    ],
+    "Plat": [
+     200,
+     183,
+     152
+    ]
+   },
+   "couleurs_moyennes": {
+    "Toile": [
+     163,
+     139,
+     97
+    ],
+    "Bois": [
+     138,
+     97,
+     61
+    ],
+    "Cuir": [
+     117,
+     70,
+     41
+    ],
+    "Plat": [
+     132,
+     82,
+     55
+    ]
+   },
+   "matieres": {
+    "Toile": "Fabric",
+    "Bois": "Wood",
+    "Cuir": "Leather",
+    "Plat": "SmoothPlastic"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Cuir": "RF_cuir"
+   },
+   "notes": "Le même, plein : pommes, champignons, feuilles.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "canne_a_peche",
+   "fichier": "canne_a_peche.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1526,
+    "Bois": 336,
+    "Cuir": 416,
+    "Laiton": 698,
+    "Toile": 76
+   },
+   "taille": [
+    5.39,
+    0.368,
+    0.546
+   ],
+   "emprise": {
+    "min": [
+     -0.78,
+     -0.25,
+     -0.45
+    ],
+    "max": [
+     4.61,
+     0.118,
+     0.096
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     198,
+     151,
+     98
+    ],
+    "Cuir": [
+     142,
+     57,
+     42
+    ],
+    "Laiton": [
+     222,
+     173,
+     88
+    ],
+    "Toile": [
+     174,
+     155,
+     120
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     131,
+     92,
+     58
+    ],
+    "Cuir": [
+     105,
+     51,
+     35
+    ],
+    "Laiton": [
+     180,
+     140,
+     71
+    ],
+    "Toile": [
+     158,
+     140,
+     109
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Cuir": "Leather",
+    "Laiton": "Metal",
+    "Toile": "Fabric"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Cuir": "RF_cuir",
+    "Laiton": "RF_metal_brosse"
+   },
+   "notes": "Canne de rivière : scion ligaturé, moulinet de laiton dessous. Deux mains. La ligne est un Beam depuis `bout`.",
+   "collisions": [],
+   "points": {
+    "bout": [
+     4.58,
+     0.0,
+     -0.06
+    ]
+   },
+   "axe_outil": "+X",
+   "axe_face": "-Y",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "couteau_cuisine",
+   "fichier": "couteau_cuisine.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 400,
+    "Bois": 92,
+    "Laiton": 236,
+    "Fer": 72
+   },
+   "taille": [
+    0.16,
+    1.49,
+    0.32
+   ],
+   "emprise": {
+    "min": [
+     -0.08,
+     -0.3,
+     -0.235
+    ],
+    "max": [
+     0.08,
+     1.19,
+     0.085
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     101,
+     66,
+     41
+    ],
+    "Laiton": [
+     223,
+     173,
+     88
+    ],
+    "Fer": [
+     209,
+     215,
+     225
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     93,
+     61,
+     37
+    ],
+    "Laiton": [
+     187,
+     146,
+     75
+    ],
+    "Fer": [
+     151,
+     157,
+     166
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Laiton": "Metal",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Laiton": "RF_metal_brosse",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Couteau de cuisine large, manche riveté. Main droite.",
+   "collisions": [],
+   "axe_outil": "-Z",
+   "axe_face": "-Y",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "louche",
+   "fichier": "louche.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 864,
+    "Bois": 76,
+    "Cuir": 252,
+    "Fer": 460,
+    "Laiton": 76
+   },
+   "taille": [
+    0.511,
+    2.323,
+    0.23
+   ],
+   "emprise": {
+    "min": [
+     -0.255,
+     -1.752,
+     -0.115
+    ],
+    "max": [
+     0.255,
+     0.571,
+     0.115
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     152,
+     104,
+     63
+    ],
+    "Cuir": [
+     93,
+     57,
+     36
+    ],
+    "Fer": [
+     135,
+     142,
+     156
+    ],
+    "Laiton": [
+     223,
+     174,
+     88
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     135,
+     92,
+     56
+    ],
+    "Cuir": [
+     88,
+     54,
+     34
+    ],
+    "Fer": [
+     104,
+     108,
+     117
+    ],
+    "Laiton": [
+     214,
+     167,
+     85
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Cuir": "Leather",
+    "Fer": "Metal",
+    "Laiton": "Metal"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Cuir": "RF_cuir",
+    "Fer": "RF_metal_martele",
+    "Laiton": "RF_metal_brosse"
+   },
+   "notes": "Louche : cuilleron de fer, long manche de bois, crochet. Le cuilleron sort sous le petit doigt. Main droite.",
+   "collisions": [],
+   "axe_outil": "+Z",
+   "axe_face": "-Y",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "broche",
+   "fichier": "broche.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 760,
+    "Fer": 136,
+    "Bois": 76,
+    "Laiton": 152,
+    "Plat": 396
+   },
+   "taille": [
+    0.5,
+    2.665,
+    0.477
+   ],
+   "emprise": {
+    "min": [
+     -0.258,
+     -0.535,
+     -0.234
+    ],
+    "max": [
+     0.242,
+     2.13,
+     0.243
+    ]
+   },
+   "couleurs_defaut": {
+    "Fer": [
+     221,
+     227,
+     237
+    ],
+    "Bois": [
+     149,
+     102,
+     63
+    ],
+    "Laiton": [
+     220,
+     173,
+     89
+    ],
+    "Plat": [
+     210,
+     194,
+     163
+    ]
+   },
+   "couleurs_moyennes": {
+    "Fer": [
+     130,
+     135,
+     144
+    ],
+    "Bois": [
+     135,
+     93,
+     57
+    ],
+    "Laiton": [
+     191,
+     149,
+     76
+    ],
+    "Plat": [
+     145,
+     89,
+     58
+    ]
+   },
+   "matieres": {
+    "Fer": "Metal",
+    "Bois": "Wood",
+    "Laiton": "Metal",
+    "Plat": "SmoothPlastic"
+   },
+   "textures": {
+    "Fer": "RF_metal_martele",
+    "Bois": "RF_bois",
+    "Laiton": "RF_metal_brosse"
+   },
+   "notes": "Broche de fer garnie : viande, légumes. Main droite.",
+   "collisions": [],
+   "axe_outil": "-Z",
+   "axe_face": "-X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "cuillere",
+   "fichier": "cuillere.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 256,
+    "Bois": 180,
+    "Plat": 76
+   },
+   "taille": [
+    0.224,
+    0.963,
+    0.14
+   ],
+   "emprise": {
+    "min": [
+     -0.112,
+     -0.3,
+     -0.075
+    ],
+    "max": [
+     0.112,
+     0.663,
+     0.065
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     158,
+     107,
+     64
+    ],
+    "Plat": [
+     209,
+     135,
+     63
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     136,
+     92,
+     56
+    ],
+    "Plat": [
+     192,
+     124,
+     58
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Plat": "SmoothPlastic"
+   },
+   "textures": {
+    "Bois": "RF_bois"
+   },
+   "notes": "Cuillère de bois et sa bouchée. Main droite.",
+   "collisions": [],
+   "axe_outil": "-Z",
+   "axe_face": "+Y",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "gobelet",
+   "fichier": "gobelet.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 556,
+    "Bois": 248,
+    "Laiton": 216,
+    "Plat": 92
+   },
+   "taille": [
+    0.452,
+    0.441,
+    0.59
+   ],
+   "emprise": {
+    "min": [
+     -0.226,
+     -0.22,
+     -0.3
+    ],
+    "max": [
+     0.226,
+     0.22,
+     0.29
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     155,
+     107,
+     66
+    ],
+    "Laiton": [
+     218,
+     171,
+     88
+    ],
+    "Plat": [
+     208,
+     132,
+     61
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     117,
+     81,
+     49
+    ],
+    "Laiton": [
+     183,
+     143,
+     73
+    ],
+    "Plat": [
+     166,
+     105,
+     48
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Laiton": "Metal",
+    "Plat": "SmoothPlastic"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Laiton": "RF_metal_brosse"
+   },
+   "notes": "Gobelet de bois tourné, cerclé de laiton. Tenu par le flanc.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "-X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "chope",
+   "fichier": "chope.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 840,
+    "Bois": 352,
+    "Laiton": 216,
+    "Plat": 272
+   },
+   "taille": [
+    0.698,
+    0.517,
+    0.71
+   ],
+   "emprise": {
+    "min": [
+     -0.268,
+     -0.258,
+     -0.3
+    ],
+    "max": [
+     0.43,
+     0.258,
+     0.41
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     201,
+     155,
+     102
+    ],
+    "Laiton": [
+     220,
+     173,
+     89
+    ],
+    "Plat": [
+     255,
+     250,
+     238
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     108,
+     75,
+     47
+    ],
+    "Laiton": [
+     179,
+     142,
+     73
+    ],
+    "Plat": [
+     200,
+     197,
+     187
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Laiton": "Metal",
+    "Plat": "SmoothPlastic"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Laiton": "RF_metal_brosse"
+   },
+   "notes": "Chope de douves cerclée, mousse qui déborde. L'anse est côté +X : elle passe dans le poing.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "bol",
+   "fichier": "bol.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 780,
+    "Bois": 408,
+    "Plat": 372
+   },
+   "taille": [
+    0.712,
+    0.712,
+    0.33
+   ],
+   "emprise": {
+    "min": [
+     -0.356,
+     -0.356,
+     -0.17
+    ],
+    "max": [
+     0.356,
+     0.356,
+     0.16
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     157,
+     107,
+     65
+    ],
+    "Plat": [
+     219,
+     204,
+     171
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     118,
+     79,
+     48
+    ],
+    "Plat": [
+     147,
+     99,
+     64
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Plat": "SmoothPlastic"
+   },
+   "textures": {
+    "Bois": "RF_bois"
+   },
+   "notes": "Bol de soupe fumante : bois tourné, légumes. Sur la paume gauche, ou posé.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "-X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "marteau_forge",
+   "fichier": "marteau_forge.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 748,
+    "Bois": 120,
+    "Cuir": 300,
+    "Laiton": 176,
+    "Chaud": 152
+   },
+   "taille": [
+    0.375,
+    1.625,
+    0.87
+   ],
+   "emprise": {
+    "min": [
+     -0.188,
+     -0.42,
+     -0.43
+    ],
+    "max": [
+     0.188,
+     1.205,
+     0.44
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     159,
+     110,
+     68
+    ],
+    "Cuir": [
+     97,
+     59,
+     37
+    ],
+    "Laiton": [
+     220,
+     174,
+     90
+    ],
+    "Chaud": [
+     131,
+     135,
+     145
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     125,
+     86,
+     53
+    ],
+    "Cuir": [
+     91,
+     55,
+     34
+    ],
+    "Laiton": [
+     190,
+     150,
+     77
+    ],
+    "Chaud": [
+     117,
+     121,
+     131
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Cuir": "Leather",
+    "Laiton": "Metal",
+    "Chaud": "Metal"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Cuir": "RF_cuir",
+    "Laiton": "RF_metal_brosse",
+    "Chaud": "RF_metal_martele"
+   },
+   "notes": "Marteau de forge : face ronde, panne en coin. La pièce `Chaud` suit la chaleur. Main droite.",
+   "collisions": [],
+   "axe_outil": "-Z",
+   "axe_face": "-Y",
+   "hors_sol": true,
+   "piece_chaude": "Chaud",
+   "lod": []
+  },
+  {
+   "nom": "marteau_fin",
+   "fichier": "marteau_fin.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 560,
+    "Bois": 92,
+    "Cuir": 252,
+    "Fer": 140,
+    "Laiton": 76
+   },
+   "taille": [
+    0.181,
+    1.18,
+    0.545
+   ],
+   "emprise": {
+    "min": [
+     -0.09,
+     -0.32,
+     -0.285
+    ],
+    "max": [
+     0.09,
+     0.86,
+     0.26
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     161,
+     110,
+     67
+    ],
+    "Cuir": [
+     91,
+     56,
+     34
+    ],
+    "Fer": [
+     135,
+     140,
+     150
+    ],
+    "Laiton": [
+     210,
+     165,
+     85
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     141,
+     97,
+     59
+    ],
+    "Cuir": [
+     86,
+     52,
+     32
+    ],
+    "Fer": [
+     103,
+     107,
+     116
+    ],
+    "Laiton": [
+     203,
+     159,
+     82
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Cuir": "Leather",
+    "Fer": "Metal",
+    "Laiton": "Metal"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Cuir": "RF_cuir",
+    "Fer": "RF_metal_martele",
+    "Laiton": "RF_metal_brosse"
+   },
+   "notes": "Petit marteau de réparation, face de laiton. Main droite.",
+   "collisions": [],
+   "axe_outil": "-Z",
+   "axe_face": "-Y",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "pince_forge",
+   "fichier": "pince_forge.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 376,
+    "Fer": 296,
+    "Laiton": 80
+   },
+   "taille": [
+    0.287,
+    1.52,
+    0.262
+   ],
+   "emprise": {
+    "min": [
+     -0.143,
+     -0.68,
+     -0.131
+    ],
+    "max": [
+     0.143,
+     0.84,
+     0.131
+    ]
+   },
+   "couleurs_defaut": {
+    "Fer": [
+     221,
+     227,
+     236
+    ],
+    "Laiton": [
+     215,
+     170,
+     88
+    ]
+   },
+   "couleurs_moyennes": {
+    "Fer": [
+     115,
+     120,
+     129
+    ],
+    "Laiton": [
+     176,
+     139,
+     72
+    ]
+   },
+   "matieres": {
+    "Fer": "Metal",
+    "Laiton": "Metal"
+   },
+   "textures": {
+    "Fer": "RF_metal_martele",
+    "Laiton": "RF_metal_brosse"
+   },
+   "notes": "Pince de forge : longues branches, mors plats refermés sur la pièce. Main gauche ; se pose avec `lame_ebauche`.",
+   "collisions": [],
+   "axe_outil": "-Z",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "lame_ebauche",
+   "fichier": "lame_ebauche.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 92,
+    "Chaud": 92
+   },
+   "taille": [
+    0.328,
+    1.48,
+    0.11
+   ],
+   "emprise": {
+    "min": [
+     -0.161,
+     0.6,
+     -0.055
+    ],
+    "max": [
+     0.167,
+     2.08,
+     0.055
+    ]
+   },
+   "couleurs_defaut": {
+    "Chaud": [
+     128,
+     133,
+     143
+    ]
+   },
+   "couleurs_moyennes": {
+    "Chaud": [
+     127,
+     131,
+     141
+    ]
+   },
+   "matieres": {
+    "Chaud": "Metal"
+   },
+   "textures": {
+    "Chaud": "RF_metal_martele"
+   },
+   "notes": "Lame qu'on forge : épaisse, encore brute ; toute la pièce `Chaud` suit la chaleur. Même origine que la pince.",
+   "collisions": [],
+   "axe_outil": "-Z",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "piece_chaude": "Chaud",
+   "lod": []
+  },
+  {
+   "nom": "pierre_a_polir",
+   "fichier": "pierre_a_polir.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 180,
+    "Pierre": 80,
+    "Cuir": 88,
+    "Laiton": 12
+   },
+   "taille": [
+    0.166,
+    0.318,
+    0.66
+   ],
+   "emprise": {
+    "min": [
+     -0.09,
+     -0.159,
+     -0.33
+    ],
+    "max": [
+     0.076,
+     0.159,
+     0.33
+    ]
+   },
+   "couleurs_defaut": {
+    "Pierre": [
+     160,
+     152,
+     137
+    ],
+    "Cuir": [
+     135,
+     82,
+     48
+    ],
+    "Laiton": [
+     209,
+     165,
+     85
+    ]
+   },
+   "couleurs_moyennes": {
+    "Pierre": [
+     152,
+     144,
+     130
+    ],
+    "Cuir": [
+     128,
+     77,
+     45
+    ],
+    "Laiton": [
+     159,
+     125,
+     64
+    ]
+   },
+   "matieres": {
+    "Pierre": "Slate",
+    "Cuir": "Leather",
+    "Laiton": "Metal"
+   },
+   "textures": {
+    "Cuir": "RF_cuir",
+    "Laiton": "RF_metal_brosse"
+   },
+   "notes": "Pierre à aiguiser gainée de cuir, sous la paume droite.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+Z",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "seau",
+   "fichier": "seau.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 918,
+    "Bois": 236,
+    "Fer": 452,
+    "Eau": 124,
+    "Toile": 106
+   },
+   "taille": [
+    1.415,
+    1.308,
+    1.612
+   ],
+   "emprise": {
+    "min": [
+     -0.704,
+     -0.7,
+     0.0
+    ],
+    "max": [
+     0.711,
+     0.608,
+     1.612
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     200,
+     154,
+     101
+    ],
+    "Fer": [
+     132,
+     139,
+     153
+    ],
+    "Eau": [
+     97,
+     144,
+     162
+    ],
+    "Toile": [
+     207,
+     177,
+     124
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     117,
+     82,
+     51
+    ],
+    "Fer": [
+     78,
+     82,
+     90
+    ],
+    "Eau": [
+     77,
+     115,
+     130
+    ],
+    "Toile": [
+     163,
+     140,
+     98
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood",
+    "Fer": "Metal",
+    "Eau": "SmoothPlastic",
+    "Toile": "Fabric"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Seau de douves cerclé de fer, plein. `Eau` : pièce à part, à teinter (trempe bleue, lait crème). Posé.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "carte_feuille",
+   "fichier": "carte_feuille.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 812,
+    "Papier": 812
+   },
+   "taille": [
+    2.183,
+    0.051,
+    1.569
+   ],
+   "emprise": {
+    "min": [
+     -1.092,
+     -0.04,
+     -0.784
+    ],
+    "max": [
+     1.09,
+     0.011,
+     0.784
+    ]
+   },
+   "couleurs_defaut": {
+    "Papier": [
+     232,
+     217,
+     183
+    ]
+   },
+   "couleurs_moyennes": {
+    "Papier": [
+     137,
+     113,
+     92
+    ]
+   },
+   "matieres": {
+    "Papier": "SmoothPlastic"
+   },
+   "textures": {},
+   "notes": "Carte dépliée : largeur nominale 2,16 (à étirer sur l'écart des mains), encre en relief. Aucun nom de lieu.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "carte_baton",
+   "fichier": "carte_baton.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 684,
+    "Papier": 180,
+    "Bois": 352,
+    "Laiton": 152
+   },
+   "taille": [
+    0.3,
+    0.3,
+    2.08
+   ],
+   "emprise": {
+    "min": [
+     -0.15,
+     -0.15,
+     -1.04
+    ],
+    "max": [
+     0.15,
+     0.15,
+     1.04
+    ]
+   },
+   "couleurs_defaut": {
+    "Papier": [
+     233,
+     219,
+     186
+    ],
+    "Bois": [
+     105,
+     70,
+     44
+    ],
+    "Laiton": [
+     209,
+     163,
+     84
+    ]
+   },
+   "couleurs_moyennes": {
+    "Papier": [
+     196,
+     180,
+     146
+    ],
+    "Bois": [
+     90,
+     59,
+     36
+    ],
+    "Laiton": [
+     179,
+     140,
+     72
+    ]
+   },
+   "matieres": {
+    "Papier": "SmoothPlastic",
+    "Bois": "Wood",
+    "Laiton": "Metal"
+   },
+   "textures": {
+    "Bois": "RF_bois",
+    "Laiton": "RF_metal_brosse"
+   },
+   "notes": "Un des deux bâtons de la carte. `Papier` : le rouleau, à amincir (x et z) quand la carte s'ouvre ; le bois ne change pas.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "carnet_droit",
+   "fichier": "carnet_droit.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 404,
+    "Cuir": 112,
+    "Laiton": 136,
+    "Papier": 156
+   },
+   "taille": [
+    0.716,
+    0.206,
+    0.906
+   ],
+   "emprise": {
+    "min": [
+     -0.056,
+     -0.086,
+     -0.456
+    ],
+    "max": [
+     0.66,
+     0.12,
+     0.45
+    ]
+   },
+   "couleurs_defaut": {
+    "Cuir": [
+     135,
+     82,
+     110
+    ],
+    "Laiton": [
+     213,
+     166,
+     84
+    ],
+    "Papier": [
+     247,
+     230,
+     194
+    ]
+   },
+   "couleurs_moyennes": {
+    "Cuir": [
+     70,
+     55,
+     55
+    ],
+    "Laiton": [
+     144,
+     110,
+     55
+    ],
+    "Papier": [
+     113,
+     85,
+     64
+    ]
+   },
+   "matieres": {
+    "Cuir": "Leather",
+    "Laiton": "Metal",
+    "Papier": "SmoothPlastic"
+   },
+   "textures": {
+    "Cuir": "RF_cuir",
+    "Laiton": "RF_metal_brosse"
+   },
+   "notes": "Carnet de quêtes en cuir bleu. Moitié droite : dos, plat arrière, pages.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "carnet_gauche",
+   "fichier": "carnet_gauche.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 444,
+    "Cuir": 56,
+    "Laiton": 256,
+    "Papier": 132
+   },
+   "taille": [
+    0.648,
+    0.141,
+    0.9
+   ],
+   "emprise": {
+    "min": [
+     -0.66,
+     0.014,
+     -0.45
+    ],
+    "max": [
+     -0.012,
+     0.155,
+     0.45
+    ]
+   },
+   "couleurs_defaut": {
+    "Cuir": [
+     92,
+     73,
+     113
+    ],
+    "Laiton": [
+     215,
+     170,
+     88
+    ],
+    "Papier": [
+     237,
+     224,
+     191
+    ]
+   },
+   "couleurs_moyennes": {
+    "Cuir": [
+     66,
+     51,
+     48
+    ],
+    "Laiton": [
+     153,
+     118,
+     59
+    ],
+    "Papier": [
+     87,
+     70,
+     51
+    ]
+   },
+   "matieres": {
+    "Cuir": "Leather",
+    "Laiton": "Metal",
+    "Papier": "SmoothPlastic"
+   },
+   "textures": {
+    "Cuir": "RF_cuir",
+    "Laiton": "RF_metal_brosse"
+   },
+   "notes": "Carnet de quêtes en cuir bleu. Moitié gauche : elle tourne de 179° (fermé) à 0° (ouvert) autour de Y.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "charniere": [
+    0,
+    179,
+    0
+   ],
+   "lod": []
+  },
+  {
+   "nom": "carnet_page",
+   "fichier": "carnet_page.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 36,
+    "Papier": 36
+   },
+   "taille": [
+    0.558,
+    0.042,
+    0.774
+   ],
+   "emprise": {
+    "min": [
+     -0.558,
+     -0.006,
+     -0.387
+    ],
+    "max": [
+     0.0,
+     0.036,
+     0.387
+    ]
+   },
+   "couleurs_defaut": {
+    "Papier": [
+     242,
+     229,
+     196
+    ]
+   },
+   "couleurs_moyennes": {
+    "Papier": [
+     239,
+     226,
+     194
+    ]
+   },
+   "matieres": {
+    "Papier": "SmoothPlastic"
+   },
+   "textures": {},
+   "notes": "Carnet de quêtes en cuir bleu. Une page qui tourne ; mêmes angles que la moitié gauche.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "charniere": [
+    0,
+    177,
+    0
+   ],
+   "lod": []
+  },
+  {
+   "nom": "grimoire_droit",
+   "fichier": "grimoire_droit.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 500,
+    "Cuir": 112,
+    "Laiton": 136,
+    "Papier": 252
+   },
+   "taille": [
+    0.967,
+    0.31,
+    1.215
+   ],
+   "emprise": {
+    "min": [
+     -0.087,
+     -0.14,
+     -0.615
+    ],
+    "max": [
+     0.88,
+     0.17,
+     0.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Cuir": [
+     144,
+     79,
+     46
+    ],
+    "Laiton": [
+     207,
+     164,
+     85
+    ],
+    "Papier": [
+     240,
+     228,
+     195
+    ]
+   },
+   "couleurs_moyennes": {
+    "Cuir": [
+     98,
+     48,
+     33
+    ],
+    "Laiton": [
+     140,
+     108,
+     54
+    ],
+    "Papier": [
+     133,
+     110,
+     86
+    ]
+   },
+   "matieres": {
+    "Cuir": "Leather",
+    "Laiton": "Metal",
+    "Papier": "SmoothPlastic"
+   },
+   "textures": {
+    "Cuir": "RF_cuir",
+    "Laiton": "RF_metal_brosse"
+   },
+   "notes": "Grimoire des classes, cuir rouge et pierre dorée. Moitié droite : dos, plat arrière, pages.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "grimoire_gauche",
+   "fichier": "grimoire_gauche.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 472,
+    "Cuir": 56,
+    "Laiton": 240,
+    "Papier": 132,
+    "Glow": 44
+   },
+   "taille": [
+    0.863,
+    0.214,
+    1.2
+   ],
+   "emprise": {
+    "min": [
+     -0.88,
+     0.031,
+     -0.6
+    ],
+    "max": [
+     -0.017,
+     0.245,
+     0.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Cuir": [
+     143,
+     56,
+     43
+    ],
+    "Laiton": [
+     218,
+     172,
+     89
+    ],
+    "Papier": [
+     231,
+     218,
+     186
+    ],
+    "Glow": [
+     243,
+     199,
+     117
+    ]
+   },
+   "couleurs_moyennes": {
+    "Cuir": [
+     84,
+     42,
+     28
+    ],
+    "Laiton": [
+     152,
+     118,
+     60
+    ],
+    "Papier": [
+     89,
+     71,
+     52
+    ],
+    "Glow": [
+     194,
+     158,
+     93
+    ]
+   },
+   "matieres": {
+    "Cuir": "Leather",
+    "Laiton": "Metal",
+    "Papier": "SmoothPlastic",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Cuir": "RF_cuir",
+    "Laiton": "RF_metal_brosse"
+   },
+   "notes": "Grimoire des classes, cuir rouge et pierre dorée. Moitié gauche : elle tourne de 179° (fermé) à 0° (ouvert) autour de Y.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "charniere": [
+    0,
+    179,
+    0
+   ],
+   "lod": []
+  },
+  {
+   "nom": "grimoire_page",
+   "fichier": "grimoire_page.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 36,
+    "Papier": 36
+   },
+   "taille": [
+    0.756,
+    0.042,
+    1.044
+   ],
+   "emprise": {
+    "min": [
+     -0.756,
+     -0.006,
+     -0.522
+    ],
+    "max": [
+     0.0,
+     0.036,
+     0.522
+    ]
+   },
+   "couleurs_defaut": {
+    "Papier": [
+     233,
+     219,
+     185
+    ]
+   },
+   "couleurs_moyennes": {
+    "Papier": [
+     231,
+     217,
+     183
+    ]
+   },
+   "matieres": {
+    "Papier": "SmoothPlastic"
+   },
+   "textures": {},
+   "notes": "Grimoire des classes, cuir rouge et pierre dorée. Une page qui tourne ; mêmes angles que la moitié gauche.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "charniere": [
+    0,
+    177,
+    0
+   ],
+   "lod": []
+  },
+  {
+   "nom": "contrat",
+   "fichier": "contrat.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 570,
+    "Papier": 500,
+    "Cuir": 32,
+    "Fer": 38
+   },
+   "taille": [
+    1.174,
+    0.081,
+    1.57
+   ],
+   "emprise": {
+    "min": [
+     -0.585,
+     -0.07,
+     -0.8
+    ],
+    "max": [
+     0.589,
+     0.011,
+     0.77
+    ]
+   },
+   "couleurs_defaut": {
+    "Papier": [
+     245,
+     232,
+     198
+    ],
+    "Cuir": [
+     144,
+     51,
+     42
+    ],
+    "Fer": [
+     84,
+     88,
+     99
+    ]
+   },
+   "couleurs_moyennes": {
+    "Papier": [
+     160,
+     113,
+     91
+    ],
+    "Cuir": [
+     108,
+     38,
+     32
+    ],
+    "Fer": [
+     69,
+     73,
+     82
+    ]
+   },
+   "matieres": {
+    "Papier": "SmoothPlastic",
+    "Cuir": "Leather",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Cuir": "RF_cuir",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Contrat arraché du tableau : texte à l'encre, cachet de cire, trou du clou.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "sac_corps",
+   "fichier": "sac_corps.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2536,
+    "Cuir": 1354,
+    "Toile": 744,
+    "Laiton": 400,
+    "Bois": 38
+   },
+   "taille": [
+    2.028,
+    1.177,
+    1.297
+   ],
+   "emprise": {
+    "min": [
+     -0.992,
+     -0.617,
+     -0.52
+    ],
+    "max": [
+     1.036,
+     0.56,
+     0.777
+    ]
+   },
+   "couleurs_defaut": {
+    "Cuir": [
+     142,
+     86,
+     113
+    ],
+    "Toile": [
+     213,
+     194,
+     153
+    ],
+    "Laiton": [
+     221,
+     174,
+     89
+    ],
+    "Bois": [
+     156,
+     107,
+     66
+    ]
+   },
+   "couleurs_moyennes": {
+    "Cuir": [
+     82,
+     53,
+     36
+    ],
+    "Toile": [
+     146,
+     121,
+     90
+    ],
+    "Laiton": [
+     149,
+     116,
+     59
+    ],
+    "Bois": [
+     130,
+     89,
+     54
+    ]
+   },
+   "matieres": {
+    "Cuir": "Leather",
+    "Toile": "Fabric",
+    "Laiton": "Metal",
+    "Bois": "Wood"
+   },
+   "textures": {
+    "Cuir": "RF_cuir",
+    "Laiton": "RF_metal_brosse",
+    "Bois": "RF_bois"
+   },
+   "notes": "Sac à dos de cuir : poche, sangles, gourde, natte roulée. Posé au sol, fond à y = -0,5 ; devant (poche) vers +Z.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "sac_rabat",
+   "fichier": "sac_rabat.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 528,
+    "Cuir": 432,
+    "Laiton": 96
+   },
+   "taille": [
+    1.495,
+    0.931,
+    0.672
+   ],
+   "emprise": {
+    "min": [
+     -0.746,
+     -0.87,
+     -0.455
+    ],
+    "max": [
+     0.749,
+     0.061,
+     0.217
+    ]
+   },
+   "couleurs_defaut": {
+    "Cuir": [
+     147,
+     90,
+     53
+    ],
+    "Laiton": [
+     221,
+     172,
+     89
+    ]
+   },
+   "couleurs_moyennes": {
+    "Cuir": [
+     105,
+     64,
+     38
+    ],
+    "Laiton": [
+     160,
+     123,
+     61
+    ]
+   },
+   "matieres": {
+    "Cuir": "Leather",
+    "Laiton": "Metal"
+   },
+   "textures": {
+    "Cuir": "RF_cuir",
+    "Laiton": "RF_metal_brosse"
+   },
+   "notes": "Rabat du sac : l'origine est la charnière (derrière, en haut). Tourne de 0° à -118° autour de X.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "charniere": [
+    -118,
+    0,
+    0
+   ],
+   "lod": []
+  },
+  {
+   "nom": "sac_contenu",
+   "fichier": "sac_contenu.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 592,
+    "Plat": 248,
+    "Laiton": 60,
+    "Bois": 38,
+    "Papier": 130,
+    "Toile": 116
+   },
+   "taille": [
+    0.958,
+    0.396,
+    0.605
+   ],
+   "emprise": {
+    "min": [
+     -0.474,
+     -0.196,
+     -0.02
+    ],
+    "max": [
+     0.484,
+     0.2,
+     0.585
+    ]
+   },
+   "couleurs_defaut": {
+    "Plat": [
+     241,
+     222,
+     187
+    ],
+    "Laiton": [
+     222,
+     175,
+     90
+    ],
+    "Bois": [
+     162,
+     110,
+     67
+    ],
+    "Papier": [
+     239,
+     223,
+     188
+    ],
+    "Toile": [
+     171,
+     85,
+     59
+    ]
+   },
+   "couleurs_moyennes": {
+    "Plat": [
+     154,
+     83,
+     62
+    ],
+    "Laiton": [
+     178,
+     140,
+     71
+    ],
+    "Bois": [
+     149,
+     101,
+     61
+    ],
+    "Papier": [
+     187,
+     134,
+     113
+    ],
+    "Toile": [
+     154,
+     76,
+     53
+    ]
+   },
+   "matieres": {
+    "Plat": "SmoothPlastic",
+    "Laiton": "Metal",
+    "Bois": "Wood",
+    "Papier": "SmoothPlastic",
+    "Toile": "Fabric"
+   },
+   "textures": {
+    "Laiton": "RF_metal_brosse",
+    "Bois": "RF_bois"
+   },
+   "notes": "Ce qui dépasse du sac ouvert : fiole, parchemin roulé, miche, couverture. Monte de 0,28 à l'ouverture.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "trousse_outils",
+   "fichier": "trousse_outils.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1050,
+    "Cuir": 648,
+    "Laiton": 176,
+    "Bois": 114,
+    "Fer": 112
+   },
+   "taille": [
+    0.591,
+    1.124,
+    1.182
+   ],
+   "emprise": {
+    "min": [
+     -0.312,
+     -0.563,
+     -1.1
+    ],
+    "max": [
+     0.279,
+     0.561,
+     0.082
+    ]
+   },
+   "couleurs_defaut": {
+    "Cuir": [
+     141,
+     85,
+     49
+    ],
+    "Laiton": [
+     221,
+     174,
+     89
+    ],
+    "Bois": [
+     134,
+     91,
+     56
+    ],
+    "Fer": [
+     185,
+     191,
+     201
+    ]
+   },
+   "couleurs_moyennes": {
+    "Cuir": [
+     85,
+     52,
+     31
+    ],
+    "Laiton": [
+     161,
+     125,
+     63
+    ],
+    "Bois": [
+     93,
+     62,
+     38
+    ],
+    "Fer": [
+     98,
+     103,
+     111
+    ]
+   },
+   "matieres": {
+    "Cuir": "Leather",
+    "Laiton": "Metal",
+    "Bois": "Wood",
+    "Fer": "Metal"
+   },
+   "textures": {
+    "Cuir": "RF_cuir",
+    "Laiton": "RF_metal_brosse",
+    "Bois": "RF_bois",
+    "Fer": "RF_metal_martele"
+   },
+   "notes": "Trousse à outils en cuir, ouverte : marteau, pince, ciseau, lime. L'origine est la poignée. Une main, bras pendant.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+Z",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "bourse",
+   "fichier": "bourse.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 826,
+    "Cuir": 276,
+    "Toile": 200,
+    "Laiton": 350
+   },
+   "taille": [
+    0.62,
+    0.658,
+    0.97
+   ],
+   "emprise": {
+    "min": [
+     -0.301,
+     -0.346,
+     -0.86
+    ],
+    "max": [
+     0.319,
+     0.311,
+     0.11
+    ]
+   },
+   "couleurs_defaut": {
+    "Cuir": [
+     146,
+     88,
+     51
+    ],
+    "Toile": [
+     206,
+     178,
+     124
+    ],
+    "Laiton": [
+     219,
+     171,
+     87
+    ]
+   },
+   "couleurs_moyennes": {
+    "Cuir": [
+     114,
+     69,
+     40
+    ],
+    "Toile": [
+     151,
+     130,
+     91
+    ],
+    "Laiton": [
+     161,
+     125,
+     63
+    ]
+   },
+   "matieres": {
+    "Cuir": "Leather",
+    "Toile": "Fabric",
+    "Laiton": "Metal"
+   },
+   "textures": {
+    "Cuir": "RF_cuir",
+    "Laiton": "RF_metal_brosse"
+   },
+   "notes": "Bourse pleine d'écus, tenue par le col ; elle pend sous le poing.",
+   "collisions": [],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "lod": []
+  },
+  {
+   "nom": "lanterne_main",
+   "fichier": "lanterne_main.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 658,
+    "Fer": 210,
+    "Bois": 24,
+    "Laiton": 328,
+    "Plat": 44,
+    "Glow": 52
+   },
+   "taille": [
+    0.61,
+    0.573,
+    1.286
+   ],
+   "emprise": {
+    "min": [
+     -0.305,
+     -0.286,
+     -1.25
+    ],
+    "max": [
+     0.305,
+     0.286,
+     0.036
+    ]
+   },
+   "couleurs_defaut": {
+    "Fer": [
+     124,
+     130,
+     142
+    ],
+    "Bois": [
+     161,
+     109,
+     66
+    ],
+    "Laiton": [
+     211,
+     168,
+     87
+    ],
+    "Plat": [
+     187,
+     172,
+     143
+    ],
+    "Glow": [
+     218,
+     179,
+     105
+    ]
+   },
+   "couleurs_moyennes": {
+    "Fer": [
+     76,
+     79,
+     87
+    ],
+    "Bois": [
+     146,
+     99,
+     60
+    ],
+    "Laiton": [
+     173,
+     136,
+     70
+    ],
+    "Plat": [
+     169,
+     155,
+     129
+    ],
+    "Glow": [
+     190,
+     155,
+     91
+    ]
+   },
+   "matieres": {
+    "Fer": "Metal",
+    "Bois": "Wood",
+    "Laiton": "Metal",
+    "Plat": "SmoothPlastic",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Fer": "RF_metal_martele",
+    "Bois": "RF_bois",
+    "Laiton": "RF_metal_brosse"
+   },
+   "notes": "Lanterne de voyage : cage de fer et laiton, flamme. L'anse passe dans le poing, elle pend.",
+   "collisions": [],
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      0.0,
+      -0.86
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 16,
+     "intensite": 1.2
+    }
+   ],
+   "axe_outil": "+Y",
+   "axe_face": "+X",
+   "hors_sol": true,
+   "lueur": "Glow",
+   "lod": []
+  }
+ ]
+}

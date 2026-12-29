@@ -1,0 +1,2605 @@
+{
+ "version": 1,
+ "domaine": "objets_histoire",
+ "unite": "1 unité = 1 stud, Z haut, façade vers -Y (GLB : Y haut, façade vers +Z). z = 0 au niveau du sol ; le pied descend un peu dessous.",
+ "angles": "degres",
+ "rotation": "rot_z tourne autour de la verticale.",
+ "couleurs": "Couleur vue = couleurs_defaut de la pièce x couleur de sommet (COLOR_0, sRGB direct).",
+ "pose": "Pièce `Glow` en Neon. `collisions` vide = CanCollide faux. Ne plus afficher au-delà de 200 studs, sauf grand_tableau_a.",
+ "modeles": [
+  {
+   "nom": "fragment_a",
+   "fichier": "fragment_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 192,
+    "Glow": 24,
+    "Or": 168
+   },
+   "taille": [
+    1.614,
+    1.27,
+    4.292
+   ],
+   "emprise": {
+    "min": [
+     -0.9,
+     -0.598,
+     0.135
+    ],
+    "max": [
+     0.714,
+     0.672,
+     4.427
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     233,
+     191,
+     90
+    ],
+    "Or": [
+     255,
+     220,
+     125
+    ]
+   },
+   "couleurs_moyennes": {
+    "Glow": [
+     224,
+     183,
+     86
+    ],
+    "Or": [
+     195,
+     157,
+     75
+    ]
+   },
+   "matieres": {
+    "Glow": "Neon",
+    "Or": "Metal"
+   },
+   "textures": {
+    "Or": "RF_metal_brosse"
+   },
+   "notes": "Tombe du ciel, long et droit. Origine à la pointe basse.",
+   "collisions": [],
+   "etape": "ouverture",
+   "lod": []
+  },
+  {
+   "nom": "fragment_b",
+   "fichier": "fragment_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 352,
+    "Glow": 44,
+    "Or": 308
+   },
+   "taille": [
+    2.261,
+    1.213,
+    3.648
+   ],
+   "emprise": {
+    "min": [
+     -0.754,
+     -0.596,
+     0.103
+    ],
+    "max": [
+     1.507,
+     0.618,
+     3.751
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     211,
+     99
+    ],
+    "Or": [
+     255,
+     218,
+     124
+    ]
+   },
+   "couleurs_moyennes": {
+    "Glow": [
+     228,
+     183,
+     85
+    ],
+    "Or": [
+     192,
+     152,
+     69
+    ]
+   },
+   "matieres": {
+    "Glow": "Neon",
+    "Or": "Metal"
+   },
+   "textures": {
+    "Or": "RF_metal_brosse"
+   },
+   "notes": "Tombe du ciel, double pointe. Origine à la pointe basse.",
+   "collisions": [],
+   "etape": "ouverture",
+   "lod": []
+  },
+  {
+   "nom": "fragment_c",
+   "fichier": "fragment_c.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 224,
+    "Glow": 28,
+    "Or": 196
+   },
+   "taille": [
+    2.178,
+    1.695,
+    3.002
+   ],
+   "emprise": {
+    "min": [
+     -1.056,
+     -0.884,
+     0.085
+    ],
+    "max": [
+     1.122,
+     0.811,
+     3.087
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     242,
+     194,
+     90
+    ],
+    "Or": [
+     255,
+     222,
+     125
+    ]
+   },
+   "couleurs_moyennes": {
+    "Glow": [
+     229,
+     184,
+     85
+    ],
+    "Or": [
+     199,
+     155,
+     67
+    ]
+   },
+   "matieres": {
+    "Glow": "Neon",
+    "Or": "Metal"
+   },
+   "textures": {
+    "Or": "RF_metal_brosse"
+   },
+   "notes": "Tombe du ciel, trapu et cassé de biais. Origine à la pointe basse.",
+   "collisions": [],
+   "etape": "ouverture",
+   "lod": []
+  },
+  {
+   "nom": "fragment_petit",
+   "fichier": "fragment_petit.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 160,
+    "Glow": 20,
+    "Or": 140
+   },
+   "taille": [
+    0.514,
+    0.418,
+    1.488
+   ],
+   "emprise": {
+    "min": [
+     -0.253,
+     -0.213,
+     0.052
+    ],
+    "max": [
+     0.26,
+     0.205,
+     1.54
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     242,
+     195,
+     91
+    ],
+    "Or": [
+     255,
+     219,
+     125
+    ]
+   },
+   "couleurs_moyennes": {
+    "Glow": [
+     228,
+     184,
+     85
+    ],
+    "Or": [
+     197,
+     156,
+     73
+    ]
+   },
+   "matieres": {
+    "Glow": "Neon",
+    "Or": "Metal"
+   },
+   "textures": {
+    "Or": "RF_metal_brosse"
+   },
+   "notes": "Le petit, qui vient vers la main : une aiguille d'un stud et demi. Origine à la pointe basse.",
+   "collisions": [],
+   "etape": "ouverture",
+   "lod": []
+  },
+  {
+   "nom": "fragment_plante",
+   "fichier": "fragment_plante.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 664,
+    "Glow": 204,
+    "Or": 168,
+    "Terre": 292
+   },
+   "taille": [
+    6.032,
+    6.56,
+    3.745
+   ],
+   "emprise": {
+    "min": [
+     -3.171,
+     -3.044,
+     -0.654
+    ],
+    "max": [
+     2.861,
+     3.516,
+     3.092
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     249,
+     202,
+     95
+    ],
+    "Or": [
+     255,
+     217,
+     121
+    ],
+    "Terre": [
+     121,
+     139,
+     82
+    ]
+   },
+   "couleurs_moyennes": {
+    "Glow": [
+     199,
+     160,
+     74
+    ],
+    "Or": [
+     188,
+     146,
+     63
+    ],
+    "Terre": [
+     82,
+     70,
+     48
+    ]
+   },
+   "matieres": {
+    "Glow": "Neon",
+    "Or": "Metal",
+    "Terre": "Ground"
+   },
+   "textures": {
+    "Or": "RF_metal_brosse",
+    "Terre": "RF_terre"
+   },
+   "notes": "Le même après la chute : planté de biais, terre soulevée, fentes dorées dans le sol.",
+   "collisions": [
+    {
+     "centre": [
+      0.35,
+      0.0,
+      1.4
+     ],
+     "taille": [
+      1.3,
+      1.2,
+      3.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "lumieres": [
+    {
+     "position": [
+      0.4,
+      0.0,
+      2.2
+     ],
+     "couleur": [
+      255,
+      205,
+      110
+     ],
+     "portee": 14,
+     "intensite": 1.2
+    }
+   ],
+   "etape": "ouverture",
+   "lod": []
+  },
+  {
+   "nom": "trace_a",
+   "fichier": "trace_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 176,
+    "Glow": 176
+   },
+   "taille": [
+    1.141,
+    0.886,
+    0.056
+   ],
+   "emprise": {
+    "min": [
+     -0.488,
+     -0.479,
+     0.01
+    ],
+    "max": [
+     0.652,
+     0.406,
+     0.066
+    ]
+   },
+   "couleurs_defaut": {
+    "Glow": [
+     255,
+     206,
+     97
+    ]
+   },
+   "couleurs_moyennes": {
+    "Glow": [
+     205,
+     165,
+     77
+    ]
+   },
+   "matieres": {
+    "Glow": "Neon"
+   },
+   "textures": {},
+   "notes": "Petite étoile de lignes d'or, à plat, 1 stud. À fixer dans la paume (l'agrandir ou la réduire à la main).",
+   "collisions": [],
+   "etape": "ouverture",
+   "lod": []
+  },
+  {
+   "nom": "eclat_a",
+   "fichier": "eclat_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 760,
+    "Rock": 396,
+    "Trim": 156,
+    "Or": 72,
+    "Terre": 136
+   },
+   "taille": [
+    3.855,
+    3.223,
+    4.568
+   ],
+   "emprise": {
+    "min": [
+     -1.82,
+     -1.52,
+     -0.943
+    ],
+    "max": [
+     2.035,
+     1.703,
+     3.626
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     213,
+     206,
+     187
+    ],
+    "Trim": [
+     129,
+     109,
+     89
+    ],
+    "Or": [
+     237,
+     185,
+     77
+    ],
+    "Terre": [
+     108,
+     83,
+     60
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     161,
+     155,
+     140
+    ],
+    "Trim": [
+     112,
+     94,
+     76
+    ],
+    "Or": [
+     197,
+     153,
+     62
+    ],
+    "Terre": [
+     90,
+     69,
+     49
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone",
+    "Trim": "Metal",
+    "Or": "Metal",
+    "Terre": "Ground"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse",
+    "Trim": "RF_metal_martele",
+    "Or": "RF_metal_brosse",
+    "Terre": "RF_terre"
+   },
+   "notes": "Tesson bombé, planté debout, cerclé de bronze, une veine d'or.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.1,
+      1.3
+     ],
+     "taille": [
+      2.7,
+      1.3,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "etape": "c0_02",
+   "lod": []
+  },
+  {
+   "nom": "eclat_b",
+   "fichier": "eclat_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 976,
+    "Rock": 418,
+    "Trim": 376,
+    "Or": 46,
+    "Terre": 136
+   },
+   "taille": [
+    4.371,
+    4.057,
+    2.588
+   ],
+   "emprise": {
+    "min": [
+     -2.013,
+     -1.971,
+     -0.562
+    ],
+    "max": [
+     2.358,
+     2.087,
+     2.026
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     202,
+     195,
+     176
+    ],
+    "Trim": [
+     134,
+     115,
+     95
+    ],
+    "Or": [
+     222,
+     175,
+     73
+    ],
+    "Terre": [
+     112,
+     85,
+     61
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     153,
+     147,
+     133
+    ],
+    "Trim": [
+     97,
+     83,
+     68
+    ],
+    "Or": [
+     177,
+     139,
+     58
+    ],
+    "Terre": [
+     93,
+     71,
+     51
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone",
+    "Trim": "Metal",
+    "Or": "Metal",
+    "Terre": "Ground"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse",
+    "Trim": "RF_metal_martele",
+    "Or": "RF_metal_brosse",
+    "Terre": "RF_terre"
+   },
+   "notes": "Gros morceau d'anneau couché, bronze et pierre, tranche cassée où l'or affleure.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.7
+     ],
+     "taille": [
+      2.6,
+      2.2,
+      1.7
+     ],
+     "rot_z": 24.0,
+     "pente": 0.0
+    }
+   ],
+   "etape": "c0_02",
+   "lod": []
+  },
+  {
+   "nom": "eclat_c",
+   "fichier": "eclat_c.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 650,
+    "Rock": 430,
+    "Or": 56,
+    "Trim": 28,
+    "Terre": 136
+   },
+   "taille": [
+    4.326,
+    3.168,
+    2.191
+   ],
+   "emprise": {
+    "min": [
+     -1.754,
+     -1.712,
+     -0.5
+    ],
+    "max": [
+     2.571,
+     1.457,
+     1.691
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     215,
+     204,
+     181
+    ],
+    "Or": [
+     255,
+     197,
+     80
+    ],
+    "Trim": [
+     130,
+     109,
+     88
+    ],
+    "Terre": [
+     101,
+     78,
+     56
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     155,
+     147,
+     130
+    ],
+    "Or": [
+     202,
+     156,
+     63
+    ],
+    "Trim": [
+     110,
+     92,
+     74
+    ],
+    "Terre": [
+     79,
+     61,
+     44
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone",
+    "Or": "Metal",
+    "Trim": "Metal",
+    "Terre": "Ground"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse",
+    "Or": "RF_metal_brosse",
+    "Trim": "RF_metal_martele",
+    "Terre": "RF_terre"
+   },
+   "notes": "Éclats serrés : un bloc fendu par l'or, une lame de bronze tordue, trois débris.",
+   "collisions": [
+    {
+     "centre": [
+      0.1,
+      0.0,
+      0.7
+     ],
+     "taille": [
+      2.5,
+      1.6,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "etape": "c0_02",
+   "lod": []
+  },
+  {
+   "nom": "gravats_a",
+   "fichier": "gravats_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 914,
+    "Terre": 136,
+    "Rock": 538,
+    "Wood": 240
+   },
+   "taille": [
+    6.939,
+    5.974,
+    3.676
+   ],
+   "emprise": {
+    "min": [
+     -3.35,
+     -2.928,
+     -0.5
+    ],
+    "max": [
+     3.589,
+     3.046,
+     3.176
+    ]
+   },
+   "couleurs_defaut": {
+    "Terre": [
+     107,
+     83,
+     60
+    ],
+    "Rock": [
+     223,
+     211,
+     188
+    ],
+    "Wood": [
+     153,
+     115,
+     76
+    ]
+   },
+   "couleurs_moyennes": {
+    "Terre": [
+     84,
+     65,
+     47
+    ],
+    "Rock": [
+     146,
+     138,
+     123
+    ],
+    "Wood": [
+     98,
+     73,
+     49
+    ]
+   },
+   "matieres": {
+    "Terre": "Ground",
+    "Rock": "Limestone",
+    "Wood": "Wood"
+   },
+   "textures": {
+    "Terre": "RF_terre",
+    "Rock": "RF_pierre_lisse",
+    "Wood": "RF_bois"
+   },
+   "notes": "Tas tombé devant une porte : poutre, planches, pierres, bardeaux. Se retire d'un bloc.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "taille": [
+      5.2,
+      2.6,
+      2.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "saisir": [
+     0.0,
+     -2.8,
+     0.0
+    ]
+   },
+   "etape": "c0_01",
+   "lod": []
+  },
+  {
+   "nom": "poulailler_a",
+   "fichier": "poulailler_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1504,
+    "Wood": 1216,
+    "Decor": 288
+   },
+   "taille": [
+    6.517,
+    6.348,
+    6.53
+   ],
+   "emprise": {
+    "min": [
+     -2.85,
+     -4.033,
+     -0.6
+    ],
+    "max": [
+     3.667,
+     2.315,
+     5.93
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     176,
+     147,
+     107
+    ],
+    "Decor": [
+     209,
+     175,
+     99
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     100,
+     74,
+     51
+    ],
+    "Decor": [
+     166,
+     139,
+     78
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Decor": "SmoothPlastic"
+   },
+   "textures": {
+    "Wood": "RF_bois"
+   },
+   "notes": "Petit poulailler sur pieds, bardeaux, rampe à tasseaux, pondoir à paille. Porte ouverte (trou sombre).",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.6
+     ],
+     "taille": [
+      4.9,
+      3.4,
+      5.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.9,
+      0.0,
+      2.1
+     ],
+     "taille": [
+      1.2,
+      2.3,
+      1.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "rampe": [
+     -0.56,
+     -4.4,
+     0.0
+    ],
+    "poule": [
+     1.2,
+     -3.2,
+     0.0
+    ]
+   },
+   "etape": "c0_01",
+   "lod": []
+  },
+  {
+   "nom": "poule_a",
+   "fichier": "poule_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 772,
+    "Decor": 772
+   },
+   "taille": [
+    0.965,
+    1.881,
+    1.599
+   ],
+   "emprise": {
+    "min": [
+     -0.482,
+     -0.932,
+     0.008
+    ],
+    "max": [
+     0.482,
+     0.949,
+     1.606
+    ]
+   },
+   "couleurs_defaut": {
+    "Decor": [
+     227,
+     170,
+     70
+    ]
+   },
+   "couleurs_moyennes": {
+    "Decor": [
+     124,
+     74,
+     42
+    ]
+   },
+   "matieres": {
+    "Decor": "SmoothPlastic"
+   },
+   "textures": {},
+   "notes": "Poule rousse debout.",
+   "collisions": [],
+   "etape": "c0_01",
+   "lod": []
+  },
+  {
+   "nom": "poule_b",
+   "fichier": "poule_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1094,
+    "Decor": 1094
+   },
+   "taille": [
+    0.965,
+    2.443,
+    1.586
+   ],
+   "emprise": {
+    "min": [
+     -0.482,
+     -1.495,
+     0.004
+    ],
+    "max": [
+     0.482,
+     0.949,
+     1.59
+    ]
+   },
+   "couleurs_defaut": {
+    "Decor": [
+     245,
+     233,
+     210
+    ]
+   },
+   "couleurs_moyennes": {
+    "Decor": [
+     163,
+     123,
+     80
+    ]
+   },
+   "matieres": {
+    "Decor": "SmoothPlastic"
+   },
+   "textures": {},
+   "notes": "Poule claire qui picore.",
+   "collisions": [],
+   "etape": "c0_01",
+   "lod": []
+  },
+  {
+   "nom": "poule_c",
+   "fichier": "poule_c.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1444,
+    "Decor": 1444
+   },
+   "taille": [
+    2.045,
+    2.086,
+    1.446
+   ],
+   "emprise": {
+    "min": [
+     -0.994,
+     -1.037,
+     0.0
+    ],
+    "max": [
+     1.052,
+     1.049,
+     1.446
+    ]
+   },
+   "couleurs_defaut": {
+    "Decor": [
+     241,
+     222,
+     196
+    ]
+   },
+   "couleurs_moyennes": {
+    "Decor": [
+     150,
+     112,
+     70
+    ]
+   },
+   "matieres": {
+    "Decor": "SmoothPlastic"
+   },
+   "textures": {},
+   "notes": "La septième : elle couve dans son nid de paille, deux oeufs devant.",
+   "collisions": [],
+   "etape": "c0_01",
+   "lod": []
+  },
+  {
+   "nom": "planche_a",
+   "fichier": "planche_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 282,
+    "Rock": 90,
+    "Wood": 96,
+    "Trim": 96
+   },
+   "taille": [
+    5.634,
+    2.384,
+    1.714
+   ],
+   "emprise": {
+    "min": [
+     -2.699,
+     -1.189,
+     -0.56
+    ],
+    "max": [
+     2.935,
+     1.195,
+     1.153
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     173,
+     161,
+     140
+    ],
+    "Wood": [
+     174,
+     142,
+     101
+    ],
+    "Trim": [
+     90,
+     86,
+     89
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     135,
+     125,
+     109
+    ],
+    "Wood": [
+     109,
+     84,
+     57
+    ],
+    "Trim": [
+     73,
+     69,
+     71
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone",
+    "Wood": "Wood",
+    "Trim": "Metal"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse",
+    "Wood": "RF_bois",
+    "Trim": "RF_metal_martele"
+   },
+   "notes": "Large planche cassée, posée sur une pierre : on la soulève (origine au sol, côté bas en -X).",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.75
+     ],
+     "taille": [
+      5.2,
+      2.4,
+      0.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "saisir": [
+     2.6,
+     0.0,
+     0.0
+    ]
+   },
+   "etape": "c0_01",
+   "lod": []
+  },
+  {
+   "nom": "touffe_pale_a",
+   "fichier": "touffe_pale_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1716,
+    "Decor": 1620,
+    "Terre": 96
+   },
+   "taille": [
+    2.217,
+    2.294,
+    3.06
+   ],
+   "emprise": {
+    "min": [
+     -1.247,
+     -1.09,
+     -0.5
+    ],
+    "max": [
+     0.97,
+     1.204,
+     2.56
+    ]
+   },
+   "couleurs_defaut": {
+    "Decor": [
+     255,
+     255,
+     244
+    ],
+    "Terre": [
+     95,
+     74,
+     54
+    ]
+   },
+   "couleurs_moyennes": {
+    "Decor": [
+     175,
+     183,
+     164
+    ],
+    "Terre": [
+     74,
+     58,
+     42
+    ]
+   },
+   "matieres": {
+    "Decor": "SmoothPlastic",
+    "Terre": "Ground"
+   },
+   "textures": {
+    "Terre": "RF_terre"
+   },
+   "notes": "Grosse touffe d'herbe pâle à épis blancs, à cueillir.",
+   "collisions": [],
+   "etape": "c0_03",
+   "lod": []
+  },
+  {
+   "nom": "touffe_pale_b",
+   "fichier": "touffe_pale_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1992,
+    "Decor": 1800,
+    "Terre": 192
+   },
+   "taille": [
+    2.709,
+    2.122,
+    2.448
+   ],
+   "emprise": {
+    "min": [
+     -0.879,
+     -0.998,
+     -0.5
+    ],
+    "max": [
+     1.83,
+     1.124,
+     1.948
+    ]
+   },
+   "couleurs_defaut": {
+    "Decor": [
+     251,
+     251,
+     240
+    ],
+    "Terre": [
+     101,
+     79,
+     57
+    ]
+   },
+   "couleurs_moyennes": {
+    "Decor": [
+     176,
+     184,
+     165
+    ],
+    "Terre": [
+     79,
+     61,
+     44
+    ]
+   },
+   "matieres": {
+    "Decor": "SmoothPlastic",
+    "Terre": "Ground"
+   },
+   "textures": {
+    "Terre": "RF_terre"
+   },
+   "notes": "Touffe d'herbe pâle plus basse, deux pieds.",
+   "collisions": [],
+   "etape": "c0_03",
+   "lod": []
+  },
+  {
+   "nom": "panier_a",
+   "fichier": "panier_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1618,
+    "Decor": 1232,
+    "Cloth": 386
+   },
+   "taille": [
+    2.26,
+    2.223,
+    2.064
+   ],
+   "emprise": {
+    "min": [
+     -1.23,
+     -1.219,
+     0.0
+    ],
+    "max": [
+     1.03,
+     1.004,
+     2.064
+    ]
+   },
+   "couleurs_defaut": {
+    "Decor": [
+     225,
+     197,
+     163
+    ],
+    "Cloth": [
+     184,
+     153,
+     106
+    ]
+   },
+   "couleurs_moyennes": {
+    "Decor": [
+     152,
+     133,
+     85
+    ],
+    "Cloth": [
+     151,
+     119,
+     82
+    ]
+   },
+   "matieres": {
+    "Decor": "SmoothPlastic",
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Panier d'osier plein : carottes, oignons, botte d'herbe pâle.",
+   "collisions": [],
+   "etape": "c0_03",
+   "lod": []
+  },
+  {
+   "nom": "echelle_a",
+   "fichier": "echelle_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 644,
+    "Wood": 308,
+    "Cloth": 336
+   },
+   "taille": [
+    2.569,
+    4.014,
+    13.78
+   ],
+   "emprise": {
+    "min": [
+     -1.272,
+     -0.175,
+     -0.146
+    ],
+    "max": [
+     1.298,
+     3.839,
+     13.633
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     212,
+     173,
+     125
+    ],
+    "Cloth": [
+     198,
+     164,
+     111
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     159,
+     127,
+     90
+    ],
+    "Cloth": [
+     156,
+     130,
+     89
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Échelle de 14 studs, à appuyer : le haut penche vers +Y.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      1.84,
+      6.76
+     ],
+     "taille": [
+      2.2,
+      14.09,
+      0.3
+     ],
+     "rot_z": -0.0,
+     "pente": 74.78
+    }
+   ],
+   "etape": "c0_04",
+   "lod": []
+  },
+  {
+   "nom": "tas_bardeaux_a",
+   "fichier": "tas_bardeaux_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1308,
+    "Wood": 580,
+    "Cloth": 184,
+    "Trim": 544
+   },
+   "taille": [
+    6.655,
+    4.363,
+    1.358
+   ],
+   "emprise": {
+    "min": [
+     -3.336,
+     -2.503,
+     -0.018
+    ],
+    "max": [
+     3.319,
+     1.86,
+     1.34
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     174,
+     146,
+     106
+    ],
+    "Cloth": [
+     199,
+     167,
+     114
+    ],
+    "Trim": [
+     182,
+     186,
+     193
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     100,
+     76,
+     52
+    ],
+    "Cloth": [
+     161,
+     135,
+     92
+    ],
+    "Trim": [
+     119,
+     120,
+     124
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Cloth": "Fabric",
+    "Trim": "Metal"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Cloth": "RF_tapis",
+    "Trim": "RF_metal_martele"
+   },
+   "notes": "De quoi réparer un toit : planches, paquets de bardeaux ficelés, baril de clous, marteau.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.55,
+      0.5
+     ],
+     "taille": [
+      6.2,
+      2.6,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -0.7,
+      -1.7,
+      0.45
+     ],
+     "taille": [
+      3.0,
+      1.5,
+      0.95
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.85,
+      -1.7,
+      0.5
+     ],
+     "taille": [
+      1.2,
+      1.2,
+      1.05
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "etape": "c0_04",
+   "lod": []
+  },
+  {
+   "nom": "ardoise_a",
+   "fichier": "ardoise_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 348,
+    "Wood": 72,
+    "Decor": 252,
+    "Cloth": 24
+   },
+   "taille": [
+    3.758,
+    2.739,
+    6.015
+   ],
+   "emprise": {
+    "min": [
+     -1.877,
+     -0.872,
+     -0.199
+    ],
+    "max": [
+     1.88,
+     1.866,
+     5.816
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     165,
+     125,
+     83
+    ],
+    "Decor": [
+     224,
+     220,
+     211
+    ],
+    "Cloth": [
+     205,
+     197,
+     176
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     116,
+     86,
+     58
+    ],
+    "Decor": [
+     185,
+     184,
+     179
+    ],
+    "Cloth": [
+     160,
+     145,
+     116
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Decor": "SmoothPlastic",
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Ardoise des prix sur chevalet : un sac dessiné et le nombre 12 à la craie.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -0.2,
+      2.9
+     ],
+     "taille": [
+      3.6,
+      1.2,
+      5.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "etape": "c0_05",
+   "lod": []
+  },
+  {
+   "nom": "gamelle_a",
+   "fichier": "gamelle_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1250,
+    "Wood": 730,
+    "Decor": 520
+   },
+   "taille": [
+    4.416,
+    3.36,
+    1.776
+   ],
+   "emprise": {
+    "min": [
+     -1.646,
+     -1.671,
+     0.0
+    ],
+    "max": [
+     2.77,
+     1.689,
+     1.776
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     188,
+     158,
+     115
+    ],
+    "Decor": [
+     218,
+     204,
+     194
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     100,
+     76,
+     51
+    ],
+    "Decor": [
+     168,
+     125,
+     86
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Decor": "SmoothPlastic"
+   },
+   "textures": {
+    "Wood": "RF_bois"
+   },
+   "notes": "Très grande écuelle bien propre, un reste de farine et de miel, pot de miel et cuiller.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "taille": [
+      3.0,
+      3.0,
+      1.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "etape": "c0_07",
+   "lod": []
+  },
+  {
+   "nom": "livre_a",
+   "fichier": "livre_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 520,
+    "Cuir": 264,
+    "Decor": 48,
+    "Trim": 184,
+    "Glow": 24
+   },
+   "taille": [
+    1.849,
+    2.33,
+    0.635
+   ],
+   "emprise": {
+    "min": [
+     -0.984,
+     -1.165,
+     -0.035
+    ],
+    "max": [
+     0.865,
+     1.165,
+     0.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Cuir": [
+     120,
+     51,
+     41
+    ],
+    "Decor": [
+     177,
+     167,
+     146
+    ],
+    "Trim": [
+     129,
+     109,
+     89
+    ],
+    "Glow": [
+     225,
+     183,
+     86
+    ]
+   },
+   "couleurs_moyennes": {
+    "Cuir": [
+     98,
+     42,
+     34
+    ],
+    "Decor": [
+     82,
+     72,
+     66
+    ],
+    "Trim": [
+     105,
+     89,
+     73
+    ],
+    "Glow": [
+     207,
+     168,
+     79
+    ]
+   },
+   "matieres": {
+    "Cuir": "Leather",
+    "Decor": "SmoothPlastic",
+    "Trim": "Metal",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Cuir": "RF_cuir",
+    "Trim": "RF_metal_martele"
+   },
+   "notes": "Livre rouge à coins de bronze, flamme en relief. Première famille.",
+   "collisions": [],
+   "etape": "c0_08",
+   "lod": []
+  },
+  {
+   "nom": "livre_b",
+   "fichier": "livre_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 460,
+    "Cuir": 300,
+    "Decor": 48,
+    "Trim": 112
+   },
+   "taille": [
+    1.567,
+    2.04,
+    0.585
+   ],
+   "emprise": {
+    "min": [
+     -0.842,
+     -1.02,
+     -0.035
+    ],
+    "max": [
+     0.725,
+     1.02,
+     0.55
+    ]
+   },
+   "couleurs_defaut": {
+    "Cuir": [
+     122,
+     93,
+     112
+    ],
+    "Decor": [
+     191,
+     183,
+     162
+    ],
+    "Trim": [
+     168,
+     172,
+     177
+    ]
+   },
+   "couleurs_moyennes": {
+    "Cuir": [
+     54,
+     70,
+     80
+    ],
+    "Decor": [
+     81,
+     71,
+     66
+    ],
+    "Trim": [
+     136,
+     137,
+     139
+    ]
+   },
+   "matieres": {
+    "Cuir": "Leather",
+    "Decor": "SmoothPlastic",
+    "Trim": "Metal"
+   },
+   "textures": {
+    "Cuir": "RF_cuir",
+    "Trim": "RF_metal_martele"
+   },
+   "notes": "Livre de poche bleu, fermé par une sangle, route en relief. Deuxième famille.",
+   "collisions": [],
+   "etape": "c0_08",
+   "lod": []
+  },
+  {
+   "nom": "livre_c",
+   "fichier": "livre_c.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 500,
+    "Cuir": 364,
+    "Decor": 108,
+    "Trim": 28
+   },
+   "taille": [
+    2.083,
+    2.23,
+    0.605
+   ],
+   "emprise": {
+    "min": [
+     -0.953,
+     -1.115,
+     -0.035
+    ],
+    "max": [
+     1.13,
+     1.115,
+     0.57
+    ]
+   },
+   "couleurs_defaut": {
+    "Cuir": [
+     126,
+     100,
+     60
+    ],
+    "Decor": [
+     177,
+     195,
+     164
+    ],
+    "Trim": [
+     119,
+     101,
+     82
+    ]
+   },
+   "couleurs_moyennes": {
+    "Cuir": [
+     64,
+     81,
+     49
+    ],
+    "Decor": [
+     109,
+     115,
+     95
+    ],
+    "Trim": [
+     103,
+     87,
+     72
+    ]
+   },
+   "matieres": {
+    "Cuir": "Leather",
+    "Decor": "SmoothPlastic",
+    "Trim": "Metal"
+   },
+   "textures": {
+    "Cuir": "RF_cuir",
+    "Trim": "RF_metal_martele"
+   },
+   "notes": "Livre vert un peu gondolé, feuille en relief et brins séchés entre les pages. Troisième famille.",
+   "collisions": [],
+   "etape": "c0_08",
+   "lod": []
+  },
+  {
+   "nom": "livret_a",
+   "fichier": "livret_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 850,
+    "Cuir": 24,
+    "Decor": 806,
+    "Cloth": 20
+   },
+   "taille": [
+    2.362,
+    1.984,
+    0.365
+   ],
+   "emprise": {
+    "min": [
+     -1.181,
+     -1.124,
+     0.025
+    ],
+    "max": [
+     1.181,
+     0.86,
+     0.39
+    ]
+   },
+   "couleurs_defaut": {
+    "Cuir": [
+     127,
+     91,
+     61
+    ],
+    "Decor": [
+     251,
+     239,
+     210
+    ],
+    "Cloth": [
+     153,
+     62,
+     52
+    ]
+   },
+   "couleurs_moyennes": {
+    "Cuir": [
+     105,
+     75,
+     49
+    ],
+    "Decor": [
+     88,
+     78,
+     74
+    ],
+    "Cloth": [
+     136,
+     55,
+     46
+    ]
+   },
+   "matieres": {
+    "Cuir": "Leather",
+    "Decor": "SmoothPlastic",
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Cuir": "RF_cuir",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Livret usé, ouvert : il reste le talon d'une page arrachée ; neuf ronds, un seul rempli.",
+   "collisions": [],
+   "etape": "c0_08",
+   "lod": []
+  },
+  {
+   "nom": "montant_a",
+   "fichier": "montant_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 660,
+    "Wood": 660
+   },
+   "taille": [
+    1.1,
+    0.5,
+    6.83
+   ],
+   "emprise": {
+    "min": [
+     -0.55,
+     -0.26,
+     -0.1
+    ],
+    "max": [
+     0.55,
+     0.24,
+     6.73
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     200,
+     166,
+     120
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     152,
+     124,
+     88
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood"
+   },
+   "textures": {
+    "Wood": "RF_bois"
+   },
+   "notes": "Montant de bois à plaquer au mur : huit entailles de plus en plus hautes. Dos en +Y.",
+   "collisions": [],
+   "etape": "c0_09",
+   "lod": []
+  },
+  {
+   "nom": "cuvette_a",
+   "fichier": "cuvette_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1024,
+    "Wood": 120,
+    "Decor": 644,
+    "Cloth": 260
+   },
+   "taille": [
+    3.005,
+    2.056,
+    3.756
+   ],
+   "emprise": {
+    "min": [
+     -1.411,
+     -1.074,
+     -0.006
+    ],
+    "max": [
+     1.594,
+     0.981,
+     3.75
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     188,
+     156,
+     112
+    ],
+    "Decor": [
+     237,
+     214,
+     182
+    ],
+    "Cloth": [
+     234,
+     222,
+     196
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     102,
+     76,
+     52
+    ],
+    "Decor": [
+     169,
+     158,
+     138
+    ],
+    "Cloth": [
+     98,
+     114,
+     135
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Decor": "SmoothPlastic",
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Petite table de toilette : cuvette d'eau, broc, serviette.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.4
+     ],
+     "taille": [
+      2.8,
+      2.0,
+      2.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "etape": "c0_09",
+   "lod": []
+  },
+  {
+   "nom": "jouet_a",
+   "fichier": "jouet_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 832,
+    "Wood": 280,
+    "Cloth": 236,
+    "Decor": 172,
+    "Trim": 144
+   },
+   "taille": [
+    1.924,
+    0.88,
+    1.898
+   ],
+   "emprise": {
+    "min": [
+     -0.944,
+     -0.44,
+     0.002
+    ],
+    "max": [
+     0.98,
+     0.44,
+     1.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     182,
+     150,
+     107
+    ],
+    "Cloth": [
+     188,
+     156,
+     141
+    ],
+    "Decor": [
+     107,
+     63,
+     45
+    ],
+    "Trim": [
+     174,
+     177,
+     183
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     120,
+     94,
+     66
+    ],
+    "Cloth": [
+     115,
+     69,
+     68
+    ],
+    "Decor": [
+     49,
+     33,
+     27
+    ],
+    "Trim": [
+     127,
+     130,
+     134
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Cloth": "Fabric",
+    "Decor": "SmoothPlastic",
+    "Trim": "Metal"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Cloth": "RF_tapis",
+    "Trim": "RF_metal_martele"
+   },
+   "notes": "Petit cheval de bois à roulettes, cassé puis recousu d'étain.",
+   "collisions": [],
+   "etape": "c0_09",
+   "lod": []
+  },
+  {
+   "nom": "latte_a",
+   "fichier": "latte_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 152,
+    "Decor": 12,
+    "Wood": 72,
+    "Trim": 68
+   },
+   "taille": [
+    3.948,
+    2.308,
+    0.414
+   ],
+   "emprise": {
+    "min": [
+     -1.943,
+     -0.74,
+     -0.158
+    ],
+    "max": [
+     2.004,
+     1.568,
+     0.256
+    ]
+   },
+   "couleurs_defaut": {
+    "Decor": [
+     24,
+     21,
+     22
+    ],
+    "Wood": [
+     140,
+     107,
+     71
+    ],
+    "Trim": [
+     96,
+     92,
+     94
+    ]
+   },
+   "couleurs_moyennes": {
+    "Decor": [
+     20,
+     18,
+     18
+    ],
+    "Wood": [
+     86,
+     62,
+     42
+    ],
+    "Trim": [
+     78,
+     74,
+     76
+    ]
+   },
+   "matieres": {
+    "Decor": "SmoothPlastic",
+    "Wood": "Wood",
+    "Trim": "Metal"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Trim": "RF_metal_martele"
+   },
+   "notes": "Latte soulevée sur un trou sombre du plancher. Poser à même le plancher, `jouet_a` sur le point `jouet`.",
+   "collisions": [],
+   "points": {
+    "jouet": [
+     0.1,
+     0.0,
+     0.04
+    ]
+   },
+   "etape": "c0_09",
+   "lod": []
+  },
+  {
+   "nom": "grand_tableau_a",
+   "fichier": "grand_tableau_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2152,
+    "Wood": 96,
+    "Rock": 264,
+    "Toile": 1412,
+    "Or": 380
+   },
+   "taille": [
+    38.2,
+    20.65,
+    62.633
+   ],
+   "emprise": {
+    "min": [
+     -19.1,
+     -1.8,
+     -3.233
+    ],
+    "max": [
+     19.1,
+     18.85,
+     59.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     120,
+     85,
+     58
+    ],
+    "Rock": [
+     217,
+     207,
+     186
+    ],
+    "Toile": [
+     237,
+     235,
+     227
+    ],
+    "Or": [
+     237,
+     190,
+     93
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     99,
+     70,
+     48
+    ],
+    "Rock": [
+     186,
+     177,
+     158
+    ],
+    "Toile": [
+     149,
+     132,
+     125
+    ],
+    "Or": [
+     204,
+     162,
+     79
+    ]
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Rock": "Limestone",
+    "Toile": "SmoothPlastic",
+    "Or": "Metal"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Rock": "RF_pierre_lisse",
+    "Or": "RF_metal_brosse"
+   },
+   "notes": "Immense portrait encadré sur deux mâts, 58 studs de haut, face vers -Y.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      1.4,
+      27.0
+     ],
+     "taille": [
+      36.0,
+      3.0,
+      60.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -13.0,
+      8.5,
+      2.0
+     ],
+     "taille": [
+      5.0,
+      19.0,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      13.0,
+      8.5,
+      2.0
+     ],
+     "taille": [
+      5.0,
+      19.0,
+      6.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "regarder": [
+     0.0,
+     -16.0,
+     0.0
+    ],
+    "fleurs": [
+     0.0,
+     -5.0,
+     0.0
+    ]
+   },
+   "etape": "c0_10",
+   "lod": []
+  },
+  {
+   "nom": "fleurs_mot_a",
+   "fichier": "fleurs_mot_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2976,
+    "Decor": 2704,
+    "Cloth": 192,
+    "Glow": 80
+   },
+   "taille": [
+    4.987,
+    2.8,
+    1.815
+   ],
+   "emprise": {
+    "min": [
+     -2.317,
+     -1.398,
+     0.0
+    ],
+    "max": [
+     2.67,
+     1.401,
+     1.815
+    ]
+   },
+   "couleurs_defaut": {
+    "Decor": [
+     249,
+     242,
+     233
+    ],
+    "Cloth": [
+     151,
+     61,
+     51
+    ],
+    "Glow": [
+     236,
+     190,
+     89
+    ]
+   },
+   "couleurs_moyennes": {
+    "Decor": [
+     170,
+     145,
+     91
+    ],
+    "Cloth": [
+     133,
+     54,
+     44
+    ],
+    "Glow": [
+     212,
+     172,
+     80
+    ]
+   },
+   "matieres": {
+    "Decor": "SmoothPlastic",
+    "Cloth": "Fabric",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Au pied du tableau : trois bouquets, deux bougies, un mot plié debout.",
+   "collisions": [],
+   "lumieres": [
+    {
+     "position": [
+      -0.7,
+      -0.9,
+      1.1
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 10,
+     "intensite": 0.8
+    }
+   ],
+   "etape": "c0_10",
+   "lod": []
+  }
+ ]
+}

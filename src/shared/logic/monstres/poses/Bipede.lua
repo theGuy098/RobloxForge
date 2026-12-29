@@ -214,20 +214,16 @@ local function phasesLourd(t: number, d: number): (number, number)
 	return w * (1 - u * u), u * u * (1 - r)
 end
 
-local function m1(pose: Pose, t: number, a: number, d: number, style: string?, lourd: boolean?)
-	local elan, frappe
-	if lourd then
-		elan, frappe = phasesLourd(t, d)
-		-- Corps entier : recul et buste renversé à l'annonce, puis fente vers l'avant (-Z) et buste plongé au coup.
-		ajoute(pose, "Racine", {
-			y = -LOURD_ENFONCEMENT * frappe,
-			z = LOURD_RECUL_PAS * a * elan - LOURD_FENTE * a * frappe,
-		})
-		ajoute(pose, "Poitrine", { rx = a * (LOURD_RECUL * elan - LOURD_PENCHE * frappe) })
-	else
-		elan, frappe = phases(t, d)
-	end
-	style = style or "coup_poing"
+-- Bras, buste, tête du M1 pour un élan et une frappe donnés (0 à 1). `premier` : premier coup de griffes (bras gauche).
+-- Séparé des instants pour que poses/VivantBipede garde les mêmes gestes avec ses propres temps.
+local function gesteM1(
+	pose: Pose,
+	a: number,
+	style: string,
+	elan: number,
+	frappe: number,
+	premier: number
+)
 	if style == "morsure" or style == "bec" or style == "corne" or style == "crachat" then
 		local bas = if style == "corne" then 0.9 else 0.5
 		ajoute(pose, "Cou", { rx = a * (0.3 * elan - bas * frappe) })
@@ -249,7 +245,6 @@ local function m1(pose: Pose, t: number, a: number, d: number, style: string?, l
 		end
 		ajoute(pose, "Poitrine", { rx = a * (0.2 * elan - 0.4 * frappe) })
 	elseif style == "griffes" then
-		local premier = math.sin(PI * math.clamp((t - 0.2 * d) / (0.25 * d), 0, 1))
 		bras(
 			pose,
 			"G",
@@ -298,6 +293,23 @@ local function m1(pose: Pose, t: number, a: number, d: number, style: string?, l
 		ajoute(pose, "Poitrine", { ry = a * (0.35 * elan - 0.45 * frappe) })
 		ajoute(pose, "Bassin", { ry = a * (-0.15 * elan + 0.2 * frappe) })
 	end
+end
+
+local function m1(pose: Pose, t: number, a: number, d: number, style: string?, lourd: boolean?)
+	local elan, frappe
+	if lourd then
+		elan, frappe = phasesLourd(t, d)
+		-- Corps entier : recul et buste renversé à l'annonce, puis fente vers l'avant (-Z) et buste plongé au coup.
+		ajoute(pose, "Racine", {
+			y = -LOURD_ENFONCEMENT * frappe,
+			z = LOURD_RECUL_PAS * a * elan - LOURD_FENTE * a * frappe,
+		})
+		ajoute(pose, "Poitrine", { rx = a * (LOURD_RECUL * elan - LOURD_PENCHE * frappe) })
+	else
+		elan, frappe = phases(t, d)
+	end
+	local premier = math.sin(PI * math.clamp((t - 0.2 * d) / (0.25 * d), 0, 1))
+	gesteM1(pose, a, style or "coup_poing", elan, frappe, premier)
 	-- Appui des jambes : fente légère à la frappe.
 	jambe(pose, "G", { rx = a * 0.25 * frappe }, { rx = -0.3 * frappe }, nil)
 	jambe(pose, "D", { rx = a * -0.2 * frappe }, { rx = -0.1 * frappe }, nil)
@@ -383,6 +395,8 @@ local function coneFrappe(pose: Pose, t: number, a: number, d: number, variante:
 		ajoute(pose, "Poitrine", { ry = a * (-0.3 * (1 - s) + 0.3 * s) })
 	end
 end
+
+Bipede.gesteM1 = gesteM1
 
 function Bipede.sample(anim: AnimName, t: number, params: PoseParams): (Pose, Echelle?)
 	local pose, echelle = (Generique :: any).sample(anim, t, params)

@@ -432,7 +432,12 @@ local function linkedTarget(
 	end
 	if linked.training then
 		local camp = QuestGuide.trainingCamp(campCache, level)
-		return if camp ~= nil then { x = camp.x, z = camp.z } else nil
+		if camp ~= nil then
+			return { x = camp.x, z = camp.z }
+		end
+		-- Carte sans camps : l'histoire sait où chasser.
+		local hunt = (ServerConfig.features :: any).histoireSecours == true and storyOn
+		return if hunt and story ~= nil then story.target(player, data) else nil
 	end
 	if storyOn then
 		return if story ~= nil then story.target(player, data) else nil

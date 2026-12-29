@@ -2,7 +2,9 @@
 -- Le joueur est-il en combat ? Une seule réponse pour toute l'interface : l'écran vide, les gestes courts et le
 -- rangement forcé quand on est attaqué. Affichage seulement : le serveur ne s'y fie jamais.
 
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
 
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local GestureTimeline = require(Shared.logic.GestureTimeline)
@@ -13,6 +15,56 @@ local lastAt = -math.huge
 local started = false
 local hitListeners: { () -> () } = {}
 local deathListeners: { () -> () } = {}
+
+-- Recharge (drapeau `retoursCombat`) : voile sombre sur toute la case tant qu'elle dure.
+function CombatPulse.darken(button: GuiObject, on: boolean)
+	local dim = button:FindFirstChild("Dim")
+	if dim == nil then
+		local created = Instance.new("Frame")
+		created.Name = "Dim"
+		created.BackgroundColor3 = Color3.new(0, 0, 0)
+		created.BackgroundTransparency = 0.45
+		created.BorderSizePixel = 0
+		created.Size = UDim2.fromScale(1, 1)
+		created.ZIndex = 1
+		local corner = button:FindFirstChildOfClass("UICorner")
+		if corner then
+			corner:Clone().Parent = created
+		end
+		created.Parent = button
+		dim = created
+	end
+	(dim :: Frame).Visible = on
+end
+
+-- Retour d'une compétence : la case s'illumine puis s'éteint. Rien en mouvements réduits ni si le
+-- joueur a coupé les éclats.
+function CombatPulse.flashReady(button: GuiObject)
+	local player = Players.LocalPlayer
+	if
+		GuiService.ReducedMotionEnabled
+		or player:GetAttribute("ReducedMotion") == true
+		or player:GetAttribute("VfxFlash") == false
+	then
+		return
+	end
+	local shine = Instance.new("Frame")
+	shine.Name = "Ready"
+	shine.BackgroundColor3 = Color3.fromRGB(255, 244, 214)
+	shine.BackgroundTransparency = 0.15
+	shine.BorderSizePixel = 0
+	shine.Size = UDim2.fromScale(1, 1)
+	shine.ZIndex = 5
+	local corner = button:FindFirstChildOfClass("UICorner")
+	if corner then
+		corner:Clone().Parent = shine
+	end
+	shine.Parent = button
+	TweenService:Create(shine, TweenInfo.new(0.35), { BackgroundTransparency = 1 }):Play()
+	task.delay(0.35, function()
+		shine:Destroy()
+	end)
+end
 
 function CombatPulse.beat()
 	lastAt = os.clock()

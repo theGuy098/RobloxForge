@@ -17,6 +17,9 @@
 --   donc jamais. Un chargement qui dépasse le délai est abandonné, et si l'asset arrive plus tard, il est détruit.
 -- - Un modèle déchargé ou en échec ne se recharge pas avant DELAI_REPRISE secondes (anti-pompage).
 --
+-- - Ces fichiers sont tous de la première génération : hors du profil `ancien`, rien n'est chargé ni publié
+--   (data/monstres/retires). Les nouveaux modèles se posent dans la place (ReplicatedStorage.MonsterVisuals).
+--
 -- Ce service n'est PAS démarré par défaut : il ne le sera que lorsque le drapeau ServerConfig.features.monsterModels
 -- sera activé (voir docs/modeles_monstres_integration.md). Il ne lève jamais d'erreur vers le reste du jeu.
 
@@ -27,6 +30,8 @@ local ServerStorage = game:GetService("ServerStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local MonsterModelLoader = require(Shared.logic.MonsterModelLoader)
 local ModelLoadPlan = require(Shared.logic.ModelLoadPlan)
+local Retires = require(Shared.data.monstres.retires)
+local ServerConfig = require(Shared.data.ServerConfig)
 
 local MonsterModelService = {}
 
@@ -180,6 +185,10 @@ end
 
 -- Lance le chargement d'une clé dans une tâche séparée, avec un délai maximal. Ne bloque jamais l'appelant.
 local function lancer(cle: string, genre: string, ref: string | number)
+	if not Retires.chargementPermis(ServerConfig.profile) then
+		etat.charges[cle] = nil
+		return
+	end
 	local assetId: number?
 	if type(ref) == "number" then
 		assetId = ref
@@ -253,6 +262,9 @@ end
 
 -- Un cycle : calcule le plan à partir de l'activité des joueurs, puis le applique.
 local function planifier()
+	if not Retires.chargementPermis(ServerConfig.profile) then
+		return
+	end
 	local maintenant = os.clock()
 	local demandesBrutes = MonsterModelLoader.demandes(activite)
 
@@ -372,6 +384,9 @@ end
 
 -- Rend le modèle d'une espèce visible des clients, sous ReplicatedStorage.MonsterModels.<id>. Vrai s'il y est.
 function MonsterModelService.publier(monstreId: string): boolean
+	if not Retires.chargementPermis(ServerConfig.profile) then
+		return false
+	end
 	local dossier = ReplicatedStorage:FindFirstChild(MonsterModelLoader.dossier)
 	if dossier ~= nil and dossier:FindFirstChild(monstreId) ~= nil then
 		return true

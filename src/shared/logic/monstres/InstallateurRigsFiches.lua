@@ -120,11 +120,11 @@ local function hauteurModele(modele)
 end
 
 -- Maillages de l'asset chargé : trouve["Articulation__rôle"] = { MeshPart, ... }.
-local function collecter(racine)
+local function collecter(racine, motif)
 	local trouve = {}
 	for _, item in racine:GetDescendants() do
 		if item:IsA("MeshPart") then
-			local art, role = string.match(item.Name, "^Monstre_.-__(%w+)__(%w+)")
+			local art, role = string.match(item.Name, motif)
 			if art then
 				local cle = art .. "__" .. role
 				trouve[cle] = trouve[cle] or {}
@@ -135,17 +135,19 @@ local function collecter(racine)
 	return trouve
 end
 
-local function habiller(mesh, couleur)
+local function habiller(mesh, couleur, garderTexture)
 	mesh:ClearAllChildren()
 	if couleur then
 		mesh.Color = Color3.new(couleur[1], couleur[2], couleur[3])
 		mesh.Material = Enum.Material[couleur[4]] or Enum.Material.Plastic
 		mesh.Transparency = couleur[5] or 0
 	end
-	mesh.TextureID = ""
+	if not garderTexture then
+		mesh.TextureID = ""
+	end
 end
 
-local function construire(id, rig, squelette, trouve, sim, couleurs, ech)
+local function construire(id, rig, squelette, trouve, sim, couleurs, ech, garder)
 	local modele = Instance.new("Model")
 	modele.Name = id
 	modele:SetAttribute("Morphotype", rig.morphotype)
@@ -184,7 +186,11 @@ local function construire(id, rig, squelette, trouve, sim, couleurs, ech)
 			local source = trouve[art .. "__" .. role][1]
 			local mesh = source:Clone()
 			mesh.Name = source.Name
-			habiller(mesh, couleurs and couleurs[role])
+			local peau = garder == role
+			habiller(mesh, couleurs and couleurs[role], peau)
+			if peau then
+				mesh.DoubleSided = true
+			end
 			neutraliser(mesh)
 			mesh.Anchored = false
 			local cf = source.CFrame
@@ -211,17 +217,10 @@ local function construire(id, rig, squelette, trouve, sim, couleurs, ech)
 	return modele
 end
 
-function Installateur.installer(id, force)
-	local D = ReplicatedStorage.Shared.data.monstres
-	local rig = require(D.rigs_fiches)[id]
-	local assetId = require(D.rigs_fiches_assets)[id]
-	if not rig or not assetId then
-		return false, "monstre ou asset inconnu"
-	end
-	local squelette = require(D.squelettes)[rig.morphotype]
-	if not squelette then
-		return false, "pas de squelette " .. tostring(rig.morphotype)
-	end
+-- Charge un GLB et le monte dans MonsterVisuals sous `def.id`. `def` : { id, rig, squelette, couleurs, assetId,
+-- echelle, motif (nom des maillages), peau (rôle qui garde sa texture, facultatif) }. Sert aussi au bestiaire.
+function Installateur.monter(def, force)
+	local id, rig, squelette, assetId = def.id, def.rig, def.squelette, def.assetId
 	local visuels = ReplicatedStorage:FindFirstChild("MonsterVisuals")
 	if not visuels then
 		visuels = Instance.new("Folder")
@@ -240,7 +239,7 @@ function Installateur.installer(id, force)
 	if not ok then
 		return false, "chargement de l'asset : " .. tostring(asset)
 	end
-	local trouve = collecter(asset)
+	local trouve = collecter(asset, def.motif)
 	local manquants, doubles, paires = {}, 0, {}
 	for art, parRoles in rig.parties do
 		for role, centre in parRoles do
@@ -284,11 +283,12 @@ function Installateur.installer(id, force)
 		squelette,
 		trouve,
 		sim,
-		require(D.rigs_fiches_couleurs)[id],
-		Installateur.ECHELLE
+		def.couleurs,
+		def.echelle,
+		def.peau
 	)
 	asset:Destroy()
-	local h, attendu = hauteurModele(modele), rig.hauteur * Installateur.ECHELLE
+	local h, attendu = hauteurModele(modele), rig.hauteur * def.echelle
 	modele.Parent = visuels
 	local drapeau = math.abs(h - attendu) > 0.2 * attendu and " [HAUTEUR A VERIFIER]" or ""
 	return true,
@@ -301,6 +301,28 @@ function Installateur.installer(id, force)
 			attendu,
 			drapeau
 		)
+end
+
+function Installateur.installer(id, force)
+	local D = ReplicatedStorage.Shared.data.monstres
+	local rig = require(D.rigs_fiches)[id]
+	local assetId = require(D.rigs_fiches_assets)[id]
+	if not rig or not assetId then
+		return false, "monstre ou asset inconnu"
+	end
+	local squelette = require(D.squelettes)[rig.morphotype]
+	if not squelette then
+		return false, "pas de squelette " .. tostring(rig.morphotype)
+	end
+	return Installateur.monter({
+		id = id,
+		rig = rig,
+		squelette = squelette,
+		couleurs = require(D.rigs_fiches_couleurs)[id],
+		assetId = assetId,
+		echelle = Installateur.ECHELLE,
+		motif = "^Monstre_.-__(%w+)__(%w+)",
+	}, force)
 end
 
 -- Place, sous le nom de chaque espèce du bestiaire attribuée (rigs_fiches_attribution), une copie du modèle de sa fiche

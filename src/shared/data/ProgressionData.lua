@@ -27,6 +27,9 @@ export type ProgressionData = {
 		maxShare: number,
 		pointsPerLevel: number,
 		startingPointsPerStat: number,
+		autoPointsPerLevel: number,
+		skillPointsPerLevel: number,
+		statPointsPerSkillPoint: number,
 		baseValue: number,
 		baseGrowthPerLevel: number,
 		relativeGainPerPoint: number,
@@ -75,6 +78,10 @@ local ProgressionData: ProgressionData = {
 		pointsPerLevel = 3,
 		-- Points offerts dans chaque stat dès la création (comptés dans le plafond de 60 %).
 		startingPointsPerStat = 10,
+		-- Stats automatiques (drapeau `arbreMarque`, profil converti) : voir logic/StatsAuto.
+		autoPointsPerLevel = 1.5,
+		skillPointsPerLevel = 1,
+		statPointsPerSkillPoint = 1.5,
 		baseValue = 10,
 		baseGrowthPerLevel = 0.05,
 		relativeGainPerPoint = 0.0035,

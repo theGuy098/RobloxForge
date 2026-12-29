@@ -14,6 +14,7 @@ local HousePlan = require(Shared.logic.HousePlan)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local TradeGel = require(script.Parent.TradeGel)
 
 local HouseService = {}
 
@@ -52,6 +53,20 @@ local function commit(data: any, after: HouseFlow.Wallet)
 	replaceContents(data.storage, after.storage)
 end
 
+-- Vrai si l'action prendrait des écus ou des matériaux proposés à un échange (zéro hors échange).
+local function takesFrozen(player: Player, data: any, after: HouseFlow.Wallet): boolean
+	if after.ecus < data.ecus and after.ecus < TradeGel.frozenEcus(player) then
+		return true
+	end
+	for key, count in data.materials do
+		local left = after.materials[key] or 0
+		if left < count and left < TradeGel.frozenQuantity(player, "material:" .. key) then
+			return true
+		end
+	end
+	return false
+end
+
 -- Applique une action au profil du joueur. Renvoie nil en cas de succès, sinon le motif du refus.
 local function apply(
 	player: Player,
@@ -70,6 +85,9 @@ local function apply(
 	local after, reason = run(wallet)
 	if after == nil then
 		return reason or Strings.get("interfaces_maison_refus")
+	end
+	if takesFrozen(player, data, after) then
+		return Strings.get("maison_refus_in_trade")
 	end
 	commit(data, after)
 	AuditLog.record("house_" .. action, { userId = player.UserId })

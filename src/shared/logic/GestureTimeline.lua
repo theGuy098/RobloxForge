@@ -486,7 +486,8 @@ end
 
 export type Station = {
 	t: number,
-	-- R, L : une main ; mid : entre les deux mains, face aux yeux ; body : devant le corps, `at` mesuré depuis le sol.
+	-- R, L : une main ; mid : entre les deux mains, face aux yeux ; body : devant le corps, `at` mesuré depuis le sol ;
+	-- LA : avant-bras gauche ; UT : buste.
 	on: string,
 	at: { number }?,
 	rot: { number }?,
@@ -511,12 +512,15 @@ export type Piece = {
 	stretch: number?,
 	glow: boolean?,
 	screen: boolean?, -- c'est cette surface qui devient la page
+	on: string?, -- pièce qui reste sur ce membre au lieu de suivre l'objet (le sac dans le dos)
 }
 export type Object = {
 	appear: number,
 	gone: number?, -- instant où l'objet est rangé
 	stations: { Station },
 	open: { number }, -- début et fin de l'ouverture (s)
+	ecart: { number }?, -- avant cet intervalle, l'objet reste roulé : il ignore l'écart des mains
+	fondu: number?, -- durée du fondu d'apparition (s) ; sans elle, l'objet est là d'un coup
 	light: number?, -- portée de la lumière
 	parts: { Piece },
 }
@@ -559,6 +563,10 @@ local function anchor(on: string, frames: { [string]: any }): (vector, Vec.Mat)
 		return right.pos, right.rot
 	elseif on == "L" then
 		return left.pos, left.rot
+	elseif on == "LA" then
+		return frames.LeftLowerArm.pos, frames.LeftLowerArm.rot
+	elseif on == "UT" then
+		return frames.UpperTorso.pos, frames.UpperTorso.rot
 	elseif on == "mid" then
 		local middle = (right.pos + left.pos) * 0.5
 		local x = Vec.unit(right.pos - left.pos)
@@ -600,8 +608,16 @@ function GestureTimeline.place(object: Object, frames: { [string]: any }, t: num
 		pos, rot = pos + (nextPos - pos) * k, blendRot(rot, nextRot, k)
 	end
 	local gap = vector.magnitude(frames.RightHand.pos - frames.LeftHand.pos)
+	if object.ecart ~= nil then
+		gap *= smooth((t - object.ecart[1]) / math.max(1e-3, object.ecart[2] - object.ecart[1]))
+	end
+	local shown = if object.fondu then smooth((t - object.appear) / object.fondu) else 1
 	local first, last = object.open[1], object.open[2]
 	for index, piece in object.parts do
+		local base, baseRot = pos, rot
+		if piece.on ~= nil then
+			base, baseRot = anchor(piece.on, frames)
+		end
 		local k = smooth((t - first - (piece.delay or 0)) / math.max(1e-3, last - first))
 		local size = lerp3(piece.size, piece.openSize, k)
 		local at = lerp3(piece.at or ZERO, piece.openAt, k)
@@ -610,16 +626,16 @@ function GestureTimeline.place(object: Object, frames: { [string]: any }, t: num
 		end
 		local turn = lerp3(piece.rot or ZERO, piece.openRot, k)
 		local pivot = v3(piece.pivot or ZERO) + vector.create(gap * (piece.along or 0), 0, 0)
-		local own = Vec.mul(rot, Vec.euler(turn.x, turn.y, turn.z))
+		local own = Vec.mul(baseRot, Vec.euler(turn.x, turn.y, turn.z))
 		local clear = piece.clear or 0
 		placed[index] = {
-			pos = pos + Vec.apply(rot, pivot) + Vec.apply(own, at),
+			pos = base + Vec.apply(baseRot, pivot) + Vec.apply(own, at),
 			rot = own,
 			size = size,
 			color = piece.color,
 			toColor = piece.openColor,
 			mix = k,
-			clear = clear + ((piece.openClear or clear) - clear) * k,
+			clear = 1 - (1 - clear - ((piece.openClear or clear) - clear) * k) * shown,
 		}
 	end
 	return placed

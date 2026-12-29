@@ -1,7 +1,7 @@
 --!strict
 -- Cuisine et repas partagé côté client : reçoit l'état du serveur, envoie des intentions, pose une invite sur les
 -- tables et les foyers étiquetés. Aucune règle ici : le serveur décide (portée, sac, places, bonus).
--- Démarrage : CuisineController.start() quand le drapeau « cuisine » est allumé (voir .claude/branchement/cuisine.md).
+-- Démarrage : CuisineController.start() quand le drapeau « cuisine » est allumé (voir docs/reprise/branchement/recolte.md).
 
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -131,15 +131,27 @@ local function say(reply: any)
 	end
 end
 
+local finish: (retry: boolean) -> ()
+-- Délai minimal avant de redemander un plat dont la fin n'est pas passée (secondes).
+local RESUME_DELAY = 5
+
 function CuisineController.refresh()
 	local ok, reply = RemoteClient.invoke("CuisineEtat")
 	if ok and type(reply) == "table" and reply.ok then
 		state = reply
+		-- Un plat resté au feu (fin perdue) est repris : sinon la cuisine resterait bloquée.
+		if reply.cooking ~= nil and cookingUntil <= os.clock() then
+			local wait = math.max(reply.cooking.left or 0, RESUME_DELAY)
+			cookingUntil = os.clock() + wait
+			task.delay(wait, function()
+				finish(true)
+			end)
+		end
 		changed()
 	end
 end
 
-local function finish(retry: boolean)
+function finish(retry: boolean)
 	local ok, reply = RemoteClient.invoke("CuisineFinir")
 	cookingUntil = 0
 	if ok and type(reply) == "table" and reply.ok then
@@ -237,6 +249,10 @@ local function addPrompt(part: Instance, kind: string)
 	prompt.MaxActivationDistance = PROMPT_DISTANCE
 	prompt.RequiresLineOfSight = false
 	prompt.HoldDuration = 0
+	-- Les points de l'histoire sont aux mêmes endroits : cette invite a sa touche et sa place à elle.
+	prompt.KeyboardKeyCode = Enum.KeyCode.U
+	prompt.Exclusivity = Enum.ProximityPromptExclusivity.AlwaysShow
+	prompt.UIOffset = Vector2.new(0, 80)
 	prompt.Triggered:Connect(function()
 		CuisineController.open()
 	end)

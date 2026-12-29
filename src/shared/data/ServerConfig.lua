@@ -134,6 +134,8 @@ local ServerConfig: ServerConfig = {
 		statuts = false, -- brûlure, gel, poison, saignement posés par les finishers : à régler en Studio
 		postesValDAube = false, -- repères invisibles : forge, atelier, boutique, livres, feu du Val d'Aube
 		monstresVal = false, -- les 8 monstres du Val d'Aube (ReperesMonstresService) : à voir en Studio
+		sonsActions = false, -- un son net par action (SfxController)
+		barresVivantes = false, -- vie et énergie en rubans à côté des personnages (BarresVivantesController) : à voir en Studio
 	},
 	kickMessages = {
 		sessionStartFailed = "Vos données sont momentanément indisponibles (sauvegarde en ligne injoignable ou session encore ouverte ailleurs). Réessayez dans quelques minutes.",
@@ -297,6 +299,8 @@ ServerConfig.profiles = {
 			"postesValDAube",
 			"habitantsVal",
 			"tutorialHints",
+			"sonsActions",
+			"barresVivantes",
 		},
 		services = with({ "AntiCheatService", "ErrorTelemetryService" }, PLAYER_SERVICES),
 		controllers = PLAYER_CONTROLLERS,

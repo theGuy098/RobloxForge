@@ -1,11 +1,13 @@
 --!strict
 -- Cuisine et repas partagé côté serveur. Le client envoie des intentions ; ici on vérifie le lieu, le sac, les
 -- places et l'horloge. Les règles sont dans shared/logic (Cuisine, CuisineSession, Repas), testées avec Lune.
--- Rien ne se passe tant que `start` n'est pas appelé (drapeau « cuisine », voir .claude/branchement/cuisine.md).
+-- Rien ne se passe tant que `start` n'est pas appelé avec le drapeau « cuisine » allumé
+-- (voir docs/reprise/branchement/recolte.md).
 
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local CraftingData = require(Shared.data.CraftingData)
@@ -13,6 +15,7 @@ local CuisineData = require(Shared.data.CuisineData)
 local ProgressionData = require(Shared.data.ProgressionData)
 local CuisineSession = require(Shared.logic.CuisineSession)
 local Progression = require(Shared.logic.Progression)
+local ServerConfig = require(Shared.data.ServerConfig)
 local Repas = require(Shared.logic.Repas)
 local AuditLog = require(script.Parent.AuditLog)
 local GameEvents = require(script.Parent.GameEvents)
@@ -138,6 +141,38 @@ local function listPlaces(): { Place }
 		table.insert(list, place)
 	end
 	return list
+end
+
+-- Sans partie étiquetée dans la place, pose un repère invisible à chaque lieu de CuisineData : le client y met son
+-- invite (CuisineController), comme les postes du Val d'Aube.
+local function postPlaces()
+	local tags = { table = CuisineData.tableTag, feu = CuisineData.fireTag }
+	local folder = Instance.new("Folder")
+	folder.Name = "LieuxCuisine"
+	folder.Parent = Workspace
+	local present: { [string]: boolean } = {}
+	for kind, tag in tags do
+		for _, part in CollectionService:GetTagged(tag) do
+			local id = part:GetAttribute(if kind == "table" then "TableId" else "StationId")
+			present[if type(id) == "string" then id else part.Name] = true
+		end
+	end
+	for _, place in CuisineData.places do
+		if not present[place.id] then
+			local part = Instance.new("Part")
+			part.Name = place.id
+			part.Size = Vector3.new(2, 1, 2)
+			part.Position = Vector3.new(place.x, place.y, place.z)
+			part.Anchored = true
+			part.CanCollide = false
+			part.CanQuery = false
+			part.Transparency = 1
+			part:SetAttribute(if place.kind == "table" then "TableId" else "StationId", place.id)
+			part:SetAttribute("Village", place.village)
+			part.Parent = folder
+			CollectionService:AddTag(part, tags[place.kind])
+		end
+	end
 end
 
 -- Lieu du genre demandé le plus proche du joueur, à portée de main.
@@ -349,6 +384,36 @@ local function villagerLine(): string
 	return `cuisine_hab_{who}_{index}`
 end
 
+local BUFF_STATS = { "Force", "Endurance", "Agilite", "Esprit" }
+
+-- Ce que le repas apporte tout de suite : la vie revient, et le bonus est posé sur le joueur en attributs
+-- « RepasForce »... (fractions), que seul le serveur écrit, pour les calculs de dégâts et de défense.
+local function nourish(player: Player, buff: CuisineSession.Buff)
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if humanoid ~= nil and humanoid.Health > 0 then
+		humanoid.Health = humanoid.MaxHealth
+	end
+	local amounts: { [string]: number } = {}
+	for _, entry in buff.stats do
+		amounts[entry.stat] = (amounts[entry.stat] or 0) + entry.amount
+	end
+	for _, stat in BUFF_STATS do
+		player:SetAttribute("Repas" .. stat, amounts[stat])
+	end
+	task.delay(buff.expiresAt - buff.startedAt, function()
+		local session = sessions[player]
+		if session ~= nil and session.buff == buff then
+			session.buff = nil
+		end
+		if session == nil or session.buff == nil then
+			for _, stat in BUFF_STATS do
+				player:SetAttribute("Repas" .. stat, nil)
+			end
+		end
+	end)
+end
+
 -- Applique ce que la table vient de décider.
 local function handle(t: Repas.Table, events: { Repas.Event })
 	local place = placeById(t.id)
@@ -374,6 +439,7 @@ local function handle(t: Repas.Table, events: { Repas.Event })
 				local player = userOf(served.userId)
 				if player ~= nil and alive(player) then
 					local buff = CuisineSession.eat(sessionOf(player), served, now())
+					nourish(player, buff)
 					if buff.statusId ~= nil and deps.applyStatus ~= nil then
 						deps.applyStatus(player, buff.statusId, buff.expiresAt - buff.startedAt)
 					end
@@ -661,11 +727,14 @@ function RepasService.forget(player: Player)
 end
 
 function RepasService.start(injected: Deps?)
-	if started then
+	if started or (ServerConfig :: any).features.cuisine ~= true then
 		return
 	end
 	started = true
 	deps = injected or {}
+	if deps.places == nil then
+		postPlaces()
+	end
 	RemoteService.on("CuisineEtat", function(player: Player): any
 		return stateOf(player)
 	end)

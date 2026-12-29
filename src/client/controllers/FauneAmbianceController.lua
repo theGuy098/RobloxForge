@@ -89,6 +89,7 @@ end
 local function quiet(model: Instance)
 	for _, item in model:GetDescendants() do
 		if item:IsA("BasePart") then
+			item.Anchored = true -- un rig articulé ne doit pas tomber : PivotTo le déplace en bloc
 			item.CanCollide = false
 			item.CanQuery = false
 			item.CanTouch = false
