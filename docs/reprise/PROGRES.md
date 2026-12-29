@@ -75,8 +75,16 @@ Rien n'est perdu de son côté : ses travaux en cours sont maintenant sur cette 
 
 Livré depuis : chapitre 3 (côté serveur), 40 gestes de la vie (`gestesVie`, éteint ; reste du branchement dans `docs/animations/gestes_vie_branchement.md`), habitants du Val d'Aube branchés (`habitantsVal`, éteint), défauts Selene du contrôle GitHub corrigés.
 
+## Quatrième session du nuage (relance de 10 h 41 UTC, 29 décembre)
+La pull request n° 2 est fusionnée. Les 14 fronts de la troisième session n'ont **jamais été envoyés** (rien sur GitHub) : cette session les reprend tous, sur la même branche et dans une nouvelle pull request. Aucune autre session du nuage n'est active. Départ : 6 756 tests verts, 0 échec.
+Notes de branchement : `docs/reprise/branchement/`. État de chaque front : tableau ci-dessous, tenu à jour à chaque livraison.
+
+| Front | État |
+|---|---|
+| 1 barres vivantes, 2 page unique, 3 stats automatiques et arbre, 4 première génération retirée, 5 retours de combat, 6 forge en cinq gestes, 7 récolte, pêche, cuisine, faune, 8 prologue finissable, 9 plafonds de sauvegarde, 10 sons, 11 animations des monstres, 12 marque et caméra, 13 mobilier 3D des services, 14 objets tenus en 3D | en cours |
+
 ## Prochaine action
-Troisième session : relire chaque livraison, la brancher (fichiers réservés au pilote), lancer les tests, envoyer.
+Quatrième session : relire chaque livraison, la brancher (fichiers réservés au pilote), lancer les tests, envoyer.
 
 ---
 # Suivi de la session du PC (repris de `reprise/session-studio`)
