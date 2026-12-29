@@ -55,6 +55,9 @@ export type Quest = {
 	reward: { xp: number, ecus: number, materials: any?, consumables: any? },
 	-- Quête annoncée mais pas encore écrite : l'histoire s'arrête devant, proprement.
 	coming: boolean?,
+	-- Domaine de chasse de la région de la quête : tant qu'il n'est pas prêt (rien à chasser à portée), la quête n'est
+	-- pas verrouillée par le niveau. Absent : la région du Val d'Aube (`ready.niveaux`).
+	chasse: string?,
 }
 
 export type Story = {
@@ -175,13 +178,20 @@ function StoryFlow.readiness(features: any, profile: any): { [string]: boolean }
 		artisanat = services.CraftingService == true,
 		livres = services.ClassService == true,
 		niveaux = monstres,
+		-- Loin du Val d'Aube : ni repaire de monstres (ReperesMonstresData) ni gisement (GatherRegions) pour l'instant.
+		-- À passer à vrai le jour où une région du nord en a.
+		chasse_loin = false,
+		bois_loin = false,
 	}
 end
 
 -- Niveau qui manque encore pour la quête.
 local function levelLocked(quest: Quest, context: any): boolean
 	local ready = context.ready
-	if type(ready) == "table" and ready.niveaux == false then
+	if
+		type(ready) == "table"
+		and (ready.niveaux == false or (quest.chasse ~= nil and ready[quest.chasse] ~= true))
+	then
 		return false
 	end
 	return (context.level or 1) < quest.level

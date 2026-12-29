@@ -17,6 +17,7 @@ local ForgeFeux = require(script.Parent.ForgeFeux)
 local ForgeService = require(script.Parent.ForgeService)
 local GameEvents = require(script.Parent.GameEvents)
 local GestureService = require(script.Parent.GestureService)
+local TradeGel = require(script.Parent.TradeGel)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
@@ -90,6 +91,9 @@ function ForgeGestesService.start()
 		end,
 		uid = function(): string
 			return HttpService:GenerateGUID(false)
+		end,
+		gele = function(player: Player, key: string): number
+			return TradeGel.frozenQuantity(player, "material:" .. key)
 		end,
 		geste = function(player: Player, step: string)
 			GestureService.show(player, if step == "stop" then step else "forge_" .. step)

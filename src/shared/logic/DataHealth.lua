@@ -61,6 +61,7 @@ local VOLUME: Rule = { min = 0, max = 1 }
 -- Version 11.
 local DURABILITY: Rule = { integer = true, min = 0, max = DataSchema.LIMITS.durabilityMax }
 local UPGRADE: Rule = { integer = true, min = 0, max = DataSchema.LIMITS.upgradeMax }
+local QUALITY: Rule = { integer = true, min = 0, max = DataSchema.LIMITS.qualityMax }
 local POWER: Rule = { min = -DataSchema.LIMITS.counter, max = DataSchema.LIMITS.counter }
 
 local function deepCopy(value: any): any
@@ -283,6 +284,9 @@ local function checkItemExtras(entries: { Entry }, item: { [any]: any }, path: s
 	end
 	if item.upgrade ~= nil then
 		checkNumber(entries, item, "upgrade", path .. ".upgrade", UPGRADE)
+	end
+	if item.quality ~= nil then
+		checkNumber(entries, item, "quality", path .. ".quality", QUALITY)
 	end
 	for _, key in { "smithName", "givenName" } do
 		if item[key] ~= nil and not DataSchema.isName(item[key]) then
@@ -1292,6 +1296,10 @@ local function checkGood(
 		if holder[1] == nil then
 			return false
 		end
+		if not DataSchema.isItem(holder[1]) then
+			note(entries, path .. " : objet refusé par le schéma, retiré", true)
+			return false
+		end
 		if seen[good.id] then
 			note(entries, path .. " : copie retirée", true)
 			return false
@@ -1379,15 +1387,18 @@ local function checkWaiting(entries: { Entry }, data: { [any]: any }, seen: { [a
 	end
 	local waiting = checkTable(entries, data, "attente", "attente", false) :: { [any]: any }
 	checkMap(entries, waiting, "items", "attente.items", false, checkItem)
-	for uid in waiting.items do
-		if seen[uid] then
+	for uid, item in waiting.items do
+		if not isIdText(uid) or not DataSchema.isItem(item) then
+			waiting.items[uid] = nil
+			note(entries, "attente.items." .. uid .. " : refusé par le schéma, retiré", true)
+		elseif seen[uid] then
 			waiting.items[uid] = nil
 			note(entries, "attente.items." .. uid .. " : copie retirée", true)
 		end
 	end
 	checkMap(entries, waiting, "books", "attente.books", false, function(_, map, id, path)
 		local book = map[id]
-		if type(book) ~= "table" or not isText(book.classId) then
+		if not isIdText(id) or type(book) ~= "table" or not isText(book.classId) then
 			map[id] = nil
 			note(entries, path .. " : livre illisible, retiré", true)
 		end
@@ -1567,6 +1578,16 @@ end
 local function restoreLevel(entries: { Entry }, data: { [any]: any }, rules: PointRules)
 	local level = data.level
 	if isFinite(level) and level >= 1 and level <= DataHealth.MAX_PLAUSIBLE_LEVEL then
+		return
+	end
+	-- Profil converti : les points ne disent plus le niveau, la conversion l'a noté.
+	local tree = data.arbre
+	if type(tree) == "table" and tree.converti == true then
+		local old = tree.anciennesStats
+		if type(old) == "table" and fitsRule(old.level, LEVEL) then
+			data.level = old.level
+			note(entries, "level : illisible, repris de la conversion (" .. old.level .. ")", true)
+		end
 		return
 	end
 	if type(data.stats) ~= "table" or not fitsRule(data.unspentPoints, COUNT) then

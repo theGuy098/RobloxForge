@@ -191,6 +191,22 @@ local function reward(player: Player, caught: Peche.Catch)
 	})
 end
 
+-- Un pas de combat, et sa fin s'il y en a une : la prise paie, la casse et la fuite sont annoncées. Tout ce qui
+-- simule le combat passe par ici, sinon la fin se perd et l'écran reste bloqué.
+local function advance(player: Player, state: Peche.State, now: number): string
+	local result = Peche.step(rules, state, now)
+	if result == "prise" then
+		local caught = Peche.landed(rules, state)
+		dropRod(player)
+		if caught ~= nil then
+			reward(player, caught)
+		end
+	elseif result == "casse" or result == "echappe" then
+		finishState(player, result)
+	end
+	return result
+end
+
 local function tick()
 	local now = os.clock()
 	for _, player in Players:GetPlayers() do
@@ -216,15 +232,8 @@ local function tick()
 				finishState(player, "echappee")
 			end
 		elseif state.phase == "fight" then
-			local result = Peche.step(rules, state, now)
-			if result == "prise" then
-				local caught = Peche.landed(rules, state)
-				dropRod(player)
-				if caught ~= nil then
-					reward(player, caught)
-				end
-			elseif result == "casse" or result == "echappe" then
-				finishState(player, result)
+			if advance(player, state, now) ~= "combat" then
+				continue
 			elseif now - (pushedAt[player.UserId] or 0) >= PUSH_EVERY then
 				pushedAt[player.UserId] = now
 				push(player, { phase = "combat", tension = state.tension, fatigue = state.fatigue })
@@ -244,8 +253,9 @@ function PecheService.start()
 		local state = stateOf(player)
 		if state.phase == "fight" then
 			-- Le temps écoulé est simulé avec l'ancien appui avant de prendre le nouveau.
-			Peche.step(rules, state, os.clock())
-			Peche.setReeling(state, on)
+			if advance(player, state, os.clock()) == "combat" then
+				Peche.setReeling(state, on)
+			end
 		end
 		return { ok = true }
 	end)

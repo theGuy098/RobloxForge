@@ -76,7 +76,13 @@ local function localRoot(): BasePart?
 end
 
 -- `position` nil : son à plat (joueur local, interface, ambiance).
-local function playNow(part: SfxData.Part, position: Vector3?, own: boolean, scale: number)
+local function playNow(
+	part: SfxData.Part,
+	position: Vector3?,
+	own: boolean,
+	scale: number,
+	ambient: boolean?
+)
 	local volume = part.volume * scale * setting("VolumeEffets")
 	if volume <= 0.001 then
 		return
@@ -85,14 +91,16 @@ local function playNow(part: SfxData.Part, position: Vector3?, own: boolean, sca
 	local distance = if position and camera
 		then (camera.CFrame.Position - position).Magnitude
 		else 0
-	if not SfxData.canPlay(mobile, distance, active, own) then
+	if not SfxData.canPlay(mobile, distance, active, own, ambient and actionsOn()) then
 		return
 	end
 	local now = os.clock()
-	if now - (lastPlayed[part.sound] or 0) < SfxData.limits.minInterval then
+	-- sonsActions : le son d'un autre ne fait pas taire le même son du joueur.
+	local key = if own and actionsOn() then `{part.sound}!` else part.sound
+	if now - (lastPlayed[key] or 0) < SfxData.limits.minInterval then
 		return
 	end
-	lastPlayed[part.sound] = now
+	lastPlayed[key] = now
 	active += 1
 
 	-- `asset` : fichier envoyé (AudioAssets), hors de la table des sons.
@@ -163,14 +171,22 @@ end
 local lastAction: { [string]: number } = {}
 
 -- Son d'une action nommée (data/AudioEventsData), drapeau sonsActions. Fichier envoyé, sinon repli, sinon
--- silence. `position` nil : son à plat.
-function SfxController.action(name: string, position: Vector3?, own: boolean): boolean
+-- silence. `position` nil : son à plat. `species` : voix d'une bête (AudioEventsData.betes).
+function SfxController.action(
+	name: string,
+	position: Vector3?,
+	own: boolean,
+	species: string?
+): boolean
 	if not folder or not actionsOn() then
 		return false
 	end
 	local resolved = AudioEvents.resolve(name, math.random())
+	local bete = AudioEvents.bete(species)
+	-- Deux bêtes différentes ne se font pas taire l'une l'autre.
+	local key = if bete then `{name}:{species}` else name
 	local now = os.clock()
-	if now - (lastAction[name] or -math.huge) < resolved.cooldown then
+	if now - (lastAction[key] or -math.huge) < resolved.cooldown then
 		return false
 	end
 	local part: any = nil
@@ -188,7 +204,14 @@ function SfxController.action(name: string, position: Vector3?, own: boolean): b
 	else
 		return false
 	end
-	lastAction[name] = now
+	if bete then
+		if resolved.kind == "fallback" and bete.repli then
+			part.sound = bete.repli
+		end
+		part.pitch = (part.pitch or 1) * bete.pitch
+		part.volume *= bete.volume
+	end
+	lastAction[key] = now
 	playNow(part, position, own, 1)
 	return true
 end
@@ -253,6 +276,15 @@ local function onEvent(event: any)
 		cue = SfxData.armorCue(event.key)
 	end
 	local position: Vector3? = if mine then nil else event.casterPosition
+	if cue and event.source == "monster" and actionsOn() then
+		local kind, species = string.match(event.key, "^(%a+)_(.+)$")
+		local voiced = AudioEvents.bete(species) ~= nil
+		if voiced and (kind == "attack" or kind == "death") then
+			cue = AudioEvents.withoutSound(cue, if kind == "attack" then "splat" else "groan")
+			local name = if kind == "attack" then "monstre.attaque" else "monstre.mort"
+			SfxController.action(name, position, atMe, species)
+		end
+	end
 	play(cue, position, mine or atMe)
 end
 
@@ -333,6 +365,7 @@ local REMOTES = {
 	"ForgeChanged",
 	"CraftingChanged",
 	"DungeonNotice",
+	"DialogueNode",
 }
 
 -- La roue du menu s'ouvre sans bouton : son voile « Catcher » dit quand.
@@ -348,7 +381,7 @@ local function watchWheel(object: Instance)
 	table.insert(
 		connections,
 		object:GetPropertyChangedSignal("Visible"):Connect(function()
-			SfxController.action(if object.Visible then "ui.ouvrir" else "ui.fermer", nil, true)
+			SfxController.action(if object.Visible then "marque.ouvrir" else "ui.fermer", nil, true)
 		end)
 	)
 end
@@ -363,8 +396,33 @@ local function watchSheath(character: Model)
 	)
 end
 
+-- Approche : le serveur pose « Annonce » sur le monstre qui prévient.
+local function watchBeast(object: Instance)
+	local parent = object.Parent
+	if not object:IsA("BasePart") or parent == nil or parent.Name ~= "Greybox" then
+		return
+	end
+	table.insert(
+		connections,
+		object:GetAttributeChangedSignal("Annonce"):Connect(function()
+			local sign = object:GetAttribute("Annonce")
+			local species = object:GetAttribute("Species")
+			if type(sign) == "string" and sign ~= "" and AudioEvents.bete(species) then
+				SfxController.action("monstre.alerte", object.Position, false, species :: string)
+			end
+		end)
+	)
+end
+
 local function watchActions()
 	local memory = {}
+	table.insert(connections, Workspace.DescendantAdded:Connect(watchBeast))
+	task.spawn(function()
+		local greybox = Workspace:FindFirstChild("Greybox")
+		for _, object in if greybox then greybox:GetChildren() else {} do
+			watchBeast(object)
+		end
+	end)
 	for _, remote in REMOTES do
 		task.spawn(function()
 			local connection = RemoteClient.listen(remote, function(payload: any)
@@ -585,7 +643,8 @@ local function runAmbience(playerGui: Instance)
 			if level > 0.05 and now >= (nextScatter[name] or 0) then
 				nextScatter[name] = now + layer.min + math.random() * (layer.max - layer.min)
 				local part = layer.parts[math.random(#layer.parts)]
-				playNow(part, if name == "feu" then firePosition else nil, false, level)
+				local at = if name == "feu" then firePosition else nil
+				playNow(part, at, false, level, true)
 			end
 		end
 		task.wait(TICK)

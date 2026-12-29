@@ -9,7 +9,8 @@
 -- Coût :
 --   - un seul parcours du monde au démarrage, découpé en tranches (SCAN_CHUNK), puis DescendantAdded ;
 --   - aucune connexion par pièce : les pièces détruites sont retirées au passage de la mise à jour ;
---   - mise à jour à 4 Hz, et seulement quand le niveau d'allumage change ; choix des lumières 1 fois/s.
+--   - mise à jour à 4 Hz, et seulement quand le niveau d'allumage change ; choix des lumières 1 fois/s ;
+--   - la liste est traitée par tranches (APPLY_CHUNK pièces par image), jamais d'un seul coup.
 --
 -- L'heure vient de Lighting.ClockTime : le jour/nuit (AtmosphereController, drapeau dayNightWeather)
 -- la fait avancer. Tant qu'elle reste à la valeur statique de jour, rien ne s'allume.
@@ -61,6 +62,8 @@ type Root = { instance: Instance, map: boolean }
 local DAY_GLOW_MATERIAL = Enum.Material.SmoothPlastic
 -- Attente du décor au démarrage (secondes).
 local WORLD_WAIT_SECONDS = 60
+-- Pièces mises à jour par image : la liste pleine (Data.MAX_PARTS) passe en quelques images.
+local APPLY_CHUNK = 100
 
 local NightLightsController = {}
 
@@ -76,6 +79,8 @@ local connections: { RBXScriptConnection } = {}
 local appliedLevel = 0
 local accumulator = 0
 local tickCount = 0
+-- Prochaine pièce du passage en cours (parcours de la fin vers le début) ; 0 : aucun passage.
+local cursor = 0
 local scanToken = 0
 local clock = 0
 local flickerClock = 0
@@ -261,7 +266,7 @@ local function applyEntry(entry: Entry, level: number)
 end
 
 -- Ticks entre deux purges des pièces sorties de la zone chargée (5 s avec TICK_SECONDS = 0,25) : sans elle, au plein
--- jour comme à la pleine nuit (niveau constant, donc pas d'applyAll), les pièces déchargées par le streaming
+-- jour comme à la pleine nuit (niveau constant, donc rien n'est réécrit), les pièces déchargées par le streaming
 -- s'accumulent jusqu'à MAX_PARTS et plus aucune lanterne n'est enregistrée.
 local PURGE_EVERY_TICKS = 20
 
@@ -291,9 +296,17 @@ local function purge()
 	end
 end
 
--- Porte chaque pièce suivie à son niveau du moment ; retire celles qui n'existent plus.
-local function applyAll(hour: number)
-	for index = #entries, 1, -1 do
+-- Avance le passage en cours d'une tranche : porte les pièces à leur niveau du moment, retire celles qui
+-- n'existent plus.
+local function applySlice()
+	if cursor == 0 then
+		return
+	end
+	local hour = Lighting.ClockTime
+	-- La purge a pu raccourcir la liste entre deux images ; une pièce sautée passe au tour suivant.
+	local first = math.min(cursor, #entries)
+	local last = math.max(1, first - APPLY_CHUNK + 1)
+	for index = first, last, -1 do
 		local entry = entries[index]
 		local level = NightLights.level(hour, entry.turn)
 		if entry.part.Parent == nil then
@@ -305,7 +318,16 @@ local function applyAll(hour: number)
 			applyEntry(entry, level)
 		end
 	end
-	appliedLevel = NightLights.level(hour)
+	cursor = math.max(0, last - 1)
+end
+
+-- Demande un passage sur toute la liste. Un passage en cours se termine d'abord : la fin de liste
+-- repasse au suivant, le début n'est jamais oublié.
+local function startPass()
+	if cursor == 0 then
+		cursor = #entries
+	end
+	appliedLevel = NightLights.level(Lighting.ClockTime)
 end
 
 local function quality(): (string?, boolean)
@@ -459,7 +481,7 @@ local function step()
 	if tickCount % PURGE_EVERY_TICKS == 0 then
 		purge()
 	end
-	applyAll(Lighting.ClockTime)
+	startPass()
 	if tickCount % Data.LIGHT_REFRESH_TICKS == 0 then
 		refreshLights()
 	end
@@ -481,7 +503,9 @@ local function scan(token: number, root: Root)
 	end
 	-- Les pièces trouvées prennent tout de suite le niveau courant (look de jour compris).
 	if token == scanToken then
-		applyAll(Lighting.ClockTime)
+		-- Le parcours a ajouté des pièces : le passage repart de la fin de la liste.
+		cursor = 0
+		startPass()
 	end
 end
 
@@ -536,11 +560,11 @@ function NightLightsController.start()
 				flickerClock = 0
 			end
 			accumulator += dt
-			if accumulator < Data.TICK_SECONDS then
-				return
+			if accumulator >= Data.TICK_SECONDS then
+				accumulator = 0
+				step()
 			end
-			accumulator = 0
-			step()
+			applySlice()
 		end)
 	)
 end
@@ -575,6 +599,7 @@ function NightLightsController.stop()
 	appliedLevel = 0
 	accumulator = 0
 	tickCount = 0
+	cursor = 0
 end
 
 -- Pour les tests et le diagnostic : niveau écrit sur les pièces et nombre de lumières allumées.

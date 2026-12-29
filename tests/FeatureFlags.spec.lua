@@ -87,6 +87,11 @@ local RISKY_FLAGS = {
 	"fauneAmbiance",
 	"pageUnique",
 	"marqueAvantBras",
+	"forgeGestes",
+	"arbreMarque",
+	"butinEnAttente",
+	"mobilierServices",
+	"animMonstres",
 }
 
 -- Drapeaux déjà considérés comme sûrs : ils peuvent être actifs.
@@ -173,6 +178,11 @@ local EXPECTED_FLAGS = {
 	"fauneAmbiance",
 	"pageUnique",
 	"marqueAvantBras",
+	"forgeGestes",
+	"arbreMarque",
+	"butinEnAttente",
+	"mobilierServices",
+	"animMonstres",
 }
 
 local function keysOf(map: { [string]: any }): { string }

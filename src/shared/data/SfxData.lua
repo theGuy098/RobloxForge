@@ -285,12 +285,20 @@ function SfxData.pitch(base: number, spread: number, random: number): number
 	return base * (1 + spread * (random * 2 - 1))
 end
 
-function SfxData.canPlay(mobile: boolean, distance: number, active: number, own: boolean): boolean
+-- `ambient` : son d'ambiance, qui ne prend jamais plus de la moitié des voix.
+function SfxData.canPlay(
+	mobile: boolean,
+	distance: number,
+	active: number,
+	own: boolean,
+	ambient: boolean?
+): boolean
 	local limit = if mobile then SfxData.limits.mobile else SfxData.limits.pc
 	if own then
 		return active < limit.maxVoices + SfxData.limits.ownBonus
 	end
-	return distance <= limit.maxDistance and active < limit.maxVoices
+	local voices = if ambient then limit.maxVoices // 2 else limit.maxVoices
+	return distance <= limit.maxDistance and active < voices
 end
 
 -- Avance d'un pas de fondu de `current` vers `target`.

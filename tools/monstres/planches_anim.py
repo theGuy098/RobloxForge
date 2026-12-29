@@ -31,7 +31,33 @@ def jeu(v):  # Blender <-> jeu : (-x, z, y), involutive
 
 # --- Modèle -------------------------------------------------------------------------------------
 best = DEPOT / "art/export/bestiaire" / ID
-if best.exists():
+catalogue = {}  # amplitude, posture, vitesse, coups et style du jeu, pour les espèces des lots v2
+lot = None
+if not best.exists():
+    for f in sorted((DEPOT / "art/export/monstres_v2").glob("lot_*.json")):
+        for e in json.loads(f.read_text())["especes"]:
+            if e["id"] == ID:
+                lot, r = f, e
+if lot:
+    glb = lot.with_suffix(".glb")
+    morph, hauteur = r["morphotype"], r["hauteur"]
+    sq = json.loads((DEPOT / "tools/monstres/squelettes.json").read_text())[morph]
+    pivots = {k: jeu(np.array([p]))[0].tolist() for k, p in r["pivots"].items()}
+    parents = {b: p for b, p in sq if b in pivots}
+    parents["Racine"] = None
+    pivots["Racine"] = [0.0, 0.0, 0.0]  # ModelAnimator tourne le corps autour du point au sol
+    fiche = re.search(r"\n\t\t?" + ID + r" = \{(.*?)\n\t\t?\},", (DEPOT / "src/shared/data/monstres/catalogue.lua").read_text(), re.S)
+    if fiche:
+        for cle, v in re.findall(r"(amplitude|posture|vitesseMarche|coups) = (-?[\d.]+)", fiche.group(1)):
+            catalogue[cle] = float(v)
+    style = allure = None
+    for f in (DEPOT / "src/shared/data/monstres/styles").glob("*.lua"):
+        st = re.search(r"\n\t" + ID + r" = \{(.*?)\n\t?\}?", f.read_text() + "\n", re.S)
+        if st:
+            bloc = f.read_text()[st.start():st.start() + 400]
+            style = (re.search(r'm1 = "(\w+)"', bloc) or [None, None])[1]
+            allure = (re.search(r'allure = "(\w+)"', bloc) or [None, None])[1]
+elif best.exists():
     r = json.loads((best / "rig.json").read_text())
     glb = best / f"{ID}.glb"
     parents = {a["nom"]: a["parent"] for a in r["articulations"]}
@@ -53,13 +79,15 @@ else:
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=str(glb))
 parts, repos = [], {}
-for o in [o for o in bpy.data.objects if o.type == "MESH" and "__" in o.name]:
+for o in [o for o in bpy.data.objects if o.type == "MESH" and "__" in o.name and (not lot or f"Monstre_{ID}__" in o.name)]:
     m = np.array(o.matrix_world)
     co = np.array([tuple(v.co) for v in o.data.vertices])
     repos[o.name] = jeu((np.c_[co, np.ones(len(co))] @ m.T)[:, :3])
     if o.data.users > 1:
         o.data = o.data.copy()
     parts.append(o)
+for o in [o for o in bpy.data.objects if o.type == "MESH" and o not in parts]:
+    o.hide_render = True  # autres espèces du lot
 for o in parts:
     o.parent = None
     o.matrix_world.identity()
@@ -107,11 +135,13 @@ rig = {
         "envergure": float(np.ptp(tout[:, 0])) / H,
         "couche": bool(np.ptp(corps[:, 2]) > np.ptp(corps[:, 1])),
         "tete": float(np.ptp(par_os["Tete"][:, 0])) / H if "Tete" in par_os else 0,
+        "queue": float(max(par_os[n][:, 2].max() for n in ("Queue1", "Queue2") if n in par_os) - pivots["Queue1"][2]) / H if {"Queue1", "Queue2"} & set(par_os) else 0,
     },
-    "amplitude": 1.0, "posture": 0.0,
-    "vitesseMarche": 2 + 0.5 * H,
-    "prep": 0.7 if hauteur >= 7 else 0.45 if hauteur >= 3.5 else 0.3,
-    "coups": int(option("--coups", "1")),
+    "amplitude": catalogue.get("amplitude", 1.0), "posture": catalogue.get("posture", 0.0),
+    "vitesseMarche": catalogue.get("vitesseMarche", 2 + 0.5 * H),
+    # Au Val d'Aube chaque attaque s'annonce 0,5 s au moins (MonsterService).
+    "prep": 0.7 if hauteur >= 7 else 0.5 if lot else 0.45 if hauteur >= 3.5 else 0.3,
+    "coups": int(option("--coups", catalogue.get("coups", 1))),
     "animations": {a: {"marche": 3.0, "course": 2.0, "m1": 1.5, "mort": 2.0, "repos": 3.0}[a] for a in ANIMS},
 }
 if style:
@@ -154,6 +184,8 @@ for v in ("avant", "apres"):
                 prec[n] = q
             if prec_os is not None and k > 15:
                 for n, b in im["os"].items():
+                    if n not in par_os:
+                        continue  # articulation sans pièce : invisible
                     # déplacement d'une articulation d'une image à l'autre, en hauteurs de monstre
                     e = float(np.linalg.norm(np.array(b["p"]) - np.array(prec_os[n]["p"]))) / H
                     if e > saut:

@@ -323,7 +323,7 @@ local function mesurer(rig: Rig, repere: CFrame, racine: BasePart)
 		if Appuis.compteMort(nom) then
 			table.insert(corps, part)
 		end
-		if string.find(part.Name, "__lueur") then
+		if string.find(part.Name, "__lueur") or part.Material == Enum.Material.Neon then
 			table.insert(lueurs, { part = part, transparence = part.Transparency })
 		end
 	end
@@ -348,18 +348,27 @@ local function mesurer(rig: Rig, repere: CFrame, racine: BasePart)
 	local torse = mins.Corps
 	local long = if torse then maxs.Corps - torse else nil
 	local defaut = Outils.MESURES_DEFAUT
+	local geometrie: Appuis.Geometrie =
+		{ hauteur = H, pivots = pivots, parents = parents, pieds = pieds, reduits = reduits }
+	local appuis = Appuis.preparer(geometrie, exclure)
+	local patte, plie = nil, false
+	if appuis then
+		patte, plie = Appuis.portee(appuis)
+	end
+	local bout = maxs.Queue2 or maxs.Queue1
 	rig.mesures = {
 		jambe = if hanche then hanche[2] / H else defaut.jambe,
 		garde = if ventre < math.huge then math.max(0, ventre / H) else defaut.garde,
 		envergure = if droite > gauche then (droite - gauche) / H else defaut.envergure,
 		couche = long ~= nil and long.Z > long.Y,
 		tete = if tete then (maxs.Tete.X - tete.X) / H else 0,
+		patte = patte,
+		plie = plie,
+		queue = if bout and pivots.Queue1 then (bout.Z - pivots.Queue1[3]) / H else 0,
 	}
-	local geometrie: Appuis.Geometrie =
-		{ hauteur = H, pivots = pivots, parents = parents, pieds = pieds, reduits = reduits }
 	rig.vivant = {
 		geometrie = geometrie,
-		appuis = Appuis.preparer(geometrie, exclure),
+		appuis = appuis,
 		suiveurs = Secondaires.preparer(H, pivots, parents, centres),
 		tronc = tronc,
 		corps = corps,
@@ -545,8 +554,7 @@ function ModelAnimator.colle(rig: Rig, solY: number, descendre: boolean, complet
 		local ecart = membres - solY
 		if ecart < 0 or descendre then
 			local borne = rig.hauteur * CORRECTION_MAX_COMPLETE
-			rig.correction =
-				math.clamp(rig.correction - ecart * CORRECTION_VITESSE, -borne, borne)
+			rig.correction = math.clamp(rig.correction - ecart * CORRECTION_VITESSE, -borne, borne)
 		end
 		return
 	end

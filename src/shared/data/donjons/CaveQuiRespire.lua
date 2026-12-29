@@ -173,8 +173,9 @@ return {
 		-- Longueur voulue en studs, et taille du volume touché par les armes.
 		scale = 9,
 		size = { 18, 14, 26 },
-		-- Secondes de combat d'un joueur seul qui frappe sans arrêt.
-		healthSeconds = 130,
+		-- Secondes de coups sans arrêt d'un joueur seul. En vrai, avec les esquives : un combat d'environ deux minutes
+		-- seul, une minute et demie à trois (tests/DungeonDormeur.spec.lua).
+		healthSeconds = 60,
 		-- Elle dort. Elle se réveille quand on la touche, ou au bout de ce temps (l'éclat bat trop vite).
 		peacefulSeconds = 20,
 		-- Fraction de PV où elle se rendort : elle n'est jamais tuée par le combat.

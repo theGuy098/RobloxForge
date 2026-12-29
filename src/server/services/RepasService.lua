@@ -15,10 +15,12 @@ local CuisineData = require(Shared.data.CuisineData)
 local ProgressionData = require(Shared.data.ProgressionData)
 local CuisineSession = require(Shared.logic.CuisineSession)
 local Progression = require(Shared.logic.Progression)
+local Cuisine = require(Shared.logic.Cuisine)
 local ServerConfig = require(Shared.data.ServerConfig)
 local Repas = require(Shared.logic.Repas)
 local AuditLog = require(script.Parent.AuditLog)
 local GameEvents = require(script.Parent.GameEvents)
+local TradeGel = require(script.Parent.TradeGel)
 local ProgressionService = require(script.Parent.ProgressionService)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
@@ -384,22 +386,24 @@ local function villagerLine(): string
 	return `cuisine_hab_{who}_{index}`
 end
 
-local BUFF_STATS = { "Force", "Endurance", "Agilite", "Esprit" }
+local function clearBuff(player: Player)
+	for _, stat in CuisineData.effects do
+		player:SetAttribute("Repas" .. stat, nil)
+	end
+end
 
 -- Ce que le repas apporte tout de suite : la vie revient, et le bonus est posé sur le joueur en attributs
--- « RepasForce »... (fractions), que seul le serveur écrit, pour les calculs de dégâts et de défense.
+-- « RepasForce »... (fractions), que seul le serveur écrit. Ils sont sur le joueur, pas sur le personnage : une
+-- réapparition les garde. Un nouveau repas les remplace tous (aucun cumul).
 local function nourish(player: Player, buff: CuisineSession.Buff)
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if humanoid ~= nil and humanoid.Health > 0 then
 		humanoid.Health = humanoid.MaxHealth
 	end
-	local amounts: { [string]: number } = {}
-	for _, entry in buff.stats do
-		amounts[entry.stat] = (amounts[entry.stat] or 0) + entry.amount
-	end
-	for _, stat in BUFF_STATS do
-		player:SetAttribute("Repas" .. stat, amounts[stat])
+	clearBuff(player)
+	for _, entry in Cuisine.effects(buff.stats) do
+		player:SetAttribute("Repas" .. entry.stat, entry.amount)
 	end
 	task.delay(buff.expiresAt - buff.startedAt, function()
 		local session = sessions[player]
@@ -407,9 +411,7 @@ local function nourish(player: Player, buff: CuisineSession.Buff)
 			session.buff = nil
 		end
 		if session == nil or session.buff == nil then
-			for _, stat in BUFF_STATS do
-				player:SetAttribute("Repas" .. stat, nil)
-			end
+			clearBuff(player)
 		end
 	end)
 end
@@ -500,6 +502,8 @@ local REFUSAL = {
 	too_far = "cuisine_refus_loin",
 	nothing_ready = "cuisine_refus_rien_pret",
 	dead = "cuisine_refus_mort",
+	ready_full = "cuisine_refus_prets_pleins",
+	in_trade = "cuisine_refus_echange",
 }
 
 local function refuse(reason: string): any
@@ -553,7 +557,10 @@ local function finish(player: Player): any
 		profile,
 		now(),
 		CraftingData,
-		progression.xpPerMinute(if type(level) == "number" then level else 1)
+		progression.xpPerMinute(if type(level) == "number" then level else 1),
+		function(key: string): number
+			return TradeGel.frozenQuantity(player, "material:" .. key)
+		end
 	)
 	if not ok or finished == nil then
 		pushState(player)
@@ -684,7 +691,21 @@ local function checkSeated(player: Player, id: string)
 	end
 end
 
+-- Effet « Regeneration » du repas : un peu de vie à chaque pas, jamais à un mort.
+local function regenerate(player: Player)
+	local amount = tonumber(player:GetAttribute("RepasRegeneration"))
+	if amount == nil or not alive(player) then
+		return
+	end
+	local humanoid = (player.Character :: Model):FindFirstChildOfClass("Humanoid") :: Humanoid
+	local gain = humanoid.MaxHealth * amount * STEP_INTERVAL / CuisineData.regenPeriod
+	humanoid.Health = math.min(humanoid.MaxHealth, humanoid.Health + gain)
+end
+
 local function tick()
+	for player in sessions do
+		regenerate(player)
+	end
 	for player, id in seatedAt do
 		checkSeated(player, id)
 	end
@@ -724,6 +745,7 @@ function RepasService.forget(player: Player)
 	seatedAt[player] = nil
 	sessions[player] = nil
 	station[player] = nil
+	clearBuff(player)
 end
 
 function RepasService.start(injected: Deps?)

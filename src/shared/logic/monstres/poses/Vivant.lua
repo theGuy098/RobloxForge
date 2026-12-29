@@ -14,8 +14,14 @@ local Vivant = {}
 
 local BIPEDES: { [string]: boolean } = { Bipede = true, BipedeBestial = true, Massif = true }
 -- Familles dont le M1 suit Outils.coup : le coup tombe exactement à la fin de la préparation du serveur.
-local COUP_JUSTE: { [string]: boolean } =
-	{ Quadrupede = true, Bipede = true, BipedeBestial = true, Massif = true, Serpentiforme = true }
+local COUP_JUSTE: { [string]: boolean } = {
+	Volant = true,
+	Quadrupede = true,
+	Bipede = true,
+	BipedeBestial = true,
+	Massif = true,
+	Serpentiforme = true,
+}
 
 function Vivant.sample(morphotype: string, anim: string, t: number, params: any): (Pose?, Echelle?)
 	if morphotype == "Quadrupede" then

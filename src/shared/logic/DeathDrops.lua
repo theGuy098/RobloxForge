@@ -5,6 +5,14 @@
 
 local Crime = require("./Crime")
 local DataSchema = require("./DataSchema")
+local ClassData = if script ~= nil
+	then require(script.Parent.Parent.data.ClassData)
+	else (require :: any)("../data/ClassData")
+
+local knownClasses: { [string]: boolean } = {}
+for _, def in ClassData.classes do
+	knownClasses[def.id] = true
+end
 
 export type Good = { kind: string, id: string, count: number, item: any?, book: any? }
 export type Lot = {
@@ -14,6 +22,8 @@ export type Lot = {
 	-- Horloge Unix.
 	at: number,
 	goods: { Good },
+	-- Déjà revenu à la victime (ce qui reste n'a pas pu rentrer) : plus personne d'autre ne le prend.
+	returned: boolean?,
 }
 
 local DeathDrops = {}
@@ -72,6 +82,10 @@ local function put(data: any, good: Good): boolean
 		if good.kind == "item" and bagFull(data) then
 			return false
 		end
+		-- Une classe disparue ferait refuser le profil : le livre reste où il est.
+		if good.kind == "book" and not knownClasses[thing.classId] then
+			return false
+		end
 		if good.kind == "book" and hasClassBook(data, thing.classId) then
 			return false
 		end
@@ -103,6 +117,9 @@ local function pour(owner: any, lotId: string, target: any): (number, number)
 	if lot == nil or type(target) ~= "table" then
 		return 0, 0
 	end
+	if lot.returned and target ~= owner then
+		return 0, #lot.goods
+	end
 	local moved = 0
 	local left: { Good } = {}
 	for _, good in lot.goods do
@@ -114,6 +131,9 @@ local function pour(owner: any, lotId: string, target: any): (number, number)
 	end
 	if #left > 0 then
 		lot.goods = left
+		if target == owner then
+			lot.returned = true
+		end
 	else
 		lots[lotId] = nil
 	end
@@ -151,7 +171,7 @@ function DeathDrops.canTake(
 	takerId: number,
 	now: number
 ): (boolean, string?)
-	if lot == nil or now - lot.at >= DeathDrops.LIFETIME_SECONDS then
+	if lot == nil or lot.returned or now - lot.at >= DeathDrops.LIFETIME_SECONDS then
 		return false, "gone"
 	end
 	-- Une horloge qui recule ne libère pas le lot plus tôt.

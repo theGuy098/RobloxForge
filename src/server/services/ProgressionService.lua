@@ -197,7 +197,9 @@ function ProgressionService.rewardKill(
 		return 0, 0
 	end
 	local xp = math.floor(
-		progression.monsterXp(data.level, monsterLevel) * (1 + destiny.bonus(data.destiny, "xp"))
+		progression.monsterXp(data.level, monsterLevel)
+				* (1 + destiny.bonus(data.destiny, "xp"))
+				* (1 + (tonumber(player:GetAttribute("RepasEsprit")) or 0))
 			+ 0.5
 	)
 	-- Or attendu par monstre (fraction comprise), arrondi au hasard pour que la moyenne reste exacte : sans cela

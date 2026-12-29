@@ -58,12 +58,26 @@ local function fondre(a, b, k)
 	return s
 end
 
+local function identiques(a, b)
+	for _, c in { "x", "y", "z", "rx", "ry", "rz" } do
+		if (a[c] or 0) ~= (b[c] or 0) then
+			return false
+		end
+	end
+	return true
+end
+
 local function placer(pose, echelle, correction)
 	local e = echelle or { x = 1, y = 1, z = 1 }
 	local monde = {}
 	for _, nom in ordre do
 		local t = pose[nom] or {}
-		if nom == "Racine" and pose.Racine ~= nil and pose.Racine == pose.Corps then
+		if
+			nom == "Racine"
+			and pose.Racine
+			and pose.Corps
+			and identiques(pose.Racine, pose.Corps)
+		then
 			t = {} -- même décalage écrit deux fois : ModelAnimator ne garde que « Corps »
 		end
 		local r = Appuis.rotation(t.rx or 0, t.ry or 0, t.rz or 0)
@@ -122,6 +136,9 @@ local function jouer(vivant, anim, duree)
 	params.vivant = vivant
 	params.mesures = if vivant then rig.mesures else nil
 	local appuis = if vivant then Appuis.preparer(geo) else nil
+	if appuis then
+		rig.mesures.patte, rig.mesures.plie = Appuis.portee(appuis)
+	end
 	local suiveurs = if vivant
 		then Secondaires.preparer(H, rig.pivots, rig.parents, rig.centres)
 		else nil
@@ -171,10 +188,10 @@ local function jouer(vivant, anim, duree)
 			correction += (math.max(0, correction - tronc) - correction) * 0.8
 			ecart = 0
 		else
-			if vivant and anim == "mort" then
+			if vivant and pose.Vie then
 				local membres = plusBas(monde, eprec, Appuis.compteMort)
 				local tronc = plusBas(monde, eprec, Appuis.estTronc)
-				local couche = derniere.Vie.y or 0
+				local couche = if derniere.Vie then derniere.Vie.y or 0 else 0
 				ecart = if tronc == math.huge then membres else membres + (tronc - membres) * couche
 			else
 				ecart = plusBas(monde, eprec)

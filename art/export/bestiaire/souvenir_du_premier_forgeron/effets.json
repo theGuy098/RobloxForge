@@ -1,0 +1,22 @@
+{
+ "attack_souvenir_du_premier_forgeron": {"layers": [
+  {"kind": "trail", "anchor": "weapon", "joint": "Corps", "texture": "spark", "size": 1.56, "duration": 0.3, "count": 8, "speed": 3, "offset": [0, 0, 0], "color": [255, 212, 92], "color2": [255, 246, 208]},
+  {"kind": "burst", "anchor": "weapon", "joint": "Corps", "repere": "impact", "texture": "spark", "size": 0.91, "duration": 0.5, "count": 18, "speed": 8, "offset": [0, 0, 0], "color": [255, 212, 92], "color2": [255, 246, 208]}
+ ]},
+ "special_souvenir_du_premier_forgeron": {"layers": [
+  {"kind": "ring", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "feather", "size": 19.5, "duration": 0.6, "offset": [0, 0, 0], "color": [255, 212, 92], "color2": [255, 246, 208]},
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "repere": "impact", "texture": "feather", "size": 1.04, "duration": 0.8, "count": 30, "speed": 10, "offset": [0, 0, 0], "color": [255, 212, 92], "color2": [255, 246, 208]}
+ ]},
+ "death_souvenir_du_premier_forgeron": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "texture": "spark", "size": 1.56, "duration": 1.2, "count": 27, "speed": 5, "offset": [0, 0, 0], "color": [255, 212, 92], "color2": [255, 246, 208]},
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "texture": "spark", "size": 0.91, "duration": 1.6, "count": 18, "speed": 3, "offset": [0, 0, 0], "color": [255, 212, 92], "color2": [255, 246, 208]}
+ ]},
+ "aura_souvenir_du_premier_forgeron": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Corps", "texture": "spark", "size": 0.45, "duration": 2.4, "count": 12, "speed": 1, "loop": true, "offset": [0, 0, 0], "color": [255, 212, 92], "color2": [255, 246, 208]}
+ ]},
+ "ultimate_souvenir_du_premier_forgeron": {"layers": [
+  {"kind": "shockwave", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "feather", "size": 30, "duration": 0.9, "offset": [0, 0, 0], "color": [255, 212, 92], "color2": [255, 246, 208]},
+  {"kind": "column", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "feather", "size": 13, "duration": 1.2, "offset": [0, 0, 0], "color": [255, 212, 92], "color2": [255, 246, 208]},
+  {"kind": "burst", "anchor": "caster", "joint": "Corps", "repere": "impact", "texture": "spark", "size": 1.3, "duration": 1.2, "count": 40, "speed": 16, "offset": [0, 0, 0], "color": [255, 212, 92], "color2": [255, 246, 208]}
+ ]}
+}

@@ -1,0 +1,287 @@
+--!nocheck
+-- Scènes du profil `tranche` (agent `ecrans`) : tous ses drapeaux allumés, les éléments de l'écran montés ensemble.
+-- Chargé par tools/interface/controler_tranche.luau ; ne touche ni à scenes.luau ni au jeu.
+local Faux = require("./faux_roblox")
+local Scenes = require("./scenes")
+
+local CONFIG = "src/shared/data/ServerConfig.lua"
+local EXTRA = "src/shared/data/StringsExtra.lua"
+-- Textes que la place n'inscrit peut-être pas encore dans StringsExtra.
+local PACKS = { "Recolte", "RetoursCombat", "PageUnique" }
+local packs = {}
+for _, name in PACKS do
+	packs[name] = require("../../src/shared/data/textes/" .. name)
+end
+
+-- Scenes.ouvre pose sa propre retouche de ServerConfig : la nôtre (les drapeaux de `tranche`) passe après elle.
+local monde = Faux.monde
+Faux.monde = function(ecran)
+	local world = monde(ecran)
+	local function tranche(config)
+		for _, name in config.profiles.tranche.features do
+			config.features[name] = true
+		end
+	end
+	setmetatable(world.retouches, {
+		__newindex = function(t, path, f)
+			rawset(t, path, if path == CONFIG
+				then function(config)
+					f(config)
+					tranche(config)
+				end
+				else f)
+		end,
+	})
+	world.retouches[CONFIG] = function() end
+	-- Les écoutes de CombatController, pour pouvoir annoncer un ultime et un compteur de coups.
+	world.ecoutes = {}
+	world.retouches["src/client/controllers/combat/CombatController.lua"] = function(controller)
+		local onChange = controller.onChange
+		controller.onChange = function(listener)
+			table.insert(world.ecoutes, listener)
+			onChange(listener)
+		end
+	end
+	world.retouches[EXTRA] = function(extra)
+		for _, pack in packs do
+			for key, text in pack.fr do
+				extra.fr[key] = text
+			end
+			for key, text in pack.en do
+				extra.en[key] = text
+			end
+		end
+	end
+	return world
+end
+
+local BOSS = "Morvane, la Reine des Braises éteintes"
+
+-- Ce que init.client démarre pour `tranche` et que scenes.luau ne démarre pas.
+local function complete(w)
+	if w.tranche then
+		return
+	end
+	w.tranche = true
+	for _, name in { "RetoursCombatController", "RecolteController" } do
+		w.fait(function()
+			w.module("src/client/controllers/" .. name .. ".lua").start()
+		end)
+	end
+end
+
+local noms = {}
+local function scene(name, run, options)
+	local entry = options or {}
+	entry.name = "tranche_" .. name
+	entry.run = function(w)
+		complete(w)
+		-- Le panneau de récolte et le bouton de pêche ne se ferment pas avec Scenes.repos.
+		w.module("src/client/controllers/RecolteController.lua").stop()
+		w.fait(function()
+			w.module("src/client/controllers/RecolteController.lua").start()
+		end)
+		run(w)
+	end
+	table.insert(noms, entry.name)
+	table.insert(Scenes.liste, entry)
+end
+
+local function guide(w, hint)
+	w.horsVue = true
+	w.envoie("QuestState", w.donnees.questState(true, hint))
+end
+
+local INDICE = {
+	id = "combat",
+	title = "Apprendre à se battre avec l'arme de son choix",
+	pc = "Cliquez pour attaquer, puis esquivez avec la touche A quand la créature se prépare à frapper.",
+	touch = "Touchez Attaque, puis Esquive quand la créature se prépare à frapper.",
+}
+
+local function arme(w)
+	w.character:SetAttribute("Sheathed", false)
+	w.player:SetAttribute("EnergyRatio", 0.5)
+	w.humanoid.Health = 34
+	w.fire(w.humanoid, "HealthChanged", 34)
+end
+
+local function boss(w)
+	local box = w.env.Instance.new("Folder")
+	box.Name = "Greybox"
+	local part = w.env.Instance.new("Part")
+	part.Position = w.env.Vector3.new(5, 5, 5)
+	part.Size = w.env.Vector3.new(8, 10, 8)
+	for key, value in
+		{ Boss = true, Health = 1234567, MaxHealth = 2345678, Level = 128, DisplayName = BOSS }
+	do
+		part:SetAttribute(key, value)
+	end
+	part.Parent = box
+	box.Parent = w.env.workspace
+end
+
+local function experience(w)
+	local more = table.clone(w.donnees.player)
+	more.xp += 123456
+	w.envoie("StateChanged", more)
+end
+
+local function recharges(w)
+	w.reponses.UseSkill = { ok = true, resource = 50, cooldown = 128 }
+	w.reponses.UseArmorSkill = { ok = true, cooldown = 128 }
+	for _, name in { "SkillBar", "ArmorSkillBar" } do
+		for _, node in w.playerGui:FindFirstChild(name):GetDescendants() do
+			if node:IsA("GuiButton") then
+				w.fire(node, "Activated")
+				w.avance(0.1)
+			end
+		end
+	end
+end
+
+-- Exploration : rien que la marque, la minicarte et le nom du lieu.
+scene("exploration", function() end, { vide = true })
+scene("guidage", function(w)
+	guide(w)
+	w.avance(1)
+end)
+scene("indice", function(w)
+	guide(w, INDICE)
+	w.avance(1.5)
+end)
+scene("combat", function(w)
+	guide(w, INDICE)
+	arme(w)
+	recharges(w)
+	w.avance(1.5)
+end)
+scene("combat_boss_butin", function(w)
+	guide(w)
+	arme(w)
+	boss(w)
+	w.avance(1)
+	Scenes.butin(w)
+	experience(w)
+	w.avance(2.5)
+end)
+scene("combat_butin", function(w)
+	arme(w)
+	Scenes.butin(w)
+	experience(w)
+	w.avance(2.5)
+end)
+scene("experience", function(w)
+	guide(w, INDICE)
+	experience(w)
+	w.avance(1)
+end)
+
+local function annonce(w)
+	for _, listener in w.ecoutes do
+		listener("combo", 128)
+		listener("ultimate", "Jugement de la cloche fêlée")
+	end
+	w.avance(0.3)
+end
+scene("annonce_ultime", function(w)
+	guide(w)
+	arme(w)
+	w.avance(1)
+	annonce(w)
+end)
+scene("annonce_boss", function(w)
+	arme(w)
+	boss(w)
+	w.avance(1)
+	Scenes.butin(w)
+	w.avance(1.5)
+	recharges(w)
+	annonce(w)
+end)
+
+-- Récolte : le gisement touché (appui court), puis le résultat.
+local function recolte(w, reponse)
+	w.reponses.RecolteCommencer = reponse
+	local prompt = w.env.Instance.new("ProximityPrompt")
+	prompt:SetAttribute("GatherId", "essai")
+	prompt:SetAttribute("GatherKind", "mine")
+	local service = w.env.game:GetService("ProximityPromptService")
+	w.fire(service, "PromptTriggered", prompt, w.player)
+end
+local GESTE = { ok = true, duration = 30, width = 0.15, sweet = 0.6, token = "t" }
+scene("recolte_geste", function(w)
+	guide(w)
+	recolte(w, GESTE)
+	w.avance(1)
+end)
+scene("recolte_en_combat", function(w)
+	arme(w)
+	recolte(w, GESTE)
+	w.avance(1)
+end)
+scene("recolte_refus", function(w)
+	recolte(w, { ok = false, reason = "plafond" })
+	w.avance(0.5)
+end)
+local function eau(w)
+	for _, node in w.playerGui:GetChildren() do
+		if node.Name == "PecheBouton" then
+			-- La recherche d'eau dépend du relief : on montre le bouton comme au bord du lac.
+			node:GetPropertyChangedSignal("Enabled"):Connect(function()
+				node.Enabled = true
+			end)
+			node.Enabled = true
+		end
+	end
+end
+scene("peche_bouton", function(w)
+	guide(w)
+	arme(w)
+	w.avance(1)
+	eau(w)
+	w.avance(0.2)
+end)
+scene("peche_panneau", function(w)
+	guide(w)
+	w.fait(function()
+		w.module("src/client/controllers/RecolteController.lua").openFishing()
+	end)
+	w.avance(1)
+end)
+scene("peche_en_combat", function(w)
+	arme(w)
+	w.fait(function()
+		w.module("src/client/controllers/RecolteController.lua").openFishing()
+	end)
+	w.envoie("PecheEtat", { phase = "combat", tension = 0.6, fatigue = 0.4 })
+	w.avance(1)
+end)
+
+-- Une fenêtre : tout le reste s'efface.
+local function copie(name, from)
+	for _, other in Scenes.liste do
+		if other.name == from then
+			scene(name, function(w)
+				guide(w, INDICE)
+				arme(w)
+				other.run(w)
+			end, { fenetre = other.fenetre, menu = other.menu, page = other.page })
+			return
+		end
+	end
+	error("scène introuvable : " .. from)
+end
+copie("dialogue", "dialogue")
+copie("dialogue_histoire", "dialogue_histoire")
+copie("sac", "page_inventory")
+copie("menu", "menu")
+
+-- Ne reste que la liste de `tranche` : un seul monde par taille et par langue, pour tenir en une minute.
+for index = #Scenes.liste, 1, -1 do
+	if not table.find(noms, Scenes.liste[index].name) then
+		table.remove(Scenes.liste, index)
+	end
+end
+
+return noms

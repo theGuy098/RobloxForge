@@ -22,6 +22,7 @@ local ServerConfig = require(Shared.data.ServerConfig)
 local Strings = require(Shared.data.Strings)
 local Textes = require(Shared.data.textes.Recolte)
 local RemoteClient = require(script.Parent.RemoteClient)
+local SfxController = require(script.Parent.SfxController)
 local Theme = require(script.Parent.Parent.ui.Theme)
 
 local RecolteController = {}
@@ -183,6 +184,7 @@ local function gather(nodeId: string)
 			and result.ok == true
 			and (result.units or 0) > 0
 		then
+			SfxController.action("butin.objet", nil, true)
 			showResult(
 				t(
 					"recolte_obtenu",

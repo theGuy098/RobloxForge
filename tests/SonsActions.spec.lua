@@ -114,6 +114,39 @@ return function()
 		expect(Events.prompt(nil)).to.equal("ui.interagir")
 	end)
 
+	it("les huit monstres du Val ont une voix, et une réplique sonne", function()
+		local count = 0
+		for id, bete in Data.betes do
+			count += 1
+			expect(Events.bete(id)).to.be.ok()
+			expect(bete.pitch >= 0.5 and bete.pitch <= 2).to.equal(true)
+			expect(bete.volume > 0 and bete.volume <= 1).to.equal(true)
+			if bete.repli then
+				expect(SfxData.sounds[bete.repli]).to.be.ok()
+			end
+		end
+		expect(count).to.equal(8)
+		if game == nil then
+			local Reperes = Loader.load("data", "ReperesMonstresData")
+			for _, id in Reperes.regions.val_d_aube.especes do
+				expect(Events.bete(id)).to.be.ok()
+			end
+		end
+		expect(Events.bete("inconnu")).to.equal(nil)
+		local cue = Events.withoutSound(SfxData.monsters.attack, "splat")
+		expect(#cue).to.equal(#SfxData.monsters.attack - 1)
+		local node = { ok = true, text = "bonjour" }
+		expect(Events.reaction("DialogueNode", node, {})).to.equal("dialogue.replique")
+		expect(Events.reaction("DialogueNode", { ok = true, ended = true }, {})).to.equal(nil)
+	end)
+
+	it("l'ambiance ne prend que la moitié des voix du téléphone", function()
+		local max = SfxData.limits.mobile.maxVoices
+		expect(SfxData.canPlay(true, 0, max // 2, false, true)).to.equal(false)
+		expect(SfxData.canPlay(true, 0, max // 2, false)).to.equal(true)
+		expect(SfxData.canPlay(true, 0, max, true)).to.equal(true)
+	end)
+
 	it("le sac ne sonne qu'au changement", function()
 		local memory = {}
 		local function forge(items, materials, ecus, weapon)

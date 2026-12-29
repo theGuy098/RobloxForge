@@ -189,6 +189,7 @@ local ERREURS: { [string]: boolean } = {
 	trop_loin = true,
 	trop_tot = true,
 	sac_plein = true,
+	in_trade = true,
 	nom_invalide = true,
 	nom_refuse = true,
 	nom_trop_tot = true,
@@ -321,6 +322,14 @@ local function valider()
 	end
 	if reponse.ok then
 		occupe = true
+		if reponse.juste ~= nil then
+			ForgeAtelier.dire(
+				ForgeAtelier.texte(
+					if reponse.juste then "forge5_juste" else "forge5_non_" .. reponse.geste
+				),
+				not reponse.juste
+			)
+		end
 		if jouer(reponse.geste, reponse.duree, reponse.vue.decisions) then
 			occupe = false
 			installer(reponse.vue)

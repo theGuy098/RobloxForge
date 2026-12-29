@@ -178,12 +178,32 @@ ItemStats.UPGRADE_MAX = 10
 -- À niveau et rareté égaux, l'objet fabriqué (signé) est meilleur que l'objet trouvé [R69].
 ItemStats.CRAFTED_BONUS = 1.1
 
--- Multiplicateur de statistiques propre à cet objet (artisan et amélioration). L'usure se compte à part
+-- Qualité de la main, 0 à 100 (guide §7.2) : de 0,90 à 1,10 ; 50 ne change rien. Absente : aucun effet.
+ItemStats.QUALITY_MIN_FACTOR = 0.90
+ItemStats.QUALITY_SPAN = 0.20
+function ItemStats.qualityFactor(quality: any): number
+	if type(quality) ~= "number" then
+		return 1
+	end
+	return ItemStats.QUALITY_MIN_FACTOR + ItemStats.QUALITY_SPAN * math.clamp(quality, 0, 100) / 100
+end
+
+-- Le mot qui précède le chiffre : grossier, honnete, soigne, remarquable, chef.
+function ItemStats.qualityWord(quality: number): string
+	return if quality < 45
+		then "grossier"
+		elseif quality < 60 then "honnete"
+		elseif quality < 75 then "soigne"
+		elseif quality < 90 then "remarquable"
+		else "chef"
+end
+
+-- Multiplicateur de statistiques propre à cet objet (artisan, amélioration et qualité). L'usure se compte à part
 -- (Durability.itemEfficiency).
 function ItemStats.itemBonus(item: any): number
 	local upgrade = math.clamp(math.floor(tonumber(item.upgrade) or 0), 0, ItemStats.UPGRADE_MAX)
 	local crafted = if item.smithName ~= nil then ItemStats.CRAFTED_BONUS else 1
-	return crafted * (1 + ItemStats.UPGRADE_STEP * upgrade)
+	return crafted * (1 + ItemStats.UPGRADE_STEP * upgrade) * ItemStats.qualityFactor(item.quality)
 end
 
 export type StackItem = {
@@ -198,6 +218,7 @@ export type StackItem = {
 	history: { string }?,
 	upgrade: number?,
 	storyItem: boolean?,
+	quality: number?,
 }
 export type Stack = {
 	key: string,
@@ -220,6 +241,9 @@ local function signature(item: StackItem): string
 	end
 	if (item.upgrade or 0) > 0 then
 		parts ..= "|+" .. tostring(item.upgrade)
+	end
+	if item.quality ~= nil then
+		parts ..= "|q" .. tostring(item.quality)
 	end
 	if (item.durability or 100) < 100 then
 		parts ..= "|d" .. tostring(item.durability)

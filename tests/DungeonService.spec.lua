@@ -412,7 +412,7 @@ return function()
 				frappe(joueur, montant)
 				if joueur == b and not coupe and m.now > 1000 then
 					m.coups = (m.coups or 0) + 1
-					if m.coups == 200 then
+					if m.coups == 40 then -- le boss tombe en 144 coups de 50 à deux
 						coupe = true
 						m.quitte(b)
 					end
@@ -449,6 +449,18 @@ return function()
 			expect(m.butin(1, "donjon")).to.equal(1)
 			expect(m.xp[1] > xp + 25).to.equal(true)
 			expect(string.sub(m.data[1].storyFlags.donjon_cave_qui_respire, 1, 2)).to.equal("2,")
+		end)
+
+		it("demande le niveau du lieu pour ouvrir, pas pour rejoindre son groupe", function()
+			local m = charger()
+			m.groupe = { [1] = "g", [2] = "g" }
+			local petit = m.arrive(2, { level = 3, storyFlags = {}, consumables = {} })
+			expect(m.service.request(petit, "cave_qui_respire", "histoire").reason).to.equal(
+				"niveau"
+			)
+			local grand = m.arrive(1)
+			expect(m.service.request(grand, "cave_qui_respire", "histoire").ok).to.equal(true)
+			expect(m.service.request(petit, "cave_qui_respire", "histoire").ok).to.equal(true)
 		end)
 
 		it("ne compte la mort qu'une fois par partie, et toujours dehors", function()

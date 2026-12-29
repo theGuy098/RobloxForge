@@ -1,0 +1,31 @@
+{
+ "id": "souvenir_du_premier_forgeron",
+ "morphotype": "Flottant",
+ "rang": "boss",
+ "hauteur": 13,
+ "triangles": 5187,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Corps", "parent": "Racine", "pivot": [0.0, 5.0193, 0.0], "c0": [0.0, 5.0193, 0.0]},
+  {"nom": "Tete", "parent": "Corps", "pivot": [0.0, 8.4299, -0.1287], "c0": [0.0, 3.4106, -0.1287]},
+  {"nom": "BrasG", "parent": "Corps", "pivot": [-2.0592, 7.722, -0.1287], "c0": [-2.0592, 2.7027, -0.1287]},
+  {"nom": "BrasD", "parent": "Corps", "pivot": [2.0592, 7.722, -0.1287], "c0": [2.0592, 2.7027, -0.1287]},
+  {"nom": "Halo", "parent": "Corps", "pivot": [0.0, 9.9743, 1.6731], "c0": [0.0, 4.955, 1.6731]},
+  {"nom": "AnneauBas", "parent": "Corps", "pivot": [-0.1544, 3.7967, 0.1287], "c0": [-0.1544, -1.2226, 0.1287]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_souvenir_du_premier_forgeron__AnneauBas__peau", "articulation": "AnneauBas", "role": "peau", "triangles": 128, "materiau": "SmoothPlastic", "texture": "souvenir_du_premier_forgeron.png", "centre": [-0.1544, 3.7967, 0.1287], "taille": [4.954, 1.6508, 4.9697]},
+  {"nom": "Monstre_souvenir_du_premier_forgeron__BrasD__lueur_braise", "articulation": "BrasD", "role": "lueur_braise", "triangles": 96, "materiau": "Neon", "couleur": [255, 180, 60], "centre": [4.3127, 10.0536, -1.8662], "taille": [1.3248, 1.3821, 1.9305]},
+  {"nom": "Monstre_souvenir_du_premier_forgeron__BrasD__peau", "articulation": "BrasD", "role": "peau", "triangles": 903, "materiau": "SmoothPlastic", "texture": "souvenir_du_premier_forgeron.png", "centre": [3.8944, 7.0188, -0.9736], "taille": [4.9242, 8.5896, 3.8521]},
+  {"nom": "Monstre_souvenir_du_premier_forgeron__BrasG__lueur_braise", "articulation": "BrasG", "role": "lueur_braise", "triangles": 60, "materiau": "Neon", "couleur": [255, 180, 60], "centre": [-2.263, 3.8334, -2.9299], "taille": [1.1912, 0.8897, 0.8545]},
+  {"nom": "Monstre_souvenir_du_premier_forgeron__BrasG__peau", "articulation": "BrasG", "role": "peau", "triangles": 705, "materiau": "SmoothPlastic", "texture": "souvenir_du_premier_forgeron.png", "centre": [-2.7317, 6.1767, -0.9892], "taille": [2.6165, 4.674, 3.8832]},
+  {"nom": "Monstre_souvenir_du_premier_forgeron__Corps__lueur", "articulation": "Corps", "role": "lueur", "triangles": 16, "materiau": "Neon", "couleur": [255, 246, 208], "centre": [-0.0129, 6.1841, -2.0978], "taille": [0.695, 0.6306, 0.103]},
+  {"nom": "Monstre_souvenir_du_premier_forgeron__Corps__lueur_braise", "articulation": "Corps", "role": "lueur_braise", "triangles": 44, "materiau": "Neon", "couleur": [255, 180, 60], "centre": [0.0, 4.2471, -1.5251], "taille": [1.3385, 5.4569, 1.094]},
+  {"nom": "Monstre_souvenir_du_premier_forgeron__Corps__peau", "articulation": "Corps", "role": "peau", "triangles": 1325, "materiau": "SmoothPlastic", "texture": "souvenir_du_premier_forgeron.png", "centre": [-0.7913, 4.4363, -0.1988], "taille": [6.0108, 8.8726, 4.0297]},
+  {"nom": "Monstre_souvenir_du_premier_forgeron__Halo__lueur", "articulation": "Halo", "role": "lueur", "triangles": 126, "materiau": "Neon", "couleur": [255, 246, 208], "centre": [-0.0229, 10.6178, 1.6731], "taille": [5.3391, 4.7644, 0.9266]},
+  {"nom": "Monstre_souvenir_du_premier_forgeron__Halo__peau", "articulation": "Halo", "role": "peau", "triangles": 436, "materiau": "SmoothPlastic", "texture": "souvenir_du_premier_forgeron.png", "centre": [0.0, 9.9743, 1.6731], "taille": [5.3389, 5.3389, 1.1831]},
+  {"nom": "Monstre_souvenir_du_premier_forgeron__Tete__lueur", "articulation": "Tete", "role": "lueur", "triangles": 32, "materiau": "Neon", "couleur": [255, 246, 208], "centre": [0.0, 9.6011, -1.8919], "taille": [1.4795, 0.2574, 0.1794]},
+  {"nom": "Monstre_souvenir_du_premier_forgeron__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 1316, "materiau": "SmoothPlastic", "texture": "souvenir_du_premier_forgeron.png", "centre": [0.0, 9.6657, -0.3812], "taille": [3.22, 5.4086, 3.9563]}
+ ]
+}

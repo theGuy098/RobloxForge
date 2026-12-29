@@ -1,4 +1,4 @@
-# Consigne commune des sous-agents du nuage (quatrième session)
+# Consigne commune des sous-agents du nuage (cinquième session)
 
 Dossier : `/home/user/RobloxForge`. Le pilote est le seul à toucher à git, aux fichiers réservés et à la suite de tests complète.
 
@@ -7,7 +7,7 @@ Dossier : `/home/user/RobloxForge`. Le pilote est le seul à toucher à git, aux
 **Méthode** : cherche ce qui existe avant d'écrire, puis branche ou complète. Première version complète, une passe de correction, tu livres. Juste au-dessus du seuil, rien de trop.
 
 **Territoire** : tu écris seulement dans les fichiers de ta consigne et les fichiers neufs qu'elle nomme. D'autres agents travaillent en même temps dans le même dossier : ne reformate et ne « répare » rien ailleurs.
-**Réservés au pilote** : `init.server.lua`, `init.client.lua`, `ServerConfig.lua`, `RemoteDefinitions*.lua`, `Strings.lua`, `StringsEn.lua`, `StringsExtra.lua`, `FeatureFlags.spec.lua`, `GameEvents.lua`, `GameEventMap.lua`, `simulations/params.json`, `docs/reprise/PROGRES.md`. `DataSchema.lua`, `DataHealth.lua` et `PlayerDefaults.lua` : l'agent `sauvegarde` seulement. Un remote ou un texte neuf va dans un module à toi, `src/shared/data/remotes/<Nom>.lua` et `src/shared/data/textes/<Nom>.lua` (français et anglais, sur le modèle des fichiers voisins) ; le pilote ajoute la ligne qui le charge.
+**Réservés au pilote** : `init.server.lua`, `init.client.lua`, `ServerConfig.lua`, `RemoteDefinitions*.lua`, `Strings.lua`, `StringsEn.lua`, `StringsExtra.lua`, `FeatureFlags.spec.lua`, `GameEvents.lua`, `GameEventMap.lua`, `simulations/params.json`, `docs/reprise/PROGRES.md` (sauf si ta consigne te donne l'un d'eux). `DataSchema.lua`, `DataHealth.lua` et `PlayerDefaults.lua` : l'agent `sauvegarde` seulement. Un remote ou un texte neuf va dans un module à toi, `src/shared/data/remotes/<Nom>.lua` et `src/shared/data/textes/<Nom>.lua` (français et anglais, sur le modèle des fichiers voisins) ; le pilote ajoute la ligne qui le charge.
 **Ne crée pas un test qui ne passe qu'après branchement** : écris-le dans ta note.
 
 **Drapeau** : tout ce qui change le jeu est derrière ton drapeau, éteint. Drapeau éteint = comportement identique à aujourd'hui. Lis-le par `ServerConfig.features.<nom>` avec tolérance (`== true`), car le pilote ne le déclare qu'au branchement.
@@ -15,8 +15,8 @@ Dossier : `/home/user/RobloxForge`. Le pilote est le seul à toucher à git, aux
 **Note de branchement** : `docs/reprise/branchement/<front>.md`, une page au plus : drapeau, lignes exactes à ajouter dans chaque fichier réservé et à quel endroit, tests à lancer, ce qu'il faut regarder dans Studio, ce qui n'est pas testé.
 
 **Contrôles avant de rendre** (tous les outils sont installés) :
-- `stylua <tes fichiers>` ; `selene <tes fichiers>` ; `bash tools/types_fichiers.sh <tes fichiers src/>` : aucune erreur nouvelle ;
-- `lune run tools/lune/run_tests <Nom>` ou `--seulement <Nom>` : ciblé, jamais la suite complète. Lance tes essais indépendants en même temps, sans dépasser 2 processus à la fois : la machine a 4 cœurs pour tout le monde ;
+- `stylua <tes fichiers>` ; `selene` ne marche pas ici (il lui faut un hôte bloqué), GitHub le lancera : évite variables inutilisées et ombrées ; `bash tools/types_fichiers.sh <tes fichiers src/>` : aucune erreur nouvelle ;
+- `lune run tools/lune/run_tests <Nom>` ou `--seulement <Nom>` : ciblé, jamais la suite complète. Lance tes essais indépendants en même temps, un seul processus lourd à la fois : la machine a 4 cœurs pour tout le monde ;
 - `lune run tools/lune/run_tests --seulement TextesEnDur` si tu écris de l'interface.
 - 3D : `blender -b -P script.py -- options` (Blender 5.3 sans fenêtre ni carte graphique : rendu Cycles au processeur, petites images, 2 threads au plus). Regarde vraiment tes images avec Read.
 

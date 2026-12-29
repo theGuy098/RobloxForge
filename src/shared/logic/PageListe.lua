@@ -24,6 +24,7 @@ export type Gear = {
 	damaged: boolean?,
 	upgrade: number?,
 	smithName: string?,
+	quality: number?,
 }
 
 export type Comparison = {

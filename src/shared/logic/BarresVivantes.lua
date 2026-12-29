@@ -49,7 +49,8 @@ export type Arcs = {
 }
 
 -- À un seuil exact, on est déjà dans l'arc suivant (même règle que BossPhases.onHealth).
-function BarresVivantes.arcs(seuils: { number }, ratio: number): Arcs
+-- `plancher` : part de vie où le combat s'arrête (boss qui se rendort) ; le dernier arc se vide jusque-là.
+function BarresVivantes.arcs(seuils: { number }, ratio: number, plancher: number?): Arcs
 	local r = if ratio == ratio then math.clamp(ratio, 0, 1) else 0
 	local index = 1
 	for i = 2, #seuils do
@@ -57,7 +58,7 @@ function BarresVivantes.arcs(seuils: { number }, ratio: number): Arcs
 			index = i
 		end
 	end
-	local haut, bas = seuils[index], seuils[index + 1] or 0
+	local haut, bas = seuils[index], seuils[index + 1] or plancher or 0
 	return {
 		index = index,
 		total = #seuils,
@@ -159,7 +160,12 @@ function BarresVivantes.visible(c: Cible): boolean
 		return c.enCombat == true or blesse or (c.energie or 1) < 0.999 or c.recent == true
 	elseif c.genre == "boss" then
 		return c.distance <= BarresVivantes.PORTEE_BOSS
-			and (blesse or c.vise == true or c.distance < BarresVivantes.PROCHE)
+			and (
+				blesse
+				or c.vise == true
+				or c.enCombat == true
+				or c.distance < BarresVivantes.PROCHE
+			)
 	elseif c.genre == "monstre" then
 		if c.distance > BarresVivantes.PORTEE then
 			return false

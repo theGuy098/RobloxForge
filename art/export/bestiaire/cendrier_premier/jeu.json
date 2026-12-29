@@ -1,0 +1,18 @@
+{
+ "id": "cendrier_premier",
+ "morphotype": "Massif",
+ "taille": 13,
+ "rang": "boss",
+ "style": {
+  "m1": "lame",
+  "allure": "lourd",
+  "cone": {
+   "variante": "onde",
+   "effet": "repousse"
+  },
+  "charge": {
+   "variante": "plongeon",
+   "effet": "repousse"
+  }
+ }
+}

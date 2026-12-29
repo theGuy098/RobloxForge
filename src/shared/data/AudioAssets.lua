@@ -44,6 +44,9 @@ for _, name in
 		"act_grille",
 		"act_manger",
 		"act_trinquer",
+		"act_bete_alerte",
+		"act_bete_attaque",
+		"act_bete_mort",
 	}
 do
 	FILES[name] = false

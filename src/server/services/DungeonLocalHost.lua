@@ -796,6 +796,10 @@ local function spawnBoss(space: Space): BasePart
 	part:SetAttribute("EchelleBoss", def.scale)
 	part:SetAttribute("DisplayName", Strings.get(def.nameKey))
 	part:SetAttribute("Dort", true)
+	-- Sans modèle installé, une masse ronde couchée plutôt qu'un bloc. Cachée avec la pièce quand le modèle arrive.
+	local round = Instance.new("SpecialMesh")
+	round.MeshType = Enum.MeshType.Sphere
+	round.Parent = part
 	part.Parent = visibleFolder()
 	space.boss = part
 	space.bossEffects = {}
@@ -817,6 +821,10 @@ function host.boss(id: string, what: string, detail: any)
 	local part = space.boss
 	if part == nil then
 		return
+	end
+	if what == "phase" or what == "calme" or what == "chancelle" or what == "retire" then
+		-- Les zones annoncées ne frapperont plus : le joueur ne doit plus les voir.
+		DungeonLocalHost.send(space, "BossPhaseChanged", { boss = space.def.boss.id })
 	end
 	if what == "retire" then
 		part:Destroy()
@@ -847,9 +855,19 @@ function host.boss(id: string, what: string, detail: any)
 	end
 end
 
+-- Aux joueurs de cette partie seulement.
+function DungeonLocalHost.send(space: Space, name: string, payload: any)
+	local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+	for _, player in Players:GetPlayers() do
+		local root = rootOf(player)
+		if root ~= nil and (root.Position - space.origin).Magnitude < SLOT_SPACING then
+			RemoteService.push(player, name, payload)
+		end
+	end
+end
+
 -- Même message que les autres boss (BossPhaseService) : BossTelegraphController dessine les zones.
 function DungeonLocalHost.telegraph(space: Space, event: any)
-	local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 	local zones: { any } = {}
 	for _, zone in event.zones do
 		local shape: any = table.clone(zone.shape)
@@ -864,20 +882,15 @@ function DungeonLocalHost.telegraph(space: Space, event: any)
 			color = zone.color,
 		})
 	end
-	for _, player in Players:GetPlayers() do
-		local root = rootOf(player)
-		if root ~= nil and (root.Position - space.origin).Magnitude < SLOT_SPACING then
-			RemoteService.push(player, "BossTelegraph", {
-				boss = space.def.boss.id,
-				skill = event.skill,
-				name = Strings.get(event.name),
-				danger = event.danger,
-				startedAt = event.startedAt,
-				endsAt = event.endsAt,
-				zones = zones,
-			})
-		end
-	end
+	DungeonLocalHost.send(space, "BossTelegraph", {
+		boss = space.def.boss.id,
+		skill = event.skill,
+		name = Strings.get(event.name),
+		danger = event.danger,
+		startedAt = event.startedAt,
+		endsAt = event.endsAt,
+		zones = zones,
+	})
 end
 
 -- Repères du choix final : un par issue, au même niveau, sans dire laquelle est la bonne.
@@ -1109,7 +1122,10 @@ function DungeonLocalHost.deps(): any
 		changed = function(player: Player)
 			ProgressionService.pushInitial(player)
 		end,
-		now = os.clock,
+		-- L'horloge partagée avec les clients : les zones annoncées sont datées avec elle.
+		now = function(): number
+			return Workspace:GetServerTimeNow()
+		end,
 		wall = os.time,
 	}
 end

@@ -108,6 +108,9 @@ local MENU = {
 -- Pages optionnelles (drapeau dans ServerConfig.features). Le require reste dans une fonction : sans drapeau,
 -- le module n'est jamais chargé et le HUD se comporte exactement comme avant.
 local OPTIONAL_PAGES: { [string]: () -> any } = {
+	arbre = function()
+		return require(script.Parent.pages.ArbrePage)
+	end,
 	quests = function()
 		return require(script.Parent.pages.QuestJournalPage)
 	end,

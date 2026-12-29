@@ -13,7 +13,12 @@ export type Mesures = {
 	envergure: number, -- largeur totale : un corps large tombe sur le ventre, pas sur le flanc
 	couche: boolean, -- corps plus long que haut (raie, abeille) : mort à plat, sans basculer
 	tete: number, -- largeur de la tête : une très grosse tête empêche de tomber à plat
+	patte: Portee?, -- patte qui limite le pas (Appuis.portee)
+	plie: boolean?, -- pattes arrière repliées au repos (grenouille, lapin) : l'allure « bondissant » fait de vrais bonds
+	queue: number?, -- longueur de la queue : trop courte, elle ne peut pas frapper
 }
+-- Patte au repos : longueur tendue, hauteur de la hanche au-dessus de la cheville, avance de la cheville.
+export type Portee = { longueur: number, haut: number, avance: number }
 
 local Outils = {}
 
@@ -28,6 +33,17 @@ Outils.MESURES_DEFAUT = {
 
 function Outils.mesures(params: any): Mesures
 	return params.mesures or Outils.MESURES_DEFAUT
+end
+
+-- Plus grand demi-pas (part de la hauteur) que les pattes permettent si le corps ne descend pas sous `bas` fois la
+-- hauteur de ses hanches. Sans mesure : aucune limite.
+function Outils.demiMax(params: any, bas: number): number
+	local p = Outils.mesures(params).patte
+	if p == nil then
+		return math.huge
+	end
+	local l, h = 0.965 * p.longueur, bas * p.haut
+	return math.max(0.05, math.sqrt(math.max(0, l * l - h * h)) - 0.5 * math.abs(p.avance))
 end
 
 function Outils.borne(x: number): number

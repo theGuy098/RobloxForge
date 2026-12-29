@@ -25,6 +25,8 @@ export type Deps = {
 	jour: () -> number,
 	rng: () -> number,
 	uid: () -> string,
+	-- Quantité d'une matière promise dans un échange en cours.
+	gele: ((joueur: any, cle: string) -> number)?,
 	geste: ((joueur: any, etape: string) -> ())?, -- montrer le geste aux voisins
 	forgee: ((joueur: any, itemId: string, item: any) -> ())?, -- après une forge réussie
 	decrireFeu: ((id: string, joueur: any) -> string?)?, -- nom d'un feu que le client ne connaît pas
@@ -227,6 +229,7 @@ function ForgeSeance.new(deps: Deps)
 			rubriques = rubriques,
 			complet = regles.manque(etape, courante.decisions) == nil,
 			fourchette = regles.fourchette(courante.decisions, ctx),
+			qualite = regles.bornesQualite(courante.decisions, data.forgeLevel, courante.etape - 1),
 			chances = regles.chances(courante.decisions, deps.forge, deps.effective(data)),
 			noms = if etape == "finir"
 				then ForgeGestes.nomsProposes(regles.points(courante.decisions))
@@ -351,7 +354,20 @@ function ForgeSeance.new(deps: Deps)
 		if deps.geste ~= nil then
 			deps.geste(joueur, etape)
 		end
-		return { ok = true, geste = etape, duree = duree, vue = vue(joueur, data, courante) }
+		-- Haldren dit si ce geste était le bon.
+		local juste: boolean? = nil
+		for _, rubrique in Data.rubriques do
+			if rubrique.etape == etape and Data.qualite.accords[rubrique.id] ~= nil then
+				juste = regles.juste(courante.decisions, rubrique.id)
+			end
+		end
+		return {
+			ok = true,
+			geste = etape,
+			duree = duree,
+			juste = juste,
+			vue = vue(joueur, data, courante),
+		}
 	end
 
 	-- Nom retenu : (texte ou nil, raison du refus). `suspend` : vrai si l'appel a pu rendre la main.
@@ -434,6 +450,15 @@ function ForgeSeance.new(deps: Deps)
 			return refus("matieres", vue(joueur, frais, courante))
 		end
 
+		-- Rien n'attend entre ce contrôle et le retrait : l'offre ne peut plus changer.
+		if deps.gele ~= nil then
+			for cle, quantite in ForgeGestes.cout(courante.decisions) do
+				if (frais.materials[cle] or 0) - deps.gele(joueur, cle) < quantite then
+					return refus("in_trade", vue(joueur, frais, courante))
+				end
+			end
+		end
+
 		local effective = deps.effective(frais)
 		local chances = regles.chances(courante.decisions, deps.forge, effective)
 		local resultat = regles.forger(frais, courante.decisions, {
@@ -466,6 +491,7 @@ function ForgeSeance.new(deps: Deps)
 			lieu = deps.lieu(joueur) or "",
 			jour = deps.jour(),
 			niveaux = resultat.niveaux,
+			qualite = item.quality,
 			chances = chances,
 			fiche = regles.fiche(item),
 			effets = regles.effetsDe(item),

@@ -15,6 +15,7 @@ local ArbreData = require(Shared.data.ArbreConstellations)
 local ProgressionData = require(Shared.data.ProgressionData)
 local Strings = require(Shared.data.Strings)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
+local SfxController = require(script.Parent.Parent.Parent.controllers.SfxController)
 local State = require(script.Parent.Parent.Parent.controllers.State)
 local PageManager = require(script.Parent.Parent.PageManager)
 local Theme = require(script.Parent.Parent.Theme)
@@ -33,12 +34,14 @@ local TOUR = BRANCHE * ArbreMarque.SECTEURS
 local GLISSE = 10 -- px : au-delà, c'est un glissement et non un toucher
 local APPUI = 0.7 -- secondes de maintien pour acheter
 local BARRE = Theme.touchSize
+-- Anneau au milieu de la toile, au plus bas : au-delà, le premier anneau sort d'un écran de téléphone.
+local BAS = 1.6
 
 local vue: any = nil -- dernière réponse du serveur
 local attente = false
 local echec = false
 local zoom = "proche"
-local camX, camA = BRANCHE / 2, 2.5 -- caméra : colonne (en cases) et anneau
+local camX, camA = BRANCHE / 2, BAS -- caméra : colonne (en cases) et anneau
 local centree = false
 local choisi: string? = nil
 local confirme: number? = nil -- réinitialisation à confirmer (0 : tout)
@@ -74,7 +77,7 @@ end
 local function centrer(id: string)
 	local anneau, secteur, voie = ArbreMarque.lireId(id)
 	if anneau and secteur and voie then
-		camX, camA = colonne(secteur, voie), math.max(2, anneau)
+		camX, camA = colonne(secteur, voie), math.max(BAS, anneau)
 	end
 end
 
@@ -88,7 +91,7 @@ local function recentrer()
 	if dernier then
 		centrer(dernier)
 	else
-		camX, camA = BRANCHE / 2, 2.5
+		camX, camA = BRANCHE / 2, BAS
 	end
 end
 
@@ -136,6 +139,9 @@ local function envoyer(remote: string, argument: any)
 		message = nil
 		if ok then
 			recevoir(reponse)
+			if reponse.ok and remote == "ArbreAcheter" then
+				SfxController.action("arbre.noeud", nil, true)
+			end
 			if not reponse.ok then
 				local key = "refus_" .. tostring(reponse.reason)
 				message = if Strings.has("arbre_" .. key) then T(key) else T("refus_autre")
@@ -486,7 +492,7 @@ local function toileCiel(toile: TextButton, taille: Vector2)
 		end
 		carte.Activated:Connect(function()
 			camX = colonne(secteur, 2)
-			camA = math.max(2, loin[secteur] or 2)
+			camA = math.max(BAS, loin[secteur] or BAS)
 			zoom = "region"
 			redessiner()
 		end)
@@ -609,6 +615,7 @@ local function ficheChoisie(panneau: ScrollingFrame, id: string, libres: number)
 	end
 	texte(panneau, 3, table.concat(lignes, "\n"), 17)
 	texte(panneau, 4, T("cout", fiche.cout))
+	local principale = ProgressionData.stats.names[fiche.stat]
 
 	local acquis = ArbreMarque.ensemble(noeuds())
 	if acquis[id] then
@@ -620,6 +627,8 @@ local function ficheChoisie(panneau: ScrollingFrame, id: string, libres: number)
 	else
 		boutonAppui(panneau, 5, id)
 	end
+	-- Sous le bouton : il reste visible sans défiler sur un petit écran.
+	texte(panneau, 5, T("sert_" .. principale))
 	texte(panneau, 6, T("anneau", anneau, T("branche_" .. secteur)))
 	if fiche.constellation then
 		texte(panneau, 7, T("constellation", T("const_" .. fiche.constellation)))
@@ -642,7 +651,7 @@ local function remplirPanneau(panneau: ScrollingFrame)
 		if choisi then
 			ficheChoisie(panneau, choisi, libres)
 		else
-			texte(panneau, 2, T("choisir"))
+			texte(panneau, 2, T(if #noeuds() == 0 then "premier" else "choisir"))
 		end
 	end
 
@@ -800,9 +809,20 @@ function ArbrePage.build(content: ScrollingFrame)
 	)
 end
 
--- À appeler une fois au démarrage (Hud) : redessine quand le niveau ou les écus changent.
+-- À appeler une fois au démarrage (Hud). Le HUD redessine déjà la page à chaque changement d'état : ici on
+-- redemande seulement la vue quand elle peut être périmée (réouverture, niveau changé, donc prix changés).
 function ArbrePage.start()
-	State.onChange(redessiner)
+	PageManager.onChange(function(id: string?)
+		confirme, message = nil, nil
+		if id == ArbrePage.id and vue ~= nil then
+			demander()
+		end
+	end)
+	State.onChange(function()
+		if PageManager.page() == ArbrePage.id and vue ~= nil and vue.niveau ~= niveau() then
+			demander()
+		end
+	end)
 end
 
 return ArbrePage

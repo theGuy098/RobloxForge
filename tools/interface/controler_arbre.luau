@@ -10,21 +10,25 @@ local pack = require("../../src/shared/data/textes/Arbre")
 local Audit = require("./audit")
 
 local monde = Faux.monde
--- Les textes ne sont pas encore inscrits dans StringsExtra : on les y ajoute pour le contrôle.
+-- Scenes.ouvre pose ses drapeaux sur ServerConfig : on y ajoute le nôtre, et le vrai HUD enregistre la page.
 Faux.monde = function(ecran)
 	local world = monde(ecran)
 	world.controle = Controle
 	world.texte = function(cle)
 		return pack[world.langue][cle]
 	end
-	world.retouches["src/shared/data/StringsExtra.lua"] = function(extra)
-		for key, text in pack.fr do
-			extra.fr[key] = text
-		end
-		for key, text in pack.en do
-			extra.en[key] = text
-		end
-	end
+	setmetatable(world.retouches, {
+		__newindex = function(retouches, chemin, retouche)
+			if chemin == "src/shared/data/ServerConfig.lua" then
+				rawset(retouches, chemin, function(config)
+					retouche(config)
+					config.features.arbreMarque = true
+				end)
+			else
+				rawset(retouches, chemin, retouche)
+			end
+		end,
+	})
 	return world
 end
 
@@ -52,9 +56,10 @@ local function visite(world)
 	end
 end
 
--- Sans taille : quatre écrans (petit téléphone, téléphone du créateur, tablette, ordinateur), environ une minute.
--- « tout » : les treize tailles, environ trois minutes.
-local tailles = if size then { size } else { "640x360", "814x380", "1024x768", "1280x720" }
+-- Sans taille : cinq écrans (petits téléphones, tablette, ordinateur). Une taille doit exister dans scenes.luau.
+local tailles = if size and size ~= "tout"
+	then { size }
+	else { "640x360", "667x375", "844x390", "1024x768", "1280x720" }
 
 for _, taille in tailles do
 	for _, name in noms do

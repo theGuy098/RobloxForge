@@ -182,8 +182,53 @@ local steps: { Step } = {
 	},
 }
 
+-- Drapeau `histoireSecours` : l'ordre où chaque étape est faisable au moment où on la demande (le forgeron d'abord ;
+-- s'équiper après la première arme ; les étapes facultatives à la fin).
+local ORDER = {
+	"deplacement",
+	"camera",
+	"pnj",
+	"attaque",
+	"esquive",
+	"recolte",
+	"butin",
+	"inventaire",
+	"potion",
+	"carte",
+	"equiper",
+	"competence",
+	"artisanat",
+	"ville",
+}
+
+-- La ville est à 3 400 studs et l'histoire y conduit au niveau 8 : elle ne retient plus la fin du tutoriel.
+local VILLE = "La Route du Festival mène à Brèchemoulin, à l'ouest ; l'histoire t'y conduira."
+
+local function stepsFor(features: any): { Step }
+	if features.histoireSecours ~= true then
+		return steps
+	end
+	local byId: { [string]: Step } = {}
+	for _, step in steps do
+		byId[step.id] = step
+	end
+	local list: { Step } = {}
+	for _, id in ORDER do
+		local step = byId[id]
+		if id == "ville" then
+			step = table.clone(step)
+			step.optional = true
+			step.pc, step.touch, step.hint = VILLE, VILLE, VILLE
+		end
+		table.insert(list, step)
+	end
+	return list
+end
+
 local TutorialData = {
-	steps = steps,
+	-- Le profil de démarrage est déjà appliqué quand ce module est chargé (ServerConfig).
+	steps = stepsFor((ServerConfig :: any).features),
+	stepsFor = stepsFor,
 	fixedTriggers = FIXED_TRIGGERS,
 	-- Une étape dont le système est éteint ne bloque jamais. Hors partie (quêtes éteintes), tout est compté.
 	isAvailable = function(step: Step): boolean

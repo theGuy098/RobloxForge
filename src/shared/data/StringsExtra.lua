@@ -36,6 +36,8 @@ local packs: { [string]: Pack } = {
 	PageUnique = require("./textes/PageUnique"),
 	EchangeGel = optional("EchangeGel", "trade"),
 	Cuisine = optional("Cuisine", "cuisine"),
+	Forge = optional("Forge", "forgeGestes"),
+	Arbre = optional("Arbre", "arbreMarque"),
 	RetoursCombat = optional("RetoursCombat", "retoursCombat"),
 }
 

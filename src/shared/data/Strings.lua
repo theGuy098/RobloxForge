@@ -1053,9 +1053,8 @@ function Localizer.get(key: string, ...: any): string
 	if currentLanguage == "en" then
 		local englishText = englishTemplate(key)
 		if englishText ~= nil then
-			-- En anglais, des arguments incompatibles ne doivent pas faire planter l'affichage : on renvoie
-			-- le gabarit brut, lisible, comme le fait Locale.get. Le chemin français ci-dessous n'a pas
-			-- cette protection, pour rester identique à son comportement d'origine.
+			-- Des arguments incompatibles ne doivent pas faire planter l'affichage : on renvoie le gabarit
+			-- brut, lisible, comme le fait Locale.get (même règle en français ci-dessous).
 			if select("#", ...) == 0 then
 				return englishText
 			end
@@ -1074,7 +1073,8 @@ function Localizer.get(key: string, ...: any): string
 	if select("#", ...) == 0 then
 		return template
 	end
-	return string.format(template, ...)
+	local ok, result = pcall(string.format, template, ...)
+	return if ok then result :: string else template
 end
 
 function Localizer.has(key: string): boolean

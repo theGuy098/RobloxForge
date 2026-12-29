@@ -58,6 +58,10 @@ local function holdDrop(data: any, drop: Loot.Drop): boolean
 		rarity = drop.rarity,
 		power = ItemStats.power(drop.itemLevel, drop.rarity, drop.variant or 1),
 		damaged = false,
+		-- Comme ForgeService.grantDrop : un objet trouvé vaut 20 à 60.
+		quality = if (ServerConfig :: any).features.forgeGestes == true
+			then random:NextInteger(20, 60)
+			else nil,
 	})
 end
 

@@ -157,6 +157,23 @@ local function clampDuration(value: number): number
 	return math.clamp(value, CuisineData.durationMin, CuisineData.durationMax)
 end
 
+-- Ce que le joueur reçoit vraiment : un total par effet (la touche peut doubler l'effet du plat), plafonné à
+-- `statMax`, dans l'ordre de CuisineData.effects. Sert au serveur (attributs) et à la page (annonce).
+function Cuisine.effects(stats: { Stat }): { Stat }
+	local sums: { [string]: number } = {}
+	for _, entry in stats do
+		sums[entry.stat] = (sums[entry.stat] or 0) + entry.amount
+	end
+	local list: { Stat } = {}
+	for _, stat in CuisineData.effects do
+		local amount = sums[stat]
+		if amount ~= nil then
+			table.insert(list, { stat = stat, amount = clampAmount(amount) })
+		end
+	end
+	return list
+end
+
 -- Résultat d'une sélection complète à la qualité donnée. nil si elle est incomplète.
 function Cuisine.result(selection: Selection, quality: number?): Result?
 	if not Cuisine.isComplete(selection) then

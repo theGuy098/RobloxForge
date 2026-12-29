@@ -12,8 +12,8 @@ Légende : **valable** / **dépassé** / **contredit par** (fichier de référen
 | docs/06_plan_artistique_et_monde.md | Plan artistique et monde (Overgeared) | contredit en partie par `docs/refonte/` pour la carte et l'échelle (voir §5) |
 | docs/07_rapport_p0.md | Rapport P0, audit et budgets mobiles | valable pour les chiffres mesurés ; échelle « option B+C » à confirmer |
 | docs/INDEX.md | Index de `docs/` | à lire en entier ; utile, peut être en retard sur les nouveaux fichiers |
-| docs/PLAN_AUTONOME.md | Journal de l'équipe autonome (monstres, tests) | dépassé (états du 21 décembre) |
-| docs/REPRISE_SESSION_LOCALE.md | Reprise sur le PC, envoi vers Studio via Rojo | dépassé : Rojo proscrit par `.claude/CLAUDE.md` |
+| docs/PLAN_AUTONOME.md | Journal de l'équipe autonome (lu en partie : lignes 1 à 30) | dépassé (état du 21/12 ; dit « l'utilisateur n'a pas accès à son PC jusqu'au 27/12», ligne 4) ; garde-fous encore utiles (ligne 12 à 15 : pas de publication de la place, pas de republication Open Cloud) |
+| docs/REPRISE_SESSION_LOCALE.md | Reprise sur le PC, envoi vers Studio via Rojo (lu en entier) | dépassé (daté du 21/12) : Rojo proscrit par `.claude/CLAUDE.md` ; dit « dernier commit 1b635ee » (ligne 7), contredit par `todo_feuille_route.md:204` (aucun commit) |
 | docs/admin_integration.md | Console d'administration (W16_T5) | valable, à brancher ; non lu en entier |
 | docs/anticheat_integration.md | Plafond de vitesse et admin par UserId (W11_T5) | valable, « seuil à valider avant activation » |
 | docs/animations/bibliotheque_briques.md | Briques d'ultimes par arme | valable, à lire en structure |
@@ -42,7 +42,7 @@ Légende : **valable** / **dépassé** / **contredit par** (fichier de référen
 | docs/batiments/cathedrale.md | La Cathédrale | valable |
 | docs/batiments/tour_guilde.md | La Tour de la Guilde | valable ; phase 2 détaillée |
 | docs/bible_monde.md | Bible du monde | contredite sur l'échelle, la ville de départ et la forge (§4) |
-| docs/bible_ui.md | Bible UI (couleurs, tailles tactiles) | valable (à lire en entier) |
+| docs/bible_ui.md | Bible UI (lu lignes 100 à 179 : tailles tactiles, mouvement, composants, checklist, écarts) | valable ; contredit sur les animations de page par `todo_feuille_route.md:214` (voir §5, point 19) |
 | docs/boss_integration.md | Phases et télégraphes des boss (W9_T4) | valable, non branché |
 | docs/boss_phases.md | Boss multi-phases et télégraphie | valable (à lire en entier) ; non branché |
 
@@ -63,7 +63,7 @@ Sources : `docs/audit/todo_feuille_route.md`, sections « Décisions que seul le
 - Mesures de combat : `QO:50` à `QO:55` (ligne 191).
 - Décision sur la réapparition des monstres (6 s, `WorldData.lua:18`) et sur l'équilibrage du boss (14 fois les PV au lieu de 1,5 fois) : sans décision (`todo_feuille_route.md:164-165`).
 
-Décision **déjà prise** par le créateur (lue dans `docs/06_plan_artistique_et_monde.md` §1, lignes 16 à 57 ; non lu en entier dans cette passe) : à compléter.
+Décisions **déjà prises** par le créateur, selon `docs/06_plan_artistique_et_monde.md` §1 (lignes 16 à 57, lues) : univers original, 16 ans et plus, PC et mobile, style semi-réaliste, un seul développeur (lignes 20-25) ; rayon de continent 60 km (ligne 28) ; trajet par bateau (ligne 30) ; trois points de stats par niveau (ligne 37) ; armes sans tiers, 2 capacités communes, 1 ultime, 1 passif (ligne 44) ; 108 armures (ligne 45) ; outils gratuits uniquement (ligne 49). Elles priment, selon ce document (ligne 11). Certaines sont contredites ou non tranchées ailleurs (voir §5, points 20 et 21).
 
 ## 3. Règles chiffrées utiles
 
@@ -101,7 +101,7 @@ Sources : `docs/audit/todo_design.md` §5 (lignes 106 à 123), `docs/audit/todo_
 3. **Lieu de départ** : `bible_monde.md:219` (Mareval) contre `zones.md:21` et `NpcData.lua:305` (Anse-aux-Mouettes). `todo_design.md:110`.
 4. **Ville de forge** : `zones.md:23` (Brèchemoulin) contre `bible_monde.md:98` (Guilde des Enclumes à Auréval). `todo_design.md:111`.
 5. **Facteur des boss** : `design_systemes.md:149` et `economie.md:87` (×15) contre `Bestiary.lua:135` (xpFactor = 20). `todo_design.md:115`. Aussi `todo_feuille_route.md:198` : 1,5 fois contre `Bestiary.lua:133` (14 fois).
-6. **Loot des monstres normaux** : `design_systemes.md:148`, `bible_monde.md:156`, `economie.md:11` disent « aucun objet » ; `Bestiary.lua:38-40, 54-56, 70-72` donnent du loot. `todo_design.md:117`, `todo_feuille_route.md:197`. Le document `audit_butin.md` s'appuie sur ce constat.
+6. **Loot des monstres normaux** : `design_systemes.md:148`, `bible_monde.md:156`, `economie.md:11` disent « aucun objet » ; `Bestiary.lua:38-40, 54-56, 70-72` donnent du loot. `todo_design.md:117`, `todo_feuille_route.md:197`.
 7. **Dash** : cooldown 0,7 s (`todo_feuille_route.md:199`, FDR:39) contre 1,2 s dans le script.
 8. **Voyage** : premier trajet gratuit demandé (`FDR:55`), laissé en attente (`QO:10`), payant dans `NpcData.lua:415`. `todo_feuille_route.md:200`.
 9. **Serveur MCP** : incompatible (`QO:7`) contre résolu (`QO:35`, `J:46`). `todo_feuille_route.md:201`.
@@ -114,6 +114,14 @@ Sources : `docs/audit/todo_design.md` §5 (lignes 106 à 123), `docs/audit/todo_
 16. **Rayon de streaming** : `bible_monde.md:116` contre `ContinentData.lua:18` (960). `todo_design.md:122`.
 17. **Dépôt** : `FDR:8` dit que `phase-0/setup` contient « rien n'est commité » ; `FDR:201` demande un premier commit. `todo_feuille_route.md:204`.
 18. **Numérotation des questions** : les numéros 10 à 13 apparaissent deux fois dans `questions_ouvertes.md` (lignes 13-16 et 20-23). `todo_feuille_route.md:202`.
+19. **Animations de page** : `bible_ui.md:116` décrit une ouverture de page en 0,22 s (tween de `PageManager`) ; `todo_feuille_route.md:214` dit que `PageManager.lua` n'a aucun tween. Un des deux est faux : à vérifier dans le code (non lu dans cette passe).
+20. **Guildes et PvP** : `06_plan_artistique_et_monde.md:41` et `:40` les présentent comme acquis (« Guildes présentes », « PvP en monde ouvert ») ; `todo_feuille_route.md:181` et `:179` les donnent comme décisions encore ouvertes (QO:29).
+21. **Continents** : `06_plan_artistique_et_monde.md:31` (un continent tous les deux avancements) est présenté comme décidé ; `todo_feuille_route.md:183` (découpage en 5 continents, QO:19) est encore ouvert.
+22. **Dépôt et commit** : `REPRISE_SESSION_LOCALE.md:7` dit « dernier commit 1b635ee » ; `PLAN_AUTONOME.md:22` dit « dépôt local sans commit » ; `todo_feuille_route.md:204` dit qu'aucun commit n'existe. Trois versions, à trancher.
+24. **Boss et espèces retirées** : `boss_phases.md:69-87` et `:100` s'appuient sur `cerf_spectre`, `contremaitre_de_fer`, `cendrier_premier`, `wyrm_de_la_faille`, `statue_veilleuse`, `souvenir_du_premier_forgeron` comme adds ou boss. Or `10_SEUIL_DE_QUALITE.md` §5 les range dans les 11 espèces sans remplaçant. Le boss dépend donc d'espèces qui ne doivent pas être affichées sans nouveau modèle.
+25. **Nombre de fichiers** : `INDEX.md:3` annonce 75 fichiers `docs/*.md` (au 18/12) ; ce lot en compte 47. Le registre ne couvre pas tous les fichiers du dossier. Son § « plan_directeur/ » et `feuille_de_route.md` (INDEX:11-16) n'existent pas dans ce lot : chemins à vérifier.
+26. **Version du profil** : `INDEX.md:53` annonce le schéma version 7 ; `todo_design.md:118` dit version 6 (`DataSchema.lua:67`) ; `serveurs.md` dit version 1. Trois versions.
+23. **Clé d'accès** : `REPRISE_SESSION_LOCALE.md:41` indique qu'une clé a été collée dans un chat et doit être révoquée par le créateur. Aucune valeur n'est recopiée ici. Point de sécurité, à faire vérifier.
 
 ## 6. Systèmes endormis, doublons, bugs cités (fichier:ligne)
 
@@ -126,15 +134,19 @@ Sources : `docs/audit/todo_design.md` §5 (lignes 106 à 123), `docs/audit/todo_
 - Fonctions de stats par activité jamais appelées : `Stats.lua:185-193` (`todo_design` / `todo_feuille_route.md:94`).
 - Achat de classe bloqué sur mobile : `ClassesPage.lua:126`.
 - Tutoriel bloqué au « ramasser un butin » : corrigé dans le lot (`coherence_systemes_2026-12-22.md:8`).
-- Quêtes d'échange de la série (`TutorialSignal`) : un client peut valider d'avance des étapes (`coherence_systemes_2026-12-22.md:48`, risque).
+- Risque de triche : `TutorialSignal` accepte un nom d'évènement quelconque du client, qui peut valider d'avance des étapes de tutoriel (525 XP au total) (`coherence_systemes_2026-12-22.md:48`). Non corrigé dans ce lot.
 - Remote de montures déclarées nulle part : corrigé (`audit_nouveaux_services.md:104`).
 - Position client utilisée pour les portées : ouvert (`audit_nouveaux_services.md:80`, M4).
 - Annulation du profil après sauvegarde non confirmée : à valider (`audit_nouveaux_services.md:92`, M5).
 - Erreur `ContentId 203785492` et `npc_mesh_missing` : `todo_feuille_route.md:177`.
 
-## 7. Lectures restantes
+## 7. Ce qui est lu et ce qui ne l'est pas
 
-Non lus en entier dans cette passe, seulement en titres ou passages cités : `INDEX.md`, `bible_ui.md`, `boss_phases.md`, `systeme_animations_combat.md`, `bible_monde.md`, `06_plan_artistique_et_monde.md`, `REPRISE_SESSION_LOCALE.md`, `PLAN_AUTONOME.md`, `todo_animations_art.md`, `audit_butin.md`, `audit_nouveaux_services.md`. Les fichiers de `batiments/`, `animations/fiches_poses/`, `arbres.md`, `armures_meshpart.md`, `art_pipeline.md`, `audio_integration.md`, `assets_registre.md` et les audits restants sont connus par leurs titres (voir colonne État du §1) ; leur lecture détaillée est à faire pour la version 2.
+- **Lu en entier ou en partie, avec preuve** : `REPRISE_SESSION_LOCALE.md` (entier), `06_plan_artistique_et_monde.md` (lignes 1 à 57), `PLAN_AUTONOME.md` (1 à 30), `bible_ui.md` (100 à 179), `audit/todo_feuille_route.md` (161 à 215), `audit/todo_design.md` (78 à 132), `audit/coherence_systemes_2026-12-22.md` (1 à 50).
+- **Titres seulement (grep `^#`)** : tous les autres fichiers du lot. Leur colonne État est donc **présumée** d'après le titre, pas prouvée.
+- **Lus en entier dans la passe 2** : `INDEX.md` (130 lignes, daté du 18/12/2026, 75 fichiers), `boss_phases.md` (116 lignes), `bible_ui.md` (179 lignes, entier).
+- **À lire en entier, pas fait** : `systeme_animations_combat.md` (546 lignes), `bible_monde.md` (291 lignes), `todo_animations_art.md` (194 lignes), `audit_butin.md`, `audit_nouveaux_services.md`, `coherence_systemes` (lignes 50 à 152), `PLAN_AUTONOME.md` (31 à 92), `06_plan_artistique_et_monde.md` (58 à 400).
+- Les fichiers de `batiments/`, `animations/fiches_poses/`, et les autres audits : à lire en structure pour la version 2.
 
 ## 8. Ce qu'il ne faut pas faire avec ce lot
 

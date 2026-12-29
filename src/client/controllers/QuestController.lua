@@ -6,8 +6,10 @@
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local RemoteClient = require(script.Parent.RemoteClient)
+local ServerConfig = require(ReplicatedStorage:WaitForChild("Shared").data.ServerConfig)
 
 local QuestController = {}
 
@@ -98,6 +100,26 @@ local function watchGestures()
 			end
 		end)
 	)
+	-- Drapeau `histoireSecours` : hors de l'ancien monde, la grande carte est CartePage (le cadre « Expanded » n'existe
+	-- pas), sans quoi l'étape « Ouvrir la carte » du tutoriel ne se validait jamais.
+	if
+		(ServerConfig.features :: any).histoireSecours == true
+		and not ServerConfig.profiles[ServerConfig.profile].oldWorld
+	then
+		local found, CartePage = pcall(function()
+			return require((script.Parent.Parent :: any).ui.CartePage) :: any
+		end)
+		if found then
+			table.insert(
+				gestureConnections,
+				RunService.Heartbeat:Connect(function()
+					if CartePage.estOuverte() then
+						signal("mapOpened")
+					end
+				end)
+			)
+		end
+	end
 	-- Inventaire : la page « inventory » du gestionnaire de pages.
 	local ok, PageManager = pcall(function()
 		return require((script.Parent.Parent :: any).ui.PageManager) :: any
