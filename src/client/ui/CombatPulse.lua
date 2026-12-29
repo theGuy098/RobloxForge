@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local GestureTimeline = require(Shared.logic.GestureTimeline)
+local HudCurtain = require(script.Parent.HudCurtain)
 local Theme = require(script.Parent.Theme)
 
 local CombatPulse = {}
@@ -135,5 +136,7 @@ function CombatPulse.start()
 		end)
 	end
 end
+
+HudCurtain.watchCombat(CombatPulse.active)
 
 return CombatPulse

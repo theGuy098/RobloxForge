@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Remplace `blender -b -P script.py -- options` dans le nuage, avec le module bpy de PyPI (même version, sans fenêtre)."""
+import os
+import runpy
+import sys
+
+args = sys.argv[1:]
+script, fichier, reste = None, None, []
+i = 0
+while i < len(args):
+    a = args[i]
+    if a in ("-P", "--python"):
+        script = args[i + 1]
+        i += 2
+    elif a in ("-b", "--background", "--factory-startup", "-noaudio"):
+        i += 1
+    elif a in ("-t", "--threads", "--python-exit-code"):
+        i += 2
+    elif a == "--":
+        reste = args[i + 1 :]
+        break
+    elif a.endswith(".blend"):
+        fichier = a
+        i += 1
+    else:
+        sys.exit("option non prévue : " + a)
+import bpy  # noqa: E402
+
+if "--version" in args or script is None:
+    sys.exit(print("Blender", bpy.app.version_string))
+if fichier:
+    bpy.ops.wm.open_mainfile(filepath=os.path.abspath(fichier))
+sys.argv = ["blender", "-b", "-P", script, "--"] + reste
+sys.path.insert(0, os.path.dirname(os.path.abspath(script)))
+runpy.run_path(script, run_name="__main__")

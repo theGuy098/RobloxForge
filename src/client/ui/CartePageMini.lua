@@ -14,7 +14,6 @@ local CarteVue = require(Shared.logic.CarteVue)
 local HudLayout = require(Shared.logic.HudLayout)
 local CartePage = require(script.Parent.CartePage)
 local CarteReglages = require(script.Parent.CarteReglages)
-local CombatPulse = require(script.Parent.CombatPulse)
 local CarteTexte = require(script.Parent.CarteTexte)
 local HudCurtain = require(script.Parent.HudCurtain)
 local PageManager = require(script.Parent.PageManager)
@@ -254,7 +253,7 @@ function CartePageMini.start()
 			else nil
 		-- Sur téléphone, les boutons de combat prennent ce coin.
 		local cachee = racine == nil
-			or tactile and CombatPulse.active()
+			or tactile and HudCurtain.inCombat()
 			or tactile
 				and ((personnage :: Model):GetAttribute("Sheathed") == false or joueur:GetAttribute(
 					HudLayout.DRAWER_ATTRIBUTE
