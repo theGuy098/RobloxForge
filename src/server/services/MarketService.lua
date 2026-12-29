@@ -23,8 +23,12 @@ local ItemStats = require(Shared.logic.ItemStats)
 local Market = require(Shared.logic.Market)
 local MarketData = require(Shared.data.MarketData)
 local MarketLedger = require(Shared.logic.MarketLedger)
+local MarketVilles = require(Shared.logic.MarketVilles)
 local MaterialData = require(Shared.data.MaterialData)
 local ProgressionData = require(Shared.data.ProgressionData)
+local ServerConfig = require(Shared.data.ServerConfig)
+local ServicesVilleData = require(Shared.data.ServicesVilleData)
+local Textes = require(Shared.data.textes.Marche)
 local Stats = require(Shared.logic.Stats)
 local Transport = require(Shared.logic.Transport)
 local AuditLog = require(script.Parent.AuditLog)
@@ -34,10 +38,14 @@ local DataService = require(script.Parent.Parent.persistence.DataService)
 local ForgeService = require(script.Parent.ForgeService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local ServicesVilleService = require(script.Parent.ServicesVilleService)
 
 local EXPIRY_PERIOD = 60
 
-local market = Market.new(MarketData)
+local profile = (ServerConfig.profiles :: any)[ServerConfig.profile]
+local oldWorld = profile ~= nil and profile.oldWorld == true
+
+local market = Market.new(MarketVilles.donnees(oldWorld))
 local transport = Transport.new(MarketData)
 local stats =
 	Stats.new(ProgressionData.stats, ProgressionData.advancements, ProgressionData.economy)
@@ -58,14 +66,8 @@ for _, key in catalogue do
 end
 
 local books: { [string]: Market.Book } = {}
-for _, cityId in MarketData.cities do
+for _, cityId in MarketVilles.carnets(oldWorld) do
 	books[cityId] = market.newBook(cityId)
-end
--- Le monde local de la place a ses propres villes (WorldPlaces) : chacune a son carnet, comme celles du continent.
-for _, place in WorldPlaces.cities(false) do
-	if books[place.id] == nil then
-		books[place.id] = market.newBook(place.id)
-	end
 end
 
 -- Mode du monde : règle unique WorldPlaces.isContinent (sans World, aucune ville n'est chargée : rien à placer).
@@ -91,15 +93,8 @@ local function cityOf(player: Player): string?
 		return nil
 	end
 	local position = (root :: BasePart).Position
-	for _, city in WorldPlaces.cities(isContinent()) do
-		if books[city.id] ~= nil then
-			local dx, dz = position.X - city.x, position.Z - city.z
-			if dx * dx + dz * dz <= city.radius * city.radius then
-				return city.id
-			end
-		end
-	end
-	return nil
+	local villes = MarketVilles.villes(oldWorld, isContinent())
+	return MarketVilles.villeDe(villes, books, position.X, position.Z)
 end
 
 -- Retire des carnets les joueurs dont le profil n'est plus chargé ici (session reprise ailleurs) :
@@ -609,7 +604,7 @@ local function buildMarketBuilding(ground: Vector3, cityId: string): Model
 		local label = Instance.new("TextLabel")
 		label.Size = UDim2.fromScale(1, 1)
 		label.BackgroundTransparency = 1
-		label.Text = "MARCHÉ"
+		label.Text = Textes.fr.marche_enseigne
 		label.Font = Enum.Font.Fondamento
 		label.TextScaled = true
 		label.TextColor3 = INK
@@ -617,8 +612,8 @@ local function buildMarketBuilding(ground: Vector3, cityId: string): Model
 	end
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "MarcheOuvrir"
-	prompt.ActionText = "Ouvrir le marché"
-	prompt.ObjectText = "Marché"
+	prompt.ActionText = Textes.fr.marche_ouvrir
+	prompt.ObjectText = Textes.fr.marche_objet
 	prompt.MaxActivationDistance = 9
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = counter
@@ -656,13 +651,32 @@ local function placeBuildings()
 	end
 end
 
+-- Carte réelle : aucun bâtiment assemblé ici, seulement une invite invisible près du coffre de chaque ville.
+local function placeCounters()
+	local def = ServicesVilleData.marche
+	for cityId, ville in ServicesVilleData.villes do
+		local at = ville.coffre
+		local anchor =
+			ServicesVilleService.poser(def.tag, cityId, at[1] + def.dx, at[2], at[3] + def.dz)
+		local prompt = Instance.new("ProximityPrompt")
+		prompt.Name = "MarcheOuvrir"
+		prompt.ActionText = Textes.fr.marche_ouvrir
+		prompt.ObjectText = Textes.fr.marche_objet
+		prompt.MaxActivationDistance = 9
+		prompt.RequiresLineOfSight = false
+		prompt.Parent = anchor
+	end
+end
+
 -- Attente de Workspace.World au démarrage (s). init.server.lua le crée de façon synchrone avec son attribut
 -- `Continent` quand le lieu n'en a pas : dès qu'il existe, le mode est définitif, aucun délai à deviner.
 local WORLD_WAIT_SECONDS = 60
 
 function MarketService.start()
 	task.spawn(function()
-		if workspace:WaitForChild("World", WORLD_WAIT_SECONDS) then
+		if not oldWorld then
+			placeCounters()
+		elseif workspace:WaitForChild("World", WORLD_WAIT_SECONDS) then
 			placeBuildings()
 		end
 	end)

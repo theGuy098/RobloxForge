@@ -271,6 +271,12 @@ function GuildePage.start()
 		return
 	end
 	hooked = true
+	game:GetService("ProximityPromptService").PromptTriggered
+		:Connect(function(prompt: ProximityPrompt)
+			if prompt.Name == "GuildeOuvrir" then
+				GuildePage.open()
+			end
+		end)
 	RemoteClient.listen("GuildeChanged", function(payload: any)
 		if type(payload) == "table" and payload.vue ~= nil then
 			view = payload.vue

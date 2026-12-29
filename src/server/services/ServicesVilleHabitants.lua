@@ -38,7 +38,7 @@ function ServicesVilleHabitants.start()
 			},
 		})
 	end
-	NpcService.addPeople(lieux, gens)
+	NpcService.addPeople(lieux, gens :: any)
 end
 
 return ServicesVilleHabitants

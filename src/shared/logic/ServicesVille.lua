@@ -61,10 +61,7 @@ function ServicesVille.dejaPose(data: any, repere: Repere, existants: { Existant
 			if autre.nom == repere.nom then
 				return true
 			end
-		elseif
-			(autre.x - repere.x) ^ 2 + (autre.z - repere.z) ^ 2
-			<= data.porteeDejaPose ^ 2
-		then
+		elseif (autre.x - repere.x) ^ 2 + (autre.z - repere.z) ^ 2 <= data.porteeDejaPose ^ 2 then
 			return true
 		end
 	end

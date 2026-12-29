@@ -250,20 +250,34 @@ return function()
 			end
 		end)
 
-		it("ne fait jamais déborder la roue : les autres joueurs passent dans la seconde", function()
-			-- Ce que Hud ajoute toujours, au plus (arsenal du créateur et page de test compris).
-			local ids = { "inventory", "character", "destiny", "classes", "map", "emotes", "arsenal", "test" }
-			for _, entree in MenuEntries.optional(TOUT) do
-				table.insert(ids, entree.id)
+		it(
+			"ne fait jamais déborder la roue : les autres joueurs passent dans la seconde",
+			function()
+				-- Ce que Hud ajoute toujours, au plus (arsenal du créateur et page de test compris).
+				local ids = {
+					"inventory",
+					"character",
+					"destiny",
+					"classes",
+					"map",
+					"emotes",
+					"arsenal",
+					"test",
+				}
+				for _, entree in MenuEntries.optional(TOUT) do
+					table.insert(ids, entree.id)
+				end
+				local main, autres = MenuEntries.group(MenuEntries.wheel(ids))
+				expect(#main <= RadialMenu.MAX_ITEMS).to.equal(true)
+				expect(table.concat(autres, " ")).to.equal(
+					"groupe echange liens guilde mentor pvp crime"
+				)
+				expect(table.concat(main, " ")).to.equal(
+					"inventory character destiny classes characterSheet quests map social achievements emotes settings arsenal test"
+				)
+				expect(#main + #autres - 1).to.equal(#ids)
 			end
-			local main, autres = MenuEntries.group(MenuEntries.wheel(ids))
-			expect(#main <= RadialMenu.MAX_ITEMS).to.equal(true)
-			expect(table.concat(autres, " ")).to.equal("groupe echange liens guilde mentor pvp crime")
-			expect(table.concat(main, " ")).to.equal(
-				"inventory character destiny classes characterSheet quests map social achievements emotes settings arsenal test"
-			)
-			expect(#main + #autres - 1).to.equal(#ids)
-		end)
+		)
 
 		it("ne crée pas de seconde roue pour une seule entrée", function()
 			local main, autres = MenuEntries.group({ "inventory", "groupe", "map" })

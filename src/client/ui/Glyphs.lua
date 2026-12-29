@@ -222,6 +222,46 @@ Glyphs.list = {
 		{ "l", 7.6, 9.4, 16.4, 9.4 },
 		{ "l", 7.6, 13, 13, 13 },
 	},
+	-- Deux visages côte à côte : tout ce qui se fait avec les autres.
+	social = {
+		{ "o", 8.4, 8.4, 2.9 },
+		{ "o", 16.4, 9.4, 2.3 },
+		{ "l", 2.8, 19, 3.6, 15.4, 6, 13.6, 10.8, 13.6, 13.2, 15.4, 14, 19 },
+		{ "l", 15.4, 14, 18.4, 14, 20.4, 15.8, 21.2, 19 },
+	},
+	-- Deux flèches qui se croisent.
+	echange = {
+		{ "l", 4, 8.4, 19.4, 8.4 },
+		{ "l", 15.6, 4.6, 19.4, 8.4, 15.6, 12.2 },
+		{ "l", 20, 16, 4.6, 16 },
+		{ "l", 8.4, 12.2, 4.6, 16, 8.4, 19.8 },
+	},
+	-- Deux anneaux liés.
+	liens = {
+		{ "o", 8.8, 12, 5 },
+		{ "o", 15.2, 12, 5 },
+	},
+	-- Marteau transmis au-dessus de l'enclume.
+	mentor = {
+		{ "r", 8.4, 3.6, 7.2, 4.4, 1 },
+		{ "l", 12, 8, 12, 13.6 },
+		{ "l", 4, 15.2, 20, 15.2, 17, 18, 14, 18, 15.2, 20.6, 8.8, 20.6, 10, 18, 7, 18, 4, 15.2 },
+	},
+	-- Deux lames croisées.
+	pvp = {
+		{ "l", 4.6, 4.6, 17, 17 },
+		{ "l", 19.4, 4.6, 7, 17 },
+		{ "l", 14, 19.6, 19.6, 14 },
+		{ "l", 4.4, 14, 10, 19.6 },
+	},
+	-- Balance de justice.
+	crime = {
+		{ "l", 12, 4, 12, 20 },
+		{ "l", 8, 20, 16, 20 },
+		{ "l", 4.6, 7, 19.4, 7 },
+		{ "l", 4.6, 7, 2.4, 13.4, 6.8, 13.4, 4.6, 7 },
+		{ "l", 19.4, 7, 17.2, 13.4, 21.6, 13.4, 19.4, 7 },
+	},
 	back = {
 		{ "l", 10, 5.6, 4.4, 11.6, 10, 17.6 },
 		{ "l", 4.4, 11.6, 15, 11.6, 19.4, 14.4, 19.4, 18.6 },
@@ -229,6 +269,10 @@ Glyphs.list = {
 } :: { [string]: { Shape } }
 
 -- Dessin d'une entrée ; un nom inconnu donne la marque, jamais un trou.
+-- Mêmes dessins que des entrées déjà connues.
+Glyphs.list.groupe = Glyphs.list.party
+Glyphs.list.guilde = Glyphs.list.guild
+
 function Glyphs.get(id: string): { Shape }
 	return Glyphs.list[id] or Glyphs.list.destiny
 end
