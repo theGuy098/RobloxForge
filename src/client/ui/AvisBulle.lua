@@ -106,14 +106,8 @@ local function draw(avis: Avis)
 			end
 		end)
 	end
-	button("Refuser", "commun_refuser", Theme.colors.bad, PADDING, avis.refuse)
-	button(
-		"Accepter",
-		"commun_accepter",
-		Theme.colors.accent,
-		PADDING + half + Theme.gap,
-		avis.accept
-	)
+	button("No", "commun_refuser", Theme.colors.bad, PADDING, avis.refuse)
+	button("Yes", "commun_accepter", Theme.colors.accent, PADDING + half + Theme.gap, avis.accept)
 end
 
 function update()

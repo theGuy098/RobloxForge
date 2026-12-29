@@ -73,7 +73,6 @@ local CHAINES = {
 -- nouvelle chaîne fait échouer le contrôle. Retirer la ligne quand le fichier est propre.
 local DETTE: { [string]: number } = {
 	-- Marché : invite au monde.
-	["src/server/services/MarketService.lua"] = 3,
 	-- Motifs et diagnostics (journal ou réponse au code), à confirmer par leur chantier.
 	["src/server/services/MonsterModelService.lua"] = 3,
 	["src/server/services/DungeonLocalHost.lua"] = 1,

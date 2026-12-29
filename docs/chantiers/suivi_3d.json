@@ -1665,5 +1665,23 @@
   ],
   "date": "23/12",
   "note": "Faces à l'envers, trop de pièces ou trop de triangles : détail par modèle dans controle_studio.json"
+ },
+ {
+  "statut": "PRÊT",
+  "lot": "Petites pièces du sol : galets, cailloux, plaques, mottes, éclats, racines",
+  "domaine": "cailloux_sols",
+  "prefixes": [
+   "galet_",
+   "caillou_",
+   "plaque_",
+   "motte_",
+   "eclat_falaise_",
+   "racine_"
+  ],
+  "apercus": [
+   "cailloux_sols.png"
+  ],
+  "date": "29/12",
+  "note": "jamais vu dans Roblox"
  }
 ]

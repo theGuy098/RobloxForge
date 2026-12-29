@@ -513,7 +513,7 @@ def ra_f(m):
 
 
 # ================================================================================================ planche
-def rangee(noms, pas, sol, teinte=None, temoin=(0, 0), haut=6.5, recul=15.0, cible=.5, focale=39, z=0.0, talus=False):
+def rangee(noms, pas, sol, teinte=None, temoin=(0, 0), haut=6.5, recul=15.0, cible=.5, focale=33, z=0.0, talus=False):
     def f(v):
         O.ciel(False)
         O.sol("Terre", sol, tex="terre")
@@ -557,8 +557,8 @@ def situation(v):
         s = r.choice((-1, 1))
         y = -6 + 2.2 * math.sin((x + 40) / 4 * .5) + s * r.uniform(3.6, 5.4)
         v.poser(r.choice(noms_de("caillou") + noms_de("galet") + noms_de("motte")[:5] + ["plaque_c", "plaque_f"]), x, y, 0, r.uniform(0, 360), r.uniform(.55, 1.0), rgb=rocher, teinte=r.uniform(.92, 1.0))
-    v.temoin(3, -5.5)
-    return (4, -25, 7.5), (1, 0, 2.2), 32
+    v.temoin(9, -5)
+    return (4, -27, 8.5), (1, 0, 1.2), 32
 
 
 CASES = [rangee(noms_de("galet"), 3.6, (150, 140, 110), temoin=(6.0, 3.4), recul=10, haut=5.0, cible=.2),
@@ -583,7 +583,7 @@ def couleurs_regions(v):
         for n, dx, y, rz in (("eclat_falaise_c", -.6, 5.0, 20), ("caillou_enfonce_e", 0, 1.6, 10), ("galet_trio", -1.6, -1.6, 0), ("motte_a", 1.7, -1.9, 30)):
             v.poser(n, x + dx, y, 0, rz, rgb=rgb)
     v.temoin(0, 9.5)
-    return (0, -22, 11), (0, 1.5, 0), 34
+    return (0, -27, 13), (0, 1.5, 0), 34
 
 
 CASES.append(couleurs_regions)

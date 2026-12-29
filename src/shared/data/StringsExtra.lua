@@ -30,6 +30,7 @@ local packs: { [string]: Pack } = {
 	Reputation = optional("Reputation", "reputation"),
 	Ouverture = optional("Ouverture", "ouverture"),
 	Groupe = require("./textes/Groupe"),
+	NpcRoles = optional("NpcRoles", "reputation"),
 }
 
 local fr: TextTable = {}
