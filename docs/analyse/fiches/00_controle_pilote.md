@@ -12,6 +12,16 @@ Ce qui a été relu dans le code, le 29 décembre 2026. En cas de désaccord ave
 | 03 | `DeathService` mélange deux horloges | **vrai**, sans effet connu en jeu | `DeathService.lua:336` contre `:85` et `:138` |
 | 03 | `Mastery.lua` endormi | **vrai** | aucun `require` dans `src` |
 | 20 | `Accessibility.defaultBindings()` n'est pas une fonction | **faux** | `Accessibility.lua:205` (fiche corrigée) |
+| 05 | Coup final équipable sans contrôle de possession | **vrai** | `FinisherService.lua:136-142` ne vérifie que l'existence de l'identifiant |
+| 05 | `foesNear` ne reçoit jamais l'attaquant | **vrai**, sans effet tant que le PvP est éteint | `CombatActionService.lua:252`, `SkillService.lua:78`, contre `CombatService.lua:114` et `:129` |
+| 23 | `ShopBuy` accepte une quantité négative | **faux** | `RemoteDefinitions.lua:145` impose un entier de 1 à 99 |
+| 23 | Un objet en échange peut être vendu | **vrai** si `trade` est allumé | `TradeService.frozenQuantity` (`:455`) n'a aucun appelant dans `src` |
+| 25 | Conversation non contrôlée côté serveur | **faux** | `remotes/Dialogue.lua:38` n'accepte que les identifiants connus |
+| 26 | Cinq `startQuest` sans effet | **voulu** d'après le commentaire | `DialogueService.lua:155` : une quête principale démarre d'elle-même |
+| 31 | Meubles sauvegardés par position dans le catalogue | **vrai** | `HousePlan.lua:310-340` : ne jamais réordonner `HouseData.items`, ou sauvegarder l'identifiant |
+| 31 | Une date future bloque la réputation | **faux** | `Reputation.lua:131-132` ramène le jour à aujourd'hui ; le gain attend le lendemain |
+| 32 | Un don à un chantier débite deux fois | **faux** | `Transaction.lua:91` travaille sur une copie |
+| 33 | `WorldState` abandonne des lots | **vrai et voulu** | `WorldState.lua:245-250` : seulement après une très longue panne, pour éviter un doublon |
 
 ## À corriger après la porte 1
 1. **Sauvegarde** : après une réparation du niveau ou des points, refaire le total avant la validation. À traiter avec la version 12 (stats automatiques). Test d'abord.
@@ -19,4 +29,4 @@ Ce qui a été relu dans le code, le 29 décembre 2026. En cas de désaccord ave
 3. **Horloge** de `DeathService.lua:336` : `currentTime()`.
 
 ## Reste à contrôler
-Lots 19, 21 et 22 : rien n'a encore été relu par le pilote.
+Lots 04, 06 à 19, 21, 22, 24, 27 à 30 et 34 à 40 : rien n'a encore été relu par le pilote. Les points 1 et 2 ci-dessus sont corrigés dans la branche du nuage, d'après son message de commit (1ac51ae).

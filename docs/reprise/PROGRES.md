@@ -3,13 +3,13 @@
 **Ce fichier est le seul suivi.** Il est sur GitHub ; toute session le met à jour et le pousse.
 
 Prochaine action exacte :
-- **PC** (29 décembre, 1 h 33, coupé par la limite d'usage) :
-  1. `place/Orrevane_2026-12-29_0120.rbxl` existe : contrôler sa taille avant de s'y fier.
-  2. Lots 04 à 18 : les fiches existent, mais une fiche peut être incomplète. Seul le lecteur du lot 09 a rendu son rapport. Vérifier les autres, reprendre celles qui sont coupées.
-  3. L'envoi sur GitHub attend que le créateur se connecte sur ce PC. Branche locale `reprise/session-studio`, jamais envoyée.
-  4. Activer le MCP de Studio (`04_STUDIO_MCP.md` §4). Un clic à la fois : un menu met jusqu'à 40 secondes à s'ouvrir.
-  5. Le créateur veut au moins 15 sous-agents actifs ; les lancer surtout dans le nuage, ce PC sature.
-  6. Session nuage du 29 décembre : branche `claude/orrevane-relance-1229`. Vérifier sa pull request.
+- **PC** (29 décembre, 6 h 55) :
+  1. Fiches 01 à 36 et 38 à 40 écrites. Lots 37, 41 à 49, 57 et 58 en lecture. Ensuite : contrôle du pilote (`docs/analyse/fiches/00_controle_pilote.md`), puis lots 50 à 56.
+  2. GitHub marche sur ce PC. Une seule pull request pour tout : la 2, tenue par le nuage, qui reprend la branche `reprise/session-studio`.
+  3. MCP de Studio **pas activé** : l'accord plein écran demandé à 6 h 45 est resté sans réponse. Le redemander seulement quand le créateur écrit. Rien ne peut être importé avant.
+  4. Copie de sécurité : `place/Orrevane_2026-12-29_0120.rbxl` (35,5 Mo, sur le PC seulement), jamais rouverte pour contrôle.
+  5. Lecteurs : Haiku 5.5, Sonnet 5.6 au maximum (demande du créateur).
+  6. À montrer au créateur : `MapAdmin.lua:10` contient un nom de compte en dur dans un dépôt public.
 - **Nuage** : porte 1 de l'analyse (documents qui commandent, `docs/analyse/JEU.md`), puis la vague 1 de `08_PLAN.md`.
 
 ## Décisions du créateur, nuit du 28 au 29 décembre 2026 (elles passent avant le kit)
@@ -37,8 +37,8 @@ Prochaine action exacte :
 - [ ] `SYSTEMES.csv` contrôlé
 - [ ] `docs/analyse/JEU.md`, première version, résumée au créateur (**porte 1**)
 - [x] Interface 19 à 22 : fiches écrites, contrôle du pilote à finir (19, 21, 22)
-- [ ] Monstres 10 à 14 · combat 04 à 09
-- [ ] Objets 15 à 18
+- [x] Monstres 10 à 14 · combat 04 à 09 : fiches écrites, contrôle à finir
+- [x] Objets 15 à 18 : fiches écrites, contrôle à finir
 - [ ] Le reste sauf 50 à 56 (**porte 3**, avant la première version)
 - [ ] Lots 50 à 56
 
