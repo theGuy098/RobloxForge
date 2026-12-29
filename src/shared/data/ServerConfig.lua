@@ -148,6 +148,7 @@ local ServerConfig: ServerConfig = {
 		butinEnAttente = false, -- sac plein : l'équipement gagné est gardé de côté au lieu d'être perdu
 		animMonstres = false, -- poses vivantes des monstres (logic/monstres/poses/Vivant) : à voir en Studio
 		mobilierServices = false, -- meubles 3D autour des repères des services ; demande les modèles importés
+		reglagesSauves = false, -- langue, volumes, accessibilité et qualité gardés dans le profil (ReglagesService)
 		marqueAvantBras = false, -- marque sur l'avant-bras, caméra aux yeux, carte sortie du sac ; demande interfaceGestures et emotes
 	},
 	kickMessages = {
@@ -325,6 +326,7 @@ ServerConfig.profiles = {
 			"arbreMarque",
 			"butinEnAttente",
 			"mobilierServices",
+			"reglagesSauves",
 			"animMonstres",
 			"terrainContinent",
 			"dungeons",

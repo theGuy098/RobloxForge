@@ -401,6 +401,12 @@ if wanted.ProgressionService then
 	end)
 end
 
+if wanted.ProgressionService then
+	startFeature("reglagesSauves", "ReglagesService", function()
+		return require(script.services.ReglagesService)
+	end)
+end
+
 -- 4. Profils des joueurs, en dernier : chaque service est déjà prêt à recevoir le premier arrivé. Un profil de
 -- démarrage sans ProgressionService (la balade) ne lit et n'écrit aucune sauvegarde.
 if wanted.ProgressionService then
