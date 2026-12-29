@@ -15,6 +15,7 @@ local Classes = require(Shared.logic.Classes)
 local DataSchema = require(Shared.logic.DataSchema)
 local EquipmentData = require(Shared.data.EquipmentData)
 local Forge = require(Shared.logic.Forge)
+local ForgeGestesData = require(Shared.data.ForgeGestesData)
 local MaterialData = require(Shared.data.MaterialData)
 local Melt = require(Shared.logic.Melt)
 local ProgressionData = require(Shared.data.ProgressionData)
@@ -82,12 +83,17 @@ local shopOffers = Smithing.shopOffers(WeaponCatalog.weapons, WeaponCatalog.cate
 local ForgeService = {}
 ForgeService.forgeTag = FORGE_TAG
 
--- Drapeau `forgeGestes` allumé : seul ForgeGestesService crée une arme neuve ; tous les chemins d'ici la refusent.
+-- Drapeau `forgeGestes` allumé : une arme que les cinq gestes savent faire ne se crée plus ici (les arcs, arbalètes
+-- et bâtons, si). Les armes trouvées (butin, coffres, boss, marchands) restent : plan §15.1.
 local function gestesSeuls(): boolean
 	return (ServerConfig.features :: any).forgeGestes == true
 end
+local function categorieRefusee(category: string): boolean
+	return gestesSeuls() and table.find(ForgeGestesData.armes, category) ~= nil
+end
 local function armeRefusee(defId: string): boolean
-	return gestesSeuls() and weaponById[defId] ~= nil
+	local weapon = weaponById[defId]
+	return weapon ~= nil and categorieRefusee(weapon.category)
 end
 
 -- L'objet fabriqué porte le nom de son artisan (PD §15.5).
@@ -185,6 +191,16 @@ local function variantOf(defId: string): number
 	return if weapon then weapon.itemLevel else 1
 end
 
+local function offres(): { any }
+	local list = {}
+	for _, offer in shopOffers do
+		if not armeRefusee(offer.id) then
+			table.insert(list, offer)
+		end
+	end
+	return list
+end
+
 local function snapshot(data: DataService.PlayerData): { [string]: any }
 	local effective, score, affinity = context(data)
 	local materials = {}
@@ -208,6 +224,7 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 			damaged = item.damaged,
 			durability = item.durability,
 			smithName = item.smithName,
+			quality = item.quality,
 			givenName = item.givenName,
 			history = item.history,
 			upgrade = item.upgrade,
@@ -244,7 +261,7 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 		ecus = data.ecus,
 		equippedWeaponId = data.equippedWeaponId,
 		equipment = data.equipment or {},
-		shop = if gestesSeuls() then {} else shopOffers,
+		shop = offres(),
 		failureChance = forge.failureChance(effective, 1, score, affinity),
 	}
 end
@@ -289,7 +306,7 @@ ForgeService.lootContext = lootContext
 -- Donne un équipement tiré par Loot (arme ou armure). Renvoie false si le sac est plein.
 function ForgeService.grantDrop(player: Player, drop: Loot.Drop): boolean
 	local data = DataService.get(player)
-	if data == nil or armeRefusee(drop.defId) or isInventoryFull(data) then
+	if data == nil or isInventoryFull(data) then
 		return false
 	end
 	data.items[HttpService:GenerateGUID(false)] = {
@@ -298,6 +315,8 @@ function ForgeService.grantDrop(player: Player, drop: Loot.Drop): boolean
 		rarity = drop.rarity,
 		power = ItemStats.power(drop.itemLevel, drop.rarity, drop.variant or 1),
 		damaged = false,
+		-- Objet trouvé : 20 à 60, les artisans font mieux (guide §7.2).
+		quality = if gestesSeuls() then random:NextInteger(20, 60) else nil,
 	}
 	push(player, data)
 	return true
@@ -335,7 +354,7 @@ local function forgeFree(
 	elseif not table.find(WeaponCatalog.categories, category) then
 		return { ok = false, reason = "unknown_category", state = snapshot(data) }
 	end
-	if armorSlot == nil and gestesSeuls() then
+	if armorSlot == nil and categorieRefusee(category) then
 		return { ok = false, reason = "forge_gestes", state = snapshot(data) }
 	end
 	if isInventoryFull(data) then
@@ -509,7 +528,7 @@ function ForgeService.start()
 		if offer == nil then
 			return { ok = false, reason = "not_for_sale", state = snapshot(data) }
 		end
-		if gestesSeuls() then
+		if armeRefusee(weaponId) then
 			return { ok = false, reason = "forge_gestes", state = snapshot(data) }
 		end
 		if isInventoryFull(data) then

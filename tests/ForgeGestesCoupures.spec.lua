@@ -1,7 +1,8 @@
 --!nocheck
 -- Forge en cinq gestes, les VRAIS services (ForgeGestesService, ForgeService) sur le faux serveur : la première arme de
 -- bout en bout (forger, nommer, équiper), puis les coupures à chaque étape (départ, mort, double envoi) et la fermeture
--- des anciens chemins qui créent une arme quand le drapeau `forgeGestes` est allumé. Lune seulement.
+-- des anciens chemins pour les six armes d'enclume quand le drapeau `forgeGestes` est allumé (le butin et les arcs
+-- restent). Lune seulement.
 local Faux = game == nil and (require :: any)("./support/FauxServeur") or nil
 local ServerConfig = game == nil and (require :: any)("../src/shared/data/ServerConfig") or nil
 
@@ -307,23 +308,41 @@ return function()
 					variant = 2,
 				}),
 				armure = monde.appelle(joueur, "ForgeFree", "armure_plastron", "fer_brut:3", 10),
+				arc = monde.appelle(joueur, "ForgeFree", "arcs", "bois_cendre:4", 10),
+				achatArc = monde.appelle(joueur, "BuyWeapon", "arcs_001"),
 			}
 			drapeau(avant)
 			return resultats, data, etat
 		end
 
-		it("drapeau allumé : toutes refusent, l'armure reste", function()
+		it("drapeau allumé : les six armes d'enclume refusent, le reste passe", function()
 			local r, data, etat = essais(true)
 			expect(r.libre.reason).to.equal("forge_gestes")
-			expect(r.butin).to.equal(false)
 			expect(r.recette.ok).to.equal(false)
-			expect(#etat.shop).to.equal(0)
-			expect(r.achat.ok).to.equal(false)
-			expect(data.ecus).to.equal(100000)
-			for _, item in data.items do
-				assert(string.sub(item.defId, 1, 3) ~= "epe", item.defId)
+			expect(r.achat.reason).to.equal("forge_gestes")
+			-- Butin accepté, avec une qualité d'objet trouvé.
+			expect(r.butin).to.equal(true)
+			assert(#etat.shop > 0, "le forgeron ne vend plus rien")
+			for _, offer in etat.shop do
+				local categorie = offer.category
+				assert(
+					categorie == "arcs"
+						or categorie == "arbaletes"
+						or string.find(categorie, "^batons_"),
+					categorie
+				)
 			end
+			expect(r.achatArc.ok).to.equal(true)
+			expect(r.arc.reason ~= "forge_gestes").to.equal(true)
 			expect(r.armure.reason ~= "forge_gestes").to.equal(true)
+			local trouves = 0
+			for _, item in data.items do
+				if item.defId == "epe_02" then
+					assert(item.quality >= 20 and item.quality <= 60, tostring(item.quality))
+					trouves += 1
+				end
+			end
+			expect(trouves).to.equal(1)
 		end)
 
 		it("drapeau éteint : comme avant", function()

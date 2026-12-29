@@ -286,6 +286,16 @@ local function iconOf(spec: ItemIcon.Spec): (Instance, number) -> GuiObject
 	end
 end
 
+-- « Qualité 72 : soigné ».
+local function qualityText(quality: number): string
+	local texte = require(script.Parent.Parent.ForgeAtelier).texte
+	return texte(
+		"forge_qualite",
+		tostring(quality),
+		texte("forge_qualite_" .. ItemStats.qualityWord(quality))
+	)
+end
+
 local function gearEntries(
 	forge: any,
 	rows: { PageListeFiche.Row },
@@ -314,6 +324,7 @@ local function gearEntries(
 			damaged = item.damaged,
 			upgrade = item.upgrade,
 			smithName = item.smithName,
+			quality = item.quality,
 		}
 	end
 
@@ -392,6 +403,13 @@ local function gearEntries(
 			end
 			local uid = string.sub(id, #"item:" + 1)
 			local remove = state.action == "remove"
+			local notes = {}
+			if item.quality ~= nil then
+				table.insert(notes, qualityText(item.quality))
+			end
+			if item.damaged then
+				table.insert(notes, text("pageunique_abime"))
+			end
 			return {
 				title = name,
 				subtitle = `{Strings.get("item_rarity_" .. item.rarity)} · {Strings.get(
@@ -404,7 +422,7 @@ local function gearEntries(
 					elseif verdict then { text = text(verdict[1]), tone = verdict[2] }
 					else nil,
 				changes = changes,
-				notes = if item.damaged then { text("pageunique_abime") } else nil,
+				notes = notes,
 				more = function(parent: Instance)
 					ItemDetail.build(parent, {
 						kind = entry.gear.kind,

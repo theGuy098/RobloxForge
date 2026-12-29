@@ -35,8 +35,40 @@ ForgeGestesData.effets = {
 	vente = 0.02, -- par point d'éclat
 }
 
--- Armes que l'on fait à l'enclume. Les arcs et les bâtons relèvent de la menuiserie (autre atelier).
+-- Armes que les cinq gestes savent faire. Les arcs, arbalètes et bâtons gardent l'ancien chemin (ForgeService).
 ForgeGestesData.armes = { "epees", "haches", "lances", "dagues", "masses", "fleaux" }
+
+-- La qualité (guide §7.2), de 40 à 100 pour un objet forgé : la main de l'artisan et la justesse de quatre gestes.
+-- Elle ne touche pas aux cinq qualités en points : elle multiplie la puissance (logic/ItemStats).
+-- Chaque geste a une réponse juste d'après ce qui est sur l'enclume ; chaque choix est juste pour une matière au moins.
+ForgeGestesData.qualite = {
+	base = 40,
+	geste = 12, -- par geste juste (quatre gestes)
+	main = 12, -- au plus, avec le niveau de forge
+	niveauxParPoint = 4, -- niveaux de forge pour un point de main
+	-- rubrique jugée -> ce qu'on regarde (place d'une matière : sa nature ; rubrique : son choix) -> réponse juste
+	accords = {
+		chauffe = {
+			selon = "metal",
+			juste = {
+				franc = "sombre",
+				froid = "sombre",
+				vif = "vif",
+				clair = "blanc",
+				doux = "blanc",
+			},
+		},
+		frappe = {
+			selon = "coeur",
+			juste = { metal = "plier", pierre = "plier", os = "etirer", bois = "torsader" },
+		},
+		plongee = { selon = "chauffe", juste = { sombre = "coup", vif = "fil", blanc = "lente" } },
+		finition = {
+			selon = "manche",
+			juste = { metal = "polir", bois = "graver", os = "graver", cuir = "gainer" },
+		},
+	} :: { [string]: { selon: string, juste: { [string]: string } } },
+}
 
 -- Matières de l'arme : quantité prise dans le sac et familles acceptées (MaterialData.family).
 ForgeGestesData.matieres = {

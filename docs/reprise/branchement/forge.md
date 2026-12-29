@@ -1,33 +1,27 @@
 # Branchement : forge en cinq gestes (`forgeGestes`)
 
-**Lignes à ajouter**
-- `ServerConfig.lua`, `features` : `forgeGestes = false, -- forge en cinq gestes : seule façon de faire une arme` (puis `"forgeGestes"` dans le profil `tranche`).
-- `init.server.lua`, juste après `service("ForgeService", …)` (donc avant `PlayerService`) :
-```lua
-if wanted.ForgeService then
-	startFeature("forgeGestes", "ForgeGestesService", function()
-		return require(script.services.ForgeGestesService)
-	end)
-end
-```
-- `init.client.lua`, section 4 (fonctions à drapeau) :
-```lua
-	startOptional("forgeGestes", "ForgeController", function()
-		return require(script.controllers.ForgeController)
-	end)
-```
-- `StringsExtra.lua` : `Forge = optional("Forge", "forgeGestes"),` dans `packs`. Les remotes `Forge5*` sont déjà chargés.
+**Branché par le pilote** (drapeau, service, contrôleur, textes). Aucune ligne à ajouter dans un fichier réservé.
 
-**Drapeau allumé, refusent de créer une arme** (tout dans `ForgeService`) : `ForgeFree` (catégories d'armes), `BuyWeapon`, `Craft` (recettes d'arme), `grantDrop` (butin des monstres, coffres, boss, marchands). Les armures ne changent pas. `CraftingService` ne crée pas d'arme. Sans drapeau : rien ne change.
+**Règle (plan §15.1), drapeau allumé**
+- Épées, haches, lances, dagues, masses, fléaux : faits seulement à la main. `ForgeFree`, `Craft`, `BuyWeapon` et `shop` les refusent.
+- Arcs, arbalètes, bâtons : ancien chemin. Armures : inchangées.
+- Armes trouvées (butin, coffres, boss, marchands) : elles restent.
 
-**À décider avec le créateur** : le butin d'arme disparaît aussi (le plan §15.1 en prévoit), et arcs, arbalètes, bâtons ne s'obtiennent plus. Côté hors territoire : `LootService.lua:110` ignore l'arme sans message ; `ShopService.lua:161` répond « sac plein » pour une arme de marchand (aucun écu pris).
+**Qualité** (`item.quality`, 0 à 100, multiplie la puissance par 0,90 à 1,10 dans `ItemStats.itemBonus`, un seul endroit ; absente : rien)
+- Forgée : 40, +12 par geste juste (chauffe selon le métal, façon selon le cœur, trempe selon la chauffe, finition selon le manche), +12 au plus avec le niveau de forge. Sans hasard. Haldren dit après chaque geste s'il était juste.
+- Trouvée : 20 à 60. À modèle égal, la pire arme forgée bat la meilleure trouvée (signature 1,1).
+- Barème : `ForgeGestesData.qualite`.
 
-**Qualité 0 à 100** (guide §7.2) : n'existe pas (`ForgeGestes` a cinq qualités en points, pas une note de main). Besoin : champ d'objet facultatif `quality` (entier 0 à 100) dans `DataSchema.isItem` et `DataHealth`, puis le calcul et l'effet `0,90 + 0,20 × q / 100`.
+**Échange** : le dernier geste répond `in_trade` si les matières sont promises ; rien n'est pris.
 
-**Prix du forgeron** (`Smithing.lua:229`) : pas un bug. `weapon.itemLevel` du catalogue EST le numéro de modèle (1 à 26) et 10 est le niveau de l'arme vendue (`ItemStats.MIN_LEVEL`).
+**Tests** : `ForgeGestes`, `ForgeGestesCoupures`, `ForgeGestesQualite`, `ForgePremiere`, `ForgeAnim`, `ButinEnAttente` ; `lune run tools/forge/controler tout tout`.
 
-**Tests** : `ForgeGestesCoupures ForgeGestes ForgePremiere Forge` ; `lune run tools/forge/controler <taille> tout`.
+**Dans Studio** (téléphone) : enclume → Forge → « Forger à la main » → cinq gestes → nom → « La prendre en main » ; ligne « Qualité » qui se resserre ; fiche du sac ; sous le bouton, l'ancienne forge (arcs, bâtons, armures).
 
-**Dans Studio** (téléphone) : enclume → page Forge → « Forger à la main » → cinq gestes → nom → « La prendre en main » ; corps, caméra, marteau ; filtre de nom réel.
+**Non testé** : Studio, corps 3D, page Forge et fiche du sac à l'écran, coupure d'un vrai ProfileStore.
 
-**Non testé** : Studio ; corps 3D (le contrôle d'écran le remplace par un double) ; bouton de la page Forge sur un écran ; coupure d'un vrai ProfileStore.
+**Restes à décider**
+- Les cinq qualités en points (dégâts, critiques, usure, recul) sont affichées mais aucun combat ne les lit.
+- Le modèle d'une arme trouvée (1 à 26, jusqu'à +25 %) peut dépasser celui d'une arme forgée.
+- `ForgeFree` et `Craft` ne regardent pas les matières promises dans un échange.
+- Après un geste validé, aucun bouton pour recommencer (`Forge5Ouvrir "abandonner"` existe).

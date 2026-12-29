@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
 local ServerConfig = require(Shared.data.ServerConfig)
+local ForgeGestesData = require(Shared.data.ForgeGestesData)
 local ArmorData = require(Shared.data.ArmorData)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
@@ -104,7 +105,7 @@ function ForgePage.build(content: ScrollingFrame)
 		)
 	end
 
-	-- Drapeau `forgeGestes` : une seule façon de faire une arme. Les anciennes (forge libre, forgeron) disparaissent.
+	-- Drapeau `forgeGestes` : les six armes d'enclume se font à la main ; l'ancienne forge garde le reste.
 	local gestes = (ServerConfig.features :: any).forgeGestes == true
 	if gestes then
 		local ForgeAtelier = require(script.Parent.Parent.ForgeAtelier)
@@ -124,10 +125,18 @@ function ForgePage.build(content: ScrollingFrame)
 		end)
 	end
 
+	local categories: { string } = {}
+	for _, id in ALL_CATEGORIES do
+		if not (gestes and table.find(ForgeGestesData.armes, id)) then
+			table.insert(categories, id)
+		end
+	end
+
 	-- Forge libre : catégorie, matériaux envoyés, bouton. Aucune recette.
-	if not gestes then
+	do
 		add(Theme.title(content, Strings.get("forge_free_title")))
-		local category = ALL_CATEGORIES[categoryIndex]
+		categoryIndex = (categoryIndex - 1) % #categories + 1
+		local category = categories[categoryIndex]
 		local categoryButton = add(
 			Theme.button(
 				content,
@@ -138,7 +147,7 @@ function ForgePage.build(content: ScrollingFrame)
 		) :: TextButton
 		categoryButton.TextWrapped = true
 		categoryButton.Activated:Connect(function()
-			categoryIndex = categoryIndex % #ALL_CATEGORIES + 1
+			categoryIndex = categoryIndex % #categories + 1
 			PageManager.refresh()
 		end)
 
@@ -339,6 +348,15 @@ function ForgePage.build(content: ScrollingFrame)
 			count = picked.count,
 			playerLevel = state.playerLevel,
 		}))
+		-- Objets d'une même pile : même qualité (ItemStats.groupItems).
+		for _, item in state.items do
+			if item.id == picked.ids[1] and item.quality ~= nil then
+				local texte = require(script.Parent.Parent.ForgeAtelier).texte
+				local mot = texte("forge_qualite_" .. ItemStats.qualityWord(item.quality))
+				local note = texte("forge_qualite", tostring(item.quality), mot)
+				add(Theme.label(content, note, 15, Theme.colors.text))
+			end
+		end
 	end
 end
 

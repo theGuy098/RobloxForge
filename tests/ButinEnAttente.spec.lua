@@ -1,5 +1,5 @@
 --!nocheck
--- Le vrai LootService, sac plein ou arme refusée par la forge en cinq gestes. Ne tourne que sous Lune.
+-- Le vrai LootService, sac plein. Ne tourne que sous Lune.
 return function()
 	if game ~= nil then
 		return
@@ -12,7 +12,7 @@ return function()
 		local world = Faux.monde({
 			partages = { ServerConfig = { features = features } },
 			doubles = {
-				-- Comme ForgeService : refuse (sac plein, ou arme avec la forge en cinq gestes).
+				-- Comme ForgeService avec un sac plein.
 				ForgeService = {
 					grantDrop = function()
 						return false
@@ -40,21 +40,21 @@ return function()
 	end
 
 	describe("butin en attente", function()
-		it("ne garde pas de côté une arme quand seule la forge en crée", function()
-			local weapon = WeaponCatalog.weapons[1].id
-			local data, given = gagne({ butinEnAttente = true, forgeGestes = true }, weapon)
-			expect(data.attente).to.equal(nil)
-			expect(given.full).to.equal(true)
-			expect(#given.items).to.equal(0)
-		end)
-
-		it("garde de côté une armure, et une arme sans la forge en cinq gestes", function()
-			local armor = ArmorData.pieces[1].id
-			local _, given = gagne({ butinEnAttente = true, forgeGestes = true }, armor)
-			expect(given.waiting).to.equal(1)
-			local weapon = WeaponCatalog.weapons[1].id
-			_, given = gagne({ butinEnAttente = true }, weapon)
-			expect(given.waiting).to.equal(1)
+		it("garde de côté armes et armures, avec ou sans la forge en cinq gestes", function()
+			for _, gestes in { true, false } do
+				for _, defId in { WeaponCatalog.weapons[1].id, ArmorData.pieces[1].id } do
+					local data, given =
+						gagne({ butinEnAttente = true, forgeGestes = gestes }, defId)
+					expect(given.waiting).to.equal(1)
+					local _, item = next(data.attente.items)
+					-- La qualité d'un objet trouvé n'existe qu'avec la forge en cinq gestes.
+					if gestes then
+						assert(item.quality >= 20 and item.quality <= 60, tostring(item.quality))
+					else
+						expect(item.quality).to.equal(nil)
+					end
+				end
+			end
 		end)
 	end)
 end
