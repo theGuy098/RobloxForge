@@ -24,6 +24,14 @@ type Entry = { message: string, fixed: boolean }
 -- Contraintes d'un nombre. Un nombre doit toujours être fini (ni NaN, ni infini).
 type Rule = { integer: boolean?, min: number?, max: number? }
 
+-- Règles de points de PlayerDefaults, injectées : ce module ne lit aucune donnée d'équilibrage lui-même.
+export type PointRules = {
+	pointsPerLevel: number,
+	maxStatShare: number,
+	statNames: { string },
+	startingStatPoints: number,
+}
+
 local DataHealth = {}
 
 -- Valeurs par défaut des champs de la version 7 (un champ de mauvais type reprend la sienne).
@@ -1292,21 +1300,93 @@ local function checkProfile(entries: { Entry }, data: { [any]: any })
 	checkWorld(entries, data)
 end
 
+local function pointTotal(level: number, rules: PointRules): number
+	return rules.pointsPerLevel * level + rules.startingStatPoints * #rules.statNames
+end
+
+-- Niveau illisible, mais points intacts : le total des points ne dépend que du niveau, il suffit donc à le
+-- retrouver exactement. Sans cela, le niveau retomberait à 1 et le joueur perdrait toute sa progression.
+local function restoreLevel(entries: { Entry }, data: { [any]: any }, rules: PointRules)
+	local level = data.level
+	if isFinite(level) and level >= 1 and level <= DataHealth.MAX_PLAUSIBLE_LEVEL then
+		return
+	end
+	if type(data.stats) ~= "table" or not fitsRule(data.unspentPoints, COUNT) then
+		return
+	end
+	local total = data.unspentPoints
+	for _, name in rules.statNames do
+		local points = data.stats[name]
+		if not fitsRule(points, COUNT) then
+			return
+		end
+		total += points
+	end
+	local found = (total - pointTotal(0, rules)) / rules.pointsPerLevel
+	if fitsRule(found, LEVEL) then
+		data.level = found
+		note(entries, "level : illisible, retrouvé d'après les points (" .. found .. ")", true)
+	end
+end
+
+-- Remet d'accord niveau et points : DataSchema.validate exige un total exact et un plafond par stat, donc
+-- réparer l'un sans l'autre rendait le profil refusé. Le niveau fait foi ; aucun point n'est créé en plus.
+local function checkPoints(entries: { Entry }, data: { [any]: any }, rules: PointRules)
+	local stats = data.stats
+	local expected = pointTotal(data.level, rules)
+	local cap = math.floor(expected * rules.maxStatShare)
+	local spent = 0
+	for _, name in rules.statNames do
+		if stats[name] == nil then
+			stats[name] = rules.startingStatPoints
+			note(entries, "stats." .. name .. " : absente, remise à son départ", true)
+		elseif stats[name] > cap then
+			stats[name] = cap
+			note(entries, "stats." .. name .. " : au-dessus du plafond, ramenée à " .. cap, true)
+		end
+		spent += stats[name]
+	end
+	if spent > expected then
+		-- Plus de points placés que le niveau n'en donne : tout est rendu, le joueur les replace lui-même.
+		spent = 0
+		for _, name in rules.statNames do
+			stats[name] = rules.startingStatPoints
+			spent += rules.startingStatPoints
+		end
+		note(entries, "stats : trop de points pour le niveau, répartition remise à zéro", true)
+	end
+	if data.unspentPoints ~= expected - spent then
+		data.unspentPoints = expected - spent
+		note(
+			entries,
+			"unspentPoints : remis d'accord avec le niveau (" .. expected - spent .. ")",
+			true
+		)
+	end
+end
+
 -- Parcourt le profil sur une copie et renvoie cette copie avec la liste des anomalies.
-local function scan(data: any): (any, { Entry })
+local function scan(data: any, rules: PointRules?): (any, { Entry })
 	local entries: { Entry } = {}
 	if type(data) ~= "table" then
 		note(entries, "donnée : table attendue, reçu " .. type(data), false)
 		return data, entries
 	end
 	local copy = deepCopy(data)
+	if rules ~= nil then
+		restoreLevel(entries, copy, rules)
+	end
 	checkProfile(entries, copy)
+	if rules ~= nil then
+		checkPoints(entries, copy, rules)
+	end
 	return copy, entries
 end
 
 -- Liste les anomalies du profil sans rien modifier. `ok` vaut vrai si le profil est sain.
-function DataHealth.inspect(data: any): Report
-	local _, entries = scan(data)
+-- `rules` (PlayerDefaults) ajoute le contrôle du total des points ; à ne donner que pour un profil déjà migré.
+function DataHealth.inspect(data: any, rules: PointRules?): Report
+	local _, entries = scan(data, rules)
 	local problems: { string } = {}
 	for _, entry in entries do
 		table.insert(problems, entry.message)
@@ -1316,8 +1396,8 @@ end
 
 -- Renvoie une copie réparée du profil et la liste des réparations effectuées. Les anomalies sans
 -- réparation sûre restent dans la copie telles quelles (elles ne figurent pas dans la liste).
-function DataHealth.repair(data: any): (any, { string })
-	local repaired, entries = scan(data)
+function DataHealth.repair(data: any, rules: PointRules?): (any, { string })
+	local repaired, entries = scan(data, rules)
 	local repairs: { string } = {}
 	for _, entry in entries do
 		if entry.fixed then

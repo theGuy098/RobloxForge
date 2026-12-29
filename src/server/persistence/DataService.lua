@@ -62,7 +62,7 @@ end
 -- renverrait le joueur à chaque connexion. Travaille sur une copie ; une erreur ne bloque pas la
 -- connexion, les données sont alors validées telles quelles.
 local function repairLoaded(userId: number, data: any): (any, { string })
-	local ok, repaired, repairs = pcall(DataHealth.repair, data)
+	local ok, repaired, repairs = pcall(DataHealth.repair, data, PlayerDefaults)
 	if not ok then
 		AuditLog.record(
 			"data_repair_failed",

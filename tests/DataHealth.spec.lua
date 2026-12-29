@@ -239,4 +239,75 @@ return function()
 			expect(repaired.materials.bois <= 3.2).to.equal(true)
 		end)
 	end)
+
+	describe("accord entre niveau et points", function()
+		-- Niveau 40, points répartis : 3 x 40 + les points de départ.
+		local function veteran()
+			local data = healthy()
+			data.level = 40
+			data.stats.Force += 50
+			data.unspentPoints = 3 * 40 - 50
+			expect((schema.validate(data))).to.equal(true)
+			return data
+		end
+
+		local function repaired(data)
+			local fixed, repairs = DataHealth.repair(data, PlayerDefaults)
+			local ok, reason = schema.validate(fixed)
+			expect(reason).to.equal(nil)
+			expect(ok).to.equal(true)
+			expect(#repairs > 0).to.equal(true)
+			return fixed
+		end
+
+		it("ne touche pas un profil sain", function()
+			local _, repairs = DataHealth.repair(veteran(), PlayerDefaults)
+			expect(#repairs).to.equal(0)
+		end)
+
+		it("retrouve un niveau illisible d'après les points", function()
+			for _, bad in { 0 / 0, math.huge, -4, 0, "x" } do
+				local data = veteran()
+				data.level = bad
+				local fixed = repaired(data)
+				expect(fixed.level).to.equal(40)
+				expect(fixed.stats.Force).to.equal(data.stats.Force)
+			end
+			local data = veteran()
+			data.level = nil
+			expect(repaired(data).level).to.equal(40)
+		end)
+
+		it("recalcule les points non dépensés quand eux seuls sont illisibles", function()
+			local data = veteran()
+			data.unspentPoints = 0 / 0
+			local fixed = repaired(data)
+			expect(fixed.level).to.equal(40)
+			expect(fixed.unspentPoints).to.equal(70)
+		end)
+
+		it("rend un profil valide quand une stat est absente ou négative", function()
+			for _, bad in { -5, 0 / 0, false } do
+				local data = veteran()
+				data.stats.Force = if bad == false then nil else bad
+				expect(repaired(data).level).to.equal(40)
+			end
+		end)
+
+		it("ramène au total du niveau un profil qui a trop de points", function()
+			local data = veteran()
+			data.unspentPoints = 100000
+			expect(repaired(data).unspentPoints).to.equal(70)
+			data = veteran()
+			for name in data.stats do
+				data.stats[name] = 100000
+			end
+			repaired(data)
+			-- Le niveau et les points sont tous deux illisibles : aucun repère, retour au départ.
+			data = veteran()
+			data.level = 0 / 0
+			data.unspentPoints = 0 / 0
+			expect(repaired(data).level).to.equal(1)
+		end)
+	end)
 end
