@@ -130,6 +130,41 @@ return function()
 		end)
 	end)
 
+	describe("anciens profils au-dessus des plafonds", function()
+		it("v1 à v11 : écus et matériaux ramenés au plafond, jamais refusés", function()
+			for version = 1, 11 do
+				local old = schema.default(1000)
+				old.schemaVersion = version
+				old.arbre = nil
+				old.ecus = 5e12
+				old.materials = { fer_brut = 2e9 }
+				old.consumables = { potion = 2e9 }
+				local repaired = loaded(old)
+				expect(repaired.ecus).to.equal(LIMITS.counter)
+				expect(repaired.materials.fer_brut).to.equal(LIMITS.counter)
+				expect(repaired.consumables.potion).to.equal(LIMITS.counter)
+			end
+			expect(loaded({ Level = 3, Gold = 5e12 }).ecus).to.equal(LIMITS.counter)
+		end)
+	end)
+
+	describe("qualité d'un objet", function()
+		it("facultative, entière de 0 à 100", function()
+			local data = schema.default(1000)
+			data.items.a1 = item()
+			for _, good in { 0, 57, 100 } do
+				data.items.a1.quality = good
+				expect(schema.validate(data)).to.equal(true)
+				expect(#select(2, loaded(data))).to.equal(0)
+			end
+			for bad, fixed in { [101] = 100, [-1] = 0, [57.9] = 57, x = 0 } do
+				data.items.a1.quality = bad
+				expect(schema.validate(data)).to.equal(false)
+				expect(loaded(data).items.a1.quality).to.equal(fixed)
+			end
+		end)
+	end)
+
 	describe("lots d'objets tombés", function()
 		it("accepte un lot sain et le compte", function()
 			local data = schema.default(1000)

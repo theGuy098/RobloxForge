@@ -136,6 +136,7 @@ soient absents (`data.crime or défaut`).
 | `history` | 12 lignes codées de 64 octets au plus (`ItemHistory`) | vide |
 | `upgrade` | entier 0 à 10 | 0 |
 | `storyItem` | booléen : ne tombe pas, ne se vend pas | faux |
+| `quality` | entier 0 à 100, qualité de fabrication (forge) | inconnue |
 
 Un objet n'est qu'à un endroit : `items` et les coffres de ville ne partagent aucun identifiant, et leur
 total ne dépasse pas 2000. Le profil le plus lourd possible reste sous 4 Mo (test `ProfilV11`).
@@ -161,7 +162,9 @@ effacé. Une durabilité illisible vaut 0, un nom illisible est retiré, une cop
   n'est qu'à un endroit. Un lot ne rentre pas dans un sac plein.
 - **Réparation** : valeur trop haute ramenée au plafond ; objet au-delà du sac déplacé dans `attente` ; second livre
   d'une même classe mis dans `attente` ; arbre refusé vidé dans `anciensNoeuds` (points rendus). Seuls les copies et
-  les biens illisibles sont retirés, avec une ligne dans la liste des réparations.
+  les biens illisibles ou refusés par le schéma (hors du sac) sont retirés, avec une ligne dans la liste des
+  réparations. Une qualité illisible vaut 0.
+- **Niveau illisible d'un profil converti** : repris de `anciennesStats.level`.
 - Un serveur à l'ancien code refuse un profil version 12 : ne pas revenir en arrière après publication.
 
 ## Réparation (`DataHealth`)

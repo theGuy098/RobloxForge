@@ -23,6 +23,7 @@ local ServerAssignment = require(Shared.logic.ServerAssignment)
 local ServerConfig = require(Shared.data.ServerConfig)
 local Smithing = require(Shared.logic.Smithing)
 local Stats = require(Shared.logic.Stats)
+local StatsAuto = require(Shared.logic.StatsAuto)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local ArmorData = require(Shared.data.ArmorData)
 local DestinyService = require(script.Parent.DestinyService)
@@ -125,15 +126,9 @@ local function isNearForge(player: Player): boolean
 	return nearestForge(player) ~= nil
 end
 
+-- Les coffres de ville comptent dans le plafond : au-delà, la sauvegarde serait refusée.
 local function isInventoryFull(data: DataService.PlayerData): boolean
-	local count = 0
-	for _ in data.items do
-		count += 1
-		if count >= DataSchema.MAX_ITEMS then
-			return true
-		end
-	end
-	return false
+	return DataSchema.bagCount(data) >= DataSchema.MAX_ITEMS
 end
 
 -- Bonus de forge de la classe : classe de métier ou de domaine "tout" (légendaire : bonus de forge).
@@ -160,12 +155,15 @@ end
 
 -- Score de stats de forge (0 à 1) : Concentration 70 %, Intelligence 30 %, rapporté au plafond.
 local function statScore(data: DataService.PlayerData): number
-	local cap = stats.maxPointsPerStat(data.level)
+	local cap = if StatsAuto.converti(data)
+		then StatsAuto.maximum(data.level)
+		else stats.maxPointsPerStat(data.level)
 	if cap <= 0 then
 		return 0
 	end
-	local weighted = EquipmentData.forge.concentrationWeight * (data.stats.Concentration or 0)
-		+ EquipmentData.forge.intelligenceWeight * (data.stats.Intelligence or 0)
+	local points = StatsAuto.stats(data)
+	local weighted = EquipmentData.forge.concentrationWeight * (points.Concentration or 0)
+		+ EquipmentData.forge.intelligenceWeight * (points.Intelligence or 0)
 	return math.clamp(weighted / cap, 0, 1)
 end
 
@@ -265,7 +263,8 @@ function ForgeService.addMaterial(player: Player, materialId: string, count: num
 	then
 		return false
 	end
-	data.materials[materialId] = (data.materials[materialId] or 0) + count
+	data.materials[materialId] =
+		math.min(DataSchema.LIMITS.counter, (data.materials[materialId] or 0) + count)
 	push(player, data)
 	return true
 end
@@ -700,8 +699,10 @@ function ForgeService.start()
 		if data then
 			-- Un seul envoi au client : un par matériau bloquerait le serveur (plus de 2 000).
 			for _, material in MaterialData.materials do
-				data.materials[material.id] = (data.materials[material.id] or 0)
-					+ DEBUG_MATERIAL_AMOUNT
+				data.materials[material.id] = math.min(
+					DataSchema.LIMITS.counter,
+					(data.materials[material.id] or 0) + DEBUG_MATERIAL_AMOUNT
+				)
 			end
 			push(player, data)
 		end

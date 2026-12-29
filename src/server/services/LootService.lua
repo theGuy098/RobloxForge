@@ -17,6 +17,7 @@ local ItemStats = require(Shared.logic.ItemStats)
 local MaterialData = require(Shared.data.MaterialData)
 local MaterialDrops = require(Shared.data.MaterialDrops)
 local ServerConfig = require(Shared.data.ServerConfig)
+local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local LootTuningGate = require(Shared.logic.LootTuningGate)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
@@ -47,9 +48,19 @@ local function lootTuningEnabled(): boolean
 	return ok and enabled
 end
 
+local isWeapon: { [string]: boolean } = {}
+for _, weapon in WeaponCatalog.weapons do
+	isWeapon[weapon.id] = true
+end
+
 -- Sac plein : garde l'équipement de côté (drapeau `butinEnAttente`). Faux : il est perdu comme avant.
 local function holdDrop(data: any, drop: Loot.Drop): boolean
-	if (ServerConfig :: any).features.butinEnAttente ~= true then
+	local features = (ServerConfig :: any).features
+	if features.butinEnAttente ~= true then
+		return false
+	end
+	-- Forge en cinq gestes : seule la forge crée une arme, l'attente n'est pas un détour.
+	if features.forgeGestes == true and isWeapon[drop.defId] then
 		return false
 	end
 	return DeathDrops.hold(data, HttpService:GenerateGUID(false), {

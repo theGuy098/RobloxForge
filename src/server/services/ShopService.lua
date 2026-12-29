@@ -11,6 +11,7 @@ local Bestiary = require(Shared.data.Bestiary)
 local ConsumableData = require(Shared.data.ConsumableData)
 local ContinentData = require(Shared.data.ContinentData)
 local CraftingData = require(Shared.data.CraftingData)
+local DataSchema = require(Shared.logic.DataSchema)
 local EquipmentData = require(Shared.data.EquipmentData)
 local MaterialData = require(Shared.data.MaterialData)
 local NpcData = require(Shared.data.NpcData)
@@ -152,7 +153,8 @@ local function buy(player: Player, npcId: string, offerId: string, count: number
 	end
 	-- Livraison d'abord (le sac peut être plein), paiement ensuite.
 	if offer.kind == "consumable" then
-		data.consumables[offer.ref] = (data.consumables[offer.ref] or 0) + count
+		data.consumables[offer.ref] =
+			math.min(DataSchema.LIMITS.counter, (data.consumables[offer.ref] or 0) + count)
 	elseif offer.kind == "material" then
 		if not ForgeService.addMaterial(player, offer.ref, count) then
 			return reply(player, npc, false, "unknown_item")

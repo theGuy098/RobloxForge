@@ -39,6 +39,8 @@ export type Item = {
 	upgrade: number?,
 	-- Objet d'histoire : ne tombe jamais, ne se vend ni ne se fond.
 	storyItem: boolean?,
+	-- Qualité de fabrication (forge), entier de 0 à 100. Absent = objet sans qualité connue.
+	quality: number?,
 }
 
 export type TownVault = {
@@ -254,6 +256,7 @@ DataSchema.LIMITS = {
 	-- Version 11 : objets.
 	durabilityMax = 100,
 	upgradeMax = 10,
+	qualityMax = 100,
 	-- Noms de l'artisan et de l'objet, en octets (un accent en prend deux).
 	nameBytes = 48,
 	-- Histoire d'un objet : nombre de lignes et taille d'une ligne codée.
@@ -755,6 +758,7 @@ local function isItem(item: any): boolean
 		and (item.givenName == nil or isName(item.givenName))
 		and (item.history == nil or isList(item.history, L.historyLines, isHistoryLine))
 		and (item.storyItem == nil or type(item.storyItem) == "boolean")
+		and (item.quality == nil or isIntegerIn(item.quality, 0, L.qualityMax))
 end
 
 DataSchema.isItem = isItem
