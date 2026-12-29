@@ -340,8 +340,15 @@ function RepairService.start(injected: Deps?)
 		local DataService = require(script.Parent.Parent.persistence.DataService)
 		deps.getData = DataService.get
 		if deps.onChanged == nil then
+			-- La fiche (écus), le sac et les matières de l'établi changent tous les trois.
+			local CraftingService = require(script.Parent.CraftingService)
 			local ForgeService = require(script.Parent.ForgeService)
-			deps.onChanged = ForgeService.pushInitial
+			local ProgressionService = require(script.Parent.ProgressionService)
+			deps.onChanged = function(player: Player)
+				ProgressionService.pushInitial(player)
+				ForgeService.pushInitial(player)
+				CraftingService.pushInitial(player)
+			end
 		end
 	end
 	RemoteService.on("AtelierQuote", quote)

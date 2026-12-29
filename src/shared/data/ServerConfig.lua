@@ -350,6 +350,7 @@ ServerConfig.profiles = {
 			"statuts",
 			"verrouillage",
 			"amisPremieresHeures",
+			"atelier",
 		},
 		services = with(
 			{ "AntiCheatService", "ErrorTelemetryService", "MarketService" },
