@@ -343,6 +343,7 @@ ServerConfig.profiles = {
 			"passeurs",
 			"guilde",
 			"reputation",
+			"ouverture",
 		},
 		services = with(
 			{ "AntiCheatService", "ErrorTelemetryService", "MarketService" },

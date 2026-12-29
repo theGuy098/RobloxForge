@@ -227,6 +227,7 @@ local function renderFrame()
 		or guide == nil
 		or typeof(guide.target) ~= "table"
 		or menuOpen()
+		or PageManager.locked()
 		or (parts.compact and not parts.panel.Visible)
 	then
 		hideArrow()

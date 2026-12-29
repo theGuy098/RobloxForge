@@ -108,6 +108,10 @@ OuvertureData.departs = {
 
 OuvertureData.rubans = { "famille", "ami", "animal", "personne" }
 
+-- La fête vécue ici est la première quête de l'histoire : elle est comptée faite, avec sa récompense (la même que
+-- dans le récit, tenue égale par tests/OuvertureTranche), pour ne pas la rejouer en dialogues.
+OuvertureData.quete = { id = "c0_00", xp = 60, ecus = 20 }
+
 local function p(lieu: string, dx: number, up: number, dz: number): Point
 	return { lieu = lieu, dx = dx, up = up, dz = dz }
 end

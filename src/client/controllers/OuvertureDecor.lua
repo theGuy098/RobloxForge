@@ -53,6 +53,8 @@ local COULEURS = {
 	poussiere = Color3.fromRGB(170, 155, 130),
 }
 local FIGURANTS_COPIES = 4
+-- Habitants que la scène joue elle-même : les vrais sont cachés chez ce joueur, le temps de la scène.
+local DOUBLURES = { val_daube_forgeron = true, val_daube_nils = true }
 local CENT = 100
 local VRAI = "Vrai"
 
@@ -83,6 +85,29 @@ function OuvertureDecor.nouveau(options: Options): Decor
 	local eclatVenu: BasePart? = nil
 	local gris: ColorCorrectionEffect? = nil
 	local caches: { BasePart } = {}
+	local etiquettes: { BillboardGui } = {}
+
+	local function cacherDoublures()
+		local habitants = Workspace:FindFirstChild("Npcs")
+		if habitants == nil then
+			return
+		end
+		for id in DOUBLURES do
+			local vrai = habitants:FindFirstChild(id)
+			if vrai == nil then
+				continue
+			end
+			for _, part in vrai:GetDescendants() do
+				if part:IsA("BasePart") and part.LocalTransparencyModifier ~= 1 then
+					part.LocalTransparencyModifier = 1
+					table.insert(caches, part)
+				elseif part:IsA("BillboardGui") and part.Enabled then
+					part.Enabled = false
+					table.insert(etiquettes, part)
+				end
+			end
+		end
+	end
 	local fige, pluie, reste = false, false, 0
 	local reposGeant = CFrame.new()
 	local arretGeant = CFrame.new()
@@ -173,7 +198,11 @@ function OuvertureDecor.nouveau(options: Options): Decor
 		local dossierPnj = Workspace:FindFirstChild("Npcs")
 		if dossierPnj ~= nil then
 			for _, child in dossierPnj:GetChildren() do
-				if child:IsA("Model") and #list < FIGURANTS_COPIES then
+				if
+					child:IsA("Model")
+					and not DOUBLURES[child.Name]
+					and #list < FIGURANTS_COPIES
+				then
 					table.insert(list, child)
 				end
 			end
@@ -214,6 +243,7 @@ function OuvertureDecor.nouveau(options: Options): Decor
 	end
 
 	local function personnages()
+		cacherDoublures()
 		if nils == nil then
 			nils = figure(lieu("maitre") + Vector3.new(5, 0, 2), COULEURS.nils, 0.75)
 		end
@@ -810,6 +840,10 @@ function OuvertureDecor.nouveau(options: Options): Decor
 			part.LocalTransparencyModifier = 0
 		end
 		table.clear(caches)
+		for _, etiquette in etiquettes do
+			etiquette.Enabled = true
+		end
+		table.clear(etiquettes)
 		if gris ~= nil then
 			(gris :: ColorCorrectionEffect):Destroy()
 			gris = nil
