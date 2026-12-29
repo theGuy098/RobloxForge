@@ -1,0 +1,436 @@
+espece,genre,groupe,triangles,nouveau_modele,decision,fichier
+brigand_du_phare,monstre,intermediaire,2336,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_03.glb
+cerf_du_phare,monstre,intermediaire,2744,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_c_01.glb
+chasseur_des_salines,monstre,intermediaire,3000,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_b_02.glb
+chasseur_du_phare,monstre,intermediaire,2564,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_03.glb
+chat_des_marees,monstre,intermediaire,2313,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_e_01.glb
+corbeau_des_moulins,monstre,intermediaire,2556,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_c_02.glb
+crabe_de_roche,monstre,intermediaire,1866,bernard_canon,remplacer par le nouveau,art/export/monstres_v2/lot_05.glb
+crapaud_cristallin,monstre,intermediaire,2996,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_p_01.glb
+croute_vive,monstre,intermediaire,1612,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_04.glb
+ecrevisse_cristalline,monstre,intermediaire,2981,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_e_01.glb
+epouvantail_cendre,monstre,intermediaire,3225,epouvantail_citrouille,remplacer par le nouveau,art/export/monstres_v2/lot_01.glb
+fantome_blanc,monstre,intermediaire,2484,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_c_02.glb
+fantome_de_l_ecume,monstre,intermediaire,2918,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_c_01.glb
+faucon_des_digues,monstre,intermediaire,2466,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_e_01.glb
+feu_follet_de_sel,monstre,intermediaire,2538,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_c_02.glb
+flamant_des_falaises,monstre,intermediaire,2493,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_b_01.glb
+garde_des_moulins,monstre,intermediaire,2494,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_03.glb
+gardien_des_bassins,monstre,intermediaire,2620,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_04.glb
+gardien_des_falaises,monstre,intermediaire,2528,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_03.glb
+gelatin,monstre,intermediaire,1550,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_04.glb
+grue_rose,monstre,intermediaire,2632,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_b_02.glb
+harpie_de_sable,monstre,intermediaire,2706,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_e_01.glb
+herisson_des_digues,monstre,intermediaire,2948,herisson_orageux,remplacer par le nouveau,art/export/monstres_v2/lot_c_02.glb
+heron_de_sel,monstre,intermediaire,3407,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_01.glb
+hibou_des_moulins,monstre,intermediaire,2536,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_c_02.glb
+homard_du_phare,monstre,intermediaire,2721,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_b_01.glb
+lamproie_des_marees,monstre,intermediaire,1576,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_b_01.glb
+lancier_sale,monstre,intermediaire,2686,triton_harponneur,remplacer par le nouveau,art/export/monstres_v2/lot_03.glb
+limon_des_salines,monstre,intermediaire,1790,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_04.glb
+loup_gris,monstre,intermediaire,2989,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_05.glb
+mangouste_salee,monstre,intermediaire,2958,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_c_01.glb
+marmotte_blanche,monstre,intermediaire,2983,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_b_02.glb
+menhir_des_recifs,monstre,intermediaire,2712,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_03.glb
+meunier_fendu,boss,intermediaire,3992,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_02.glb
+mouette_charognarde,monstre,intermediaire,3266,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_01.glb
+mouflon_des_bassins,monstre,intermediaire,2725,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_b_02.glb
+mucilage_de_l_ecume,monstre,intermediaire,2174,poisson_globe,remplacer par le nouveau,art/export/monstres_v2/lot_04.glb
+mulot_meunier,monstre,intermediaire,2908,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_01.glb
+murene_des_bassins,monstre,intermediaire,2796,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_c_01.glb
+naufrage_errant,monstre,intermediaire,3007,scaphandrier_noye,remplacer par le nouveau,art/export/monstres_v2/lot_01.glb
+ours_brumeux,monstre,intermediaire,2969,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_b_01.glb
+ours_de_l_ecume,monstre,intermediaire,2994,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_b_01.glb
+paon_de_cristal,monstre,intermediaire,2400,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_c_02.glb
+pillard_des_salines,monstre,intermediaire,2621,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_03.glb
+pretre_des_salines,monstre,intermediaire,2999,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_b_02.glb
+rainette_cristalline,monstre,intermediaire,2764,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_p_01.glb
+rainette_du_phare,monstre,intermediaire,2328,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_04.glb
+rainette_perlee,monstre,intermediaire,2788,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_04.glb
+rat_des_cales,monstre,intermediaire,3464,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_01.glb
+sanglier_cuirasse,monstre,intermediaire,2818,sanglier_chenelame,remplacer par le nouveau,art/export/monstres_v2/lot_c_02.glb
+saunier_creux,monstre,intermediaire,2177,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_03.glb
+scorpion_des_falaises,monstre,intermediaire,2898,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_c_01.glb
+serpent_cotier,monstre,intermediaire,1746,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_b_01.glb
+serpent_des_bassins,monstre,intermediaire,2744,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_c_02.glb
+serpent_des_marees,monstre,intermediaire,2438,murene_des_epaves,remplacer par le nouveau,art/export/monstres_v2/lot_c_01.glb
+sorciere_des_dunes,monstre,intermediaire,2924,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_c_01.glb
+statue_des_digues,monstre,intermediaire,2250,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_04.glb
+tamanoir_des_marees,monstre,intermediaire,2738,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_c_01.glb
+tapir_des_digues,monstre,intermediaire,2788,,garder en attendant ; decision du createur,art/export/monstres_v2/lot_e_01.glb
+vieux_crabe_roi,boss,intermediaire,4996,crabe_au_temple,remplacer par le nouveau,art/export/monstres_v2/lot_02.glb
+abeille_ouvriere,monstre,nouveau (Atelier),4122,,installer tel quel ; ne pas retoucher,art/export/bestiaire/abeille_ouvriere/abeille_ouvriere.glb
+arachne_prisme,monstre,nouveau (Atelier),7242,,installer tel quel ; ne pas retoucher,art/export/bestiaire/arachne_prisme/arachne_prisme.glb
+archidruide_ancien,boss,nouveau (Atelier),10872,,installer tel quel ; ne pas retoucher,art/export/bestiaire/archidruide_ancien/archidruide_ancien.glb
+archonte_solaire,boss,nouveau (Atelier),12261,,installer tel quel ; ne pas retoucher,art/export/bestiaire/archonte_solaire/archonte_solaire.glb
+armure_vide,monstre,nouveau (Atelier),6279,,installer tel quel ; ne pas retoucher,art/export/bestiaire/armure_vide/armure_vide.glb
+basilic_tourbeux,monstre,nouveau (Atelier),7099,,installer tel quel ; ne pas retoucher,art/export/bestiaire/basilic_tourbeux/basilic_tourbeux.glb
+belier_foudre,monstre,nouveau (Atelier),7276,,installer tel quel ; ne pas retoucher,art/export/bestiaire/belier_foudre/belier_foudre.glb
+belouga_des_nuees,monstre,nouveau (Atelier),3195,,installer tel quel ; ne pas retoucher,art/export/bestiaire/belouga_des_nuees/belouga_des_nuees.glb
+bernard_canon,monstre,nouveau (Atelier),5954,,installer tel quel ; ne pas retoucher,art/export/bestiaire/bernard_canon/bernard_canon.glb
+bouquetin_gravelame,monstre,nouveau (Atelier),4078,,installer tel quel ; ne pas retoucher,art/export/bestiaire/bouquetin_gravelame/bouquetin_gravelame.glb
+cendrelin,monstre,nouveau (Atelier),4442,,installer tel quel ; ne pas retoucher,art/export/bestiaire/cendrelin/cendrelin.glb
+cerf_lunaire,monstre,nouveau (Atelier),5877,,installer tel quel ; ne pas retoucher,art/export/bestiaire/cerf_lunaire/cerf_lunaire.glb
+chacal_sentinelle,monstre,nouveau (Atelier),4548,,installer tel quel ; ne pas retoucher,art/export/bestiaire/chacal_sentinelle/chacal_sentinelle.glb
+chaman_cepe,monstre,nouveau (Atelier),6170,,installer tel quel ; ne pas retoucher,art/export/bestiaire/chaman_cepe/chaman_cepe.glb
+chauve_cristal,monstre,nouveau (Atelier),4260,,installer tel quel ; ne pas retoucher,art/export/bestiaire/chauve_cristal/chauve_cristal.glb
+chauve_glace,monstre,nouveau (Atelier),3744,,installer tel quel ; ne pas retoucher,art/export/bestiaire/chauve_glace/chauve_glace.glb
+cherubin_mecanique,monstre,nouveau (Atelier),3796,,installer tel quel ; ne pas retoucher,art/export/bestiaire/cherubin_mecanique/cherubin_mecanique.glb
+chronovore,boss,nouveau (Atelier),12009,,installer tel quel ; ne pas retoucher,art/export/bestiaire/chronovore/chronovore.glb
+cobra_oracle,monstre,nouveau (Atelier),4202,,installer tel quel ; ne pas retoucher,art/export/bestiaire/cobra_oracle/cobra_oracle.glb
+coffre_mimique,monstre,nouveau (Atelier),5626,,installer tel quel ; ne pas retoucher,art/export/bestiaire/coffre_mimique/coffre_mimique.glb
+colosse_ensable,monstre,nouveau (Atelier),6943,,installer tel quel ; ne pas retoucher,art/export/bestiaire/colosse_ensable/colosse_ensable.glb
+comte_nocturne,boss,nouveau (Atelier),6979,,installer tel quel ; ne pas retoucher,art/export/bestiaire/comte_nocturne/comte_nocturne.glb
+crabe_au_temple,monstre,nouveau (Atelier),7105,,installer tel quel ; ne pas retoucher,art/export/bestiaire/crabe_au_temple/crabe_au_temple.glb
+crabe_aux_lames,boss,nouveau (Atelier),7810,,installer tel quel ; ne pas retoucher,art/export/bestiaire/crabe_aux_lames/crabe_aux_lames.glb
+crapaud_forgeron,monstre,nouveau (Atelier),4871,,installer tel quel ; ne pas retoucher,art/export/bestiaire/crapaud_forgeron/crapaud_forgeron.glb
+crevette_de_corail,monstre,nouveau (Atelier),3422,,installer tel quel ; ne pas retoucher,art/export/bestiaire/crevette_de_corail/crevette_de_corail.glb
+demon_general,boss,nouveau (Atelier),11909,,installer tel quel ; ne pas retoucher,art/export/bestiaire/demon_general/demon_general.glb
+devoreur_de_mondes,boss,nouveau (Atelier),12391,,installer tel quel ; ne pas retoucher,art/export/bestiaire/devoreur_de_mondes/devoreur_de_mondes.glb
+djinn_des_tempetes,boss,nouveau (Atelier),9837,,installer tel quel ; ne pas retoucher,art/export/bestiaire/djinn_des_tempetes/djinn_des_tempetes.glb
+docteur_corbin,monstre,nouveau (Atelier),6393,,installer tel quel ; ne pas retoucher,art/export/bestiaire/docteur_corbin/docteur_corbin.glb
+dragon_astral,monstre,nouveau (Atelier),8745,,installer tel quel ; ne pas retoucher,art/export/bestiaire/dragon_astral/dragon_astral.glb
+dragon_coeur_racine,boss,nouveau (Atelier),11843,,installer tel quel ; ne pas retoucher,art/export/bestiaire/dragon_coeur_racine/dragon_coeur_racine.glb
+dragon_de_givre,monstre,nouveau (Atelier),7156,,installer tel quel ; ne pas retoucher,art/export/bestiaire/dragon_de_givre/dragon_de_givre.glb
+dragon_forge,boss,nouveau (Atelier),11432,,installer tel quel ; ne pas retoucher,art/export/bestiaire/dragon_forge/dragon_forge.glb
+dragon_roi_des_cimes,boss,nouveau (Atelier),13504,,installer tel quel ; ne pas retoucher,art/export/bestiaire/dragon_roi_des_cimes/dragon_roi_des_cimes.glb
+drake_amethyste,monstre,nouveau (Atelier),4834,,installer tel quel ; ne pas retoucher,art/export/bestiaire/drake_amethyste/drake_amethyste.glb
+dryade_sauvageonne,monstre,nouveau (Atelier),6201,,installer tel quel ; ne pas retoucher,art/export/bestiaire/dryade_sauvageonne/dryade_sauvageonne.glb
+epouvantail_citrouille,monstre,nouveau (Atelier),4583,,installer tel quel ; ne pas retoucher,art/export/bestiaire/epouvantail_citrouille/epouvantail_citrouille.glb
+forgeronne_infernale,monstre,nouveau (Atelier),4924,,installer tel quel ; ne pas retoucher,art/export/bestiaire/forgeronne_infernale/forgeronne_infernale.glb
+gardien_jade,monstre,nouveau (Atelier),7032,,installer tel quel ; ne pas retoucher,art/export/bestiaire/gardien_jade/gardien_jade.glb
+gardienne_des_balances,monstre,nouveau (Atelier),7469,,installer tel quel ; ne pas retoucher,art/export/bestiaire/gardienne_des_balances/gardienne_des_balances.glb
+gargouille_vitrail,monstre,nouveau (Atelier),8368,,installer tel quel ; ne pas retoucher,art/export/bestiaire/gargouille_vitrail/gargouille_vitrail.glb
+gargouillon_dombre,monstre,nouveau (Atelier),3887,,installer tel quel ; ne pas retoucher,art/export/bestiaire/gargouillon_dombre/gargouillon_dombre.glb
+golem_menhir,monstre,nouveau (Atelier),6882,,installer tel quel ; ne pas retoucher,art/export/bestiaire/golem_menhir/golem_menhir.glb
+gorgonite,monstre,nouveau (Atelier),5419,,installer tel quel ; ne pas retoucher,art/export/bestiaire/gorgonite/gorgonite.glb
+grenouille_alambic,monstre,nouveau (Atelier),5510,,installer tel quel ; ne pas retoucher,art/export/bestiaire/grenouille_alambic/grenouille_alambic.glb
+griffon_bourrasque,monstre,nouveau (Atelier),5638,,installer tel quel ; ne pas retoucher,art/export/bestiaire/griffon_bourrasque/griffon_bourrasque.glb
+grimoire_vorace,monstre,nouveau (Atelier),4846,,installer tel quel ; ne pas retoucher,art/export/bestiaire/grimoire_vorace/grimoire_vorace.glb
+guerrier_crocodile,boss,nouveau (Atelier),10928,,installer tel quel ; ne pas retoucher,art/export/bestiaire/guerrier_crocodile/guerrier_crocodile.glb
+guerriere_des_glaciers,monstre,nouveau (Atelier),5817,,installer tel quel ; ne pas retoucher,art/export/bestiaire/guerriere_des_glaciers/guerriere_des_glaciers.glb
+harfang_spectral,monstre,nouveau (Atelier),6126,,installer tel quel ; ne pas retoucher,art/export/bestiaire/harfang_spectral/harfang_spectral.glb
+heraut_du_vide,boss,nouveau (Atelier),13991,,installer tel quel ; ne pas retoucher,art/export/bestiaire/heraut_du_vide/heraut_du_vide.glb
+herisson_orageux,monstre,nouveau (Atelier),4564,,installer tel quel ; ne pas retoucher,art/export/bestiaire/herisson_orageux/herisson_orageux.glb
+hibou_augure,monstre,nouveau (Atelier),5243,,installer tel quel ; ne pas retoucher,art/export/bestiaire/hibou_augure/hibou_augure.glb
+hippocampe_paladin,monstre,nouveau (Atelier),7397,,installer tel quel ; ne pas retoucher,art/export/bestiaire/hippocampe_paladin/hippocampe_paladin.glb
+hydre_des_roseaux,monstre,nouveau (Atelier),5724,,installer tel quel ; ne pas retoucher,art/export/bestiaire/hydre_des_roseaux/hydre_des_roseaux.glb
+ifrit_des_caldeiras,monstre,nouveau (Atelier),8274,,installer tel quel ; ne pas retoucher,art/export/bestiaire/ifrit_des_caldeiras/ifrit_des_caldeiras.glb
+jeune_wyverne,monstre,nouveau (Atelier),3569,,installer tel quel ; ne pas retoucher,art/export/bestiaire/jeune_wyverne/jeune_wyverne.glb
+kitsune_sakura,boss,nouveau (Atelier),9604,,installer tel quel ; ne pas retoucher,art/export/bestiaire/kitsune_sakura/kitsune_sakura.glb
+kobold_prospecteur,monstre,nouveau (Atelier),4862,,installer tel quel ; ne pas retoucher,art/export/bestiaire/kobold_prospecteur/kobold_prospecteur.glb
+lancier_drakeide,monstre,nouveau (Atelier),5886,,installer tel quel ; ne pas retoucher,art/export/bestiaire/lancier_drakeide/lancier_drakeide.glb
+lanterne_des_abysses,monstre,nouveau (Atelier),5488,,installer tel quel ; ne pas retoucher,art/export/bestiaire/lanterne_des_abysses/lanterne_des_abysses.glb
+leviathan_couronne,boss,nouveau (Atelier),10905,,installer tel quel ; ne pas retoucher,art/export/bestiaire/leviathan_couronne/leviathan_couronne.glb
+liche_boreale,monstre,nouveau (Atelier),8077,,installer tel quel ; ne pas retoucher,art/export/bestiaire/liche_boreale/liche_boreale.glb
+licorne_noire,monstre,nouveau (Atelier),7215,,installer tel quel ; ne pas retoucher,art/export/bestiaire/licorne_noire/licorne_noire.glb
+lievre_givrepointe,monstre,nouveau (Atelier),3900,,installer tel quel ; ne pas retoucher,art/export/bestiaire/lievre_givrepointe/lievre_givrepointe.glb
+lion_solaire,monstre,nouveau (Atelier),5120,,installer tel quel ; ne pas retoucher,art/export/bestiaire/lion_solaire/lion_solaire.glb
+loup_devoreur_dhiver,boss,nouveau (Atelier),12040,,installer tel quel ; ne pas retoucher,art/export/bestiaire/loup_devoreur_dhiver/loup_devoreur_dhiver.glb
+luciole_lanternier,monstre,nouveau (Atelier),4120,,installer tel quel ; ne pas retoucher,art/export/bestiaire/luciole_lanternier/luciole_lanternier.glb
+lynx_mousseux,monstre,nouveau (Atelier),4785,,installer tel quel ; ne pas retoucher,art/export/bestiaire/lynx_mousseux/lynx_mousseux.glb
+magmaroc,monstre,nouveau (Atelier),7589,,installer tel quel ; ne pas retoucher,art/export/bestiaire/magmaroc/magmaroc.glb
+mammouth_glacier,boss,nouveau (Atelier),8952,,installer tel quel ; ne pas retoucher,art/export/bestiaire/mammouth_glacier/mammouth_glacier.glb
+mandragore_imperatrice,boss,nouveau (Atelier),11278,,installer tel quel ; ne pas retoucher,art/export/bestiaire/mandragore_imperatrice/mandragore_imperatrice.glb
+matriarche_prismatique,boss,nouveau (Atelier),10689,,installer tel quel ; ne pas retoucher,art/export/bestiaire/matriarche_prismatique/matriarche_prismatique.glb
+meduse_du_neant,monstre,nouveau (Atelier),6754,,installer tel quel ; ne pas retoucher,art/export/bestiaire/meduse_du_neant/meduse_du_neant.glb
+mere_des_bourbiers,boss,nouveau (Atelier),12668,,installer tel quel ; ne pas retoucher,art/export/bestiaire/mere_des_bourbiers/mere_des_bourbiers.glb
+momie_archiviste,monstre,nouveau (Atelier),6326,,installer tel quel ; ne pas retoucher,art/export/bestiaire/momie_archiviste/momie_archiviste.glb
+montagne_eveillee,boss,nouveau (Atelier),10816,,installer tel quel ; ne pas retoucher,art/export/bestiaire/montagne_eveillee/montagne_eveillee.glb
+morse_brise_banquise,monstre,nouveau (Atelier),3705,,installer tel quel ; ne pas retoucher,art/export/bestiaire/morse_brise_banquise/morse_brise_banquise.glb
+murene_des_epaves,monstre,nouveau (Atelier),5462,,installer tel quel ; ne pas retoucher,art/export/bestiaire/murene_des_epaves/murene_des_epaves.glb
+omega_9,boss,nouveau (Atelier),13718,,installer tel quel ; ne pas retoucher,art/export/bestiaire/omega_9/omega_9.glb
+ours_glacerune,monstre,nouveau (Atelier),6485,,installer tel quel ; ne pas retoucher,art/export/bestiaire/ours_glacerune/ours_glacerune.glb
+parasite_orbital,monstre,nouveau (Atelier),8770,,installer tel quel ; ne pas retoucher,art/export/bestiaire/parasite_orbital/parasite_orbital.glb
+passeur_sans_rive,monstre,nouveau (Atelier),7315,,installer tel quel ; ne pas retoucher,art/export/bestiaire/passeur_sans_rive/passeur_sans_rive.glb
+pegase_foudroye,monstre,nouveau (Atelier),5974,,installer tel quel ; ne pas retoucher,art/export/bestiaire/pegase_foudroye/pegase_foudroye.glb
+phalene_astrale,monstre,nouveau (Atelier),8922,,installer tel quel ; ne pas retoucher,art/export/bestiaire/phalene_astrale/phalene_astrale.glb
+pharaon_scarabee,boss,nouveau (Atelier),9420,,installer tel quel ; ne pas retoucher,art/export/bestiaire/pharaon_scarabee/pharaon_scarabee.glb
+phenix_cendre,monstre,nouveau (Atelier),8832,,installer tel quel ; ne pas retoucher,art/export/bestiaire/phenix_cendre/phenix_cendre.glb
+poisson_globe,monstre,nouveau (Atelier),4318,,installer tel quel ; ne pas retoucher,art/export/bestiaire/poisson_globe/poisson_globe.glb
+raie_des_dunes,monstre,nouveau (Atelier),4734,,installer tel quel ; ne pas retoucher,art/export/bestiaire/raie_des_dunes/raie_des_dunes.glb
+reine_mycelienne,boss,nouveau (Atelier),12542,,installer tel quel ; ne pas retoucher,art/export/bestiaire/reine_mycelienne/reine_mycelienne.glb
+requin_cuirasse,monstre,nouveau (Atelier),5764,,installer tel quel ; ne pas retoucher,art/export/bestiaire/requin_cuirasse/requin_cuirasse.glb
+roi_givre,boss,nouveau (Atelier),9384,,installer tel quel ; ne pas retoucher,art/export/bestiaire/roi_givre/roi_givre.glb
+sablier_errant,monstre,nouveau (Atelier),5002,,installer tel quel ; ne pas retoucher,art/export/bestiaire/sablier_errant/sablier_errant.glb
+salamandrin,monstre,nouveau (Atelier),3474,,installer tel quel ; ne pas retoucher,art/export/bestiaire/salamandrin/salamandrin.glb
+sanglier_chenelame,monstre,nouveau (Atelier),6575,,installer tel quel ; ne pas retoucher,art/export/bestiaire/sanglier_chenelame/sanglier_chenelame.glb
+sangsue_lanterne,monstre,nouveau (Atelier),4071,,installer tel quel ; ne pas retoucher,art/export/bestiaire/sangsue_lanterne/sangsue_lanterne.glb
+scaphandrier_noye,monstre,nouveau (Atelier),7702,,installer tel quel ; ne pas retoucher,art/export/bestiaire/scaphandrier_noye/scaphandrier_noye.glb
+scarabee_geode,monstre,nouveau (Atelier),3270,,installer tel quel ; ne pas retoucher,art/export/bestiaire/scarabee_geode/scarabee_geode.glb
+scaramecanique,monstre,nouveau (Atelier),5926,,installer tel quel ; ne pas retoucher,art/export/bestiaire/scaramecanique/scaramecanique.glb
+scorpionceau_des_dunes,monstre,nouveau (Atelier),4508,,installer tel quel ; ne pas retoucher,art/export/bestiaire/scorpionceau_des_dunes/scorpionceau_des_dunes.glb
+scribe_constelle,monstre,nouveau (Atelier),4675,,installer tel quel ; ne pas retoucher,art/export/bestiaire/scribe_constelle/scribe_constelle.glb
+seigneur_a_ramure,monstre,nouveau (Atelier),8491,,installer tel quel ; ne pas retoucher,art/export/bestiaire/seigneur_a_ramure/seigneur_a_ramure.glb
+sentinelle_astrolabe,monstre,nouveau (Atelier),5580,,installer tel quel ; ne pas retoucher,art/export/bestiaire/sentinelle_astrolabe/sentinelle_astrolabe.glb
+seraphel,boss,nouveau (Atelier),13311,,installer tel quel ; ne pas retoucher,art/export/bestiaire/seraphel/seraphel.glb
+serpent_a_plumes_solaire,boss,nouveau (Atelier),8296,,installer tel quel ; ne pas retoucher,art/export/bestiaire/serpent_a_plumes_solaire/serpent_a_plumes_solaire.glb
+serpent_devoreur_daurore,boss,nouveau (Atelier),13908,,installer tel quel ; ne pas retoucher,art/export/bestiaire/serpent_devoreur_daurore/serpent_devoreur_daurore.glb
+sirene_abyssale,monstre,nouveau (Atelier),6376,,installer tel quel ; ne pas retoucher,art/export/bestiaire/sirene_abyssale/sirene_abyssale.glb
+sorciere_des_vases,monstre,nouveau (Atelier),5475,,installer tel quel ; ne pas retoucher,art/export/bestiaire/sorciere_des_vases/sorciere_des_vases.glb
+souverain_des_etoiles,boss,nouveau (Atelier),13885,,installer tel quel ; ne pas retoucher,art/export/bestiaire/souverain_des_etoiles/souverain_des_etoiles.glb
+souverain_des_fosses,boss,nouveau (Atelier),14529,,installer tel quel ; ne pas retoucher,art/export/bestiaire/souverain_des_fosses/souverain_des_fosses.glb
+sphinge_des_enigmes,monstre,nouveau (Atelier),7182,,installer tel quel ; ne pas retoucher,art/export/bestiaire/sphinge_des_enigmes/sphinge_des_enigmes.glb
+sylvain_ronceux,monstre,nouveau (Atelier),3906,,installer tel quel ; ne pas retoucher,art/export/bestiaire/sylvain_ronceux/sylvain_ronceux.glb
+taupe_mineuse,monstre,nouveau (Atelier),4062,,installer tel quel ; ne pas retoucher,art/export/bestiaire/taupe_mineuse/taupe_mineuse.glb
+taureau_dobsidienne,monstre,nouveau (Atelier),4226,,installer tel quel ; ne pas retoucher,art/export/bestiaire/taureau_dobsidienne/taureau_dobsidienne.glb
+tetard_vaseux,monstre,nouveau (Atelier),3584,,installer tel quel ; ne pas retoucher,art/export/bestiaire/tetard_vaseux/tetard_vaseux.glb
+tete_de_pierre,monstre,nouveau (Atelier),4778,,installer tel quel ; ne pas retoucher,art/export/bestiaire/tete_de_pierre/tete_de_pierre.glb
+tisseuse_de_reves,boss,nouveau (Atelier),10371,,installer tel quel ; ne pas retoucher,art/export/bestiaire/tisseuse_de_reves/tisseuse_de_reves.glb
+titan_dos,boss,nouveau (Atelier),10090,,installer tel quel ; ne pas retoucher,art/export/bestiaire/titan_dos/titan_dos.glb
+tortue_cite,boss,nouveau (Atelier),12509,,installer tel quel ; ne pas retoucher,art/export/bestiaire/tortue_cite/tortue_cite.glb
+triton_harponneur,monstre,nouveau (Atelier),5278,,installer tel quel ; ne pas retoucher,art/export/bestiaire/triton_harponneur/triton_harponneur.glb
+tronc_grincheux,monstre,nouveau (Atelier),4178,,installer tel quel ; ne pas retoucher,art/export/bestiaire/tronc_grincheux/tronc_grincheux.glb
+tunnelier_adamantin,monstre,nouveau (Atelier),6906,,installer tel quel ; ne pas retoucher,art/export/bestiaire/tunnelier_adamantin/tunnelier_adamantin.glb
+vautour_couronne,monstre,nouveau (Atelier),3356,,installer tel quel ; ne pas retoucher,art/export/bestiaire/vautour_couronne/vautour_couronne.glb
+ver_fouisseur,monstre,nouveau (Atelier),5458,,installer tel quel ; ne pas retoucher,art/export/bestiaire/ver_fouisseur/ver_fouisseur.glb
+vieux_bayou,boss,nouveau (Atelier),9525,,installer tel quel ; ne pas retoucher,art/export/bestiaire/vieux_bayou/vieux_bayou.glb
+yack_caravanier,monstre,nouveau (Atelier),6588,,installer tel quel ; ne pas retoucher,art/export/bestiaire/yack_caravanier/yack_caravanier.glb
+baleine_harpe,monstre,reference,2890,,garder ; refaire les animations,art/export/rigs_fiches/baleine_harpe.glb
+baleine_navire_etoile,monstre,reference,2990,,garder ; refaire les animations,art/export/rigs_fiches/baleine_navire_etoile.glb
+baleine_navire_squelette,monstre,reference,2988,,garder ; refaire les animations,art/export/rigs_fiches/baleine_navire_squelette.glb
+bouffon_boite,monstre,reference,2980,,garder ; refaire les animations,art/export/rigs_fiches/bouffon_boite.glb
+cerbere_couronne,monstre,reference,2929,,garder ; refaire les animations,art/export/rigs_fiches/cerbere_couronne.glb
+cerf_celeste,monstre,reference,2996,,garder ; refaire les animations,art/export/rigs_fiches/cerf_celeste.glb
+chauve_souris_geode,monstre,reference,2986,,garder ; refaire les animations,art/export/rigs_fiches/chauve_souris_geode.glb
+corbeau_turquoise,monstre,reference,982,,garder ; refaire les animations,art/export/rigs_fiches/corbeau_turquoise.glb
+crocodile_violet_herbe,monstre,reference,2646,,garder ; refaire les animations,art/export/rigs_fiches/crocodile_violet_herbe.glb
+dino_champignon,monstre,reference,2998,,garder ; refaire les animations,art/export/rigs_fiches/dino_champignon.glb
+dino_noir_croissants,monstre,reference,2978,,garder ; refaire les animations,art/export/rigs_fiches/dino_noir_croissants.glb
+djinn_soleil_noir,monstre,reference,2668,,garder ; refaire les animations,art/export/rigs_fiches/djinn_soleil_noir.glb
+dragon_lune_orange,monstre,reference,2999,,garder ; refaire les animations,art/export/rigs_fiches/dragon_lune_orange.glb
+dragon_sakura_blanc,monstre,reference,2618,,garder ; refaire les animations,art/export/rigs_fiches/dragon_sakura_blanc.glb
+dragonnet_rouge_ailes_beige,monstre,reference,1838,,garder ; refaire les animations,art/export/rigs_fiches/dragonnet_rouge_ailes_beige.glb
+elephant_cirque,monstre,reference,2875,,garder ; refaire les animations,art/export/rigs_fiches/elephant_cirque.glb
+fee_etoile_violette,monstre,reference,3060,,garder ; refaire les animations,art/export/rigs_fiches/fee_etoile_violette.glb
+fleur_carnivore,monstre,reference,2990,,garder ; refaire les animations,art/export/rigs_fiches/fleur_carnivore.glb
+golem_duo_noir_blanc,monstre,reference,2780,,garder ; refaire les animations,art/export/rigs_fiches/golem_duo_noir_blanc.glb
+golem_livre_rose,monstre,reference,2984,,garder ; refaire les animations,art/export/rigs_fiches/golem_livre_rose.glb
+golem_pierre_bleu,monstre,reference,3007,,garder ; refaire les animations,art/export/rigs_fiches/golem_pierre_bleu.glb
+kitsune_trois_queues,monstre,reference,3215,,garder ; refaire les animations,art/export/rigs_fiches/kitsune_trois_queues.glb
+loup_cristal_violet,monstre,reference,3012,,garder ; refaire les animations,art/export/rigs_fiches/loup_cristal_violet.glb
+loup_etoile_bleu,monstre,reference,2986,,garder ; refaire les animations,art/export/rigs_fiches/loup_etoile_bleu.glb
+mage_horloge,monstre,reference,2958,,garder ; refaire les animations,art/export/rigs_fiches/mage_horloge.glb
+mante_geode_bouche,monstre,reference,2980,,garder ; refaire les animations,art/export/rigs_fiches/mante_geode_bouche.glb
+oni_tambours,monstre,reference,2597,,garder ; refaire les animations,art/export/rigs_fiches/oni_tambours.glb
+orque_dino_magma,monstre,reference,2896,,garder ; refaire les animations,art/export/rigs_fiches/orque_dino_magma.glb
+ours_polaire_lune,monstre,reference,3000,,garder ; refaire les animations,art/export/rigs_fiches/ours_polaire_lune.glb
+pegase_mecanique,monstre,reference,2984,,garder ; refaire les animations,art/export/rigs_fiches/pegase_mecanique.glb
+phenix_eventails,monstre,reference,2982,,garder ; refaire les animations,art/export/rigs_fiches/phenix_eventails.glb
+ptero_jaune_blanc,monstre,reference,2278,,garder ; refaire les animations,art/export/rigs_fiches/ptero_jaune_blanc.glb
+requin_violet_planete,monstre,reference,2977,,garder ; refaire les animations,art/export/rigs_fiches/requin_violet_planete.glb
+rhinoceros_corne_or,monstre,reference,2964,,garder ; refaire les animations,art/export/rigs_fiches/rhinoceros_corne_or.glb
+rongeur_gris_creme,monstre,reference,1368,,garder ; refaire les animations,art/export/rigs_fiches/rongeur_gris_creme.glb
+smilodon_rose,monstre,reference,2994,,garder ; refaire les animations,art/export/rigs_fiches/smilodon_rose.glb
+taupe_geode_violette,monstre,reference,1640,,garder ; refaire les animations,art/export/rigs_fiches/taupe_geode_violette.glb
+trex_rouge_flamme,monstre,reference,2986,,garder ; refaire les animations,art/export/rigs_fiches/trex_rouge_flamme.glb
+alchimiste_des_mirages,monstre,retire,8072,momie_archiviste,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+ame_des_congeres,monstre,retire,6428,liche_boreale,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+anguille_des_catacombes,monstre,retire,6574,dragon_astral,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+anguille_des_clairieres,monstre,retire,6408,lynx_mousseux,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sylve_grise.glb
+antilope_des_chenes,monstre,retire,9298,licorne_noire,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_06.glb
+antilope_des_neiges,monstre,retire,8482,lievre_givrepointe,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_08.glb
+antilope_solaire,monstre,retire,9770,sphinge_des_enigmes,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_05.glb
+araignee_de_bruine,monstre,retire,7104,,ne plus faire apparaitre ; demander a Atelier si une quete en a besoin,art/export/monstres/sylve_grise.glb
+archiviste_desseche,boss,retire,5996,momie_archiviste,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+barde_de_lave,monstre,retire,7616,forgeronne_infernale,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+basilic_d_ocre,monstre,retire,6574,cobra_oracle,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+basilic_de_la_couronne,monstre,retire,6298,chauve_glace,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+basilic_des_brumes,monstre,retire,6574,basilic_tourbeux,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+blaireau_scintillant,monstre,retire,9434,ours_glacerune,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_06.glb
+blob_royal,monstre,retire,5960,coffre_mimique,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+bouquetin_ferreux,monstre,retire,8082,bouquetin_gravelame,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_09.glb
+brigand_des_congeres,monstre,retire,7572,guerriere_des_glaciers,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+bucheron_des_nenuphars,monstre,retire,7788,docteur_corbin,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+bucheron_moussu,monstre,retire,7876,sylvain_ronceux,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sylve_grise.glb
+buffle_des_canyons,monstre,retire,10114,scorpionceau_des_dunes,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_03.glb
+cendrier_premier,boss,retire,7736,,ne plus faire apparaitre ; demander a Atelier si une quete en a besoin,art/export/monstres/cendres_vives.glb
+cerf_blanc_des_brumes,boss,retire,10266,cerf_lunaire,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_03.glb
+cerf_des_nenuphars,monstre,retire,8762,basilic_tourbeux,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_07.glb
+cerf_des_tombes,monstre,retire,11338,sphinge_des_enigmes,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_01.glb
+cerf_spectre,monstre,retire,9786,,ne plus faire apparaitre ; demander a Atelier si une quete en a besoin,art/export/rigs/quadrupedes_split/quadrupedes_05.glb
+chacal_des_brumes,monstre,retire,10258,hydre_des_roseaux,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_02.glb
+chacal_des_fougeres,monstre,retire,9938,lynx_mousseux,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_04.glb
+chacal_vitreux,monstre,retire,10170,chacal_sentinelle,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_03.glb
+chat_incandescent,monstre,retire,10130,cendrelin,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_03.glb
+chauve_souris_des_gorges,monstre,retire,2782,chauve_cristal,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+chevalier_azur,monstre,retire,7360,armure_vide,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+chevalier_luisant,monstre,retire,7648,sorciere_des_vases,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+chevre_egaree,monstre,retire,9730,hydre_des_roseaux,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_04.glb
+chevre_royale,monstre,retire,9522,lion_solaire,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_06.glb
+chouette_grise,monstre,retire,2646,hibou_augure,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sylve_grise.glb
+cigogne_des_joncs,monstre,retire,2714,luciole_lanternier,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+cloporte_de_minerai,monstre,retire,7940,scarabee_geode,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+coleoptere_des_fougeres,monstre,retire,3600,tronc_grincheux,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sylve_grise.glb
+coleoptere_des_joncs,monstre,retire,3600,tetard_vaseux,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+coleoptere_des_tombes,monstre,retire,7312,scorpionceau_des_dunes,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+coleoptere_du_magma,monstre,retire,7784,crapaud_forgeron,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+colosse_des_chenes,monstre,retire,7012,seigneur_a_ramure,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sylve_grise.glb
+colosse_des_gorges,monstre,retire,6912,golem_menhir,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+colosse_egare,monstre,retire,7012,docteur_corbin,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+contremaitre_de_fer,boss,retire,8264,,ne plus faire apparaitre ; demander a Atelier si une quete en a besoin,art/export/monstres/col_noir.glb
+corbeau_des_canyons,monstre,retire,2514,vautour_couronne,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+corbeau_des_chenes,monstre,retire,2714,hibou_augure,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sylve_grise.glb
+couleuvre_de_granit,monstre,retire,6728,gorgonite,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+crabe_des_bassins,monstre,retire,3728,herisson_orageux,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/champs_de_sel.glb
+crabe_des_colonnes,monstre,retire,3320,scaramecanique,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+crabe_du_magma,monstre,retire,3296,magmaroc,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+crapaud_de_tourbe,monstre,retire,5984,grenouille_alambic,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+crapaud_des_cendres,monstre,retire,8082,crapaud_forgeron,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_09.glb
+eboulis_du_bourbier,monstre,retire,6144,sorciere_des_vases,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+elementaire_de_lave,monstre,retire,7232,magmaroc,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+encre_vivante,monstre,retire,5704,grimoire_vorace,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+esprit_ardent,monstre,retire,6992,ifrit_des_caldeiras,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+esprit_des_falaises,monstre,retire,8000,,ne plus faire apparaitre ; demander a Atelier si une quete en a besoin,art/export/monstres/rives.glb
+esprit_givre,monstre,retire,6448,liche_boreale,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+fantome_du_vent,monstre,retire,8224,jeune_wyverne,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+faucheur_des_banquises,monstre,retire,8028,guerriere_des_glaciers,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+faucheur_incandescent,monstre,retire,7888,cendrelin,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+faucon_des_congeres,monstre,retire,2642,harfang_spectral,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+fennec_de_glace,monstre,retire,11826,lievre_givrepointe,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_01.glb
+feu_follet,monstre,retire,6452,passeur_sans_rive,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+flamant_des_mosaiques,monstre,retire,2518,phalene_astrale,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+forgeron_calcine,monstre,retire,8400,forgeronne_infernale,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+forgeron_des_caravanes,monstre,retire,7736,momie_archiviste,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+garde_ardent,monstre,retire,8252,forgeronne_infernale,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+garde_de_givre,monstre,retire,7588,lancier_drakeide,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+gardien_ardent,monstre,retire,7420,magmaroc,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+gardien_des_dunes,monstre,retire,7128,colosse_ensable,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+gardien_des_sables,monstre,retire,8068,colosse_ensable,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+gardien_du_col_glace,boss,retire,6988,roi_givre,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+gargouille_des_chenes,monstre,retire,7992,tronc_grincheux,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sylve_grise.glb
+gargouille_incandescente,monstre,retire,6772,magmaroc,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+gelatin_des_aurores,monstre,retire,5960,liche_boreale,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+gelee_de_givre,monstre,retire,5844,lievre_givrepointe,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+gelee_des_crateres,monstre,retire,5888,ifrit_des_caldeiras,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+gelee_pale,monstre,retire,5456,grenouille_alambic,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+gladiateur_des_ruines,monstre,retire,7772,sentinelle_astrolabe,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+gobelin_des_arenes,monstre,retire,7594,sentinelle_astrolabe,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+gobelin_mineur,monstre,retire,7312,kobold_prospecteur,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+golem_de_schiste,monstre,retire,6500,golem_menhir,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+grenouille_alpine,monstre,retire,9626,drake_amethyste,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_05.glb
+grenouille_des_neiges,monstre,retire,10266,ours_glacerune,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_02.glb
+grue_ancestrale,monstre,retire,2702,cherubin_mecanique,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+harfang_tranchant,monstre,retire,2706,harfang_spectral,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+heron_de_marbre,monstre,retire,2514,belouga_des_nuees,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+heron_des_cimes,monstre,retire,2714,jeune_wyverne,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+hibou_de_l_ergs,monstre,retire,2582,raie_des_dunes,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+hibou_des_dunes,monstre,retire,2586,vautour_couronne,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+hibou_des_geysers,monstre,retire,2710,phenix_cendre,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+homard_des_gorges,monstre,retire,4988,arachne_prisme,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+homard_moussu,monstre,retire,5808,tronc_grincheux,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sylve_grise.glb
+homard_sacre,monstre,retire,4448,parasite_orbital,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+kiwi_chat_rougeoyant,monstre,retire,2514,phenix_cendre,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+lancier_des_canyons,monstre,retire,7600,chacal_sentinelle,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+lancier_egare,monstre,retire,7528,sorciere_des_vases,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+lancier_fantomatique,monstre,retire,7500,sorciere_des_vases,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+lemur_des_eboulis,monstre,retire,10522,pegase_foudroye,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_02.glb
+lemur_des_marecages,monstre,retire,12218,basilic_tourbeux,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_01.glb
+lemur_des_tourbieres,monstre,retire,8394,hydre_des_roseaux,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_09.glb
+lezard_des_canyons,monstre,retire,8546,sphinge_des_enigmes,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_08.glb
+lezard_des_mosaiques,monstre,retire,10226,gargouillon_dombre,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_03.glb
+lezard_du_magma,monstre,retire,10578,salamandrin,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_01.glb
+libellule_des_vases,monstre,retire,1552,luciole_lanternier,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+libellule_pale,monstre,retire,2570,luciole_lanternier,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+lion_de_braise,monstre,retire,10010,taureau_dobsidienne,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_04.glb
+lionne_de_la_couronne,monstre,retire,9722,morse_brise_banquise,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_05.glb
+loup_blanc,monstre,retire,9746,morse_brise_banquise,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_05.glb
+loup_rose,monstre,retire,9426,crapaud_forgeron,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_05.glb
+lynx_des_congeres,monstre,retire,10066,lievre_givrepointe,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_03.glb
+mage_des_brumes,monstre,retire,7248,dryade_sauvageonne,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sylve_grise.glb
+mangouste_des_neiges,monstre,retire,10578,yack_caravanier,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_02.glb
+mante_solaire,monstre,retire,4960,scorpionceau_des_dunes,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+marmotte_des_arenes,monstre,retire,8754,gardien_jade,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_07.glb
+marmotte_des_ruines,monstre,retire,8698,gargouillon_dombre,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_07.glb
+matriarche_des_galeries,boss,retire,2738,matriarche_prismatique,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+menhir_sacre,monstre,retire,7364,tete_de_pierre,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+mere_des_noyes,boss,retire,8828,mere_des_bourbiers,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+mille_pattes_fantomatique,monstre,retire,3812,sangsue_lanterne,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+mirage,monstre,retire,7068,raie_des_dunes,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+momie_de_sel,monstre,retire,8064,momie_archiviste,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+mouette_murmurante,monstre,retire,2642,hibou_augure,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sylve_grise.glb
+mouflon_cristallin,monstre,retire,9234,lievre_givrepointe,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_07.glb
+mouflon_des_dunes,monstre,retire,9834,sphinge_des_enigmes,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_04.glb
+mucilage_de_granit,monstre,retire,5636,belier_foudre,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+murene_des_sous_bois,monstre,retire,6452,cerf_lunaire,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sylve_grise.glb
+naga_des_caravanes,monstre,retire,6552,cobra_oracle,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+naga_des_forges,monstre,retire,6132,taureau_dobsidienne,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+naga_nocturne,monstre,retire,6452,hydre_des_roseaux,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+naga_royal,monstre,retire,6158,dragon_astral,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+nautile_des_banquises,monstre,retire,4660,morse_brise_banquise,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+necromant_des_clairieres,monstre,retire,7696,seigneur_a_ramure,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sylve_grise.glb
+necromant_des_glaciers,monstre,retire,7992,kobold_prospecteur,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+noye,monstre,retire,7622,passeur_sans_rive,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+ombre_des_temples,monstre,retire,6772,scribe_constelle,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+ours_des_fougeres,monstre,retire,8450,sanglier_chenelame,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_08.glb
+ours_des_igloos,monstre,retire,9554,ours_glacerune,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_05.glb
+pangolin_des_forges,monstre,retire,10330,salamandrin,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_02.glb
+pangolin_des_gorges,monstre,retire,8834,tunnelier_adamantin,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_07.glb
+pangolin_enchante,monstre,retire,10402,sanglier_chenelame,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_02.glb
+panthere_des_chenes,monstre,retire,11602,lynx_mousseux,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_01.glb
+paon_des_crateres,monstre,retire,2906,phenix_cendre,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+paon_des_tourbieres,monstre,retire,2586,luciole_lanternier,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+papillon_des_lanternes,monstre,retire,2518,luciole_lanternier,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+papillon_scintillant,monstre,retire,2702,chauve_glace,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+pelerin_des_crateres,monstre,retire,8008,forgeronne_infernale,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+perroquet_des_dunes,monstre,retire,2766,,ne plus faire apparaitre ; demander a Atelier si une quete en a besoin,art/export/monstres/rives.glb
+phenix_de_glace,monstre,retire,2774,dragon_de_givre,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+phenix_de_granit,monstre,retire,2642,griffon_bourrasque,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+pie_des_marees,monstre,retire,2714,,ne plus faire apparaitre ; demander a Atelier si une quete en a besoin,art/export/monstres/rives.glb
+pillard_des_arenes,monstre,retire,7588,gardienne_des_balances,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+pillard_des_cretes,monstre,retire,7656,lancier_drakeide,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+prophete_des_cimes,monstre,retire,7628,lancier_drakeide,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+python_de_givre,monstre,retire,6014,gorgonite,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+python_scintillant,monstre,retire,6372,chauve_glace,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+rat_des_glaciers,monstre,retire,9938,taupe_mineuse,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_04.glb
+rat_des_pics,monstre,retire,8610,taupe_mineuse,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_07.glb
+renard_des_mosaiques,monstre,retire,8522,lion_solaire,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_08.glb
+renard_flamboyant,monstre,retire,9418,chacal_sentinelle,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_05.glb
+renard_luisant,monstre,retire,8610,basilic_tourbeux,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_08.glb
+revenant_alpin,monstre,retire,7904,kobold_prospecteur,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+revenant_egare,monstre,retire,8520,passeur_sans_rive,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+revenant_gele,monstre,retire,7808,liche_boreale,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+salamandre,monstre,retire,8946,salamandrin,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_07.glb
+sangsue_geante,monstre,retire,6548,sangsue_lanterne,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+scarabee_braise,monstre,retire,7384,taureau_dobsidienne,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+scarabee_de_glace,monstre,retire,10008,morse_brise_banquise,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+scolopendre_de_veine,monstre,retire,6624,tunnelier_adamantin,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+scorie_bouillante,monstre,retire,5608,cendrelin,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+scorpion_de_verre,monstre,retire,4672,scorpionceau_des_dunes,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+scribe_mecanique,monstre,retire,8688,scaramecanique,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+sentinelle_de_pierre,monstre,retire,7224,gargouille_vitrail,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+serpent_des_fumerolles,monstre,retire,6452,crapaud_forgeron,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+singe_des_recifs,monstre,retire,10066,,ne plus faire apparaitre ; demander a Atelier si une quete en a besoin,art/export/rigs/quadrupedes_split/quadrupedes_03.glb
+slime_des_clairieres,monstre,retire,5892,chaman_cepe,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sylve_grise.glb
+slime_des_tombes,monstre,retire,5680,raie_des_dunes,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+sorciere_de_la_couronne,monstre,retire,7960,guerriere_des_glaciers,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+souche_marcheuse,monstre,retire,3560,tronc_grincheux,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sylve_grise.glb
+souvenir_du_premier_forgeron,boss,retire,7772,,ne plus faire apparaitre ; demander a Atelier si une quete en a besoin,art/export/monstres/antique_couronne.glb
+spadassin_sylvestre,monstre,retire,8552,sylvain_ronceux,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sylve_grise.glb
+spectre_enchante,monstre,retire,6472,dryade_sauvageonne,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sylve_grise.glb
+spectre_lanterne_des_sables,monstre,retire,7092,raie_des_dunes,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+spectre_lanterne_royal,monstre,retire,8024,sablier_errant,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+spore_errante,monstre,retire,7228,chaman_cepe,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sylve_grise.glb
+statue_des_igloos,monstre,retire,6500,guerriere_des_glaciers,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+statue_des_mosaiques,monstre,retire,8424,tete_de_pierre,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+statue_veilleuse,boss,retire,7680,,ne plus faire apparaitre ; demander a Atelier si une quete en a besoin,art/export/monstres/antique_couronne.glb
+tamanoir_alpin,monstre,retire,8546,drake_amethyste,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_08.glb
+tamanoir_des_tombes,monstre,retire,8354,chacal_sentinelle,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_09.glb
+tapir_des_crateres,monstre,retire,9378,taureau_dobsidienne,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_06.glb
+tapir_fantomatique,monstre,retire,8282,hydre_des_roseaux,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_09.glb
+taureau_des_mosaiques,monstre,retire,9162,gargouillon_dombre,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_06.glb
+taureau_des_racines,monstre,retire,8930,sanglier_chenelame,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_07.glb
+tigre_du_magma,monstre,retire,8290,salamandrin,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_09.glb
+tique_des_neiges,monstre,retire,4960,morse_brise_banquise,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+tortue_de_fange,monstre,retire,5212,basilic_tourbeux,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/brume_noire.glb
+tortue_des_catacombes,monstre,retire,9354,gardien_jade,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_06.glb
+tortue_tank_des_eboulis,monstre,retire,7312,scarabee_geode,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+totem_des_congeres,monstre,retire,7344,guerriere_des_glaciers,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
+vautour_alpin,monstre,retire,2574,griffon_bourrasque,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/col_noir.glb
+vautour_ardent,monstre,retire,2778,phenix_cendre,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/cendres_vives.glb
+vautour_des_ruines,monstre,retire,3002,vautour_couronne,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+ver_des_dunes,monstre,retire,6408,ver_fouisseur,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/sablerune.glb
+wyrm_de_la_faille,boss,retire,6578,,ne plus faire apparaitre ; demander a Atelier si une quete en a besoin,art/export/monstres/cendres_vives.glb
+wyverne_antique,monstre,retire,2718,cherubin_mecanique,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/antique_couronne.glb
+yack_moussu,monstre,retire,8178,licorne_noire,ne plus faire apparaitre ; nouveau modele prevu,art/export/rigs/quadrupedes_split/quadrupedes_09.glb
+yeti_de_crete,monstre,retire,5928,ours_glacerune,ne plus faire apparaitre ; nouveau modele prevu,art/export/monstres/couronne_blanche.glb
