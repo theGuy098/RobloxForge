@@ -94,13 +94,12 @@ Quatrième session : relire chaque livraison, la brancher (fichiers réservés a
 **Ce fichier est le seul suivi.** Il est sur GitHub ; toute session le met à jour et le pousse.
 
 Prochaine action exacte :
-- **PC** (29 décembre, 6 h 55) :
-  1. Fiches 01 à 36 et 38 à 40 écrites. Lots 37, 41 à 49, 57 et 58 en lecture. Ensuite : contrôle du pilote (`docs/analyse/fiches/00_controle_pilote.md`), puis lots 50 à 56.
-  2. GitHub marche sur ce PC. Une seule pull request pour tout : la 2, tenue par le nuage, qui reprend la branche `reprise/session-studio`.
-  3. MCP de Studio **pas activé** : l'accord plein écran demandé à 6 h 45 est resté sans réponse. Le redemander seulement quand le créateur écrit. Rien ne peut être importé avant.
+- **PC** (29 décembre, 11 h 55) :
+  1. Analyse close à la demande du créateur : **plus de sous-agents de lecture**. Lots 37, 42, 50 à 57 seulement survolés (`docs/analyse/fiches/59_survol_rapide.md`) ; ouvrir le fichier avant de le modifier.
+  2. Le PC n'ouvre aucun front de code : la quatrième session du nuage tient les 14 fronts avec 15 agents. Suivre ses envois, contrôler sa pull request 3, reprendre ce qui resterait si elle est coupée.
+  3. MCP de Studio **pas activé** : accord plein écran demandé à 6 h 45 et 11 h 45, sans réponse. Le redemander seulement quand le créateur est devant son PC. Rien ne peut être importé avant.
   4. Copie de sécurité : `place/Orrevane_2026-12-29_0120.rbxl` (35,5 Mo, sur le PC seulement), jamais rouverte pour contrôle.
-  5. Lecteurs : Haiku 5.5, Sonnet 5.6 au maximum (demande du créateur).
-  6. À montrer au créateur : `MapAdmin.lua:10` contient un nom de compte en dur dans un dépôt public.
+  5. À montrer au créateur : `MapAdmin.lua:10` contient un nom de compte en dur dans un dépôt public ; `docs/REPRISE_SESSION_LOCALE.md:41` rappelle une ancienne clé Roblox à révoquer (la clé elle-même n'y est pas).
 - **Nuage** : porte 1 de l'analyse (documents qui commandent, `docs/analyse/JEU.md`), puis la vague 1 de `08_PLAN.md`.
 
 ### Décisions du créateur, nuit du 28 au 29 décembre 2026 (elles passent avant le kit)
