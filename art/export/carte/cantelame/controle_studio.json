@@ -151,19 +151,19 @@
  },
  "cantelame_maison_cour": {
   "pieces": 6,
-  "triangles": 24556,
+  "triangles": 24884,
   "envers": 0.0,
   "erreurs": []
  },
  "cantelame_maison_cour_LOD1": {
   "pieces": 5,
-  "triangles": 6588,
+  "triangles": 6732,
   "envers": 0.0,
   "erreurs": []
  },
  "cantelame_maison_cour_LOD2": {
   "pieces": 5,
-  "triangles": 5008,
+  "triangles": 5152,
   "envers": 0.0,
   "erreurs": []
  },
@@ -253,19 +253,19 @@
  },
  "cantelame_maison_marchand": {
   "pieces": 6,
-  "triangles": 13744,
+  "triangles": 15760,
   "envers": 0.0,
   "erreurs": []
  },
  "cantelame_maison_marchand_LOD1": {
   "pieces": 6,
-  "triangles": 4356,
+  "triangles": 4876,
   "envers": 0.0,
   "erreurs": []
  },
  "cantelame_maison_marchand_LOD2": {
   "pieces": 6,
-  "triangles": 3512,
+  "triangles": 3856,
   "envers": 0.0,
   "erreurs": []
  },

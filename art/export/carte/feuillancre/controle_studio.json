@@ -173,6 +173,78 @@
   "envers": 0.0001,
   "erreurs": []
  },
+ "feuillancre_appentis": {
+  "pieces": 6,
+  "triangles": 7196,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "feuillancre_appentis_LOD1": {
+  "pieces": 5,
+  "triangles": 2156,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "feuillancre_appentis_LOD2": {
+  "pieces": 4,
+  "triangles": 358,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "feuillancre_appentis_cordes": {
+  "pieces": 6,
+  "triangles": 7464,
+  "envers": 0.0004,
+  "erreurs": []
+ },
+ "feuillancre_appentis_cordes_LOD1": {
+  "pieces": 5,
+  "triangles": 2232,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "feuillancre_appentis_cordes_LOD2": {
+  "pieces": 4,
+  "triangles": 372,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "feuillancre_appentis_cordes_porte": {
+  "pieces": 2,
+  "triangles": 796,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "feuillancre_appentis_paniers": {
+  "pieces": 6,
+  "triangles": 7172,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "feuillancre_appentis_paniers_LOD1": {
+  "pieces": 5,
+  "triangles": 2150,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "feuillancre_appentis_paniers_LOD2": {
+  "pieces": 4,
+  "triangles": 358,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "feuillancre_appentis_paniers_porte": {
+  "pieces": 2,
+  "triangles": 796,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "feuillancre_appentis_porte": {
+  "pieces": 2,
+  "triangles": 796,
+  "envers": 0.0001,
+  "erreurs": []
+ },
  "feuillancre_maison_bambou": {
   "pieces": 5,
   "triangles": 15906,
@@ -204,6 +276,102 @@
   "erreurs": []
  },
  "feuillancre_maison_bambou_porte": {
+  "pieces": 2,
+  "triangles": 796,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "feuillancre_maison_champignon": {
+  "pieces": 6,
+  "triangles": 9354,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "feuillancre_maison_champignon_LOD1": {
+  "pieces": 6,
+  "triangles": 2796,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "feuillancre_maison_champignon_LOD2": {
+  "pieces": 4,
+  "triangles": 466,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "feuillancre_maison_champignon_porte": {
+  "pieces": 2,
+  "triangles": 796,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "feuillancre_maison_cordier": {
+  "pieces": 6,
+  "triangles": 12636,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "feuillancre_maison_cordier_LOD1": {
+  "pieces": 6,
+  "triangles": 3790,
+  "envers": 0.002,
+  "erreurs": []
+ },
+ "feuillancre_maison_cordier_LOD2": {
+  "pieces": 5,
+  "triangles": 630,
+  "envers": 0.0005,
+  "erreurs": []
+ },
+ "feuillancre_maison_cordier_porte": {
+  "pieces": 2,
+  "triangles": 796,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "feuillancre_maison_cosse": {
+  "pieces": 6,
+  "triangles": 7260,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "feuillancre_maison_cosse_LOD1": {
+  "pieces": 6,
+  "triangles": 2176,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "feuillancre_maison_cosse_LOD2": {
+  "pieces": 5,
+  "triangles": 360,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "feuillancre_maison_cosse_porte": {
+  "pieces": 2,
+  "triangles": 796,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "feuillancre_maison_double": {
+  "pieces": 6,
+  "triangles": 19976,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "feuillancre_maison_double_LOD1": {
+  "pieces": 6,
+  "triangles": 5992,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "feuillancre_maison_double_LOD2": {
+  "pieces": 5,
+  "triangles": 998,
+  "envers": 0.001,
+  "erreurs": []
+ },
+ "feuillancre_maison_double_porte": {
   "pieces": 2,
   "triangles": 796,
   "envers": 0.0001,
@@ -336,6 +504,54 @@
   "erreurs": []
  },
  "feuillancre_maison_racine_porte": {
+  "pieces": 2,
+  "triangles": 796,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "feuillancre_maison_ruche": {
+  "pieces": 6,
+  "triangles": 7344,
+  "envers": 0.0003,
+  "erreurs": []
+ },
+ "feuillancre_maison_ruche_LOD1": {
+  "pieces": 5,
+  "triangles": 2200,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "feuillancre_maison_ruche_LOD2": {
+  "pieces": 3,
+  "triangles": 364,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "feuillancre_maison_ruche_porte": {
+  "pieces": 2,
+  "triangles": 796,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "feuillancre_maison_serre": {
+  "pieces": 6,
+  "triangles": 15426,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "feuillancre_maison_serre_LOD1": {
+  "pieces": 6,
+  "triangles": 4624,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "feuillancre_maison_serre_LOD2": {
+  "pieces": 4,
+  "triangles": 770,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "feuillancre_maison_serre_porte": {
   "pieces": 2,
   "triangles": 796,
   "envers": 0.0001,
@@ -587,6 +803,42 @@
   "envers": 0.0,
   "erreurs": []
  },
+ "maison_des_baumes": {
+  "pieces": 5,
+  "triangles": 23208,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_des_baumes_LOD1": {
+  "pieces": 5,
+  "triangles": 6962,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "maison_des_baumes_LOD2": {
+  "pieces": 4,
+  "triangles": 1160,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_des_baumes_interieur": {
+  "pieces": 6,
+  "triangles": 6508,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_des_baumes_interieur_LOD1": {
+  "pieces": 6,
+  "triangles": 1952,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "maison_des_baumes_porte": {
+  "pieces": 2,
+  "triangles": 796,
+  "envers": 0.0001,
+  "erreurs": []
+ },
  "maison_etreinte": {
   "pieces": 6,
   "triangles": 21992,
@@ -609,6 +861,24 @@
   "pieces": 2,
   "triangles": 796,
   "envers": 0.0001,
+  "erreurs": []
+ },
+ "tribune_floraison": {
+  "pieces": 5,
+  "triangles": 11388,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "tribune_floraison_LOD1": {
+  "pieces": 3,
+  "triangles": 3416,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "tribune_floraison_LOD2": {
+  "pieces": 3,
+  "triangles": 568,
+  "envers": 0.0,
   "erreurs": []
  }
 }

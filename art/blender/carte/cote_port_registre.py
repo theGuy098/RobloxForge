@@ -52,7 +52,7 @@ _bras = dict(max_pieces=5, base=False, fin=True, ratio2=0.3, plus={"base_libre":
 m("semaphore_regulateur", "Grand bras du sémaphore", 2, "lieu", L.regulateur, "Origine au pivot ; tourne autour de Y. Indicateurs aux points pivot_gauche et pivot_droit.", **_bras)
 m("semaphore_indicateur", "Petit bras du sémaphore", 2, "lieu", L.indicateur, "Origine au pivot ; à poser deux fois.", **_bras)
 
-_an = dict(max_pieces=6, tex={"Stone": "pierre_lisse"}, alias={"Trim": "Roof", "Rope": "Wood", "Sail": "Stone", "Wall": "Stone", "Moss": "Accent"})
+_an = dict(repare=True, max_pieces=6, tex={"Stone": "pierre_lisse"}, alias={"Trim": "Roof", "Rope": "Wood", "Sail": "Stone", "Wall": "Stone", "Moss": "Accent"})
 for _i, (_f, _t, _n) in enumerate((
         (N.anse_1, "la Barque retournée", "Coque de 30 studs retournée, porte percée dans le tableau arrière."),
         (N.anse_2, "les Jumelles", "Deux petites coques côte à côte sur un mur de bois flotté."),
@@ -61,8 +61,8 @@ for _i, (_f, _t, _n) in enumerate((
         (N.anse_5, "le Château-de-poupe", "Arrière de navire redressé en maison, mât scié et vigie.")), 1):
     m(f"anse_maison_{_i}", f"Anse-aux-Mouettes, {_t}", 3, "maison", _f, _n + " Vent venant de -X.", **_an)
 m("anse_fumoir", "Fumoir à poisson", 3, "lieu", N.fumoir, "Porte ouverte sur les rangs de poissons, braises, lanterneau à abat-son.", **_an)
-m("anse_chapelle", "Chapelle des marins", 3, "lieu", N.chapelle, "Clocher-mur à deux cloches, porche en étraves, ex-voto, rames des disparus. Non visitable.", max_pieces=8, alias={"Trim": "Roof", "Rope": "Wood", "Moss": "Accent"})
-m("anse_sechoir_poisson", "Séchoir à poissons", 3, "petit", N.sechoir_poisson, "", max_pieces=5)
-m("anse_sechoir_filets", "Séchoir à filets", 3, "petit", N.sechoir_filets, "", max_pieces=5)
-m("anse_dune_a", "Dune adossée, grande", 3, "petit", N.dune_a, "26 x 9, haute de 6 : poser le dos (+Y) contre un mur, côté vent.", max_pieces=2)
-m("anse_dune_b", "Dune adossée, petite", 3, "petit", N.dune_b, "15 x 6, haute de 3.", max_pieces=2)
+m("anse_chapelle", "Chapelle des marins", 3, "lieu", N.chapelle, "Clocher-mur à deux cloches, porche en étraves, ex-voto, rames des disparus. Non visitable.", repare=True, max_pieces=8, alias={"Trim": "Roof", "Rope": "Wood", "Moss": "Accent"})
+m("anse_sechoir_poisson", "Séchoir à poissons", 3, "petit", N.sechoir_poisson, "", ratio=9, ratio2=9, max_pieces=5)
+m("anse_sechoir_filets", "Séchoir à filets", 3, "petit", N.sechoir_filets, "", ratio=9, ratio2=9, max_pieces=5)
+m("anse_dune_a", "Dune adossée, grande", 3, "petit", N.dune_a, "26 x 9, haute de 6 : poser le dos (+Y) contre un mur, côté vent.", repare=True, max_pieces=2)
+m("anse_dune_b", "Dune adossée, petite", 3, "petit", N.dune_b, "15 x 6, haute de 3.", repare=True, ratio2=.16, max_pieces=2)

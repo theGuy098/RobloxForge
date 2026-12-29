@@ -36,3 +36,11 @@ Code commun : `art/blender/carte/croquevase_outils.py`. Options `--only`, `--vue
 - Au-dessus de 1,5 Mo : `halle_aux_remedes` (1,9 Mo) et `auberge_croquevase` (1,6 Mo). Total 20 Mo.
 - Collisions en boîtes : la marge « invisible » mesurée monte à environ 16 % (officine).
 - Intérieurs sombres dans les rendus : prévoir les lumières du manifeste en jeu.
+
+## Lot 3 (priorités 2 et 3) : `croquevase_lot3.py`, planche `croquevase_lot3.png`
+- Maisons (LOD1 et LOD2, façades fermées) : souche, champignon, alambic, équerre, penchée, tourbier, galerie,
+  noyée ; dépendances `croquevase_hangar_barque` et `croquevase_sechoir` ; lieu `maison_des_draps` + `_interieur`.
+- Refaire : `sh tools/blender/file4.sh art/blender/carte/croquevase_lot3.py --` (puis `-- --planche`).
+- Contrôles hors Studio : 0 en erreur, 0 face au-dessus de 3 %, portes atteintes à pied, salle des lits parcourue.
+- Réserves : le toit aux draps n'est pas un point de jeu (échelle à essayer en jeu) ; la serre de l'alambic est
+  opaque ; sous le chaume du tourbier et le toit de la souche, les boîtes s'écartent du maillage (13 à 21 %).

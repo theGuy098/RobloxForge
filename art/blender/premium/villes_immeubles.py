@@ -14,7 +14,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from villes_geo import B, Fr, bounds, cross, lathe, mix, mul, rbx, slope, tris, write_glb  # noqa: E402
+from villes_geo import B, Fr, bounds, cross, fermer, lathe, mix, mul, rbx, slope, tris, write_glb  # noqa: E402
 
 ART = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ART, "export", "premium", "villes")
@@ -1878,6 +1878,8 @@ def produire(lot, srgb=True):
                     break
             if t <= plafond:
                 break
+        parts = fermer(parts)  # bords refermés après le choix du palier : la façade ne change pas
+        t = tris(parts)
         loin, _ = construire(sp, 0, True)
         tl = tris(loin)
         r, c = divmod(k, cols)

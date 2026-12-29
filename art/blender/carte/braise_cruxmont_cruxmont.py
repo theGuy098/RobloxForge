@@ -9,9 +9,10 @@ from braise_cruxmont_brasillon import collision_murs
 C = "cruxmont"
 
 
-def falaise(m, x0, x1, h, y=0.0, trous=(), prof=14.0, pas=5.0, relief=3.2, graine=0.0, crete=None, avance=0.0):
+def falaise(m, x0, x1, h, y=0.0, trous=(), prof=14.0, pas=5.0, relief=3.2, graine=0.0, crete=None, avance=0.0, arriere=1e9):
     """Pan de montagne à facettes, face vers -Y au plan y, volume fermé (dos, flancs, dessous).
-    trous = [(xa, xb, za, zb, fond)] : niches creusées jusqu'au plan y = fond. avance = surplomb du haut."""
+    trous = [(xa, xb, za, zb, fond)] : niches creusées jusqu'au plan y = fond. avance = surplomb du haut.
+    arriere = y le plus grand permis au dos (la taille au manifeste ne doit pas grossir)."""
     if m.lod:
         pas *= 1.7 if m.lod == 1 else 3.4
 
@@ -74,11 +75,11 @@ def falaise(m, x0, x1, h, y=0.0, trous=(), prof=14.0, pas=5.0, relief=3.2, grain
             if j in (0, nz) or i in (0, nx):
                 q = pts[I(i, j)]
                 B[i, j] = len(pts)
-                pts.append(V((X[i], y + prof - 2.5 * (q.z / h) ** 2 + .8 * noise.noise(V((i * .9, j * .7, 1)) + G), q.z * (1 - .07 * (j == nz)))))
+                pts.append(V((X[i], min(arriere, y + prof - 2.5 * (q.z / h) ** 2 + .8 * noise.noise(V((i * .9, j * .7, 1)) + G)), q.z * (1 - .07 * (j == nz)))))
     F += [(I(i, nz), I(i + 1, nz), B[i + 1, nz], B[i, nz]) for i in range(nx)]
     F += [(I(i, j), I(i, j + 1), B[i, j + 1], B[i, j]) for i in (0, nx) for j in range(nz)]
     dos = len(pts)
-    pts.append(V(((x0 + x1) / 2, y + prof + 1.5, h * .5)))
+    pts.append(V(((x0 + x1) / 2, min(arriere, y + prof + 1.5), h * .5)))
     tour_ = [B[i, 0] for i in range(nx + 1)] + [B[nx, j] for j in range(1, nz + 1)] + [B[i, nz] for i in range(nx - 1, -1, -1)] + [B[0, j] for j in range(nz - 1, 0, -1)]
     F += [(tour_[i], tour_[(i + 1) % len(tour_)], dos) for i in range(len(tour_))]
     m.faces("Stone", pts, F)
@@ -324,7 +325,7 @@ modele("cruxmont_maison_encastree", C, 3, "maison", "Façade de pierre et de cha
 
 @modele("cruxmont_maison_encorbellement", C, 3, "maison", "Maison suspendue au-dessus du vide par quatre grandes contrefiches ; escalier accroché à la paroi et monte-charge à panier.")
 def encorbellement(m):
-    falaise(m, -26, 26, 62, 4, [], 12, 5, 3.4, 5.0)
+    falaise(m, -26, 26, 62, 4, [], 12, 5, 3.4, 5.0, arriere=16)
     z = 27
     for x in (-10, -3.4, 3.4, 10):
         m.poutre("Wood", (x * .7, 2, 8), (x, -15.4, z), 1.4, 1.6, ch=.18)
@@ -369,7 +370,7 @@ def encorbellement(m):
     for i in range(4):
         a = TAU * i / 4
         m.cyl("Trim", (20.2 + 2 * math.cos(a), -12 + 2 * math.sin(a), 7.5), (20.2, -12, 9.4), .07, 3)
-    carillon(m, (-2.6, -17.4, zz + 11), (1, -17.4, zz + 11.1), 5)
+    carillon(m, (-6.8, -17.4, zz + 11), (-3.2, -17.4, zz + 11.2), 5)
     lampe_mineur(m, -13.4, -11.4, zz + 10.6, 1.1)
     lampe_mineur(m, 8, -17.2, zz + 11, 1.1)
     tuyau_poele(m, 14.4, -2, 0, 52, .75, (10, -2, zz + 7))
@@ -381,7 +382,7 @@ def encorbellement(m):
 
 @modele("cruxmont_maison_echelles", C, 3, "maison", "Trois logis empilés de guingois contre la paroi, reliés par des échelles et des paliers ; une lampe par étage, le linge entre deux.")
 def echelles(m):
-    falaise(m, -24, 24, 66, 5, [], 12, 5, 3.2, 9.0)
+    falaise(m, -24, 24, 66, 5, [], 12, 5, 3.2, 9.0, arriere=17)
     E = ((-3, 22, 15, 0, "Wall"), (4, 19, 13, 17.4, "Wood"), (-4, 18, 12, 34, "Wood"))
     for i, (cx, lx, ly, z, mat) in enumerate(E):
         y0 = 4 - ly
@@ -538,7 +539,7 @@ def chevalement_in(m):
     m.point("pnj", 5.4, 3.6, 1.25, 180, role="porion")
 
 
-def wagonnet_geo(m, plein=False, k="Trim"):
+def wagonnet_geo(m, plein=False, k="Trim", rivets=(.08, .36, .64, .92), cotes=14):
     """Wagonnet de mine : caisse évasée rivetée, châssis de bois, roues à boudin. Voie de 4 studs, longueur selon Y."""
     b = [(-1.5, -2.5, 1.9), (1.5, -2.5, 1.9), (1.5, 2.5, 1.9), (-1.5, 2.5, 1.9)]
     h = [(-2.4, -3.5, 5), (2.4, -3.5, 5), (2.4, 3.5, 5), (-2.4, 3.5, 5)]
@@ -550,7 +551,7 @@ def wagonnet_geo(m, plein=False, k="Trim"):
         m.hexa(k, ex, ip)
         if not m.lod:
             n = (ex[1] - ex[0]).cross(ex[3] - ex[0]).normalized()
-            for u in (.08, .36, .64, .92):
+            for u in rivets:
                 for v in (.12, .88):
                     m.rivet(k, ex[0].lerp(ex[1], u).lerp(ex[3].lerp(ex[2], u), v), n, .13, 4)
         m.poutre(k, h[i], h[j], .4, .36, ch=.05)
@@ -562,7 +563,7 @@ def wagonnet_geo(m, plein=False, k="Trim"):
         m.tour(k, [(.5, 0), (.42, .5), (.6, .6), (.55, .8)], 8, (0, s * 3.7, 1.45), Matrix.Rotation(rad(90 * s), 4, "X"))
         for y in (-1.7, 1.7):
             with m.at(s * 1.75, y, .85, mat=Matrix.Rotation(rad(90 * s), 4, "Y")):
-                m.tour(k, [(.95, -.22), (.95, -.1), (.78, -.08), (.76, .28), (.3, .3), (.2, .42)], 14)
+                m.tour(k, [(.95, -.22), (.95, -.1), (.78, -.08), (.76, .28), (.3, .3), (.2, .42)], cotes)
         m.cyl(k, (-1.7, s * 1.7, .85), (1.7, s * 1.7, .85), .16, 6)
     if plein:
         for i in range(16 if not m.lod else 4):
@@ -578,7 +579,7 @@ modele("cruxmont_maison_chevalement", C, 3, "maison", "Maison d'un porion instal
 
 @modele("cruxmont_maison_wagons", C, 3, "maison", "Logis sous un surplomb de roche, fait de trois vieux wagons à minerai couchés côte à côte ; toits de tôle cintrée.")
 def wagons(m):
-    falaise(m, -30, 30, 44, 9, [], 12, 5, 3, 13.0, avance=8)
+    falaise(m, -30, 30, 44, 9, [], 12, 5, 3, 13.0, avance=8, arriere=19)
     # surplomb
     for i in range(7 if m.lod < 2 else 3):
         x = -24 + 8 * i if m.lod < 2 else -20 + 20 * i
@@ -633,7 +634,7 @@ def wagons(m):
 
 @modele("cruxmont_maison_double", C, 3, "maison", "Deux façades en arc autour d'un escalier taillé qui monte dans la roche ; grande galerie commune et le plus grand carillon de la rue.")
 def double(m):
-    falaise(m, -36, 36, 52, 3, [(-29, -6.5, -1, 25, 4.5), (6.5, 29, -1, 25, 4.5), (-5, 5, -1, 17, 14.4)], 14, 4.6, 2.8, 21.0)
+    falaise(m, -36, 36, 52, 3, [(-29, -6.5, -1, 25, 4.5), (6.5, 29, -1, 25, 4.5), (-5, 5, -1, 17, 14.4)], 14, 4.6, 2.8, 21.0, arriere=15)
     for s in (-1, 1):
         with m.at(s * 17.6):
             levres(m, -11.4, 11.4, 0, 25, 0, t=2)
@@ -720,7 +721,7 @@ def fonderie(m):
             m.tour("Trim", [(r, -.8), (r + .55, -.5), (r + .55, .5), (r, .8)], 16, (0, 0, z), bouchons=False)
             for i in range(8 if not m.lod else 0):
                 a = TAU * i / 8
-                m.rivet("Trim", ((r + .5) * math.cos(a), (r + .5) * math.sin(a), z), (math.cos(a), math.sin(a), 0), .42, 5)
+                m.rivet("Trim", ((r + .5) * math.cos(a), (r + .5) * math.sin(a), z), (math.cos(a), math.sin(a), 0), .42, 4)
         for i in range(8 if m.lod < 2 else 0):
             a = TAU * i / 8 + .2
             m.poutre("Trim", (12 * math.cos(a), 12 * math.sin(a), 4), (12.9 * math.cos(a), 12.9 * math.sin(a), 24), .8)
@@ -752,7 +753,7 @@ def fonderie(m):
             m.poutre("Wood", (p.x + s * 5, p.y + 2, 0), (p.x + s * 2, p.y, p.z - .6), 1, ch=.1)
         m.poutre("Wood", (p.x - 4, p.y + 1.4, p.z * .45), (p.x + 4, p.y + 1.4, p.z * .45), .7)
     with m.at(mat=Matrix.Translation(a.lerp(b, .42) + V((0, 0, 1.3))) @ Matrix.Rotation(-math.atan2(60, 37.4), 4, "X")):
-        wagonnet_geo(m, True)
+        wagonnet_geo(m, True, rivets=(.08, .5, .92), cotes=11)
     # le grand jeu de cloches d'Oda : elle accorde chaque coulée
     for s in (-1, 1):
         m.poutre("Wood", (s * 13.4, -Y - 6, 0), (s * 13.4, -Y - 6, 21), 1.4, ch=.18)
@@ -768,7 +769,7 @@ def fonderie(m):
     for s in (-1, 1):
         lampe_mineur(m, s * 11, -Y - 2, 15, 1.6, bras=2)
         with m.at(s * 22, -Y - 8, 0, 80):
-            wagonnet_geo(m, s > 0)
+            wagonnet_geo(m, s > 0, rivets=(.08, .5, .92), cotes=11)
         m.col((s * 22, -Y - 8, 2.5), (7, 5, 5))
     collision_murs(m, -X, -Y, X, Y, 1.4, 22, [(0, 18, 15.4)], 3)
 

@@ -7508,13 +7508,13 @@
    "fichier": "anse_maison_1.glb",
    "facade": "-Y",
    "triangles": {
-    "total": 8186,
+    "total": 8886,
     "Accent": 1138,
     "Glow": 68,
     "Roof": 814,
     "Stone": 1624,
-    "Wood": 3670,
-    "WoodB": 872
+    "Wood": 4018,
+    "WoodB": 1224
    },
    "taille": [
     23.8,
@@ -7524,7 +7524,7 @@
    "emprise": {
     "x": [
      -11.24,
-     12.59
+     12.58
     ],
     "y": [
      -16.85,
@@ -7579,7 +7579,7 @@
     "falaises_calcaires"
    ],
    "notes": "Coque de 30 studs retournée, porte percée dans le tableau arrière. Vent venant de -X.",
-   "poids_ko": 353,
+   "poids_ko": 389,
    "collisions": [
     {
      "centre": [
@@ -7624,21 +7624,21 @@
    ],
    "lod_fichier": "anse_maison_1_LOD1.glb",
    "triangles_lod1": {
-    "total": 2611,
-    "Accent": 470,
-    "Glow": 44,
-    "Roof": 158,
-    "Stone": 566,
-    "Wood": 1159,
-    "WoodB": 214
+    "total": 2893,
+    "Accent": 481,
+    "Glow": 56,
+    "Roof": 162,
+    "Stone": 583,
+    "Wood": 1301,
+    "WoodB": 310
    },
    "lod2_fichier": "anse_maison_1_LOD2.glb",
    "triangles_lod2": {
-    "total": 436,
+    "total": 581,
     "Glow": 12,
-    "Stone": 46,
-    "Wood": 156,
-    "WoodB": 222
+    "Stone": 54,
+    "Wood": 176,
+    "WoodB": 339
    }
   },
   {
@@ -7649,13 +7649,13 @@
    "fichier": "anse_maison_2.glb",
    "facade": "-Y",
    "triangles": {
-    "total": 9516,
+    "total": 10224,
     "Accent": 2022,
     "Glow": 160,
     "Roof": 986,
     "Stone": 598,
-    "Wood": 4338,
-    "WoodB": 1412
+    "Wood": 4442,
+    "WoodB": 2016
    },
    "taille": [
     29.0,
@@ -7720,7 +7720,7 @@
     "falaises_calcaires"
    ],
    "notes": "Deux petites coques côte à côte sur un mur de bois flotté. Vent venant de -X.",
-   "poids_ko": 413,
+   "poids_ko": 450,
    "collisions": [
     {
      "centre": [
@@ -7795,23 +7795,23 @@
    ],
    "lod_fichier": "anse_maison_2_LOD1.glb",
    "triangles_lod1": {
-    "total": 3041,
-    "Accent": 784,
-    "Glow": 122,
+    "total": 3372,
+    "Accent": 788,
+    "Glow": 152,
     "Roof": 106,
     "Stone": 324,
-    "Wood": 1294,
-    "WoodB": 411
+    "Wood": 1399,
+    "WoodB": 603
    },
    "lod2_fichier": "anse_maison_2_LOD2.glb",
    "triangles_lod2": {
-    "total": 714,
+    "total": 964,
     "Accent": 2,
     "Glow": 16,
     "Roof": 12,
-    "Stone": 26,
-    "Wood": 282,
-    "WoodB": 376
+    "Stone": 28,
+    "Wood": 295,
+    "WoodB": 611
    }
   },
   {
@@ -8191,12 +8191,12 @@
    "fichier": "anse_maison_5.glb",
    "facade": "-Y",
    "triangles": {
-    "total": 7464,
+    "total": 7824,
     "Accent": 1202,
     "Glow": 145,
     "Roof": 782,
     "Stone": 694,
-    "Wood": 4041,
+    "Wood": 4401,
     "WoodB": 600
    },
    "taille": [
@@ -8206,7 +8206,7 @@
    ],
    "emprise": {
     "x": [
-     -12.62,
+     -12.65,
      11.46
     ],
     "y": [
@@ -8262,7 +8262,7 @@
     "falaises_calcaires"
    ],
    "notes": "Arrière de navire redressé en maison, mât scié et vigie. Vent venant de -X.",
-   "poids_ko": 339,
+   "poids_ko": 358,
    "collisions": [
     {
      "centre": [
@@ -8322,22 +8322,22 @@
    ],
    "lod_fichier": "anse_maison_5_LOD1.glb",
    "triangles_lod1": {
-    "total": 2304,
-    "Accent": 828,
-    "Glow": 110,
-    "Roof": 124,
-    "Stone": 124,
-    "Wood": 1072,
-    "WoodB": 46
+    "total": 2488,
+    "Accent": 842,
+    "Glow": 155,
+    "Roof": 126,
+    "Stone": 131,
+    "Wood": 1187,
+    "WoodB": 47
    },
    "lod2_fichier": "anse_maison_5_LOD2.glb",
    "triangles_lod2": {
-    "total": 300,
-    "Accent": 24,
-    "Glow": 38,
-    "Stone": 78,
-    "Wood": 122,
-    "WoodB": 38
+    "total": 337,
+    "Accent": 29,
+    "Glow": 50,
+    "Stone": 87,
+    "Wood": 132,
+    "WoodB": 39
    }
   },
   {
@@ -8348,13 +8348,13 @@
    "fichier": "anse_fumoir.glb",
    "facade": "-Y",
    "triangles": {
-    "total": 5042,
-    "Accent": 626,
+    "total": 5242,
+    "Accent": 726,
     "Glow": 10,
     "Roof": 1278,
-    "Stone": 554,
+    "Stone": 646,
     "Wood": 1708,
-    "WoodB": 866
+    "WoodB": 874
    },
    "taille": [
     19.1,
@@ -8419,7 +8419,7 @@
     "falaises_calcaires"
    ],
    "notes": "Porte ouverte sur les rangs de poissons, braises, lanterneau à abat-son.",
-   "poids_ko": 265,
+   "poids_ko": 280,
    "collisions": [
     {
      "centre": [
@@ -8488,23 +8488,23 @@
    ],
    "lod_fichier": "anse_fumoir_LOD1.glb",
    "triangles_lod1": {
-    "total": 1605,
-    "Accent": 289,
+    "total": 1683,
+    "Accent": 334,
     "Glow": 10,
-    "Roof": 148,
-    "Stone": 246,
-    "Wood": 776,
-    "WoodB": 136
+    "Roof": 146,
+    "Stone": 281,
+    "Wood": 764,
+    "WoodB": 148
    },
    "lod2_fichier": "anse_fumoir_LOD2.glb",
    "triangles_lod2": {
-    "total": 372,
+    "total": 396,
     "Accent": 46,
     "Glow": 10,
     "Roof": 30,
     "Stone": 32,
-    "Wood": 136,
-    "WoodB": 118
+    "Wood": 133,
+    "WoodB": 145
    }
   },
   {
@@ -8515,24 +8515,24 @@
    "fichier": "anse_chapelle.glb",
    "facade": "-Y",
    "triangles": {
-    "total": 7948,
-    "Accent": 1002,
+    "total": 8962,
+    "Accent": 1388,
     "Glow": 205,
-    "Roof": 1608,
+    "Roof": 2010,
     "Sail": 120,
-    "Stone": 3282,
-    "Wood": 1683,
+    "Stone": 3322,
+    "Wood": 1869,
     "WoodB": 48
    },
    "taille": [
-    33.5,
+    33.9,
     38.3,
     44.0
    ],
    "emprise": {
     "x": [
-     -15.41,
-     18.11
+     -15.66,
+     18.28
     ],
     "y": [
      -20.58,
@@ -8593,7 +8593,7 @@
     "falaises_calcaires"
    ],
    "notes": "Clocher-mur à deux cloches, porche en étraves, ex-voto, rames des disparus. Non visitable.",
-   "poids_ko": 384,
+   "poids_ko": 432,
    "collisions": [
     {
      "centre": [
@@ -8707,24 +8707,24 @@
    ],
    "lod_fichier": "anse_chapelle_LOD1.glb",
    "triangles_lod1": {
-    "total": 2535,
-    "Accent": 518,
-    "Glow": 134,
-    "Roof": 336,
-    "Sail": 84,
-    "Stone": 868,
-    "Wood": 579,
-    "WoodB": 16
+    "total": 2911,
+    "Accent": 662,
+    "Glow": 153,
+    "Roof": 427,
+    "Sail": 88,
+    "Stone": 929,
+    "Wood": 629,
+    "WoodB": 23
    },
    "lod2_fichier": "anse_chapelle_LOD2.glb",
    "triangles_lod2": {
-    "total": 596,
+    "total": 749,
     "Accent": 2,
     "Glow": 26,
-    "Roof": 164,
-    "Stone": 162,
-    "Wood": 226,
-    "WoodB": 16
+    "Roof": 287,
+    "Stone": 166,
+    "Wood": 245,
+    "WoodB": 23
    }
   },
   {
@@ -8735,10 +8735,10 @@
    "fichier": "anse_sechoir_poisson.glb",
    "facade": "-Y",
    "triangles": {
-    "total": 1716,
-    "Accent": 374,
-    "Rope": 188,
-    "Sail": 726,
+    "total": 1936,
+    "Accent": 442,
+    "Rope": 208,
+    "Sail": 858,
     "Wood": 428
    },
    "taille": [
@@ -8792,7 +8792,7 @@
     "falaises_calcaires"
    ],
    "notes": "",
-   "poids_ko": 113,
+   "poids_ko": 129,
    "collisions": [
     {
      "centre": [
@@ -8811,19 +8811,17 @@
    ],
    "lod_fichier": "anse_sechoir_poisson_LOD1.glb",
    "triangles_lod1": {
-    "total": 546,
-    "Accent": 134,
-    "Rope": 20,
-    "Sail": 250,
+    "total": 462,
+    "Accent": 104,
+    "Sail": 216,
     "Wood": 142
    },
    "lod2_fichier": "anse_sechoir_poisson_LOD2.glb",
    "triangles_lod2": {
-    "total": 111,
-    "Accent": 31,
-    "Rope": 4,
-    "Sail": 58,
-    "Wood": 18
+    "total": 262,
+    "Accent": 40,
+    "Sail": 80,
+    "Wood": 142
    }
   },
   {
@@ -8834,9 +8832,9 @@
    "fichier": "anse_sechoir_filets.glb",
    "facade": "-Y",
    "triangles": {
-    "total": 3200,
+    "total": 4012,
     "Accent": 264,
-    "Rope": 2024,
+    "Rope": 2836,
     "Wood": 912
    },
    "taille": [
@@ -8884,7 +8882,7 @@
     "falaises_calcaires"
    ],
    "notes": "",
-   "poids_ko": 160,
+   "poids_ko": 203,
    "collisions": [
     {
      "centre": [
@@ -8931,17 +8929,15 @@
    ],
    "lod_fichier": "anse_sechoir_filets_LOD1.glb",
    "triangles_lod1": {
-    "total": 1016,
-    "Accent": 164,
-    "Rope": 392,
-    "Wood": 460
+    "total": 348,
+    "Rope": 312,
+    "Wood": 36
    },
    "lod2_fichier": "anse_sechoir_filets_LOD2.glb",
    "triangles_lod2": {
-    "total": 223,
-    "Accent": 38,
-    "Rope": 87,
-    "Wood": 98
+    "total": 156,
+    "Rope": 120,
+    "Wood": 36
    }
   },
   {
@@ -8952,8 +8948,8 @@
    "fichier": "anse_dune_a.glb",
    "facade": "-Y",
    "triangles": {
-    "total": 1414,
-    "Moss": 1092,
+    "total": 2142,
+    "Moss": 1820,
     "Sand": 322
    },
    "taille": [
@@ -8968,11 +8964,11 @@
     ],
     "y": [
      -9.51,
-     0.42
+     0.41
     ],
     "z": [
      0.0,
-     5.57
+     5.56
     ]
    },
    "couleurs_defaut": {
@@ -8996,18 +8992,18 @@
     "falaises_calcaires"
    ],
    "notes": "26 x 9, haute de 6 : poser le dos (+Y) contre un mur, côté vent.",
-   "poids_ko": 75,
+   "poids_ko": 122,
    "lod_fichier": "anse_dune_a_LOD1.glb",
    "triangles_lod1": {
-    "total": 270,
-    "Moss": 192,
+    "total": 398,
+    "Moss": 320,
     "Sand": 78
    },
    "lod2_fichier": "anse_dune_a_LOD2.glb",
    "triangles_lod2": {
-    "total": 105,
-    "Moss": 75,
-    "Sand": 30
+    "total": 192,
+    "Moss": 148,
+    "Sand": 44
    }
   },
   {
@@ -9018,8 +9014,8 @@
    "fichier": "anse_dune_b.glb",
    "facade": "-Y",
    "triangles": {
-    "total": 868,
-    "Moss": 546,
+    "total": 1232,
+    "Moss": 910,
     "Sand": 322
    },
    "taille": [
@@ -9030,15 +9026,15 @@
    "emprise": {
     "x": [
      -8.24,
-     7.75
+     7.74
     ],
     "y": [
      -5.3,
-     0.6
+     0.59
     ],
     "z": [
      0.0,
-     4.32
+     4.31
     ]
    },
    "couleurs_defaut": {
@@ -9062,18 +9058,18 @@
     "falaises_calcaires"
    ],
    "notes": "15 x 6, haute de 3.",
-   "poids_ko": 42,
+   "poids_ko": 65,
    "lod_fichier": "anse_dune_b_LOD1.glb",
    "triangles_lod1": {
-    "total": 174,
-    "Moss": 96,
+    "total": 238,
+    "Moss": 160,
     "Sand": 78
    },
    "lod2_fichier": "anse_dune_b_LOD2.glb",
    "triangles_lod2": {
-    "total": 64,
-    "Moss": 35,
-    "Sand": 29
+    "total": 211,
+    "Moss": 141,
+    "Sand": 70
    }
   }
  ]

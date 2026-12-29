@@ -48,13 +48,11 @@ def carene(a, b, p="WoodB", virures=8, membrures=True, manque=0.0, liston="Accen
                     continue
                 q = [b.pt(t0, v0, s, .2), b.pt(t1, v0, s, .2), b.pt(t1, v1, s, .02), b.pt(t0, v1, s, .02)]
                 nn = Vector((s * (1 - v0), 0, .3 + v0))
-                if k == n - 1:
-                    a.face(p, [q[0], q[1], q[3]], nn)
-                else:
-                    a.face(p, q, nn)
+                a.face(p, q, nn)                                    # quadrilatère jusqu'à l'étrave : le triangle y laissait des trous
                 a.face(p, [q[0], q[1], b.pt(t1, v0, s, 0), b.pt(t0, v0, s, 0)], Vector((s * .3 * v0, 0, -1)))
-                if i == 0 or manque:
-                    a.face(p, [b.pt(t0, v0, s, -.1), b.pt(t1, v0, s, -.1), b.pt(t1, v1, s, -.1), b.pt(t0, v1, s, -.1)], -nn)
+                # doublure intérieure partout : on voit dedans par l'étrave et sous la coque qui déborde
+                d = [b.pt(t0, v0, s, -.1), b.pt(t1, v0, s, -.1), b.pt(t1, v1, s, -.1), b.pt(t0, v1, s, -.1)]
+                a.face(p, d, -nn)
         a.tube(liston, [b.pt(t / 10, .0, s, .3) for t in range(11)], .24, 5)
         a.tube("Wood", [b.pt(t / 10, .34, s, .22) for t in range(11)], .15, 4)
     # quille et étrave
@@ -150,8 +148,14 @@ def herbe(a, c, h, n, p="Moss", vent=.55):
         s = Vector((-d.y, d.x, 0)) * .09
         k = h * a.u(.65, 1.1)
         m, e = q + d * .2 * k + Vector((vent * .3 * k, 0, k * .62)), q + d * .35 * k + Vector((vent * k, 0, k * .92))
-        a.deux(p, [q - s, q + s, m + s * .7, m - s * .7])
-        a.deux(p, [m - s * .7, m + s * .7, e])
+        lame(a, p, q, m, e, s)
+
+
+def lame(a, p, q, m, e, s, ep=.07):
+    """Brin d'oyat épais : section en triangle du pied à mi-hauteur, puis une pointe."""
+    o = s.cross(m - q).normalized() * ep
+    a.solide(p, [q - s, q + s, q + o, m - s * .7, m + s * .7, m + o * .7], [(0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5), (0, 2, 1)])
+    a.solide(p, [m - s * .7, m + s * .7, m + o * .7, e], [(0, 1, 3), (1, 2, 3), (2, 0, 3)])
 
 
 def bouees(a, x, y, z, n, pas=1.0, chute=.8):
@@ -181,7 +185,7 @@ def poutrelle(a, x, y, z, n, L, s=1):
 def anse_1(a):
     """La grande barque retournée : tableau en façade, porte dans le tableau, gouvernail au-dessus."""
     with penche(a, .05):
-        murets(a, 15, 25, 4.6, {"s": [dict(t="porte", x=0, z=.2, l=4.4, h=4.4, marche=True)], "e": [], "o": []})
+        murets(a, 15, 25, 4.6, {"s": [dict(t="porte", x=0, z=.2, l=4.4, h=4.4, marche=True)], "e": [], "o": [], "n": []})
         b = Barque(30, 19, 12.5, 4.4)
         with a.at(0, 1.4, 0):
             carene(a, b)
@@ -218,7 +222,7 @@ def anse_2(a):
     """Les Jumelles : deux petites barques côte à côte sur un mur de bois flotté, cheminée de galets entre les deux."""
     with penche(a, .07):
         bs = {"s": [dict(t="porte", x=-5.4, z=.2, l=4.2, h=7.4, pp="Accent"), V(1.6, 3.2, 3.0, 3.6, tour=None, appui="Wood"), V(7.4, 3.2, 3.0, 3.6, tour=None, appui="Wood")],
-              "e": [V(-4, 3.2, 2.8, 3.4, tour=None, appui="Wood")], "o": [V(3, 3.2, 2.8, 3.4, tour=None, appui="Wood")]}
+              "e": [V(-4, 3.2, 2.8, 3.4, tour=None, appui="Wood")], "o": [V(3, 3.2, 2.8, 3.4, tour=None, appui="Wood")], "n": []}
         bloc(a, 0, 0, 23, 17, 0, 8.4, bs, "planches")
         for x in (-11.4, -2, 4.6, 11.4):
             a.poutre("Wood", (x, -8.8, 0), (x + a.u(-.2, .2), -8.8, 8.6), .8, .7, ch=.1, j=.05)
@@ -335,7 +339,7 @@ def anse_4(a):
 def anse_5(a):
     """Le Château-de-poupe : arrière d'un navire échoué redressé en maison, galerie de fenêtres, mât scié en cheminée et vigie."""
     with penche(a, -.05):
-        murets(a, 17, 17, 3.0, {"s": [dict(t="porte", x=0, z=.2, l=4.4, h=2.8, tour="Stone")]})
+        murets(a, 17, 17, 3.0, {"s": [dict(t="porte", x=0, z=.2, l=4.4, h=2.8, tour="Stone")], "n": [], "e": [], "o": []})
         # deux ponts évasés
         nv = [(3.0, 8.4, 8.2, 8.2), (10.4, 9.8, 8.6, 9.2), (18.0, 8.6, 7.6, 10.2)]
         for (z0, x0, y0, f0), (z1, x1, y1, f1) in zip(nv, nv[1:]):
@@ -408,8 +412,7 @@ def fumoir(a):
                         M.bardage(a, "WoodB", -r1, r1, z0, z1, -r0 + .45, tr)
                     else:
                         a.face("WoodB", [(-r0, -r0, z0), (r0, -r0, z0), (r1, -r1, z1), (-r1, -r1, z1)], (0, -1, .1))
-                        if z0 == 3:
-                            a.face("WoodB", [(-r0 + .4, -r0 + .4, z0), (r0 - .4, -r0 + .4, z0), (r1 - .4, -r1 + .4, z1), (-r1 + .4, -r1 + .4, z1)], (0, 1, 0))
+                        a.face("WoodB", [(-r0 + .4, -r0 + .4, z0), (r0 - .4, -r0 + .4, z0), (r1 - .4, -r1 + .4, z1), (-r1 + .4, -r1 + .4, z1)], (0, 1, 0))
                         for i in range(8 if a.d else 0):            # couvre-joints
                             t = -1 + 2 * (i + .5) / 8
                             a.poutre("WoodB", (t * r0, -r0 - .06, z0), (t * r1, -r1 - .06, z1 + .1), .4 + .3 * a.rng.random(), .2, haut=(0, 1, 0))
@@ -425,6 +428,8 @@ def fumoir(a):
                 for i in range(4):
                     a.boite("Wood", (0, -2.9, 24.7 + i * .8), (5.6, .7, .14), rot(-38))
                 a.poutre("Wood", (-3, -3, 24), (-3, -3, 27.8), .5, .5)
+        if a.loin:                                              # de loin les abat-son disparaissent : lanterneau plein
+            a.boite("WoodB", (0, 0, 25.8), (6, 6, 3.8))
         croupe(a, 0, 0, 6, 6, 27.6, 4.6, deb=1.1, rang=1.1, larg=1.2)
         for z in (12.6, 9.2):                                       # poissons en rangs, dedans
             for y in (-3.2, -1.2, 1):
@@ -462,6 +467,7 @@ def chapelle(a):
         b = Barque(32, 19.5, 13, 10.8)
         with a.at(0, 1.4, 0):
             carene(a, b, "Roof", 9)
+            tableau(a, b)                                           # arrière fermé, derrière le clocher-mur
             amarres(a, b, (.34, .66))
         # façade à clocher-mur
         y = -15.2
@@ -526,8 +532,26 @@ def chapelle(a):
     a.point("cloche_du_large", "son", 0, -14, 28)
 
 
+def sechoir_poisson_loin(a):
+    """Versions lointaines : construites à part, la simplification ouvrait les perches et les poissons."""
+    for x in (-6, 0, 6):
+        for s in (-1, 1):
+            a.poutre("Wood", (x, s * 3.0, 0), (x, -s * .5, 8.6), .5)
+    n = 8 if a.lod == 1 else 3
+    for i, (y, z) in enumerate(((0, 7.4), (-1.05, 5.4), (1.05, 5.4), (-1.75, 3.4), (1.75, 3.4))):
+        a.poutre("Wood", (-7.4, y, z), (7.4, y, z), .3)
+        for k in range(n):                                          # poisson : losange fermé à six faces
+            x, l, e = -6.6 + (k + .5) * 14.5 / n - .7, 1.7, .3 if a.lod == 1 else .5
+            q = [(x - e, y, z - l * .6), (x, y - .14, z - l * .6), (x + e, y, z - l * .6), (x, y + .14, z - l * .6), (x, y, z), (x, y, z - l)]
+            a.solide("Sail" if (k + i) % 3 else "Accent", q, [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (1, 0, 5), (2, 1, 5), (3, 2, 5), (0, 3, 5)])
+    a.boite("Wood", (8.6, -1.4, .85), (3.4, 2.2, 1.7), rot(0, 0, 20), sans="z-")
+    a.col((0, 0, 4.2), (13, 3, 8.4))
+
+
 def sechoir_poisson(a):
     """Séchoir en A : perches et cinquante poissons fendus, claquant au vent."""
+    if a.lod:
+        return sechoir_poisson_loin(a)
     for x in (-6, 0, 6):
         for s in (-1, 1):
             a.tube("Wood", [(x + a.u(-.2, .2), s * 3.0, 0), (x, -s * .5, 8.6)], .26, 5)
@@ -539,8 +563,27 @@ def sechoir_poisson(a):
     a.col((0, 0, 4.2), (13, 3, 8.4))
 
 
+def sechoir_filets_loin(a):
+    """Versions lointaines : mâts pleins et filets réduits à quelques brins épais (fermés)."""
+    for x in (-10, 0, 10):
+        a.poutre("Wood", (x, 0, 0), (x + .5, .2, 11), .7)
+        a.col((x + .2, 0, 5.5), (1, 1, 11))
+    a.poutre("Rope", (-9.5, .2, 10.4), (10.5, .2, 10.4), .25)
+    nu, nv = (14, 10) if a.lod == 1 else (5, 3)
+    for coins in ([(-9.4, .2, 10.2), (.2, .2, 10.2), (-.6, -2.6, 1.0), (-8.8, -2.2, 1.4)], [(.9, .2, 10.2), (10.2, .2, 10.2), (9.6, 2.4, 2.2), (1.6, 2.8, 1.2)]):
+        c0, c1, c2, c3 = map(Vector, coins)
+        P = lambda u, v: c0.lerp(c1, u).lerp(c3.lerp(c2, u), v)      # noqa: E731
+        for i in range(nu + 1):
+            a.brin("Rope", P(i / nu, 0), P(i / nu, 1), (.09 if a.lod == 1 else .2, 0, 0))
+        for j in range(1, nv + 1):
+            q0, q1 = P(0, j / nv), P(1, j / nv)
+            a.brin("Rope", q0, q1, (0, 0, .09 if a.lod == 1 else .2))
+
+
 def sechoir_filets(a):
     """Trois mâts et filets tendus à sécher, avec flotteurs."""
+    if a.lod:
+        return sechoir_filets_loin(a)
     for x in (-10, 0, 10):
         a.tube("Wood", [(x, 0, 0), (x + .5, .2, 11)], lambda t: .42 - .14 * t, 6)
         for s in (-1, 1):

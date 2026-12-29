@@ -17,8 +17,10 @@ Contrôles : `controle_studio.py -- ouvrages` et `verifier_faces.py`, zéro erre
 | `escalier_volee` | 12 marches 0,75 x 1,5 x 10 : monte 9 sur 18 | 4196 / 1380 |
 | `escalier_palier` | 8 x 10, massif de 12 sous le dessus | 3656 / 1128 |
 | `mur_soutenement` | 48 x 9,5, fruit 5 %, pilastres tous les 24, barbacanes tous les 16 | 2740 / 1000 |
+| `mur_soutenement_24` | 24 x 9,5, même profil, un pilastre au milieu, raccords x = ±12 | 1496 / 548 |
 | `mur_angle` | angle sortant 90°, bras de 4 | 1732 / 692 |
 | `parapet` | balustrade 12 x 3, épaisseur 1,2 | 1596 / 828 |
+| `quai_nu` | 24 x 16, dessus à 12, mer en -Y, raccords x = ±12 | 2528 / 518 (LOD2 122) |
 
 ## Ponts : qui prend quoi (manifeste, clé `ponts_croquevase` : milieu, cap, berges, échelle)
 - `pont_dos_d_ane_29` : ponts 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 (échelle en longueur 0,971 à 1,024).
@@ -45,3 +47,9 @@ Contrôles : `controle_studio.py -- ouvrages` et `verifier_faces.py`, zéro erre
 ## Réserves
 - Flèche des ponts réduite à 3,2 à 4,6 (pente 25° au plus) : le passage libre sous les longerons va d’environ 4 studs (berge à 19) à plus de 7 (berge haute), pas 7 partout.
 - Les LOD1 des brise-vent sont plus légers que 30 % (environ 600 triangles). Pas de LOD2.
+
+## Quai nu (demande 38) et mur de 24
+- `quai_nu` : script `art/blender/carte/ouvrages_quai.py`. C'est `quai_droit` de `cote_port` (mêmes pierres, mêmes défenses, anneaux, échelle, algues) sans bollards, cordes ni ballots. Les scripts et le manifeste de `cote_port` ne sont pas modifiés.
+- Ses coques et ses points restent donc différents du reste du domaine : une seule boîte de collision, aucun point d'amarre.
+- `ouvrages.py` garde désormais au manifeste les entrées qu'il ne construit pas. `quai_nu` n'est pas dans la planche `ouvrages.png` : voir `meubles_villes.png`.
+- `mur_soutenement_24` : mêmes raccords en bout que le mur de 48 ; les deux se suivent sans reprise.

@@ -44,3 +44,4 @@ personnage simulé). Rien n'est vu ni marché dans Roblox Studio.
 - Maisons `porteur`, `colombier`, `arcade`, `badgir`, `angle`, `ecrasee`, `marchand` (façades fermées) ; `comptoir_de_l_eau` (on y entre,
   intérieur à part), `maison_des_ombres`, `porte_des_dunes` (passage de 11 studs, battants intégrés au modèle, fixes).
 - Colombier 45 de haut pour 42, badgir 47,6 pour 48 ; portiques, auvents et perches débordent un peu : voir `emprise`.
+- Fentes de toit refermées (lots 1 à 4) : murets descendus au toit, dalle sous le dessus des murs, pignons de la maison à cour, murs sur cour du marchand.

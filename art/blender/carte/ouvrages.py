@@ -447,6 +447,21 @@ def mur_droit(m):
     m.point("parapet", 0, 1.45, 9.5)
 
 
+@modele("mur_soutenement_24", "soutenement", "Demi-travée du mur de soutènement : 24 x 9 (couvertine à 9,5), même fruit et même assise, un pilastre au milieu. Raccords en x = -12 et +12.",
+        longueur=24.0, raccords=[[-12, 0, 0], [12, 0, 0]])
+def mur_court(m):
+    assises(m, -12.0, 12.0)
+    coiffe(m, -12.0, 12.0, .2, 2.7)
+    for a, b in ((-12, -2), (2, 12)):
+        corbeaux(m, a, b, 3.4)
+    pilastre(m, 0.0)
+    m.col((0.0, .1, 3.0), (3.0, 1.6, 12.0))
+    for x in (-7.0, 7.0):
+        barbacane(m, x)
+    col_mur(m, -12.0, 12.0), m.col((0, 1.45, 9.25), (24.0, 2.5, .5))
+    m.point("parapet", 0, 1.45, 9.5)
+
+
 @modele("mur_angle", "soutenement", "Angle sortant à 90° : bras de 4 vers -X (parement -Y) et vers +Y (parement +X). Un mur droit se colle en (-4, 0) ; le suivant, tourné de 90°, en (0, 4).",
         raccords=[[-4, 0, 0], [0, 4, 0]])
 def angle(m):
@@ -581,7 +596,7 @@ def produire(seuls):
              angles="degres", rotation="rot_z tourne autour de la verticale ; pente tourne ensuite autour de l'axe X local de la boîte.",
              couleurs="Couleur vue = couleurs_defaut de la pièce x couleur de sommet (COLOR_0, sRGB direct). Brise-vent : changer la couleur de la pièce `Bande` seule.",
              ponts_croquevase=ponts_du_plan(), couleurs_clans=clans(), assemblages=assemblages(),
-             modeles=[anciens[r["nom"]] for r in MODELES if r["nom"] in anciens])
+             modeles=[anciens[r["nom"]] for r in MODELES if r["nom"] in anciens] + [e for n, e in anciens.items() if n not in {r["nom"] for r in MODELES}])   # quai_nu : ouvrages_quai.py
     with open(os.path.join(SORTIE, "manifeste.json"), "w", encoding="utf-8") as f:
         json.dump(d, f, indent=1, ensure_ascii=False)
     print("PONTS", {k: sum(p["modele"] == k for p in d["ponts_croquevase"]) for k in PONTS},
