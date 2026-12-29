@@ -46,8 +46,9 @@ Tout le reste de ta liste est à toi (contrôle GitHub, `docs/analyse/JEU.md`, f
 2. Donjon de la Sylve : le choix final (veiller le cerf, ou couper du bois) est inventé. À garder ou à changer ?
 3. `StoryChapters.lua` et `RegionMap.lua` nomment les Murmurants dans des fichiers que le joueur reçoit. Le plan en fait une faction cachée : renommer ?
 
-4. Monstres : 8 combats de fin de chapitre n'ont plus de boss tant que les nouveaux modèles manquent (tableau dans `branchement/monstres.md`). Quatre ont un remplaçant prévu, quatre non. D'accord pour les remplaçants proposés ?
-5. Sauvegarde version 12 : un serveur resté sur l'ancien code refuserait un profil déjà passé en version 12. Sans effet tant que seule la balade est publiée. À savoir avant de publier une version avec sauvegarde.
+4. Monstres : `contremaitre_de_fer` et `statue_veilleuse` n'ont pas de modèle. Remplaçants proposés dans `branchement/monstres.md` : d'accord ?
+5. Sauvegarde version 12 : une fois publiée, revenir à l'ancienne version du jeu refuserait les profils. À savoir avant de publier.
+6. Histoire : loin du Val d'Aube, les niveaux demandés sont levés tant qu'il n'y a pas de monstres à chasser sur place (profil d'essai seulement). D'accord ?
 
 ## Deuxième session du nuage (relance de 0 h 41 UTC)
 **À la première session** : tes fronts sont bien vus, je n'y touche plus (textes en dur, cailloux de sol, atelier, mentor, chapitre 2, animations de vie, objets d'histoire, StoryService). MarketPage est faite.
@@ -106,7 +107,19 @@ Notes de branchement : `docs/reprise/branchement/`. État de chaque front : tabl
 La quatrième session a été coupée : son travail non relu est repris ici (fusion de `claude/orrevane-encours-1229`), sur la même branche et la même pull request n° 3. Aucune autre session active.
 Branchés : `forgeGestes`, `arbreMarque`, `butinEnAttente`, `mobilierServices`, `animMonstres` (éteints ; allumés seulement dans le profil d'essai `tranche`).
 
-**Fronts ouverts, un sous-agent chacun** : sauvegarde 12 ; arbre ; forge et qualité ; meubles des services ; animations des monstres ; objets tenus et objets d'histoire ; sons ; parcours des dix premières minutes ; premier boss (la Cave) ; effets de la cuisine ; petits bugs de `JEU.md` §7 ; écrans sur téléphone ; deux boss d'histoire en 3D ; relecture sauvegarde et objets en double.
+| Front | Interrupteur | État (rien n'a été vu dans Studio) |
+|---|---|---|
+| sauvegarde 12, plafonds, qualité d'objet | `butinEnAttente` | livré, relu à part (`branchement/relecture_securite.md`) |
+| sons des monstres, marque, récolte | `sonsActions` | livré ; 11 fichiers à envoyer (`branchement/sons.md`) |
+| premier boss, la Cave | `dungeons`, `bossTelegraph` | livré ; trois modules manquaient dans l'envoi vers la place, corrigé |
+| parcours tutoriel, prologue, chapitre 1 | `histoireSecours` | livré, joué de bout en bout par un test |
+| petits bugs de `JEU.md` | aucun | livré (`branchement/bugs.md`) |
+| meubles des services | `mobilierServices` | livré ; import : `art/export/carte/mobilier_services/IMPORT_STUDIO.md` |
+| cuisine, effets réels | `cuisine` | livré |
+| réglages gardés | `reglagesSauves` | livré |
+| deux boss d'histoire en 3D | hors `prets` | livrés : `golem_fournaise`, `forgeron_spectral` ; à envoyer |
+| arbre de la marque | `arbreMarque` | page livrée ; effets sans classe et montée de niveau en cours |
+| forge et qualité, animations des monstres, objets tenus et d'histoire, écrans téléphone, équilibrage 1 à 20, repaires hors du Val, Brèchemoulin | | en cours |
 
 ## Prochaine action
 Cinquième session : relire chaque livraison, la brancher, lancer les tests, envoyer. En cas de coupure : partir de `claude/orrevane-encours-1229` (copie de secours) et comparer avec la branche de la pull request.
