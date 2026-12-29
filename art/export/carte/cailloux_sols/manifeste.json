@@ -1,0 +1,2189 @@
+{
+ "version": 1,
+ "domaine": "cailloux_sols",
+ "unite": "1 unité = 1 stud, Z haut, façade vers -Y (GLB : Y haut, façade vers +Z). z = 0 au niveau du sol ; le pied descend un peu dessous.",
+ "angles": "degres",
+ "rotation": "rot_z tourne autour de la verticale.",
+ "couleurs": "Couleur vue = couleurs_defaut de la pièce x couleur de sommet (COLOR_0, sRGB direct).",
+ "teintes_roche": {
+  "calcaire": {
+   "couleur": [
+    222,
+    212,
+    184
+   ],
+   "matiere": "Limestone",
+   "texture": "RF_pierre_lisse",
+   "terre": [
+    134,
+    104,
+    74
+   ],
+   "herbe": [
+    142,
+    164,
+    84
+   ],
+   "biomes": [
+    "falaises_calcaires",
+    "prairie_vallonnee",
+    "bocage_agricole",
+    "vallee_fluviale"
+   ]
+  },
+  "gres": {
+   "couleur": [
+    214,
+    146,
+    90
+   ],
+   "matiere": "Sandstone",
+   "texture": "RF_gres_strates",
+   "terre": [
+    176,
+    120,
+    74
+   ],
+   "herbe": [
+    176,
+    160,
+    92
+   ],
+   "biomes": [
+    "desert_rocheux",
+    "canyons_mesas",
+    "steppe",
+    "desert_dunes",
+    "savane"
+   ]
+  },
+  "basalte": {
+   "couleur": [
+    96,
+    90,
+    94
+   ],
+   "matiere": "Basalt",
+   "texture": "RF_pierre_lisse",
+   "terre": [
+    74,
+    62,
+    58
+   ],
+   "herbe": [
+    104,
+    100,
+    72
+   ],
+   "biomes": [
+    "volcan_actif",
+    "plaine_cendres",
+    "champs_geothermiques"
+   ]
+  },
+  "granit": {
+   "couleur": [
+    156,
+    152,
+    144
+   ],
+   "matiere": "Granite",
+   "texture": "RF_pierre_lisse",
+   "terre": [
+    98,
+    76,
+    56
+   ],
+   "herbe": [
+    116,
+    140,
+    70
+   ],
+   "biomes": [
+    "foret_feuillus",
+    "foret_coniferes",
+    "taiga",
+    "lacs_altitude"
+   ]
+  },
+  "givre": {
+   "couleur": [
+    134,
+    148,
+    170
+   ],
+   "matiere": "Slate",
+   "texture": "RF_pierre_lisse",
+   "terre": [
+    110,
+    104,
+    102
+   ],
+   "herbe": [
+    196,
+    206,
+    204
+   ],
+   "biomes": [
+    "glacier",
+    "hauts_pics_enneiges",
+    "toundra",
+    "foret_givree"
+   ]
+  }
+ },
+ "semis": "Tourner au hasard, échelle 0,7 à 1,3 (0,5 pour les galets), enfoncer de 0 à 0,2 de plus ; bord de chemin : une pièce tous les 5 à 9 studs ; afficher à moins de 150 studs, CanCollide faux quand `collisions` est vide.",
+ "modeles": [
+  {
+   "nom": "galet_rond",
+   "fichier": "galet_rond.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 150,
+    "Galet": 150
+   },
+   "taille": [
+    1.61,
+    1.41,
+    1.11
+   ],
+   "emprise": {
+    "min": [
+     -0.73,
+     -0.77,
+     -0.24
+    ],
+    "max": [
+     0.88,
+     0.64,
+     0.87
+    ]
+   },
+   "couleurs_defaut": {
+    "Galet": [
+     216,
+     207,
+     189
+    ]
+   },
+   "couleurs_moyennes": {
+    "Galet": [
+     138,
+     132,
+     117
+    ]
+   },
+   "matieres": {
+    "Galet": "Limestone"
+   },
+   "textures": {
+    "Galet": "RF_pierre_lisse"
+   },
+   "notes": "Gros galet presque rond.",
+   "collisions": [],
+   "famille": "galets",
+   "lod": []
+  },
+  {
+   "nom": "galet_plat",
+   "fichier": "galet_plat.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 130,
+    "Galet": 130
+   },
+   "taille": [
+    1.84,
+    1.26,
+    0.46
+   ],
+   "emprise": {
+    "min": [
+     -0.95,
+     -0.58,
+     -0.05
+    ],
+    "max": [
+     0.89,
+     0.68,
+     0.42
+    ]
+   },
+   "couleurs_defaut": {
+    "Galet": [
+     220,
+     211,
+     192
+    ]
+   },
+   "couleurs_moyennes": {
+    "Galet": [
+     134,
+     130,
+     117
+    ]
+   },
+   "matieres": {
+    "Galet": "Limestone"
+   },
+   "textures": {
+    "Galet": "RF_pierre_lisse"
+   },
+   "notes": "Galet plat, bon à ricocher.",
+   "collisions": [],
+   "famille": "galets",
+   "lod": []
+  },
+  {
+   "nom": "galet_long",
+   "fichier": "galet_long.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 150,
+    "Galet": 150
+   },
+   "taille": [
+    2.09,
+    1.23,
+    0.98
+   ],
+   "emprise": {
+    "min": [
+     -1.06,
+     -0.68,
+     -0.22
+    ],
+    "max": [
+     1.03,
+     0.56,
+     0.76
+    ]
+   },
+   "couleurs_defaut": {
+    "Galet": [
+     219,
+     210,
+     191
+    ]
+   },
+   "couleurs_moyennes": {
+    "Galet": [
+     136,
+     131,
+     117
+    ]
+   },
+   "matieres": {
+    "Galet": "Limestone"
+   },
+   "textures": {
+    "Galet": "RF_pierre_lisse"
+   },
+   "notes": "Galet long, couché de biais.",
+   "collisions": [],
+   "famille": "galets",
+   "lod": []
+  },
+  {
+   "nom": "galet_paire",
+   "fichier": "galet_paire.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 210,
+    "Galet": 210
+   },
+   "taille": [
+    2.51,
+    1.42,
+    0.94
+   ],
+   "emprise": {
+    "min": [
+     -1.17,
+     -0.8,
+     -0.2
+    ],
+    "max": [
+     1.34,
+     0.62,
+     0.74
+    ]
+   },
+   "couleurs_defaut": {
+    "Galet": [
+     219,
+     210,
+     190
+    ]
+   },
+   "couleurs_moyennes": {
+    "Galet": [
+     131,
+     125,
+     113
+    ]
+   },
+   "matieres": {
+    "Galet": "Limestone"
+   },
+   "textures": {
+    "Galet": "RF_pierre_lisse"
+   },
+   "notes": "Deux galets, le petit appuyé sur le grand.",
+   "collisions": [],
+   "famille": "galets",
+   "lod": []
+  },
+  {
+   "nom": "galet_trio",
+   "fichier": "galet_trio.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 260,
+    "Galet": 260
+   },
+   "taille": [
+    2.86,
+    2.07,
+    1.03
+   ],
+   "emprise": {
+    "min": [
+     -1.54,
+     -1.05,
+     -0.24
+    ],
+    "max": [
+     1.32,
+     1.02,
+     0.79
+    ]
+   },
+   "couleurs_defaut": {
+    "Galet": [
+     219,
+     211,
+     192
+    ]
+   },
+   "couleurs_moyennes": {
+    "Galet": [
+     127,
+     122,
+     110
+    ]
+   },
+   "matieres": {
+    "Galet": "Limestone"
+   },
+   "textures": {
+    "Galet": "RF_pierre_lisse"
+   },
+   "notes": "Trois galets serrés de tailles franches.",
+   "collisions": [],
+   "famille": "galets",
+   "lod": []
+  },
+  {
+   "nom": "galet_semis",
+   "fichier": "galet_semis.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 286,
+    "Galet": 286
+   },
+   "taille": [
+    4.86,
+    3.34,
+    0.73
+   ],
+   "emprise": {
+    "min": [
+     -2.5,
+     -1.67,
+     -0.17
+    ],
+    "max": [
+     2.37,
+     1.67,
+     0.56
+    ]
+   },
+   "couleurs_defaut": {
+    "Galet": [
+     220,
+     213,
+     194
+    ]
+   },
+   "couleurs_moyennes": {
+    "Galet": [
+     120,
+     115,
+     105
+    ]
+   },
+   "matieres": {
+    "Galet": "Limestone"
+   },
+   "textures": {
+    "Galet": "RF_pierre_lisse"
+   },
+   "notes": "Grève : neuf galets sur 5 studs, à répéter en tournant.",
+   "collisions": [],
+   "famille": "galets",
+   "lod": []
+  },
+  {
+   "nom": "caillou_enfonce_a",
+   "fichier": "caillou_enfonce_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 190,
+    "Rock": 190
+   },
+   "taille": [
+    2.96,
+    2.48,
+    2.06
+   ],
+   "emprise": {
+    "min": [
+     -1.49,
+     -1.39,
+     -1.2
+    ],
+    "max": [
+     1.47,
+     1.09,
+     0.86
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     222,
+     210,
+     181
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     113,
+     108,
+     90
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Dos de pierre qui affleure, enfoui aux deux tiers.",
+   "collisions": [],
+   "famille": "cailloux_enfonces",
+   "lod": []
+  },
+  {
+   "nom": "caillou_enfonce_b",
+   "fichier": "caillou_enfonce_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 170,
+    "Rock": 170
+   },
+   "taille": [
+    2.08,
+    2.22,
+    2.81
+   ],
+   "emprise": {
+    "min": [
+     -1.03,
+     -1.09,
+     -1.2
+    ],
+    "max": [
+     1.05,
+     1.14,
+     1.61
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     210,
+     203,
+     177
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     124,
+     119,
+     101
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Coin de roche pointé hors du sol.",
+   "collisions": [
+    {
+     "centre": [
+      -0.2,
+      -0.01,
+      0.39
+     ],
+     "taille": [
+      1.68,
+      1.21,
+      1.98
+     ],
+     "rot_z": 62.93,
+     "pente": 0.0
+    }
+   ],
+   "famille": "cailloux_enfonces",
+   "lod": []
+  },
+  {
+   "nom": "caillou_enfonce_c",
+   "fichier": "caillou_enfonce_c.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 250,
+    "Rock": 250
+   },
+   "taille": [
+    3.56,
+    2.49,
+    1.85
+   ],
+   "emprise": {
+    "min": [
+     -1.76,
+     -1.13,
+     -1.22
+    ],
+    "max": [
+     1.79,
+     1.36,
+     0.63
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     219,
+     208,
+     179
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     104,
+     100,
+     83
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Tête large et basse, fendue en deux.",
+   "collisions": [],
+   "famille": "cailloux_enfonces",
+   "lod": []
+  },
+  {
+   "nom": "caillou_enfonce_d",
+   "fichier": "caillou_enfonce_d.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 210,
+    "Rock": 210
+   },
+   "taille": [
+    3.05,
+    1.63,
+    1.28
+   ],
+   "emprise": {
+    "min": [
+     -1.72,
+     -0.74,
+     -0.86
+    ],
+    "max": [
+     1.32,
+     0.89,
+     0.42
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     227,
+     215,
+     186
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     106,
+     101,
+     85
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Deux cailloux de chemin, usés par les roues.",
+   "collisions": [],
+   "famille": "cailloux_enfonces",
+   "lod": []
+  },
+  {
+   "nom": "caillou_enfonce_e",
+   "fichier": "caillou_enfonce_e.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 240,
+    "Rock": 240
+   },
+   "taille": [
+    4.56,
+    1.68,
+    2.12
+   ],
+   "emprise": {
+    "min": [
+     -2.18,
+     -0.8,
+     -1.23
+    ],
+    "max": [
+     2.38,
+     0.88,
+     0.88
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     215,
+     206,
+     179
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     98,
+     94,
+     80
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Arête longue, comme un dos de bête, à demi mangée par la terre.",
+   "collisions": [],
+   "famille": "cailloux_enfonces",
+   "lod": []
+  },
+  {
+   "nom": "caillou_enfonce_f",
+   "fichier": "caillou_enfonce_f.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 280,
+    "Rock": 280
+   },
+   "taille": [
+    5.35,
+    1.4,
+    1.5
+   ],
+   "emprise": {
+    "min": [
+     -2.71,
+     -0.66,
+     -0.74
+    ],
+    "max": [
+     2.65,
+     0.74,
+     0.76
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     219,
+     211,
+     184
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     115,
+     111,
+     95
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Quatre petites têtes de pierre en ligne, bord de chemin.",
+   "collisions": [],
+   "famille": "cailloux_enfonces",
+   "lod": []
+  },
+  {
+   "nom": "plaque_a",
+   "fichier": "plaque_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 166,
+    "Rock": 166
+   },
+   "taille": [
+    5.02,
+    3.44,
+    0.83
+   ],
+   "emprise": {
+    "min": [
+     -2.28,
+     -1.72,
+     -0.4
+    ],
+    "max": [
+     2.74,
+     1.72,
+     0.43
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     221,
+     213,
+     186
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     140,
+     137,
+     116
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Grande dalle d'affleurement, d'un seul tenant.",
+   "collisions": [],
+   "famille": "plaques",
+   "lod": []
+  },
+  {
+   "nom": "plaque_b",
+   "fichier": "plaque_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 198,
+    "Rock": 198
+   },
+   "taille": [
+    5.27,
+    4.63,
+    0.84
+   ],
+   "emprise": {
+    "min": [
+     -2.52,
+     -2.37,
+     -0.45
+    ],
+    "max": [
+     2.75,
+     2.26,
+     0.39
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     231,
+     221,
+     193
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     139,
+     136,
+     111
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Dalle fendue en trois par le gel ; l'herbe passe dans les fentes.",
+   "collisions": [],
+   "famille": "plaques",
+   "lod": []
+  },
+  {
+   "nom": "plaque_c",
+   "fichier": "plaque_c.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 162,
+    "Rock": 162
+   },
+   "taille": [
+    6.0,
+    2.05,
+    0.74
+   ],
+   "emprise": {
+    "min": [
+     -3.1,
+     -1.03,
+     -0.44
+    ],
+    "max": [
+     2.89,
+     1.03,
+     0.3
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     232,
+     220,
+     189
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     147,
+     142,
+     120
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Trois plaques en pas japonais, à la largeur d'un sentier.",
+   "collisions": [],
+   "famille": "plaques",
+   "lod": []
+  },
+  {
+   "nom": "plaque_d",
+   "fichier": "plaque_d.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 298,
+    "Rock": 298
+   },
+   "taille": [
+    4.61,
+    4.03,
+    1.39
+   ],
+   "emprise": {
+    "min": [
+     -2.43,
+     -1.96,
+     -0.35
+    ],
+    "max": [
+     2.19,
+     2.07,
+     1.04
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     218,
+     207,
+     178
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     133,
+     128,
+     107
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Pile feuilletée : trois bancs minces en escalier.",
+   "collisions": [
+    {
+     "centre": [
+      0.35,
+      0.2,
+      0.2
+     ],
+     "taille": [
+      3.0,
+      2.2,
+      1.1
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "famille": "plaques",
+   "lod": []
+  },
+  {
+   "nom": "plaque_e",
+   "fichier": "plaque_e.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 250,
+    "Rock": 250
+   },
+   "taille": [
+    4.37,
+    3.42,
+    1.81
+   ],
+   "emprise": {
+    "min": [
+     -2.16,
+     -1.73,
+     -0.47
+    ],
+    "max": [
+     2.21,
+     1.69,
+     1.35
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     221,
+     210,
+     181
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     137,
+     131,
+     110
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Dalle soulevée d'un côté : un creux d'ombre dessous.",
+   "collisions": [],
+   "famille": "plaques",
+   "lod": []
+  },
+  {
+   "nom": "plaque_f",
+   "fichier": "plaque_f.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 222,
+    "Rock": 222
+   },
+   "taille": [
+    4.97,
+    3.23,
+    0.79
+   ],
+   "emprise": {
+    "min": [
+     -2.09,
+     -1.57,
+     -0.4
+    ],
+    "max": [
+     2.88,
+     1.66,
+     0.39
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     226,
+     215,
+     186
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     141,
+     136,
+     116
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Plaque et ses débris : une moitié en place, l'autre en morceaux.",
+   "collisions": [],
+   "famille": "plaques",
+   "lod": []
+  },
+  {
+   "nom": "motte_a",
+   "fichier": "motte_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 267,
+    "Terre": 84,
+    "Herbe": 183
+   },
+   "taille": [
+    2.8,
+    2.2,
+    1.49
+   ],
+   "emprise": {
+    "min": [
+     -1.11,
+     -0.98,
+     -0.47
+    ],
+    "max": [
+     1.69,
+     1.22,
+     1.02
+    ]
+   },
+   "couleurs_defaut": {
+    "Terre": [
+     137,
+     107,
+     76
+    ],
+    "Herbe": [
+     143,
+     165,
+     84
+    ]
+   },
+   "couleurs_moyennes": {
+    "Terre": [
+     75,
+     59,
+     41
+    ],
+    "Herbe": [
+     103,
+     119,
+     60
+    ]
+   },
+   "matieres": {
+    "Terre": "Ground",
+    "Herbe": "Grass"
+   },
+   "textures": {
+    "Terre": "RF_terre",
+    "Herbe": "RF_gazon"
+   },
+   "notes": "Motte d'herbe ronde, bord de talus.",
+   "collisions": [],
+   "famille": "mottes",
+   "lod": []
+  },
+  {
+   "nom": "motte_b",
+   "fichier": "motte_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 275,
+    "Terre": 92,
+    "Herbe": 183
+   },
+   "taille": [
+    3.13,
+    2.26,
+    1.6
+   ],
+   "emprise": {
+    "min": [
+     -1.53,
+     -1.11,
+     -0.5
+    ],
+    "max": [
+     1.6,
+     1.15,
+     1.09
+    ]
+   },
+   "couleurs_defaut": {
+    "Terre": [
+     138,
+     107,
+     76
+    ],
+    "Herbe": [
+     145,
+     166,
+     85
+    ]
+   },
+   "couleurs_moyennes": {
+    "Terre": [
+     73,
+     57,
+     39
+    ],
+    "Herbe": [
+     106,
+     119,
+     60
+    ]
+   },
+   "matieres": {
+    "Terre": "Ground",
+    "Herbe": "Grass"
+   },
+   "textures": {
+    "Terre": "RF_terre",
+    "Herbe": "RF_gazon"
+   },
+   "notes": "Motte longue, tapis qui pend d'un côté.",
+   "collisions": [],
+   "famille": "mottes",
+   "lod": []
+  },
+  {
+   "nom": "motte_c",
+   "fichier": "motte_c.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 220,
+    "Terre": 220
+   },
+   "taille": [
+    2.56,
+    1.82,
+    1.02
+   ],
+   "emprise": {
+    "min": [
+     -1.48,
+     -0.84,
+     -0.48
+    ],
+    "max": [
+     1.08,
+     0.98,
+     0.54
+    ]
+   },
+   "couleurs_defaut": {
+    "Terre": [
+     135,
+     105,
+     75
+    ]
+   },
+   "couleurs_moyennes": {
+    "Terre": [
+     70,
+     54,
+     37
+    ]
+   },
+   "matieres": {
+    "Terre": "Ground"
+   },
+   "textures": {
+    "Terre": "RF_terre"
+   },
+   "notes": "Terre retournée : trois mottes nues, sans herbe (chantier, champ, sabots).",
+   "collisions": [],
+   "famille": "mottes",
+   "lod": []
+  },
+  {
+   "nom": "motte_d",
+   "fichier": "motte_d.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 277,
+    "Terre": 92,
+    "Herbe": 115,
+    "Bois": 70
+   },
+   "taille": [
+    2.3,
+    1.83,
+    1.76
+   ],
+   "emprise": {
+    "min": [
+     -1.32,
+     -0.84,
+     -0.52
+    ],
+    "max": [
+     0.98,
+     0.99,
+     1.24
+    ]
+   },
+   "couleurs_defaut": {
+    "Terre": [
+     133,
+     102,
+     72
+    ],
+    "Herbe": [
+     143,
+     165,
+     84
+    ],
+    "Bois": [
+     168,
+     135,
+     101
+    ]
+   },
+   "couleurs_moyennes": {
+    "Terre": [
+     79,
+     61,
+     42
+    ],
+    "Herbe": [
+     103,
+     115,
+     57
+    ],
+    "Bois": [
+     128,
+     103,
+     78
+    ]
+   },
+   "matieres": {
+    "Terre": "Ground",
+    "Herbe": "Grass",
+    "Bois": "Wood"
+   },
+   "textures": {
+    "Terre": "RF_terre",
+    "Herbe": "RF_gazon",
+    "Bois": "RF_bois"
+   },
+   "notes": "Motte retournée par une chute : l'herbe sur le flanc, les radicelles en l'air.",
+   "collisions": [],
+   "famille": "mottes",
+   "lod": []
+  },
+  {
+   "nom": "motte_e",
+   "fichier": "motte_e.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 278,
+    "Terre": 82,
+    "Herbe": 152,
+    "Rock": 44
+   },
+   "taille": [
+    3.61,
+    2.08,
+    1.54
+   ],
+   "emprise": {
+    "min": [
+     -1.92,
+     -1.17,
+     -0.51
+    ],
+    "max": [
+     1.69,
+     0.91,
+     1.03
+    ]
+   },
+   "couleurs_defaut": {
+    "Terre": [
+     135,
+     104,
+     73
+    ],
+    "Herbe": [
+     145,
+     168,
+     86
+    ],
+    "Rock": [
+     216,
+     205,
+     176
+    ]
+   },
+   "couleurs_moyennes": {
+    "Terre": [
+     71,
+     54,
+     38
+    ],
+    "Herbe": [
+     102,
+     116,
+     59
+    ],
+    "Rock": [
+     122,
+     114,
+     96
+    ]
+   },
+   "matieres": {
+    "Terre": "Ground",
+    "Herbe": "Grass",
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Terre": "RF_terre",
+    "Herbe": "RF_gazon",
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Deux mottes d'herbe et un caillou pris entre elles.",
+   "collisions": [],
+   "famille": "mottes",
+   "lod": []
+  },
+  {
+   "nom": "motte_f",
+   "fichier": "motte_f.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 274,
+    "Terre": 110,
+    "Herbe": 164
+   },
+   "taille": [
+    4.58,
+    2.1,
+    2.14
+   ],
+   "emprise": {
+    "min": [
+     -2.45,
+     -0.96,
+     -0.5
+    ],
+    "max": [
+     2.13,
+     1.14,
+     1.65
+    ]
+   },
+   "couleurs_defaut": {
+    "Terre": [
+     136,
+     106,
+     75
+    ],
+    "Herbe": [
+     139,
+     162,
+     83
+    ]
+   },
+   "couleurs_moyennes": {
+    "Terre": [
+     81,
+     63,
+     44
+    ],
+    "Herbe": [
+     108,
+     124,
+     63
+    ]
+   },
+   "matieres": {
+    "Terre": "Ground",
+    "Herbe": "Grass"
+   },
+   "textures": {
+    "Terre": "RF_terre",
+    "Herbe": "RF_gazon"
+   },
+   "notes": "Tête de talus : lèvre d'herbe de 5 studs au-dessus d'une coupe de terre, façade vers -Y.",
+   "collisions": [
+    {
+     "centre": [
+      -0.17,
+      0.28,
+      0.33
+     ],
+     "taille": [
+      3.79,
+      1.47,
+      1.85
+     ],
+     "rot_z": -174.33,
+     "pente": 0.0
+    }
+   ],
+   "famille": "mottes",
+   "lod": []
+  },
+  {
+   "nom": "eclat_falaise_a",
+   "fichier": "eclat_falaise_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 220,
+    "Rock": 220
+   },
+   "taille": [
+    4.94,
+    2.28,
+    1.5
+   ],
+   "emprise": {
+    "min": [
+     -2.41,
+     -0.89,
+     -0.4
+    ],
+    "max": [
+     2.53,
+     1.39,
+     1.11
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     220,
+     210,
+     181
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     108,
+     104,
+     86
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Lame couchée, longue et mince, tombée à plat.",
+   "collisions": [],
+   "famille": "eclats_falaise",
+   "lod": []
+  },
+  {
+   "nom": "eclat_falaise_b",
+   "fichier": "eclat_falaise_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 200,
+    "Rock": 200
+   },
+   "taille": [
+    2.24,
+    1.86,
+    4.7
+   ],
+   "emprise": {
+    "min": [
+     -1.18,
+     -0.83,
+     -1.21
+    ],
+    "max": [
+     1.06,
+     1.03,
+     3.49
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     215,
+     206,
+     179
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     123,
+     119,
+     100
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Coin planté dans la terre, pointe en l'air.",
+   "collisions": [
+    {
+     "centre": [
+      0.06,
+      0.14,
+      1.2
+     ],
+     "taille": [
+      1.67,
+      1.21,
+      3.6
+     ],
+     "rot_z": -160.51,
+     "pente": 0.0
+    }
+   ],
+   "famille": "eclats_falaise",
+   "lod": []
+  },
+  {
+   "nom": "eclat_falaise_c",
+   "fichier": "eclat_falaise_c.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 290,
+    "Rock": 290
+   },
+   "taille": [
+    4.43,
+    2.58,
+    2.6
+   ],
+   "emprise": {
+    "min": [
+     -2.19,
+     -1.28,
+     -0.71
+    ],
+    "max": [
+     2.24,
+     1.3,
+     1.89
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     228,
+     218,
+     190
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     116,
+     113,
+     94
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Bloc éclaté en deux à l'impact.",
+   "collisions": [
+    {
+     "centre": [
+      -1.11,
+      -0.18,
+      0.55
+     ],
+     "taille": [
+      2.01,
+      1.4,
+      2.29
+     ],
+     "rot_z": 123.01,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.26,
+      0.18,
+      0.34
+     ],
+     "taille": [
+      1.86,
+      1.64,
+      1.88
+     ],
+     "rot_z": 89.66,
+     "pente": 0.0
+    }
+   ],
+   "famille": "eclats_falaise",
+   "lod": []
+  },
+  {
+   "nom": "eclat_falaise_d",
+   "fichier": "eclat_falaise_d.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 260,
+    "Rock": 260
+   },
+   "taille": [
+    3.91,
+    2.53,
+    4.54
+   ],
+   "emprise": {
+    "min": [
+     -1.66,
+     -1.46,
+     -0.61
+    ],
+    "max": [
+     2.25,
+     1.07,
+     3.93
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     218,
+     210,
+     184
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     123,
+     119,
+     100
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Écaille appuyée : à poser contre une paroi au nord (+Y).",
+   "collisions": [
+    {
+     "centre": [
+      -0.02,
+      0.21,
+      1.47
+     ],
+     "taille": [
+      2.6,
+      1.34,
+      4.14
+     ],
+     "rot_z": -169.61,
+     "pente": 0.0
+    }
+   ],
+   "famille": "eclats_falaise",
+   "lod": []
+  },
+  {
+   "nom": "eclat_falaise_e",
+   "fichier": "eclat_falaise_e.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 286,
+    "Rock": 286
+   },
+   "taille": [
+    5.56,
+    3.78,
+    1.15
+   ],
+   "emprise": {
+    "min": [
+     -2.74,
+     -1.84,
+     -0.61
+    ],
+    "max": [
+     2.81,
+     1.94,
+     0.54
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     232,
+     220,
+     190
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     107,
+     104,
+     87
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Six éclats tranchants éparpillés sur 5 studs.",
+   "collisions": [],
+   "famille": "eclats_falaise",
+   "lod": []
+  },
+  {
+   "nom": "eclat_falaise_f",
+   "fichier": "eclat_falaise_f.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 290,
+    "Rock": 290
+   },
+   "taille": [
+    7.1,
+    3.98,
+    3.51
+   ],
+   "emprise": {
+    "min": [
+     -3.67,
+     -1.4,
+     -1.25
+    ],
+    "max": [
+     3.43,
+     2.59,
+     2.26
+    ]
+   },
+   "couleurs_defaut": {
+    "Rock": [
+     223,
+     213,
+     185
+    ]
+   },
+   "couleurs_moyennes": {
+    "Rock": [
+     113,
+     110,
+     91
+    ]
+   },
+   "matieres": {
+    "Rock": "Limestone"
+   },
+   "textures": {
+    "Rock": "RF_pierre_lisse"
+   },
+   "notes": "Cône d'éboulis de 8 studs, adossé au pied de la paroi (+Y), blocs dessus.",
+   "collisions": [
+    {
+     "centre": [
+      0.1,
+      0.83,
+      0.65
+     ],
+     "taille": [
+      3.79,
+      2.22,
+      2.49
+     ],
+     "rot_z": -178.97,
+     "pente": 0.0
+    }
+   ],
+   "famille": "eclats_falaise",
+   "lod": []
+  },
+  {
+   "nom": "racine_a",
+   "fichier": "racine_a.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 196,
+    "Bois": 196
+   },
+   "taille": [
+    6.38,
+    2.48,
+    1.42
+   ],
+   "emprise": {
+    "min": [
+     -3.19,
+     -0.65,
+     -0.72
+    ],
+    "max": [
+     3.19,
+     1.84,
+     0.7
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     171,
+     136,
+     102
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     85,
+     68,
+     51
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood"
+   },
+   "textures": {
+    "Bois": "RF_bois"
+   },
+   "notes": "Une racine en travers du chemin, haute de 0,7.",
+   "collisions": [],
+   "famille": "racines",
+   "lod": []
+  },
+  {
+   "nom": "racine_b",
+   "fichier": "racine_b.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 196,
+    "Bois": 196
+   },
+   "taille": [
+    4.63,
+    2.01,
+    2.04
+   ],
+   "emprise": {
+    "min": [
+     -2.36,
+     -0.45,
+     -0.73
+    ],
+    "max": [
+     2.27,
+     1.55,
+     1.31
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     174,
+     141,
+     107
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     97,
+     79,
+     59
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood"
+   },
+   "textures": {
+    "Bois": "RF_bois"
+   },
+   "notes": "Arche : elle quitte le sol d'un stud et replonge.",
+   "collisions": [],
+   "famille": "racines",
+   "lod": []
+  },
+  {
+   "nom": "racine_c",
+   "fichier": "racine_c.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 312,
+    "Bois": 312
+   },
+   "taille": [
+    4.46,
+    3.87,
+    1.43
+   ],
+   "emprise": {
+    "min": [
+     -2.08,
+     -2.54,
+     -0.4
+    ],
+    "max": [
+     2.38,
+     1.33,
+     1.02
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     178,
+     141,
+     107
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     98,
+     80,
+     59
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood"
+   },
+   "textures": {
+    "Bois": "RF_bois"
+   },
+   "notes": "Patte de trois racines, à glisser au pied d'un tronc (départ en +Y).",
+   "collisions": [],
+   "famille": "racines",
+   "lod": []
+  },
+  {
+   "nom": "racine_d",
+   "fichier": "racine_d.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 212,
+    "Bois": 212
+   },
+   "taille": [
+    5.89,
+    2.29,
+    1.12
+   ],
+   "emprise": {
+    "min": [
+     -2.96,
+     -1.04,
+     -0.64
+    ],
+    "max": [
+     2.93,
+     1.24,
+     0.48
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     174,
+     140,
+     106
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     81,
+     65,
+     48
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood"
+   },
+   "textures": {
+    "Bois": "RF_bois"
+   },
+   "notes": "Racine fourchue qui serpente à fleur de terre.",
+   "collisions": [],
+   "famille": "racines",
+   "lod": []
+  },
+  {
+   "nom": "racine_e",
+   "fichier": "racine_e.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 396,
+    "Bois": 396
+   },
+   "taille": [
+    3.88,
+    1.02,
+    3.52
+   ],
+   "emprise": {
+    "min": [
+     -1.99,
+     -0.47,
+     -0.32
+    ],
+    "max": [
+     1.89,
+     0.54,
+     3.2
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     173,
+     138,
+     104
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     126,
+     103,
+     76
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood"
+   },
+   "textures": {
+    "Bois": "RF_bois"
+   },
+   "notes": "Racines pendantes d'un talus ou d'une berge, à fixer contre une paroi en +Y.",
+   "collisions": [],
+   "famille": "racines",
+   "lod": []
+  },
+  {
+   "nom": "racine_f",
+   "fichier": "racine_f.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 256,
+    "Bois": 256
+   },
+   "taille": [
+    5.08,
+    2.97,
+    1.24
+   ],
+   "emprise": {
+    "min": [
+     -2.53,
+     -1.64,
+     -0.5
+    ],
+    "max": [
+     2.55,
+     1.33,
+     0.74
+    ]
+   },
+   "couleurs_defaut": {
+    "Bois": [
+     175,
+     142,
+     108
+    ]
+   },
+   "couleurs_moyennes": {
+    "Bois": [
+     89,
+     73,
+     53
+    ]
+   },
+   "matieres": {
+    "Bois": "Wood"
+   },
+   "textures": {
+    "Bois": "RF_bois"
+   },
+   "notes": "Lacis de racines mortes, blanchies, sur une berge.",
+   "collisions": [],
+   "famille": "racines",
+   "couleur_conseillee": [
+    176,
+    164,
+    146
+   ],
+   "lod": []
+  }
+ ]
+}

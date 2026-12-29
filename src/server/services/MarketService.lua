@@ -146,10 +146,11 @@ local function persist(playerId: string)
 end
 
 local function carryStatus(data: DataService.PlayerData): (Transport.Status, number)
-	local cap = stats.maxPointsPerStat(data.level)
-	local bonus = if cap > 0
-		then MarketData.transport.maxStatBonus * math.clamp((data.stats.Force or 0) / cap, 0, 1)
-		else 0
+	local bonus = Transport.statBonus(
+		data.stats.Force,
+		stats.maxPointsPerStat(data.level),
+		MarketData.transport.maxStatBonus
+	)
 	return transport.status(MarketLedger.goods(data), data.classId, bonus), bonus
 end
 

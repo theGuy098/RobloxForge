@@ -87,10 +87,11 @@ function ItemHistory.add(item: any, code: string, day: number, ...: any): boolea
 		return false
 	end
 	local history = if type(item.history) == "table" then table.clone(item.history) else {}
-	if code == "repare" then
+	-- Une seule ligne de réparation et un seul nom : répéter ne chasse pas les souvenirs.
+	if code == "repare" or code == "nom" then
 		for i = #history, 1, -1 do
 			local old = ItemHistory.decode(history[i])
-			if old and old.code == "repare" then
+			if old and old.code == code then
 				table.remove(history, i)
 			end
 		end
@@ -137,6 +138,9 @@ function ItemHistory.setGivenName(item: any, filtered: any, day: number): (boole
 	-- Le filtre remplace les mots refusés par des dièses.
 	if string.find(name, "#", 1, true) then
 		return false, "filtered"
+	end
+	if item.givenName == name then
+		return true, nil
 	end
 	item.givenName = name
 	ItemHistory.add(item, "nom", day, name)

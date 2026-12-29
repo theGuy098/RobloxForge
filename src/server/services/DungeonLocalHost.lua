@@ -62,6 +62,7 @@ type Space = {
 	folder: Folder,
 	doors: { [string]: BasePart },
 	marks: { [string]: BasePart },
+	lit: { [string]: boolean },
 	lights: { PointLight },
 	foes: { [string]: { room: string, monster: any } },
 	boss: BasePart?,
@@ -252,6 +253,12 @@ local function fillFloor(space: Space, x: number, z: number, w: number, d: numbe
 end
 
 -- Mur percé d'une porte au milieu (ou plein), le long de X (`alongX`) ou de Z.
+local function tint(space: Space, name: string): Color3
+	local look = space.def.look
+	local rgb = if look ~= nil then look[name] else nil
+	return if rgb ~= nil then Color3.fromRGB(rgb[1], rgb[2], rgb[3]) else (COLORS :: any)[name]
+end
+
 local function wall(
 	space: Space,
 	x: number,
@@ -265,7 +272,13 @@ local function wall(
 		local span = if alongX then Vector3.new(size, tall, WALL) else Vector3.new(WALL, tall, size)
 		local px = if alongX then x + offset else x
 		local pz = if alongX then z else z + offset
-		block(space.folder, "Mur", span, toWorld(space, px, pz, bottom + tall / 2), COLORS.wall)
+		block(
+			space.folder,
+			"Mur",
+			span,
+			toWorld(space, px, pz, bottom + tall / 2),
+			tint(space, "wall")
+		)
 	end
 	if not opened then
 		piece(0, length, 0, height)
@@ -285,7 +298,7 @@ local function ceiling(space: Space, x: number, z: number, w: number, d: number,
 		"Plafond",
 		Vector3.new(w, WALL, d),
 		toWorld(space, x, z, height + WALL / 2),
-		COLORS.ceiling
+		tint(space, "ceiling")
 	)
 	part.CanCollide = false
 	part.CanQuery = false
@@ -362,7 +375,7 @@ local function furnish(space: Space, room: any)
 		prompt(chest, "donjon_ouvrir", "donjon_coffre", 0.6, function(player: Player)
 			callbacks.used(player, "coffre", room.id)
 		end)
-	elseif room.kind == "repos" then
+	elseif room.kind == "repos" and spec.bowls then
 		for i = -2, 2 do
 			local bowl = spot(space, "Ecuelle", room, i * 5, room.d - 5, Vector3.new(4, 1.2, 4))
 			bowl.Material = Enum.Material.CeramicTiles
@@ -373,7 +386,8 @@ local function furnish(space: Space, room: any)
 		lamp.Material = Enum.Material.Metal
 		light(lamp, 14, 0)
 		space.marks[key] = lamp
-		prompt(lamp, "donjon_allumer", "donjon_lampe", 0.4, function(player: Player)
+		local texts = space.def.texts
+		prompt(lamp, texts.action, texts.object, 0.4, function(player: Player)
 			callbacks.used(player, "repere", key)
 		end)
 	end
@@ -510,6 +524,7 @@ function host.open(id: string, plan: any, def: any, callbacks: any): boolean
 		folder = folder,
 		doors = {},
 		marks = {},
+		lit = {},
 		lights = {},
 		foes = {},
 		boss = nil,
@@ -677,9 +692,33 @@ function host.mark(id: string, key: string, state: string)
 	local lamp = if part ~= nil then part:FindFirstChildOfClass("PointLight") else nil
 	if part ~= nil and lamp ~= nil then
 		local lit = state == "allume" or state == "resolu" or state == "deja"
+		space.lit[key] = lit
 		lamp.Brightness = if lit then 1.5 else 0
 		part.Color = if lit then COLORS.lamp else COLORS.wall
 	end
+end
+
+-- La suite de l'énigme, jouée par le lieu : chaque repère s'éclaire à son tour, puis reprend son état.
+function host.chant(id: string, keys: { string }, step: number)
+	local space = spaces[id]
+	if space == nil then
+		return
+	end
+	task.spawn(function()
+		for _, key in keys do
+			local part: BasePart? = space.marks[key]
+			local lamp = if part ~= nil then part:FindFirstChildOfClass("PointLight") else nil
+			if spaces[id] ~= space or part == nil or lamp == nil then
+				return
+			end
+			lamp.Brightness = 3
+			part.Material = Enum.Material.Neon
+			task.wait(step * 0.75)
+			lamp.Brightness = if space.lit[key] then 1.5 else 0
+			part.Material = Enum.Material.Metal
+			task.wait(step * 0.25)
+		end
+	end)
 end
 
 function host.breath(id: string, phase: string)
@@ -860,10 +899,11 @@ function host.choice(id: string, choice: any)
 			part = spot(space, "Choix_" .. value, room, gate[1], gate[2], Vector3.new(12, 12, 1.5))
 			part.Material = Enum.Material.Metal
 		end
+		local label = choice.labels[value]
 		prompt(
 			part,
-			`donjon_cave_choix_{value}`,
-			if where == "boss" then "donjon_cave_dormeur" else "donjon_cave_grille",
+			label.action,
+			label.object,
 			2, -- un choix définitif se tient, il ne se frôle pas
 			function(player: Player)
 				space.callbacks.used(player, "choix", value)
@@ -978,7 +1018,7 @@ function DungeonLocalHost.entrance(def: any, request: (Player, string, string) -
 				ground + Vector3.new((i - 2) * 8, 2, 0),
 				COLORS.wall
 			)
-			prompt(stone, "donjon_descendre", `donjon_{difficulty}`, 0.6, function(player: Player)
+			prompt(stone, def.nameKey, `donjon_{difficulty}`, 0.6, function(player: Player)
 				request(player, def.id, difficulty)
 			end)
 		end

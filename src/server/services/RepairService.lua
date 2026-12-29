@@ -3,7 +3,6 @@
 -- dans logic/Repair, Melt, Upgrade et ItemHistory ; ici, seulement les droits, la distance et le filtre.
 -- Ne fait rien tant que `start` n'est pas appelé.
 
-local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TextService = game:GetService("TextService")
@@ -26,8 +25,6 @@ export type Deps = {
 
 local RepairService = {}
 
-local FORGE_TAG = "Forge"
-local FORGE_RANGE = 18
 local ARTISAN_RANGE = 24
 local REQUEST_SECONDS = 60
 
@@ -35,27 +32,11 @@ local deps: Deps = {}
 local started = false
 local random = Random.new()
 -- Demandes en attente : artisan -> propriétaire -> { itemId, at }.
-local requests: { [number]: { [number]: { itemId: string, at: number } } } = {}
+local requests: { [number]: { [number]: { itemId: string, price: number, at: number } } } = {}
 
 local function rootOf(player: Player): BasePart?
 	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 	return if root and root:IsA("BasePart") then root else nil
-end
-
-local function defaultNearForge(player: Player): boolean
-	local root = rootOf(player)
-	if root == nil then
-		return false
-	end
-	for _, station in CollectionService:GetTagged(FORGE_TAG) do
-		if
-			station:IsA("BasePart")
-			and (station.Position - root.Position).Magnitude <= FORGE_RANGE
-		then
-			return true
-		end
-	end
-	return false
 end
 
 local function today(): number
@@ -92,8 +73,8 @@ local function open(player: Player, itemId: string): (any, any, string?)
 	if data == nil then
 		return nil, nil, "no_profile"
 	end
-	local near: (Player) -> boolean = deps.isNearForge or defaultNearForge
-	if not near(player) then
+	local near = deps.isNearForge
+	if near == nil or not near(player) then
 		return nil, nil, "too_far"
 	end
 	local item = data.items[itemId]
@@ -112,11 +93,18 @@ local function quote(player: Player, itemId: string): any
 	local npc = Repair.quote(item, { kind = "npc" })
 	local artisan = if smith.kind == "artisan" then Repair.quote(item, smith) else nil
 	local upgrade, upgradeReason = Upgrade.quote(item, kindOf(item), smith)
+	local meltReason = if item.storyItem
+		then "story_item"
+		elseif Melt.isEquipped(data, itemId) then "equipped"
+		else nil
 	return {
 		ok = true,
 		repairNpc = npc,
 		repairSelf = artisan,
-		melt = if item.storyItem then nil else Melt.quote(item, kindOf(item), data.forgeLevel),
+		-- Prix chez un autre joueur assez fort : connu avant de demander.
+		repairArtisan = Repair.quote(item, { kind = "artisan", forgeLevel = item.itemLevel }),
+		melt = if meltReason then nil else Melt.quote(item, kindOf(item), data.forgeLevel),
+		meltReason = meltReason,
 		upgrade = upgrade,
 		upgradeReason = upgradeReason,
 	}
@@ -158,10 +146,14 @@ local function melt(player: Player, itemId: string): any
 	return { ok = true, materials = gained }
 end
 
-local function upgrade(player: Player, itemId: string): any
+-- `target` : le niveau que le joueur a vu et confirmé. Un envoi répété ne lance pas le niveau suivant.
+local function upgrade(player: Player, itemId: string, target: number): any
 	local data, item, reason = open(player, itemId)
 	if data == nil then
 		return fail(reason)
+	end
+	if target ~= (item.upgrade or 0) + 1 then
+		return fail("changed")
 	end
 	local success, result = Upgrade.apply(
 		data,
@@ -239,7 +231,7 @@ local function ask(player: Player, artisanId: number, itemId: string): any
 	end
 	local waiting = requests[artisanId] or {}
 	requests[artisanId] = waiting
-	waiting[player.UserId] = { itemId = itemId, at = os.clock() }
+	waiting[player.UserId] = { itemId = itemId, price = price.price, at = os.clock() }
 	RemoteService.push(artisan, "AtelierAsked", {
 		userId = player.UserId,
 		name = player.DisplayName,
@@ -264,9 +256,14 @@ local function accept(artisan: Player, ownerId: number): any
 	end
 	local getData = deps.getData
 	local smithData = getData and getData(artisan)
-	local data, _, reason = open(owner, request.itemId)
+	local data, item, reason = open(owner, request.itemId)
 	if smithData == nil or data == nil then
 		return fail(reason or "no_profile")
+	end
+	-- L'objet s'est abîmé depuis la demande : le propriétaire n'a pas accepté ce nouveau prix.
+	local price = Repair.quote(item, { kind = "artisan", forgeLevel = smithData.forgeLevel })
+	if price ~= nil and price.price > request.price then
+		return fail("price_changed")
 	end
 	local result, share =
 		Repair.applyFor(data, smithData, request.itemId, artisan.DisplayName, today())
@@ -288,6 +285,13 @@ function RepairService.start(injected: Deps?)
 	end
 	started = true
 	deps = if injected then table.clone(injected) else {}
+	-- Mêmes enclumes que la forge (pièces « Forge » et points de la carte).
+	if deps.isNearForge == nil then
+		local ForgeService = require(script.Parent.ForgeService)
+		deps.isNearForge = function(player: Player): boolean
+			return ForgeService.nearestForge(player) ~= nil
+		end
+	end
 	if deps.getData == nil then
 		local DataService = require(script.Parent.Parent.persistence.DataService)
 		deps.getData = DataService.get

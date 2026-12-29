@@ -7,18 +7,26 @@
 -- de l'échange passe par `deps.applyOps`, qui DOIT être atomique (tout ou rien). Si elle échoue,
 -- l'échange est annulé et l'état d'avant la conclusion reste en place.
 --
--- Service INACTIF tant que `TradeService.configure` n'a pas reçu ses dépendances : chaque remote
--- répond alors « inactif » et rien n'est lu ni écrit. Désactivé par défaut : ServerConfig.features.trade
--- (voir docs/echanges_integration.md).
+-- Par défaut, `start` branche l'application sur shared/logic/InventoryTransfer et les profils chargés ;
+-- `configure` permet d'injecter d'autres dépendances avant. Désactivé par défaut :
+-- ServerConfig.features.trade (voir docs/echanges_integration.md).
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local MarketLedger = require(Shared.logic.MarketLedger)
+local ClassData = require(Shared.data.ClassData)
+local MarketData = require(Shared.data.MarketData)
+local MaterialData = require(Shared.data.MaterialData)
+local ProgressionData = require(Shared.data.ProgressionData)
+local TradeData = require(Shared.data.TradeData)
+local InventoryTransfer = require(Shared.logic.InventoryTransfer)
+local Stats = require(Shared.logic.Stats)
+local Transport = require(Shared.logic.Transport)
 local TradeFlow = require(Shared.logic.TradeFlow)
 local TradeSession = require(Shared.logic.TradeSession)
 local AuditLog = require(script.Parent.AuditLog)
+local ProgressionService = require(script.Parent.ProgressionService)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
@@ -38,6 +46,10 @@ local TICK_SECONDS = 1
 local INACTIVE = { ok = false, reason = "inactif" }
 
 local TradeService = {}
+
+local transport = Transport.new(MarketData)
+local stats =
+	Stats.new(ProgressionData.stats, ProgressionData.advancements, ProgressionData.economy)
 
 local flow: TradeFlow.State? = nil
 local deps: Deps? = nil
@@ -92,17 +104,88 @@ local function inventoriesFor(state: TradeFlow.State, playerId: string): { [stri
 		local player = playerOfId(id)
 		local data = if player then DataService.get(player) else nil
 		if data ~= nil then
-			inventories[id] = { ecus = data.ecus, goods = MarketLedger.goods(data, true) }
+			inventories[id] = { ecus = data.ecus, goods = InventoryTransfer.tradableGoods(data) }
 		end
 	end
 	return inventories
 end
 
+-- Fiche publique d'un objet unique ou d'un livre, pour que l'autre sache ce qu'il reçoit. Le nom donné par
+-- le propriétaire n'est pas envoyé : il n'est filtré que pour lui.
+local function describe(data: any, key: string): { [string]: any }?
+	local kind, id = string.match(key, "^(%a+):(.+)$")
+	if data == nil or kind == nil or id == nil then
+		return nil
+	end
+	if kind == "item" then
+		local item = data.items[id]
+		if item ~= nil then
+			return {
+				defId = item.defId,
+				rarity = item.rarity,
+				itemLevel = item.itemLevel,
+				upgrade = item.upgrade or 0,
+				durability = item.durability or 100,
+				damaged = item.damaged,
+			}
+		end
+	elseif kind == "book" then
+		local book = data.books[id]
+		if book ~= nil then
+			return { classId = book.classId }
+		end
+	end
+	return nil
+end
+
+local function dataOf(playerId: string): any
+	local player = playerOfId(playerId)
+	return if player then DataService.get(player) else nil
+end
+
+-- Empreinte de l'offre de chaque joueur au moment où il l'a verrouillée.
+local stamps: { [string]: string } = {}
+
+local function stampOf(side: any): string?
+	local data = dataOf(side.playerId)
+	return if data then InventoryTransfer.fingerprint(data, side.offer.items) else nil
+end
+
+-- Vrai si un objet verrouillé n'est plus celui que l'autre joueur a vu (fêlé, usé, renommé).
+local function changedSinceLock(session: any): boolean
+	for _, side in { session.a, session.b } do
+		if stamps[side.playerId] ~= nil and stamps[side.playerId] ~= stampOf(side) then
+			return true
+		end
+	end
+	return false
+end
+
+-- Lignes que le joueur peut proposer (bornées : un sac peut compter des milliers d'objets).
+local function bagView(data: any): { { [string]: any } }
+	local goods = InventoryTransfer.tradableGoods(data)
+	local keys: { string } = {}
+	for key in goods do
+		table.insert(keys, key)
+	end
+	table.sort(keys)
+	local bag = {}
+	for index = 1, math.min(#keys, TradeData.maxBagLines) do
+		local key = keys[index]
+		table.insert(bag, { key = key, quantity = goods[key], detail = describe(data, key) })
+	end
+	return bag
+end
+
 -- Vue d'un côté d'échange : offre et verrous, sans rien d'autre.
 local function sideView(side: any): { [string]: any }
+	local data = dataOf(side.playerId)
 	local items = {}
 	for _, item in side.offer.items do
-		table.insert(items, { key = item.key, quantity = item.quantity })
+		table.insert(
+			items,
+			{ key = item.key, quantity = item.quantity, detail = describe(data, item.key) }
+		)
 	end
 	return {
 		items = items,
@@ -134,6 +217,11 @@ local function snapshotFor(state: TradeFlow.State, playerId: string, now: number
 		payload.you = sideView(mine)
 		payload.other = sideView(theirs)
 		payload.other.name = if partner then partner.Name else ""
+		local data = dataOf(playerId)
+		if data ~= nil then
+			payload.bag = bagView(data)
+			payload.ecus = data.ecus
+		end
 	end
 	return payload
 end
@@ -159,7 +247,13 @@ local function participants(state: TradeFlow.State): { string }
 end
 
 -- Envoie à chaque participant son propre état. `excluded` est le joueur qui part (déconnexion).
-local function commit(before: TradeFlow.State, after: TradeFlow.State, excluded: string?)
+-- `done` : les échanges qui disparaissent viennent d'aboutir (sinon ils sont annulés).
+local function commit(
+	before: TradeFlow.State,
+	after: TradeFlow.State,
+	excluded: string?,
+	done: boolean?
+)
 	flow = after
 	local now = clock()
 	local seen: { [string]: boolean } = {}
@@ -168,7 +262,11 @@ local function commit(before: TradeFlow.State, after: TradeFlow.State, excluded:
 			local player = playerOfId(id)
 			if not seen[id] and id ~= excluded and player ~= nil then
 				seen[id] = true
-				RemoteService.push(player, "TradeState", snapshotFor(after, id, now))
+				local payload = snapshotFor(after, id, now)
+				if before.active[id] ~= nil and after.active[id] == nil then
+					payload.last = if done then "done" else "cancelled"
+				end
+				RemoteService.push(player, "TradeState", payload)
 			end
 		end
 	end
@@ -207,7 +305,7 @@ local function conclude(before: TradeFlow.State, actorId: string): { [string]: a
 		return { ok = false, reason = failure }
 	end
 
-	commit(before, settled.state)
+	commit(before, settled.state, nil, true)
 	AuditLog.record("trade_done", { sessionId = sessionId, ops = ops, journal = journal })
 	-- Sauvegarde des deux profils après l'échange. Dans une tâche à part : la réponse au joueur ne
 	-- attend pas l'accusé de ProfileStore, et un échec de sauvegarde n'annule pas un échange déjà conclu.
@@ -215,6 +313,10 @@ local function conclude(before: TradeFlow.State, actorId: string): { [string]: a
 		for _, id in { session.a.playerId, session.b.playerId } do
 			local player = playerOfId(id)
 			if player ~= nil then
+				local snapshot = ProgressionService.snapshotOf(player)
+				if snapshot ~= nil then
+					RemoteService.push(player, "StateChanged", snapshot)
+				end
 				task.spawn(function()
 					pcall(DataService.flush, player)
 				end)
@@ -274,6 +376,18 @@ local function onOffer(player: Player, items: any, ecus: number): any
 		return INACTIVE
 	end
 	local playerId = idOf(player)
+	-- Refus lisible (objet porté, d'histoire, lié, payé...) avant le contrôle de possession de la session.
+	local data = DataService.get(player)
+	if data ~= nil and type(items) == "table" then
+		for _, line in items do
+			local reason = if type(line) == "table"
+				then InventoryTransfer.refusal(data, line.key, line.quantity)
+				else "invalid_offer"
+			if reason ~= nil then
+				return { ok = false, reason = reason }
+			end
+		end
+	end
 	local result = TradeFlow.offer(
 		state,
 		playerId,
@@ -296,6 +410,16 @@ local function onConfirm(player: Player, step: string): any
 	local playerId = idOf(player)
 	local now = clock()
 	local inventories = inventoriesFor(state, playerId)
+	local current = TradeFlow.sessionOf(state, playerId)
+	if step == "confirm" and current ~= nil and changedSinceLock(current) then
+		commit(state, TradeFlow.cancelFor(state, playerId, now).state)
+		AuditLog.record(
+			"trade_cancelled",
+			{ userId = player.UserId, reason = "objet modifié après le verrou" },
+			"warn"
+		)
+		return { ok = false, reason = "goods_changed" }
+	end
 	local result
 	if step == "lock" then
 		result = TradeFlow.lock(state, playerId, now, inventories)
@@ -308,8 +432,12 @@ local function onConfirm(player: Player, step: string): any
 		commit(state, result.state)
 		return { ok = false, reason = result.reason }
 	end
-	commit(state, result.state)
 	local session = TradeFlow.sessionOf(result.state, playerId)
+	if step == "lock" and session ~= nil then
+		local mine = if session.a.playerId == playerId then session.a else session.b
+		stamps[playerId] = stampOf(mine) :: any
+	end
+	commit(state, result.state)
 	if step == "confirm" and session ~= nil and session.state == "confirmed" then
 		return conclude(result.state, playerId)
 	end
@@ -429,6 +557,47 @@ local function tick()
 	end
 end
 
+-- Capacité de transport du joueur : classe et Force, comme au marché.
+local function capacityOf(data: any): number
+	local cap = stats.maxPointsPerStat(data.level)
+	local bonus = if cap > 0
+		then MarketData.transport.maxStatBonus * math.clamp((data.stats.Force or 0) / cap, 0, 1)
+		else 0
+	return transport.capacity(data.classId, bonus)
+end
+
+-- Application d'un échange conclu sur les deux profils. Aucune attente entre la lecture des profils et
+-- l'écriture : un joueur parti (ou dont le profil est libéré) fait tout refuser, sans rien modifier.
+local function applyToProfiles(ops: { TradeSession.Op }): (boolean, string?)
+	local profiles: { [string]: any } = {}
+	for _, op in ops do
+		local id = string.match(op.key, "^goods:([^|]+)|") or string.match(op.key, "^ecus:(.+)$")
+		if id ~= nil and profiles[id] == nil then
+			local player = playerOfId(id)
+			local data = if player ~= nil and player.Parent == Players
+				then DataService.get(player)
+				else nil
+			if data == nil then
+				return false, "partner_gone"
+			end
+			profiles[id] = data
+		end
+	end
+	return InventoryTransfer.applyOps(profiles, ops, {
+		transport = transport,
+		capacityOf = capacityOf,
+		maxLoadRatio = MarketData.transport.maxLoadRatio,
+		maxBooks = ClassData.maxBooksPerPlayer,
+	})
+end
+
+local DEFAULT_DEPS: Deps = {
+	valueOf = function(itemKey: string): number?
+		return InventoryTransfer.valueOf(itemKey, TradeData.unitValue, MaterialData.byId)
+	end,
+	applyOps = applyToProfiles,
+}
+
 -- Dépendances : à fournir avant d'activer le service. Renvoie false (et ne démarre rien) si elles
 -- sont incomplètes ou si la configuration de TradeFlow est refusée.
 function TradeService.configure(newDeps: Deps): boolean
@@ -461,6 +630,9 @@ function TradeService.frozenQuantity(player: Player, itemKey: string): number
 end
 
 function TradeService.start()
+	if deps == nil then
+		TradeService.configure(DEFAULT_DEPS)
+	end
 	RemoteService.on("TradeRequest", onRequest)
 	RemoteService.on("TradeRespond", onRespond)
 	RemoteService.on("TradeOffer", onOffer)
@@ -474,6 +646,7 @@ function TradeService.start()
 			return
 		end
 		local playerId = idOf(player)
+		stamps[playerId] = nil
 		local result = TradeFlow.cancelFor(state, playerId, clock())
 		if result.state ~= state then
 			commit(state, result.state, playerId)

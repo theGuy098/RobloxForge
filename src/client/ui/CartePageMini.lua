@@ -24,6 +24,8 @@ local CartePageMini = {}
 
 local COTE_BUREAU = 176 -- côté sur ordinateur (px) ; sur téléphone, HudLayout décide
 local MARGE_BUREAU = 14
+-- Le nom du lieu passe sous le cadre peint, qui dépasse du disque de 3 % (176 px : 6 px).
+local DEBORD_NOM = 10
 -- Changement minimal qui demande un nouveau calcul (studs, degrés).
 local PAS_STUDS, PAS_DEGRES = 0.4, 0.8
 -- Une image grossière montre au moins ce nombre de ses pixels de rayon : jamais une bouillie de trois couleurs.
@@ -100,7 +102,7 @@ function CartePageMini.start()
 		bouton.AnchorPoint = Vector2.new(1, 0)
 		bouton.Position = UDim2.new(1, -MARGE_BUREAU, 0, MARGE_BUREAU)
 		nom.AnchorPoint = Vector2.new(1, 0)
-		nom.Position = UDim2.new(1, -MARGE_BUREAU, 0, MARGE_BUREAU + cote + 4)
+		nom.Position = UDim2.new(1, -MARGE_BUREAU, 0, MARGE_BUREAU + cote + DEBORD_NOM)
 		nom.Size = UDim2.fromOffset(cote, 34)
 	end
 
@@ -110,6 +112,8 @@ function CartePageMini.start()
 	monde.BackgroundTransparency = 1
 	monde.Size = UDim2.fromScale(1, 1)
 	monde.ZIndex = 1
+	-- Couches d'un même disque : la flèche et le nord se posent exprès sur le monde et le cadre.
+	monde:SetAttribute("CalqueVoulu", true)
 	monde.Parent = bouton
 	Theme.corner(monde, demi)
 
@@ -123,6 +127,7 @@ function CartePageMini.start()
 		cadre.Position = UDim2.fromScale(0.5, 0.5)
 		cadre.Size = UDim2.fromScale(1.06, 1.06)
 		cadre.ZIndex = 4
+		cadre:SetAttribute("CalqueVoulu", true)
 		cadre.Parent = bouton
 	else
 		Theme.stroke(bouton, Theme.night.trim, 3)

@@ -19,6 +19,7 @@ local DungeonProgress = require(Shared.logic.DungeonProgress)
 local DungeonRooms = require(Shared.logic.DungeonRooms)
 local DungeonRun = require(Shared.logic.DungeonRun)
 local DungeonChoix = require(script.Parent.Parent.donjons.DungeonChoix) :: any
+local Sylve = require(script.Parent.Parent.donjons.SouterrainsDeLaSylve) :: any
 local AuditLog = require(script.Parent.AuditLog)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
@@ -51,6 +52,7 @@ export type Host = {
 	door: (id: string, room: string, open: boolean) -> (),
 	mark: (id: string, key: string, state: string) -> (),
 	breath: (id: string, phase: string) -> (),
+	chant: (id: string, keys: { string }, step: number) -> (),
 	push: (id: string, player: Player, speed: number) -> (),
 	foes: (id: string, event: any) -> (),
 	clear: (id: string, room: string) -> (),
@@ -91,7 +93,8 @@ type Live = {
 
 local DungeonService = {}
 
-local defs: { [string]: any } = { [Cave.id] = Cave }
+local all: { any } = { Cave, Sylve }
+local defs: { [string]: any } = { [Cave.id] = Cave, [Sylve.id] = Sylve }
 local deps: Deps
 local started = false
 local lives: { [string]: Live } = {}
@@ -209,7 +212,7 @@ local function bossEvent(live: Live, event: any)
 	if event.what == "phase" then
 		toAll(live, event.text)
 	elseif event.what == "calme" then
-		toAll(live, "donjon_cave_calme")
+		toAll(live, live.def.boss.calmText)
 	elseif event.what == "annonce" then
 		toAll(
 			live,
@@ -289,12 +292,28 @@ function DungeonService.dispatch(live: Live, events: { any })
 		elseif kind == "nettoie" then
 			host.clear(id, event.room)
 		elseif kind == "enigme" then
+			local puzzle = live.run.plan.byId[event.room].puzzle
 			host.mark(id, event.key, event.result)
+			-- Dans une suite, une erreur efface tout : chaque repère s'éteint, pas seulement le dernier.
+			if event.result == "eteint" and puzzle.kind == "ordre" then
+				for _, key in puzzle.keys do
+					host.mark(id, key, "eteint")
+				end
+			end
 			if event.result ~= "deja" and event.result ~= "inconnu" and player ~= nil then
-				notice(player, `donjon_enigme_{event.result}`)
+				notice(player, `{live.def.texts.enigme}_{event.result}`)
 			end
 		elseif kind == "indice" then
-			toAll(live, "donjon_indice")
+			toAll(live, live.def.texts.indice)
+		elseif kind == "chant" then
+			host.chant(id, event.keys, event.step)
+			-- La phrase prévient aussi qui joue sans le son.
+			for _, member in DungeonRun.present(live.run) do
+				local hearer = deps.playerOf(member.userId)
+				if hearer ~= nil and member.room == event.room then
+					notice(hearer, live.def.texts.chant, { sound = "donjon_pierre_chante" })
+				end
+			end
 		elseif kind == "repos" then
 			toAll(live, "donjon_repos")
 		elseif kind == "mort" then
@@ -368,7 +387,7 @@ local function onUsed(live: Live, player: Player, action: string, key: string)
 		end
 		local _, events = DungeonRun.choose(run, userId, key, now)
 		DungeonService.dispatch(live, events)
-		notice(player, `donjon_cave_apres_{key}`)
+		notice(player, DungeonChoix[live.def.id].labels[key].after)
 	end
 end
 
@@ -789,7 +808,9 @@ function DungeonService.start(injected: Deps?)
 		end)
 		PlayerService.onLeaving(DungeonService.onLeaving)
 		LocalHost.watchDeaths(DungeonService.deathCounts)
-		LocalHost.entrance(Cave, DungeonService.request)
+		for _, def in all do
+			LocalHost.entrance(def, DungeonService.request)
+		end
 	end
 	started = true
 	RemoteService.on("DungeonEnter", DungeonService.request)
@@ -802,7 +823,7 @@ function DungeonService.start(injected: Deps?)
 			DungeonService.step()
 		end
 	end)
-	AuditLog.record("dungeon_ready", { dungeons = 1 })
+	AuditLog.record("dungeon_ready", { dungeons = #all })
 end
 
 return DungeonService

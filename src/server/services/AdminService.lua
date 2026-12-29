@@ -11,6 +11,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Strings = require(Shared.data.Strings)
 local AdminFlow = require(Shared.logic.AdminFlow)
 local AdminPolicy = require(Shared.logic.AdminPolicy)
 local AdminConfig = require(Shared.data.AdminConfig)
@@ -83,10 +84,9 @@ executors.kick = function(args: { [string]: any }, _actor: any): (boolean, strin
 	if policy ~= nil and AdminPolicy.isAdmin(target.UserId, policy) then
 		return false, "target_is_admin"
 	end
-	local message = "Expulsé par un administrateur."
-	if args.reason ~= nil then
-		message ..= " Raison : " .. args.reason
-	end
+	local message = if args.reason == nil
+		then Strings.get("interfaces_expulse")
+		else Strings.get("interfaces_expulse_raison", args.reason)
 	target:Kick(message)
 	return true, nil
 end

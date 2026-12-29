@@ -1,7 +1,7 @@
 --!strict
 -- L'ouverture du jeu, en données (plan directeur §4) : temps forts, plans de caméra, lumière, foule, sons et textes.
--- Déroulé : logic/Ouverture (pur). Serveur : OuvertureService. Affichage : OuvertureController, OuvertureDecor et
--- ui/OuvertureEcran. Textes : textes/Ouverture. Sons : noms de AudioEventsData (« ouverture.* »).
+-- Déroulé : logic/Ouverture (pur). Serveur : OuvertureService. Affichage : logic/OuvertureScene (conduite chez le
+-- joueur), OuvertureController, OuvertureDecor et ui/OuvertureEcran. Textes : textes/Ouverture. Sons : noms de AudioEventsData (« ouverture.* »).
 --
 -- Distances en studs, temps en secondes. Un repère de temps (`at`) part du début du temps fort ; avec `apres`, il part
 -- du moment où le joueur a réussi le geste. `vif` : retiré en version calme ; `calme` : seulement en version calme.
@@ -573,6 +573,19 @@ OuvertureData.secousse = 0.55
 -- Éclair d'or à l'écran : part de l'écran couverte au plus. Un seul, doux ; absent en version calme.
 OuvertureData.eclair = 0.28
 
+-- Côté client (logic/OuvertureScene).
+OuvertureData.client = {
+	dureeMax = 720, -- au-delà, la scène est abandonnée et tout est rendu au joueur
+	erreursMax = 20, -- effets en panne tolérés avant d'abandonner
+}
+
+-- Touches des gestes à bouton : clavier, puis manette.
+OuvertureData.touches = {
+	agir = { "E", "ButtonX" },
+	frapper = { "F", "ButtonR2" },
+	esquiver = { "Q", "ButtonB" },
+} :: { [string]: { string } }
+
 -- Côté serveur.
 OuvertureData.serveur = {
 	-- Le joueur reste protégé tant que la scène dure ; au-delà, il redevient un joueur comme les autres.
@@ -580,8 +593,8 @@ OuvertureData.serveur = {
 	protectionRayon = 700,
 	-- Plus court : la scène n'a pas été jouée, la fin est refusée.
 	finMin = 150,
-	relance = 12, -- secondes avant de renvoyer l'ordre de départ
-	relances = 4,
+	relance = 3, -- secondes avant que le client redemande le départ (profil pas encore chargé)
+	relances = 40,
 	-- Compteur partagé entre tous les serveurs (WorldStateService).
 	domaine = "plaque",
 	cle = "marques",

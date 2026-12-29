@@ -594,6 +594,8 @@ local function construireCarte(cadre: Frame)
 		return calque
 	end
 	couche = plan("Images", 1)
+	-- Le fond de carte : commandes, nord et repères se posent exprès dessus.
+	couche:SetAttribute("CalqueVoulu", true)
 
 	local surface = Instance.new("TextButton")
 	surface.Name = "Surface"

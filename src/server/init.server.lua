@@ -142,6 +142,24 @@ startFeature("dialogue", "DialogueService", function()
 		end,
 	}
 end)
+startFeature("reputation", "ReputationService", function()
+	local ReputationService = require(script.services.ReputationService)
+	local NpcService = require(script.services.NpcService)
+	return {
+		start = function()
+			ReputationService.start({
+				near = NpcService.isNearNpc,
+				onInventory = function(player)
+					require(script.services.ForgeService).pushInitial(player)
+					require(script.services.CraftingService).pushInitial(player)
+				end,
+				onEcus = function(player)
+					require(script.services.ProgressionService).pushInitial(player)
+				end,
+			})
+		end,
+	}
+end)
 startFeature("story", "StoryService", function()
 	return require(script.services.StoryService)
 end)
@@ -171,6 +189,15 @@ startFeature("worldEvents", "WorldEventService", function()
 end)
 startFeature("death", "DeathService", function()
 	return require(script.services.DeathService)
+end)
+startFeature("prison", "PrisonService", function()
+	return require(script.services.PrisonService)
+end)
+startFeature("crime", "CrimeService", function()
+	return require(script.services.CrimeService)
+end)
+startFeature("pvp", "PvpService", function()
+	return require(script.services.PvpService)
 end)
 startFeature("atelier", "RepairService", function()
 	return require(script.services.RepairService)
@@ -270,6 +297,21 @@ end)
 startFeature("voyageLibre", "VoyageLibreService", function()
 	return require(script.services.VoyageLibreService)
 end)
+startFeature("coffres", "CoffresService", function()
+	return require(script.services.CoffresService)
+end)
+startFeature("passeurs", "PasseursService", function()
+	return require(script.services.PasseursService)
+end)
+startFeature("guilde", "GuildeService", function()
+	return require(script.services.GuildeService)
+end)
+startFeature("trade", "TradeService", function()
+	return require(script.services.TradeService)
+end)
+startFeature("mentor", "MentorService", function()
+	return require(script.services.MentorService)
+end)
 startFeature("dungeons", "DungeonService", function()
 	return require(script.services.DungeonService)
 end)
@@ -297,6 +339,13 @@ end
 service("ServerCategoryService", function()
 	return require(script.services.ServerCategoryService)
 end)
+
+-- L'ouverture s'abonne à l'arrivée des profils : avant PlayerService. Sans profil de joueur, rien à jouer.
+if wanted.ProgressionService then
+	startFeature("ouverture", "OuvertureService", function()
+		return require(script.services.OuvertureService)
+	end)
+end
 
 -- 4. Profils des joueurs, en dernier : chaque service est déjà prêt à recevoir le premier arrivé. Un profil de
 -- démarrage sans ProgressionService (la balade) ne lit et n'écrit aucune sauvegarde.

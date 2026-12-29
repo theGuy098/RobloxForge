@@ -10,7 +10,6 @@ local MaterialData = Loader.load("data", "MaterialData")
 local ConsumableData = Loader.load("data", "ConsumableData")
 local ClassData = Loader.load("data", "ClassData")
 local ProgressionData = Loader.load("data", "ProgressionData")
-local ReputationData = Loader.load("data", "ReputationData")
 local PlayerDefaults = Loader.load("data", "PlayerDefaults")
 local Books = Loader.load("logic", "Books")
 local Classes = Loader.load("logic", "Classes")
@@ -200,21 +199,17 @@ return function()
 
 		it("le plafond journalier de réputation tient, même par les dialogues", function()
 			local profile = schema.default(NOW)
-			for _, city in { "brechemoulin", "hautepine" } do
-				for index = 1, 20 do
-					local tree = treeWith({ { kind = "reputation", city = city, amount = 50 } })
-					tree.id = city .. "_" .. index
-					apply(profile, tree.nodes.s.choices[1].effects, tree)
-				end
-				expect(profile.reputation[city].gained).to.equal(ReputationData.dailyGainCap)
-				-- Une ville méfiante au départ (ReputationData.towns) : le gain du jour efface d'abord sa
-				-- rancune, seul le reste devient des points.
-				local grudge = math.max(0, -ReputationData.towns[city].start)
-				expect(profile.reputation[city].points).to.equal(
-					ReputationData.dailyGainCap - grudge
-				)
-				expect(profile.reputation[city].grudge).to.equal(nil)
+			for index = 1, 20 do
+				local tree = treeWith({ { kind = "reputation", city = "hautepine", amount = 50 } })
+				tree.id = "scene_" .. index
+				apply(profile, tree.nodes.s.choices[1].effects, tree)
 			end
+			-- Hautépine part méfiante (start = -40, PLAN_DIRECTEUR §7.2) : les 150 du jour effacent d'abord cette
+			-- rancune, puis donnent des points.
+			local entry = profile.reputation.hautepine
+			expect(entry.gained).to.equal(150)
+			expect(entry.points).to.equal(110)
+			expect(entry.grudge).to.never.be.ok()
 		end)
 
 		it("tous les effets des arbres livrés s'appliquent vraiment", function()

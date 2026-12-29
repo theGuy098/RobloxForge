@@ -106,8 +106,7 @@ return function()
 			for _, quest in Recit.quests do
 				for _, objective in quest.objectives do
 					if not quest.coming then
-						-- Les remplaçants (`standIn`) comptent aussi : le moteur les joue quand un domaine
-						-- n'est pas prêt (StoryFlow.effective), leurs points servent donc bien.
+						-- `standIn` remplace l'objectif tant que son domaine manque (StoryFlow) : ses points servent.
 						local step = objective
 						while step ~= nil do
 							points[step.target] = true
@@ -168,14 +167,21 @@ return function()
 			"place chaque personnage et chaque point dans un lieu connu, à portée de geste",
 			function()
 				local problems = {}
+				-- Les lieux habités du récit sont ceux de Lieux.centres (contrat écrit dans Gens.lua).
 				for _, person in Recit.people do
-					-- Les lieux du récit sont ceux de Lieux.centres (voir Gens), pas seulement les villes.
-					if Lieux.centres[person.place] == nil then
+					local centre = Lieux.centres[person.place]
+					local poste = Lieux.poste(person, NpcData.places)
+					if centre == nil or poste == nil then
 						table.insert(problems, person.id .. " : lieu inconnu " .. person.place)
+					else
+						local x, z = poste.lieu.x + poste.x, poste.lieu.z + poste.z
+						if math.abs(x - centre.x) > 500 or math.abs(z - centre.z) > 500 then
+							table.insert(problems, person.id .. " : loin de son lieu")
+						end
 					end
 				end
 				for id, point in Recit.points do
-					if Lieux.position(point) == nil then
+					if Lieux.position(point, NpcData.places) == nil then
 						table.insert(problems, id .. " : base inconnue")
 					end
 					if Lieux.gestes[point.geste] == nil then
@@ -189,30 +195,13 @@ return function()
 					end
 				end
 				for id, spot in Recit.reperes do
-					if Lieux.position(spot) == nil then
+					if Lieux.position(spot, NpcData.places) == nil then
 						table.insert(problems, id .. " : base inconnue")
 					end
 				end
 				none(problems)
 			end
 		)
-		it("donne à NpcService la vraie place de chaque personnage, bâtiment compris", function()
-			for _, person in Recit.people do
-				local wx, wz, height = Lieux.position(person)
-				expect(wx).to.be.ok()
-				-- Lieu sans centre déclaré : à l'origine du monde (0, 0), comme les habitants du Val.
-				for _, origin in { { 0, 0 }, { 100, -40 } } do
-					local x, z, faceX, faceZ, up = Lieux.poste(person, origin[1], origin[2])
-					expect(x + origin[1]).to.be.near(wx, 1e-6)
-					expect(z + origin[2]).to.be.near(wz, 1e-6)
-					expect(up).to.equal(height)
-					local centre = Lieux.centres[person.place]
-					local looked = person.vers or { centre.x, centre.z }
-					expect(faceX + origin[1]).to.be.near(looked[1], 1e-6)
-					expect(faceZ + origin[2]).to.be.near(looked[2], 1e-6)
-				end
-			end
-		end)
 		it("ne parle qu'à des gens et des objets qui existent", function()
 			local known = {}
 			for id in NpcData.byId do

@@ -52,6 +52,13 @@ return function(validators: any): { Definition }
 			args = { validators.integer(1) },
 			rate = { capacity = 5, refill = 0.5 },
 		},
+		-- Passer la direction à un membre (réservé au chef, vérifié côté serveur).
+		{
+			name = "PartyPromote",
+			kind = "event",
+			args = { validators.integer(1) },
+			rate = { capacity = 3, refill = 0.2 },
+		},
 		-- État du groupe du joueur (serveur vers client) : membres, chef, butin, invitation reçue.
 		{
 			name = "PartyState",

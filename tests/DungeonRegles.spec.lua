@@ -295,33 +295,73 @@ return function()
 			end
 		end
 
-		it("la Cave ne cite que des espèces, matières et salles qui existent", function()
-			for _, room in Cave.rooms do
-				for _, wave in room.waves or {} do
-					expect(species[wave[1]]).to.equal(true)
+		-- La Sylve est côté serveur : hors de portée des tests partagés dans Studio.
+		local tous = { Cave }
+		if game == nil then
+			table.insert(tous, require("../src/server/donjons/SouterrainsDeLaSylve"))
+		end
+
+		it("la Sylve a des plans sains, un boss lisible et ses deux textes par choix", function()
+			if game ~= nil then
+				return
+			end
+			local Sylve = tous[2]
+			local Choix = require("../src/server/donjons/DungeonChoix")
+			local Textes = require("../src/shared/data/textes/Donjon")
+			for i = 1, 100 do
+				local plan = DungeonRooms.build(Sylve, tostring(i), "normale", i % 2 == 0)
+				expect(#DungeonRooms.problems(plan)).to.equal(0)
+				expect(table.find(plan.path, "pierres") ~= nil).to.equal(true)
+			end
+			expect(#BossPhases.problems({ id = Sylve.boss.id, phases = Sylve.boss.phases })).to.equal(
+				0
+			)
+			for _, phase in Sylve.boss.phases do
+				for _, name in phase.attacks do
+					local skill = Sylve.boss.skills[name]
+					expect(skill.gesture ~= nil and skill.sound ~= nil).to.equal(true)
+					expect(#skill.shapes > 0 and skill.windup >= 0.9).to.equal(true)
 				end
 			end
-			local lists = { Cave.rewards.chest, Cave.rewards.way }
-			for _, difficulty in Reglages.difficultyOrder do
-				table.insert(lists, Cave.rewards.boss[difficulty])
-			end
-			for _, list in lists do
-				for _, row in list do
-					expect(MaterialData.byId[row.id] ~= nil).to.equal(true)
+			for _, def in tous do
+				local choice = Choix[def.id]
+				for _, value in choice.values do
+					for _, key in choice.labels[value] do
+						expect(Textes.fr[key] ~= nil and Textes.en[key] ~= nil).to.equal(true)
+					end
 				end
 			end
-			for _, id in Cave.replay.pool do
-				expect(Cave.rooms[id] ~= nil).to.equal(true)
-			end
-			local known = false
-			for _, item in
-				ConsumableCatalog.consumables or ConsumableCatalog.items or ConsumableCatalog
-			do
-				if type(item) == "table" and item.id == Reglages.heroicPreparation.item then
-					known = true
+		end)
+
+		it("les donjons ne citent que des espèces, matières et salles qui existent", function()
+			for _, fiche in tous do
+				for _, room in fiche.rooms do
+					for _, wave in room.waves or {} do
+						expect(species[wave[1]]).to.equal(true)
+					end
 				end
+				local lists = { fiche.rewards.chest, fiche.rewards.way }
+				for _, difficulty in Reglages.difficultyOrder do
+					table.insert(lists, fiche.rewards.boss[difficulty])
+				end
+				for _, list in lists do
+					for _, row in list do
+						expect(MaterialData.byId[row.id] ~= nil).to.equal(true)
+					end
+				end
+				for _, id in fiche.replay.pool do
+					expect(fiche.rooms[id] ~= nil).to.equal(true)
+				end
+				local known = false
+				for _, item in
+					ConsumableCatalog.consumables or ConsumableCatalog.items or ConsumableCatalog
+				do
+					if type(item) == "table" and item.id == Reglages.heroicPreparation.item then
+						known = true
+					end
+				end
+				expect(known).to.equal(true)
 			end
-			expect(known).to.equal(true)
 		end)
 
 		it("chaque boss du bestiaire a son délai, bien plus long qu'un monstre", function()
@@ -356,21 +396,35 @@ return function()
 			end
 		)
 
-		it("chaque texte de la Cave existe en français et en anglais", function()
+		it("chaque texte d'un donjon existe en français et en anglais", function()
 			local Textes = if game ~= nil
 				then require(
 					game:GetService("ReplicatedStorage").Shared.data.textes:WaitForChild("Donjon") :: any
 				)
 				else require("../src/shared/data/textes/Donjon")
-			local keys = { Cave.nameKey, Cave.boss.nameKey }
-			for _, room in Cave.rooms do
-				table.insert(keys, room.nameKey)
-			end
-			for _, skill in Cave.boss.skills do
-				table.insert(keys, skill.name)
-			end
-			for _, phase in Cave.boss.phases do
-				table.insert(keys, phase.announce)
+			local keys = {}
+			for _, fiche in tous do
+				table.insert(keys, fiche.nameKey)
+				table.insert(keys, fiche.boss.nameKey)
+				table.insert(keys, fiche.boss.calmText)
+				table.insert(keys, fiche.texts.indice)
+				table.insert(keys, fiche.texts.action)
+				table.insert(keys, fiche.texts.object)
+				if fiche.texts.chant then
+					table.insert(keys, fiche.texts.chant)
+				end
+				for _, result in { "allume", "eteint", "resolu" } do
+					table.insert(keys, `{fiche.texts.enigme}_{result}`)
+				end
+				for _, room in fiche.rooms do
+					table.insert(keys, room.nameKey)
+				end
+				for _, skill in fiche.boss.skills do
+					table.insert(keys, skill.name)
+				end
+				for _, phase in fiche.boss.phases do
+					table.insert(keys, phase.announce)
+				end
 			end
 			for _, reason in
 				{

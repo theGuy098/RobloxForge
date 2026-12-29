@@ -610,12 +610,13 @@ function StoryFlow.validate(story: Story): { string }
 					if not StoryFlow.TYPES[step.type] then
 						report(where .. " : remplaçant de type inconnu")
 					end
-					for _, id in
-						step.path or (if StoryFlow.GESTURES[step.type]
-								and step.scene == nil
-							then { step.target }
-							else {})
-					do
+					local touched: { string } = step.path
+						or (
+							if StoryFlow.GESTURES[step.type] and step.scene == nil
+								then { step.target }
+								else {}
+						)
+					for _, id in touched do
 						if story.points[id] == nil then
 							report(where .. " : point absent « " .. id .. " »")
 						end

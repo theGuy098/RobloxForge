@@ -10,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TextService = game:GetService("TextService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Strings = require(Shared.data.Strings)
 local ChatChannels = require(Shared.logic.ChatChannels)
 local AuditLog = require(script.Parent.AuditLog)
 local PartyService = require(script.Parent.PartyService)
@@ -125,7 +126,7 @@ local function onChatSend(player: Player, text: string)
 
 	local filtered = filterText(userId, body)
 	if filtered == nil then
-		notify(player, "message refusé : le filtrage est momentanément indisponible")
+		notify(player, Strings.get("interfaces_chat_filtre"))
 		return
 	end
 

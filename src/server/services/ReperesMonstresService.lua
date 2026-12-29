@@ -12,6 +12,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local BalanceTuningApply = require(Shared.logic.BalanceTuningApply)
 local Bestiary = require(Shared.data.Bestiary)
+local BossScaling = require(Shared.logic.BossScaling)
 local Carte = require(Shared.data.carte)
 local CarteRelief = require(Shared.logic.CarteRelief)
 local CombatConfig = require(Shared.data.CombatConfig)
@@ -141,29 +142,37 @@ local function makeBody(spawn: any, level: number, ground: Vector3, yaw: number)
 	return monster
 end
 
+local regionOfSpecies: { [string]: string } = {}
+for _, zone in Bestiary.zones :: any do
+	for _, species in zone.species do
+		regionOfSpecies[species.id] = zone.region
+	end
+end
+
 local function kill(monster: Monster, player: Player)
-	local xp, ecus = ProgressionService.rewardKill(player, monster.level, 1, monster.vfxId)
-	AuditLog.record(
-		"kill",
-		{ userId = player.UserId, monsterLevel = monster.level, xp = xp, ecus = ecus }
-	)
 	local at = monster.part.Position
 	local fact = {
 		target = monster.vfxId,
 		species = monster.vfxId,
+		region = regionOfSpecies[monster.vfxId],
 		position = at,
 		camp = monster.part.Name,
 	}
-	local function reward(winner: Player)
+	-- `share` : part de l'expérience et des écus (1 pour un monstre ordinaire).
+	local function reward(winner: Player, share: number)
+		local xp, ecus = ProgressionService.rewardKill(winner, monster.level, share, monster.vfxId)
+		AuditLog.record(
+			"kill",
+			{ userId = winner.UserId, monsterLevel = monster.level, xp = xp, ecus = ecus }
+		)
 		if monster.body.boss then
 			pcall(
 				GameEvents.emit,
 				winner,
 				"bossKilled",
-				{ target = monster.vfxId, species = monster.vfxId }
+				{ target = monster.vfxId, species = monster.vfxId, region = fact.region }
 			)
 			pcall(GameEvents.emit, winner, "kill", { target = monster.vfxId })
-			LootService.bossDrop(winner, monster.vfxId, monster.level)
 		else
 			pcall(GameEvents.emit, winner, "monsterKilled", fact)
 			local silhouette = monster.part:GetAttribute("Silhouette")
@@ -177,20 +186,39 @@ local function kill(monster: Monster, player: Player)
 		end
 	end
 	if monster.body.boss then
-		-- Boss : tous les participants sont récompensés, pas seulement l'auteur du dernier coup.
+		-- Boss : un seul butin, partagé entre tous les participants encore là, au prorata des dégâts.
 		local ledger = ledgers[monster]
-		local winners: { number } = if ledger
-			then DungeonLedger.close(ledger)
-			else { player.UserId }
-		for _, userId in ipairs(winners) do
-			local winner = Players:GetPlayerByUserId(userId)
-			if winner then
-				reward(winner)
+		local present: { number } = {}
+		local damage: { [number]: number } = {}
+		for userId, entry in (if ledger then ledger.entries else {}) :: { [number]: any } do
+			if Players:GetPlayerByUserId(userId) then
+				table.insert(present, userId)
+				damage[userId] = entry.damage
 			end
 		end
+		table.sort(present)
+		local shares = BossScaling.lootShare(present, damage)
+		local winners: { LootService.Winner } = {}
+		for _, userId in present do
+			local winner = Players:GetPlayerByUserId(userId)
+			if winner and shares[userId] then
+				table.insert(winners, { player = winner, share = shares[userId] })
+			end
+		end
+		if #winners == 0 then
+			table.insert(winners, { player = player, share = 1 })
+		end
+		for _, winner in winners do
+			reward(winner.player, winner.share)
+		end
+		LootService.sharedDrop(
+			winners,
+			"boss",
+			LootService.bossReward(monster.vfxId, monster.level)
+		)
 		ledgers[monster] = nil
 	else
-		reward(player)
+		reward(player, 1)
 	end
 	MonsterService.playDeath(monster)
 	MonsterService.reset(monster)

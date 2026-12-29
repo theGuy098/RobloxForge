@@ -31,6 +31,7 @@ local WORLD_KILL_EVENT = "kill"
 local QUEST_RECEIVERS = {
 	{ service = "QuestService", flag = "quests" },
 	{ service = "StoryService", flag = "story" },
+	{ service = "GuildeService", flag = "guilde" },
 }
 
 -- Renvoie le service voisin si son drapeau de fonctionnalité est activé, qu'il existe, se charge sans
@@ -125,6 +126,13 @@ function GameEvents.emit(player: Player, eventName: string, payload: any?)
 				else {}
 			fields.target, fields.zone = zone, zone
 			payload = fields
+		end
+	end
+	local reputation = serviceNamed("ReputationService", "receive", "reputation")
+	if reputation ~= nil then
+		local ok, err = pcall(reputation.receive, player, eventName, payload)
+		if not ok then
+			warn("[GameEvents] réputation en erreur : " .. tostring(err))
 		end
 	end
 	local plan, reason = GameEventMap.plan(eventName, payload)

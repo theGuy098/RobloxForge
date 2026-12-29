@@ -114,6 +114,42 @@ local OPTIONAL_PAGES: { [string]: () -> any } = {
 	characterSheet = function()
 		return require(script.Parent.pages.CharacterSheetPage)
 	end,
+	groupe = function()
+		return require(script.Parent.pages.GroupePage)
+	end,
+	echange = function()
+		return require(script.Parent.pages.EchangePage)
+	end,
+	liens = function()
+		return require(script.Parent.pages.LiensPage)
+	end,
+	guilde = function()
+		return require(script.Parent.pages.GuildePage)
+	end,
+}
+
+local PLACE_PAGES: { { flag: string, name: string, load: () -> any } } = {
+	{
+		flag = "atelier",
+		name = "AtelierPage",
+		load = function()
+			return require(script.Parent.pages.AtelierPage)
+		end,
+	},
+	{
+		flag = "coffres",
+		name = "CoffrePage",
+		load = function()
+			return require(script.Parent.pages.CoffrePage)
+		end,
+	},
+	{
+		flag = "passeurs",
+		name = "PasseurPage",
+		load = function()
+			return require(script.Parent.pages.PasseurPage)
+		end,
+	},
 }
 
 -- Chargement protégé : une erreur retire seulement ce panneau, le reste du HUD démarre normalement.
@@ -252,6 +288,16 @@ function Hud.start()
 	TestPage.setRefresh(PageManager.refresh)
 	ArsenalPage.start()
 	MarketPage.start()
+	-- Pages ouvertes depuis un lieu (coffre, passeur...) : sans entrée de menu, chargées si leur drapeau est actif.
+	for _, spec in PLACE_PAGES do
+		if (features :: any)[spec.flag] == true then
+			local page = requireOptional(spec.name, spec.load)
+			if page ~= nil then
+				PageManager.register(gui, page.id, page.titleKey, page.build)
+				startPanel(spec.name, page)
+			end
+		end
+	end
 	-- Pages optionnelles chargées plus haut : seules celles dont le require a réussi sont démarrées.
 	for _, spec in optionalSpecs do
 		local page = optionalPages[spec.id]

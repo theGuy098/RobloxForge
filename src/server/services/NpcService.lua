@@ -142,7 +142,7 @@ local function positionOf(npc: NpcData.Npc): Vector3?
 		local at = sampleOf(walk)
 		return Vector3.new(at.x, place.y + 3, at.z)
 	end
-	return Vector3.new(place.x + npc.x, (npc.y or place.y) + 3, place.z + npc.z)
+	return Vector3.new(place.x + npc.x, place.y + 3, place.z + npc.z)
 end
 
 ---------------------------------------------------------------------------------------- Rondes
@@ -885,11 +885,10 @@ local function spawnNpc(npc: NpcData.Npc, folder: Folder)
 	local place = places[npc.place]
 	local box, size = model:GetBoundingBox()
 	local lift = model:GetPivot().Position.Y - (sole or box.Position.Y - size.Y / 2)
-	local height = npc.y or place.y
-	local fallback = height + ContinentData.groundOffset + 0.3
+	local fallback = place.y + ContinentData.groundOffset + 0.3
 	-- Monde local : le sol réel (terrain lisse ou ponton), pas la hauteur moyenne du lieu.
 	local measured = if localWorld or valDaube
-		then groundAt(place.x + npc.x, place.z + npc.z, height)
+		then groundAt(place.x + npc.x, place.z + npc.z, place.y)
 		else nil
 	local ground = if measured then measured + 0.3 else fallback
 	local feet = Vector3.new(place.x + npc.x, ground + lift, place.z + npc.z)

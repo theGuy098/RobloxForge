@@ -36,7 +36,8 @@ return function(validators: any): { Definition }
 		define("AtelierQuote", { item }, 8, 2),
 		define("AtelierRepair", { item, validators.oneOf({ "npc", "artisan" }) }, 4, 1),
 		define("AtelierMelt", { item }, 4, 1),
-		define("AtelierUpgrade", { item }, 4, 1),
+		-- Le niveau visé est celui que le joueur a confirmé : un envoi répété est refusé.
+		define("AtelierUpgrade", { item, validators.integer(1, 10) }, 4, 1),
 		define("AtelierName", { item, validators.string(1, MAX_NAME) }, 2, 0.2),
 		-- Réparation par un autre joueur : le propriétaire demande, l'artisan accepte.
 		define("AtelierAsk", { userId, item }, 3, 0.5),

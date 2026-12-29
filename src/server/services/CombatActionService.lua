@@ -192,7 +192,7 @@ local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe 
 			amount *= Balance.surpriseMultiplier
 		end
 		local at = foe.part.Position
-		if strike.knockback > 0 then
+		if strike.knockback > 0 and foe.player == nil then
 			push(foe, strike.origin, strike.knockback)
 		end
 		if strike.stun > 0 then
@@ -249,7 +249,7 @@ local function resolve(actor: Actor, token: number, strike: Strike)
 		center = strike.aim
 		reach = shape.radius
 	end
-	local candidates = CombatService.foesNear(center, reach)
+	local candidates = CombatService.foesNear(center, reach, actor.player)
 	local height = if shape.kind == "Area" then strike.aim.Y else strike.origin.Y
 
 	if shape.kind == "Target" then

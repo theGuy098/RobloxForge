@@ -13,6 +13,7 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Strings = require(Shared.data.Strings)
 local CameraPath = require(Shared.logic.CameraPath)
 local CinematicPlan = require(Shared.logic.CinematicPlan)
 local Theme = require(script.Parent.Parent.ui.Theme)
@@ -47,7 +48,6 @@ local RENDER_NAME = "RobloxForgeCinematic"
 -- Juste après le suivi de caméra par défaut : notre CFrame l'emporte pour la durée de la lecture.
 local CAMERA_PRIORITY = Enum.RenderPriority.Camera.Value + 1
 local FADE_SECONDS = 0.6
-local SKIP_LABEL = "Passer"
 local SKIP_KEYS = { Enum.KeyCode.Space, Enum.KeyCode.Return }
 -- Zone du bouton « Passer » : au moins 44 px de haut pour un doigt sur mobile.
 local SKIP_SIZE = UDim2.fromOffset(120, 44)
@@ -170,7 +170,7 @@ local function addInterface(gui: ScreenGui, variant: any, current: Active)
 
 	-- Bouton « Passer » : toujours présent quand la cinématique est passable.
 	if variant.skippable == true then
-		local skip = Theme.button(gui, SKIP_LABEL, nil, SKIP_SIZE)
+		local skip = Theme.button(gui, Strings.get("interfaces_passer"), nil, SKIP_SIZE)
 		skip.Name = "Passer"
 		skip.AnchorPoint = Vector2.new(1, 1)
 		skip.Position = UDim2.new(1, -16, 1, -16)

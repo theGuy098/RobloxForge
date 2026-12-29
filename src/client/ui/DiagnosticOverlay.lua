@@ -11,6 +11,7 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Strings = require(Shared.data.Strings)
 local DiagnosticFormat = require(Shared.logic.DiagnosticFormat)
 local DiagnosticController = require(script.Parent.Parent.controllers.DiagnosticController)
 local Theme = require(script.Parent.Theme)
@@ -44,7 +45,6 @@ local HEADER_HEIGHT = 36
 local BUTTON_ROW_HEIGHT = Theme.touchSize
 local BUTTON_ROW_BOTTOM = BUTTON_ROW_HEIGHT + PANEL_PADDING
 local PANEL_TRANSPARENCY = 0.15
-local EMPTY_TEXT = "Aucun avertissement ni erreur récent."
 local TOGGLE_KEY = Enum.KeyCode.F9
 -- Ordre de priorité des affichages : au-dessus de tous les autres écrans (ZoneTitle est à 4).
 local DISPLAY_ORDER = 1000
@@ -127,7 +127,7 @@ local function refresh()
 			label.Visible = true
 			label.LayoutOrder = index
 			if #lines == 0 then
-				label.Text = EMPTY_TEXT
+				label.Text = Strings.get("interfaces_diag_vide")
 				label.TextColor3 = Theme.diagnostic.empty
 			else
 				local item = lines[index]
@@ -280,9 +280,12 @@ local function build(playerGui: PlayerGui): Ui
 	Theme.listLayout(buttons, 6, true)
 
 	local third = UDim2.new(1 / 3, -4, 1, 0)
-	local copyButton = Theme.button(buttons, "Copier", Theme.colors.accent, third)
-	local clearButton = Theme.button(buttons, "Effacer", Theme.colors.warn, third)
-	local closeButton = Theme.button(buttons, "Fermer", Theme.colors.bad, third)
+	local copyButton =
+		Theme.button(buttons, Strings.get("interfaces_diag_copier"), Theme.colors.accent, third)
+	local clearButton =
+		Theme.button(buttons, Strings.get("interfaces_diag_effacer"), Theme.colors.warn, third)
+	local closeButton =
+		Theme.button(buttons, Strings.get("interfaces_diag_fermer"), Theme.colors.bad, third)
 	copyButton.Activated:Connect(onCopy)
 	clearButton.Activated:Connect(onClear)
 	closeButton.Activated:Connect(function()

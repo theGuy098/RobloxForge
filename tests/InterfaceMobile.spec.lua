@@ -69,6 +69,24 @@ return function()
 			has(found, "Vie")
 			has(found, "Energie")
 		end)
+		it("un calque voulu ne couvre que les éléments de son propre parent", function()
+			local found = screen(function(gui)
+				local disque = env.Instance.new("Frame")
+				disque.Name, disque.BackgroundTransparency = "Disque", 1
+				disque.Size = env.UDim2.fromScale(1, 1)
+				disque.Parent = gui
+				local fond = label(disque, "Fond", "fond", 300, 100, 100, 40)
+				fond.BackgroundTransparency = 0.2
+				fond:SetAttribute("CalqueVoulu", true)
+				label(disque, "Nord", "N", 310, 105, 40, 20)
+				label(disque, "Joueur", "moi", 320, 105, 40, 20)
+				label(gui, "Dehors", "Dehors", 360, 110, 80, 20)
+			end)
+			-- Deux éléments ordinaires du même disque et un élément du dehors restent signalés ; rien d'autre.
+			has(found, "Disque/Nord « N » [310,163 40x20] et ScreenGui/Disque/Joueur")
+			has(found, "Disque/Fond « fond » [300,158 100x40] et ScreenGui/Dehors")
+			expect(select(2, string.gsub(found, "chevauchement", ""))).to.equal(2)
+		end)
 		it("un débordement de l'écran", function()
 			has(
 				screen(function(gui)
