@@ -52,25 +52,71 @@ Lecteur : lecteur-05 (Haiku 5.5). Date : 29 décembre 2026. Périmètre : 21 fic
 9. Mort de monstre : `WorldService.lua:992` appelle `FinisherService.onMonsterKill` (`FinisherService.lua:109`), qui peut jouer une finition (`play` `:69`).
 10. Rien de ce lot n'écrit la sauvegarde. Les dégâts et l'XP passent par `ProgressionService` (hors lot).
 
-<!-- SECTION_ETAT -->
 
 
 ## 3. État de chaque système (un mot)
 
-<!-- SECTION_ETAT -->
+- Combat au corps à corps et à distance, combos : **EN LIGNE** (`CombatActionService.lua:330` `attack`, `:401` `sequence`).
+- Capacités de classe et d'armure : **EN LIGNE** (`SkillService.lua:44` `use`, `SkillData.lua:287-647`, 12 communes, 20 rares, 10 épiques ; chacune 3 capacités, 4 pour certaines épiques).
+- Esquive et ultime : **EN LIGNE** (`CombatActionService.lua:507` `dodge`, `:401`).
+- Garde et parade : **EN LIGNE** (`CombatActionService.lua:611` `defend` ; parade `:634` ; `CombatService.lua:198` `setDefense`).
+- Effets visuels de combat : **EN LIGNE** (`Performer`, `FxDirector`, `FxKit`, `FxParticles`, `CombatFx`).
+- Effets de monstres (`MonsterVfx.lua`) : **À VÉRIFIER** (chargé par `VfxController.lua:48`, format à confirmer).
+- Finitions : **EN LIGNE** pour les monstres (`WorldService.lua:992`). **PvP DORMANT** (`FinisherService.lua:123` sans appelant).
+- Mannequin d'entraînement : **DORMANT** (aucun appel de `TrainingDummyService.start` dans `src/`).
+- Retours d'écran de coup (`HitFeelData`) : **DORMANT** (aucun lecteur trouvé).
+- Mises en scène par coup (`FxData`, `FxSpec`) : **EN LIGNE** via `FxDirector.phase` (`:38`), mais hors lot, non lus.
+- Aperçu des effets (`VfxPreview`) : **OUTIL DE TEST**, ouvert par `TestPage.lua:135`.
+- PvP entre joueurs : **DORMANT**. Aucun appel de `CombatService.setPlayerFoes` (`CombatService.lua:83`) dans `src/`.
 
 ## 4. Pour brancher
 
-<!-- SECTION_BRANCHER -->
+- Rien à allumer pour le combat de base : `CombatActionService`, `CombatService`, `SkillService` tournent dans le profil `val_daube` (registre, non vérifié dans `ServerConfig.lua`).
+- Remotes du lot : `CombatIntent` (`CombatActionService.lua:650`), `CombatEvent` (`:134`, `:139`), `UseSkill` et `UseArmorSkill` (`SkillService.lua:216`, `:226`), `PlayVfx` (`VfxService.lua:32`), `PlayFinisher` (`FinisherService.lua:102`), `SetFinisher` (`FinisherService.lua:136`, déclarée `RemoteDefinitions.lua:375`), `TrainingStats` (`TrainingDummyService.lua:36`).
+- Attributs de personnage lus côté client : `WeaponCategory`, `WeaponId`, `Sheathed` (`CombatPulse.lua:36-37`, `CombatHud.lua:256-257`). `Sheathed` est écrit par `CombatActionService.lua:104-108` ; `LoadoutService` (hors lot) écrit le reste.
+- Attributs joueur : `EnergyRatio` écrit (`SkillBar.lua:321`), `Finisher` écrit (`FinisherData.lua:29`, `FinisherService.lua:28`), `VfxQuality` et `QualiteEffets` lus (`CombatFx.lua:63-66`).
+- Objets attendus dans la place : aucun dans ce lot. Le mannequin est créé par le code (`TrainingDummyService.lua:134`) seulement si son service démarre.
+- Textes : clés `skill_err_<raison>`, `skill_energy`, `skill_locked`, `vfx_*`, `interfaces_combat_*` (`Strings`, `Texte`, hors lot, présence non vérifiée).
+- Sauvegarde : aucun champ. Le choix de finition n'est pas sauvegardé (`FinisherData.lua:28`, « non sauvegardée pour l'instant »).
 
 ## 5. Pièges et bugs vus
 
-<!-- SECTION_PIEGES -->
+Vérifié = lu dans le code. À vérifier = dépend d'un fichier hors lot.
+
+1. **Finition sans contrôle de possession** : `FinisherService.lua:136-141` accepte tout identifiant existant (`rules.get(id) ~= nil`). Pas de test de possession ni de rareté. Vérifié. Cosmétique seulement, mais un joueur peut équiper une finition légendaire sans l'avoir gagnée.
+2. **Trois rayons de diffusion** : `CombatActionService.lua:26` (`VIEW = 240`), `VfxService.lua:20` (`BROADCAST_RADIUS = 180`), `FinisherData.lua:35` (`broadcastRadius = 150`). Vérifié. Une finition peut être vue de moins loin que le coup qui la déclenche.
+3. **Deux sources pour les coups critiques** : `CombatActionService.lua:178-189` lit `Balance.critical` (`data/combat/Balance.lua`, hors lot). `CombatConfig.lua:14-15` donne `criticalChance = 0.12` et `criticalMultiplier = 1.5`, lus seulement par la fiche (`CharacterSheetPage.lua:127-128`) et `BalanceSim.lua:291`. Si les valeurs diffèrent, la fiche affiche un chiffre faux. À vérifier.
+4. **Champs de `CombatConfig` sans lecteur** : `attackCooldownTolerance` (`:7`), `attackRange` (`:9`), `attackRangeTolerance` (`:10`). Aucun lecteur trouvé dans `src/` par recherche (résultats limités à 80 lignes, à reconfirmer). Le commentaire `:5` (« le serveur tolère 20 % de moins ») ne correspond plus au code : `CombatActionService` lit `Balance.combo.tolerance` (`:333`, `:343`).
+5. **Mannequin sans démarrage trouvé** : `TrainingDummyService.lua:173` `start()` n'a aucun appelant dans `src/`. Le commentaire `:7` cite `ServerConfig.features.training` ; non vérifié.
+6. **Melée et compétences ne touchent pas les joueurs** : `CombatActionService.lua:252` et `SkillService.lua:78` appellent `foesNear` sans `attacker`. Donc aucune cible joueur, même si `setPlayerFoes` était branché. Vérifié. Cohérent avec un PvP pas encore branché (`FinisherService.lua:122` le dit), mais à savoir avant de l'ouvrir.
+7. **Préfixe d'identifiant d'armure supposé** : `SkillService.lua:163` coupe l'identifiant avec `skillId:sub(8)`, ce qui suppose un préfixe de 7 caractères. Le format réel vient de `ArmorData.lua` (hors lot). À vérifier.
+8. **Deux chemins pour les dégâts dans le temps** : `CombatService.lua:43-52` enveloppe `skills.tick` pour noter le type de coup ; `SkillService.lua:182-194` appelle aussi `skills.tick`. Pas de bug trouvé, mais un état partagé. Ne pas toucher sans test.
+9. **Attribut écrit à chaque image** : `SkillBar.lua:321` écrit `EnergyRatio` dans `RenderStepped` (`:313`). Coût inutile, à surveiller si la fluidité baisse sur téléphone.
+10. **Case de garde sans clic sur PC** : `CombatHud.lua:211` place `guard` dans les cases PC, mais `:223-224` ne traite que `dodge` et les autres actions hors `guard`. Cliquer sur la case ne fait rien ; la garde passe par la touche. Vérifié. Voulu ? À demander au créateur.
+11. **Plafond silencieux des éclairs** : `FxDirector.lua:201-203` (`if i > 3 then break`) : au-delà de 4 éclairs, les autres sont ignorés sans avertir. Vérifié.
+12. **Combo vide non protégé** : `Performer.lua:677-681` lit `set.combo[...]` puis `action.hits[1]` sans test de nil. Erreur à l'exécution si une catégorie n'a pas de combo. Vérifié en lecture, non testé.
+13. **`CombatPulse.lua:78`** appelle `combat.onChange` ; le `pcall` (`:74`) ne protège que le `require`. Vérifié en lecture.
+14. **Son joué avant le test de mise en scène** : `FxDirector.lua:322-324` joue le son avant de regarder `spec` (`:325`). Voulu d'après le commentaire `:320`, mais peut doubler un son générique. À vérifier à l'écoute.
+15. **Vignette sans parent** : `FxKit.lua:400` range la vignette dans `PlayerGui` trouvé par `FindFirstChildOfClass`. S'il manque, `Parent` reste nil et l'effet ne s'affiche pas, sans erreur. Vérifié en lecture.
+16. **Liste recréée à chaque appel** : `CombatFx.lua:250-261` reconstruit la liste d'exclusion du raycast à chaque appel de `ground`. Sans gravité aujourd'hui. Vérifié.
+17. **Effet actif au chargement du module** : `CombatFx.lua:45-58` lance une connexion `Heartbeat` au `require`, et `detectBase` (`:46`) lit `UserInputService` à chaque image. Vérifié.
+18. **Registre contredit** : `REGISTRE.csv` dit `MonsterVfx` « charge par aucun profil » et `BalanceTuning` « ancien jeu seulement ». Le code montre `VfxController.lua:48` et `BalanceTuningApply.lua:8` qui les lisent. Vérifié : le registre est faux sur ces deux points.
+19. **Dépendances hors lot** : `CombatHud.lua:13-14`, `Performer.lua:9-13` et `SkillBar.lua:11` tirent leurs données de modules qui ne sont pas dans le lot 05 (voir §7). Le lot n'est pas lisible seul.
 
 ## 6. Écarts avec le plan et avec `GUIDE_INTERFACES_ET_JEU.md`
 
-<!-- SECTION_ECARTS -->
+Non vérifié : ce lot ne contient ni `PLAN_DIRECTEUR.md` ni le guide. Points à comparer ailleurs :
+- `CombatConfig.lua:5` parle d'une tolérance de 20 % ; le code utilise `Balance.combo.tolerance` (voir §5.4).
+- `SkillData.lua:6` dit « chiffres provisoires, à calibrer en jeu ». Aucun calibrage trouvé dans le lot.
+- Quatrième capacité : seules certaines épiques en ont une (`SkillData.lua:287-647`). Le 4e niveau d'accès (45) ne concerne donc que ces épiques ; la 4e case de `SkillBar` reste vide pour les autres. Voulu ? À demander.
+- Interface tactile : six boutons placés par `HudLayout` (`CombatHud.lua:182-202`), contrôlés par `HudLayout.spec` (hors lot).
 
 ## 7. Non lu ou non vérifié
 
-<!-- SECTION_NONLU -->
+Lus en entier (les 21 fichiers du registre) : `CombatActionService`, `CombatService`, `SkillService`, `VfxService`, `FinisherService`, `TrainingDummyService`, `SkillData`, `CombatConfig`, `FinisherData`, `HitFeelData`, `BalanceTuning`, `CombatPulse`, `SkillBar`, `CombatHud`, `VfxPreview`, `Performer`, `FxDirector`, `FxKit`, `FxParticles`, `CombatFx`, `MonsterVfx` (822 lignes).
+
+Hors lot, appelés par le lot, non lus : `data/combat/Balance`, `Bricks`, `Categories`, `FxData`, `FxSpec` ; `logic/combat/ComboMachine`, `Hitbox`, `Profiles`, `Moveset`, `AnimDef`, `Ik`, `Vec` ; `logic/Skills`, `SkillTargeting`, `Finisher`, `VfxRules`, `VfxTexture`, `ArmorData`, `ArmorDefense` ; `AnimPlayer`, `CombatController`, `VfxPool`, `LoadoutService`, `ProgressionService`, `DataService`, `ServerConfig`, `Texte`, `Strings`, `HudLayout`, `PageManager`, `TouchMode`, `Theme`. Les mots « EN LIGNE » et « DORMANT » viennent de la recherche d'appelants, pas de la lecture de ces modules.
+
+Pas de test lancé. Pas de commande exécutée (consigne PC faible). Rien écrit hors de cette fiche.
+
+

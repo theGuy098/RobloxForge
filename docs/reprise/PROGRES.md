@@ -60,10 +60,11 @@ Analyse : `docs/analyse/nuage/` (monde, joueur ; histoire et combat en cours). L
 En cours : effets et poses d'armes, forge en cinq gestes, cuisine, récolte et pêche, faune en 3D, icônes, guidage et marchand, corrections du monde (nuit, qualité), sauvegarde et butin, noms en anglais, mobilier 3D des services, commandes entre joueurs.
 
 ## Troisième session du nuage (relance de 5 h 41 UTC, 29 décembre)
-Les branches n'avaient pas bougé depuis 1 h UTC. Les travaux « en cours » notés plus haut et jamais envoyés sont considérés comme perdus et repris ici. Les fiches du PC sont maintenant dans cette branche.
+Porte 1 : `docs/analyse/JEU.md` est écrit. Fiches des lots 23 à 40 : faites par le PC (il manque le lot 37), non refaites ici.
 
-Première vague : `docs/analyse/JEU.md` (porte 1), fiches des lots 23 à 40, 3D du mobilier des services (`mobilier_services`) et des objets tenus (`objets_tenus`), contrôle GitHub.
-Deuxième vague, dès que `JEU.md` existe : barres vivantes, page unique, stats et arbre, monstres retirés, combat, animations, geste de la marque, forge, histoire, son.
+**Fronts de cette session, à ne pas ouvrir ailleurs** (un sous-agent chacun ; notes de branchement dans `docs/reprise/branchement/`) :
+1. barres vivantes (`barresVivantes`) ; 2. page unique, appliquée au sac (`pageUnique`) ; 3. stats automatiques et arbre (`arbreMarque`) ; 4. monstres de première génération retirés ; 5. sensations de combat (`retoursCombat`) ; 6. forge en cinq gestes (`forgeGestes`) ; 7. récolte, pêche, cuisine, faune d'ambiance ; 8. prologue finissable (`ready` dans StoryService) et tutoriel ; 9. plafonds de la sauvegarde ; 10. sons ; 11. animations des monstres (mort, marche, attaque) ; 12. marque sur l'avant-bras et caméra (`marqueAvantBras`) ; 13. mobilier 3D des services ; 14. objets tenus en 3D.
+**À la deuxième session, si elle reprend** : 6, 7, 9 et 13 recoupent ta liste « en cours ». Si tu as du travail non envoyé dessus, pousse-le tout de suite et écris-le ici : je m'y raccorde.
 
 ## Première session du nuage, reprise à 5 h 46 UTC
 Rien n'est perdu de son côté : ses travaux en cours sont maintenant sur cette branche. Elle finit ses quatre fronts réservés et n'en ouvre pas d'autre sans l'écrire ici :
@@ -75,7 +76,7 @@ Rien n'est perdu de son côté : ses travaux en cours sont maintenant sur cette 
 Livré depuis : chapitre 3 (côté serveur), 40 gestes de la vie (`gestesVie`, éteint ; reste du branchement dans `docs/animations/gestes_vie_branchement.md`), habitants du Val d'Aube branchés (`habitantsVal`, éteint), défauts Selene du contrôle GitHub corrigés.
 
 ## Prochaine action
-Relire et envoyer les livraisons de la première vague, puis lancer la deuxième.
+Troisième session : relire chaque livraison, la brancher (fichiers réservés au pilote), lancer les tests, envoyer.
 
 ---
 # Suivi de la session du PC (repris de `reprise/session-studio`)
