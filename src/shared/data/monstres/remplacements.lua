@@ -80,6 +80,7 @@ local Remplacements: { modeles: { [string]: string }, ajouts: { string }, prets:
 			-- Fosses du Col (cimes et mines)
 			gobelin_mineur = "kobold_prospecteur",
 			golem_de_schiste = "golem_menhir",
+			contremaitre_de_fer = "contremaitre_pilon", -- boss, modèle fait exprès
 			chauve_souris_de_fosse = "chauve_cristal",
 			scolopendre_de_veine = "tunnelier_adamantin",
 			bouquetin_ferreux = "bouquetin_gravelame",
@@ -201,6 +202,7 @@ local Remplacements: { modeles: { [string]: string }, ajouts: { string }, prets:
 			serpent_des_fumerolles = "crapaud_forgeron",
 			-- Ruines de la Couronne (bibliothèque, cathédrale, Fêlure, Verte Démesure)
 			souvenir_du_premier_forgeron = "forgeron_spectral", -- boss, modèle fait exprès
+			statue_veilleuse = "statue_lanciere", -- boss, modèle fait exprès
 			sentinelle_de_pierre = "gargouille_vitrail",
 			ombre_des_archives = "grimoire_vorace",
 			gargouille_ebrechee = "gargouille_vitrail",

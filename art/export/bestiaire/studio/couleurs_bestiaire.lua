@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 129 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 131 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -102,6 +102,11 @@ return {
 	comte_nocturne = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 1, 0.1804, 0.298, "Neon", 0 },
+	},
+	contremaitre_pilon = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 1, 0.5882, 0.1569, "Neon", 0 },
+		lueur_lampe = { 1, 0.8902, 0.6039, "Neon", 0 },
 	},
 	crabe_au_temple = {
 		lueur = { 0.3725, 1, 0.9412, "Neon", 0 },
@@ -528,6 +533,10 @@ return {
 	sphinge_des_enigmes = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.3333, 0.902, 1, "Neon", 0 },
+	},
+	statue_lanciere = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 0.498, 0.8314, 1, "Neon", 0 },
 	},
 	sylvain_ronceux = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
