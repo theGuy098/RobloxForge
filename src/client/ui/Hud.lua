@@ -145,13 +145,13 @@ local OPTIONAL_ACTIONS: { [string]: () -> () } = {
 }
 
 -- Texte de la roue : Strings, sinon les modules de textes pas encore inscrits dans StringsExtra.
-local function label(key: string): string
+local function wheelText(key: string): string
 	if Strings.has(key) then
 		return Strings.get(key)
 	end
-	local language = if Strings.getLanguage() == "en" then "en" else "fr"
-	for _, textes in { MentorTextes, CrimeTextes } do
-		local found = (textes :: any)[language][key]
+	local language: string = Strings.getLanguage()
+	for _, textes in { MentorTextes :: any, CrimeTextes :: any } do
+		local found = textes[language][key]
 		if found ~= nil then
 			return found
 		end
@@ -377,7 +377,7 @@ function Hud.start()
 				end
 				add({
 					id = id,
-					caption = label(key),
+					caption = wheelText(key),
 					hint = if keyboard() and shortcut ~= UNKNOWN then `[{shortcut.Name}]` else nil,
 					shapes = Glyphs.get(id),
 					choose = function()
@@ -425,7 +425,7 @@ function Hud.start()
 		local main, grouped = MenuEntries.group(MenuEntries.wheel(ids))
 		byId[MenuEntries.SOCIAL] = {
 			id = MenuEntries.SOCIAL,
-			caption = label("menu_social"),
+			caption = wheelText("menu_social"),
 			shapes = Glyphs.get(MenuEntries.SOCIAL),
 			wheel = MenuEntries.SOCIAL,
 		}
