@@ -330,6 +330,12 @@ end)
 service("NpcService", function()
 	return require(script.services.NpcService)
 end)
+-- Attend le village posé dans Workspace.Carte ; sans NpcService, personne ne pourrait leur parler.
+if wanted.NpcService then
+	startFeature("habitantsVal", "NpcValDAubeService", function()
+		return require(script.services.NpcValDAubeService)
+	end)
+end
 service("MapTeleportService", function()
 	return require(script.services.MapTeleportService)
 end)
