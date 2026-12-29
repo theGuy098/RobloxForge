@@ -62,6 +62,22 @@ local Equilibrage = {
 		brulureIntervalle = 1, -- une annulation par brûlure au maximum par seconde
 	},
 
+	-- Bêtes des repaires, drapeau `combatsVal` (shared/logic/combat/CombatsVal).
+	combatsVal = {
+		-- Vie : facteur d'espèce borné à [vieMin, vieMax], puis multiplié par `vie`. Combat de 4 à 7 s à
+		-- niveau égal avec l'épée de départ (60 % d'efficacité).
+		vie = 0.58,
+		vieMin = 0.7,
+		vieMax = 1,
+		-- Part de l'expérience (et des écus) d'une bête : les combats sont plus courts, la chasse ne doit
+		-- pas rapporter beaucoup plus à la minute.
+		experience = 0.75,
+		attaquants = 2, -- bêtes qui frappent le même joueur en même temps
+		garde = 4, -- s sans frapper avant de laisser la place
+		ecart = 5, -- studs ajoutés à la portée pour le cercle d'attente
+		allure = 0.5, -- part de la vitesse de course sur le cercle
+	},
+
 	-- Espèce absente du catalogue (ou entrée incomplète).
 	repli = {
 		m1 = { portee = "Melee", coups = 1, cadenceKey = "normale" },

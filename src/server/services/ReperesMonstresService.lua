@@ -16,8 +16,10 @@ local BossScaling = require(Shared.logic.BossScaling)
 local Carte = require(Shared.data.carte)
 local CarteRelief = require(Shared.logic.CarteRelief)
 local CombatConfig = require(Shared.data.CombatConfig)
+local CombatsVal = require(Shared.logic.combat.CombatsVal)
 local ContinentData = require(Shared.data.ContinentData)
 local DungeonLedger = require(Shared.logic.DungeonLedger)
+local Equilibrage = require(Shared.data.monstres.equilibrage)
 local Reapparition = require(Shared.data.donjons.Reapparition)
 local ReperesData = require(Shared.data.ReperesMonstresData)
 local Routes = require(Shared.data.ReperesMonstresRoutes)
@@ -131,6 +133,11 @@ local function setVisible(part: BasePart, visible: boolean)
 	part:SetAttribute("Dead", not visible)
 end
 
+-- Combats raccourcis et meute retenue (drapeau `combatsVal`, éteint).
+local function combatsCourts(): boolean
+	return (ServerConfig.features :: any).combatsVal == true
+end
+
 -- Corps d'un monstre : même contrat que les monstres du bestiaire (attributs lus par le client).
 local function makeBody(spawn: any, level: number, ground: Vector3, yaw: number): Monster
 	local species = spawn.species
@@ -151,11 +158,15 @@ local function makeBody(spawn: any, level: number, ground: Vector3, yaw: number)
 	part:SetAttribute("DisplayName", species.name)
 	-- Pas de BalanceTuningApply ici : les 8 espèces du Val sont réglées telles quelles (MonstresValSimulation) ;
 	-- la table générée donnait 8 à 20 % de vie en plus à trois d'entre elles.
+	local healthFactor = species.healthFactor
+	if combatsCourts() then
+		healthFactor = CombatsVal.facteurVie(healthFactor, Equilibrage.combatsVal)
+	end
 	local maxHealth = math.floor(
 		ProgressionService.referenceDamage(level)
 				* CombatConfig.killSecondsTarget
 				/ CombatConfig.attackCooldown
-				* species.healthFactor
+				* healthFactor
 			+ 0.5
 	)
 	local monster: Monster = {
@@ -247,7 +258,7 @@ local function kill(monster: Monster, player: Player)
 		)
 		ledgers[monster] = nil
 	else
-		reward(player, 1)
+		reward(player, if combatsCourts() then Equilibrage.combatsVal.experience else 1)
 	end
 	MonsterService.playDeath(monster)
 	MonsterService.reset(monster)
