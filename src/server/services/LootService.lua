@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Bestiary = require(Shared.data.Bestiary)
+local BossButin = require(Shared.logic.BossButin)
 local BossScaling = require(Shared.logic.BossScaling)
 local DataSchema = require(Shared.logic.DataSchema)
 local DeathDrops = require(Shared.logic.DeathDrops)
@@ -245,15 +246,14 @@ function LootService.bossReward(speciesId: string, level: number): Loot.ChestRew
 	local rollRarity = function(): string
 		return Loot.rollRarity("boss", rng)
 	end
-	local chance = 0.45
-	for _ = 1, 3 do
+	-- Les chances vivent dans BossButin : la page Boss affiche les mêmes.
+	for _, chance in BossButin.equipmentChances() do
 		if rng() < chance then
 			local drop = Loot.equipment(ForgeService.lootContext, level, rollRarity, rng)
 			if drop then
 				table.insert(reward.equipment, drop)
 			end
 		end
-		chance *= 0.4
 	end
 	return reward
 end
