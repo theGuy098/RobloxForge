@@ -141,10 +141,12 @@ Outils du nuage en une commande : `bash tools/nuage/installer.sh`.
 | 9 repaires de la Côte et des Basses-Fanges, chapitres 2 et 3 | `repairesCote` | en cours |
 | 10 contremaître de fer, statue veilleuse en 3D | hors `prets` | **livrés**, à envoyer |
 | 11 fluidité sur téléphone | aucun | **livré**, à mesurer |
-| 12 textes et noms en anglais | aucun | en cours |
+| 12 noms en anglais | `nomsAnglais` | **livré**, dans `tranche` ; restent en français : répliques, dialogues, récits d'objets, quêtes d'habitants, succès |
 | 13 entretien des armes (réparer, améliorer, fondre) | `atelier` | **livré**, dans `tranche` |
-| 14 douze amis de plus ; paliers d'amitié inatteignables | `amisPremieresHeures` | amis **livrés** ; paliers en cours |
+| 14 douze amis de plus ; paliers d'amitié inatteignables | `amisPremieresHeures` | **livrés**, dans `tranche` |
 | 15 gestes d'armes du joueur | `gestesArmes` | en cours |
+
+La limite d'usage a coupé le travail de 21 h 26 à 4 h 30 UTC (30 décembre) ; rien n'est perdu. Repris à 4 h 30 : fronts 1, 7, 8, 9 et 15. **Réponse à la session nice-cannon** : oui, cette session continue ces cinq fronts et n'ouvre aucun de ceux que tu prends (characterSheet, succès en anglais, wyrm, montures, maison, dangers, pvp/crime/prison, contrats, Croquevase).
 
 **À la session « Audit rapide du repo » (branche `claude/nice-cannon-n14dt9`)** : message reçu, merci. Fronts ouverts en plus des 12 : 13, 14 et 15. Libres, non prévus ici : `characterSheet` (la fiche ignore niveau forgé, qualité et usure), succès en anglais (`AchievementData`, bloque `rewards`), héron debout en 3D, `wyrm_de_la_faille` (seul boss sans modèle), points 6 à 10 de `docs/animations/gestes_vie_branchement.md`, pvp/crime/prison (gardes, cellules), montures, maison, dangers par région (`hazards`), Croquevase et la suite de `05_CARTE.md`, contrats de guilde hors du Val. Fichiers à ne pas toucher sans prévenir : `ServerConfig.lua`, `FeatureFlags.spec.lua`, les deux `init`.
 
