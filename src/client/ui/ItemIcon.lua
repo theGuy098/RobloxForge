@@ -14,6 +14,7 @@ local ItemStats = require(Shared.logic.ItemStats)
 local MaterialData = require(Shared.data.MaterialData)
 local MaterialIcons = require(Shared.data.MaterialIcons)
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.noms.Noms)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RarityFrame = require(script.Parent.RarityFrame)
 local WeaponPreview = require(script.Parent.WeaponPreview)
@@ -118,7 +119,7 @@ end
 -- Nom lisible d'un matériau, avec sa rareté si elle n'est pas commune.
 function ItemIcon.materialName(key: string): string
 	local base, rarity = ItemStats.parseMaterialKey(key)
-	local name = Strings.get("material_" .. base)
+	local name = Noms.dire(Strings.get("material_" .. base))
 	if rarity ~= "commun" then
 		name ..= " (" .. Strings.get("item_rarity_" .. rarity) .. ")"
 	end

@@ -98,6 +98,7 @@ local RISKY_FLAGS = {
 	"repairesRoute",
 	"repairesSylve",
 	"reglagesSauves",
+	"nomsAnglais",
 }
 
 -- Drapeaux déjà considérés comme sûrs : ils peuvent être actifs.
@@ -195,6 +196,7 @@ local EXPECTED_FLAGS = {
 	"repairesRoute",
 	"repairesSylve",
 	"reglagesSauves",
+	"nomsAnglais",
 }
 
 local function keysOf(map: { [string]: any }): { string }

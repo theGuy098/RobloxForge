@@ -22,6 +22,7 @@ local Peche = require(Shared.logic.Peche)
 local PecheData = require(Shared.data.PecheData)
 local ServerConfig = require(Shared.data.ServerConfig)
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.noms.Noms)
 local Textes = require(Shared.data.textes.Recolte)
 local RemoteClient = require(script.Parent.RemoteClient)
 local SfxController = require(script.Parent.SfxController)
@@ -208,7 +209,7 @@ local function gather(nodeId: string, source: ProximityPrompt)
 			showResult(
 				t(
 					"recolte_obtenu",
-					result.name or result.material,
+					Noms.dire(result.name or result.material),
 					result.units,
 					t("recolte_qualite_" .. tostring(result.tier))
 				)
@@ -418,7 +419,7 @@ local function onFishState(payload: any)
 		setFishPhase(
 			"idle",
 			if (payload.units or 0) > 0
-				then t("peche_prise", payload.name or payload.material, payload.units)
+				then t("peche_prise", Noms.dire(payload.name or payload.material), payload.units)
 				else t("recolte_plafond")
 		)
 	elseif phase == "casse" then

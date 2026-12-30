@@ -13,6 +13,7 @@ local ItemIcon = require(script.Parent.ItemIcon)
 local RetoursCombat = require(Shared.logic.RetoursCombat)
 local RetoursTextes = require(Shared.data.textes.RetoursCombat)
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.noms.Noms)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local Texte = require(script.Parent.Texte)
@@ -40,11 +41,11 @@ end
 local function itemName(defId: string): string
 	local piece = ArmorData.byId[defId]
 	if piece then
-		return piece.name
+		return Noms.dire(piece.name)
 	end
 	for _, weapon in WeaponCatalog.weapons do
 		if weapon.id == defId then
-			return weapon.name
+			return Noms.dire(weapon.name)
 		end
 	end
 	return defId

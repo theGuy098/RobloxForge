@@ -4,6 +4,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.noms.Noms)
 local ServerConfig = require(Shared.data.ServerConfig)
 local ForgeGestesData = require(Shared.data.ForgeGestesData)
 local ArmorData = require(Shared.data.ArmorData)
@@ -49,11 +50,11 @@ end
 local function weaponName(defId: string): string
 	local piece = ArmorData.byId[defId]
 	if piece then
-		return piece.name
+		return Noms.dire(piece.name)
 	end
 	for _, weapon in WeaponCatalog.weapons do
 		if weapon.id == defId then
-			return weapon.name
+			return Noms.dire(weapon.name)
 		end
 	end
 	return defId
@@ -276,7 +277,7 @@ function ForgePage.build(content: ScrollingFrame)
 			Theme.corner(row)
 			local label = Theme.label(
 				row,
-				string.format("%s  (%s)", offer.name, categoryLabel(offer.category)),
+				string.format("%s  (%s)", Noms.dire(offer.name), categoryLabel(offer.category)),
 				15
 			)
 			local offerIcon = ItemIcon.create(row, { kind = "weapon", id = offer.id }, 38)
@@ -300,7 +301,7 @@ function ForgePage.build(content: ScrollingFrame)
 				if failure then
 					setMessage(failure, true)
 				else
-					setMessage(Strings.get("forge_shop_bought", offer.name), false)
+					setMessage(Strings.get("forge_shop_bought", Noms.dire(offer.name)), false)
 				end
 				PageManager.refresh()
 			end)

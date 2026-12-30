@@ -50,6 +50,13 @@ def add(family, name, level, source, region=None, animal=None, prefix=None):
     rows.append((i, family, max(1, min(8, level)), name, source, region, animal))
 
 
+def elision(name):
+    """« de épicéa » -> « d'épicéa », « d'hérisson » -> « de hérisson ». Appliqué aux noms seulement, à l'écriture :
+    les identifiants sont calculés avant et ne changent jamais."""
+    name = re.sub(r"\b([Dd])e (?=[aàâeéèêiîoôuûœ]|huître)", r"\1'", name)
+    return re.sub(r"\b([Dd])'(?=(?:hérisson|héron|hibou|hêtre|hareng|haricot|homard)\b)", r"\1e ", name)
+
+
 def lvl_from_index(i, n):
     return 1 + (i * 8) // n
 
@@ -190,7 +197,7 @@ with open(OUT, "w", encoding="utf-8") as f:
     for i, fam, lv, name, src, reg, an in rows:
         extra = f', "{reg}"' if reg else ", false"
         extra += f', "{an}"' if an else ", false"
-        n = name.replace('"', '\\"')
+        n = elision(name).replace('"', '\\"')
         f.write(f'\t{{ "{i}", "{fam}", {lv}, "{n}", "{src}"{extra} }},\n')
     f.write("}\n\nreturn rows\n")
 print(len(rows), "matériaux;", len({r[1] for r in rows}), "familles")

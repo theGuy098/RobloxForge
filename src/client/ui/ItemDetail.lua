@@ -16,6 +16,7 @@ local ItemStats = require(Shared.logic.ItemStats)
 local MaterialData = require(Shared.data.MaterialData)
 local MaterialInfo = require(Shared.logic.MaterialInfo)
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.noms.Noms)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local ItemIcon = require(script.Parent.ItemIcon)
 local RarityFrame = require(script.Parent.RarityFrame)
@@ -274,11 +275,11 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 	if spec.kind == "material" then
 		name = ItemIcon.materialName(spec.id)
 	elseif spec.kind == "consumable" then
-		name = Strings.get("consumable_" .. spec.id)
+		name = Noms.dire(Strings.get("consumable_" .. spec.id))
 	elseif piece then
-		name = piece.name
+		name = Noms.dire(piece.name)
 	else
-		name = if weapon then weapon.name else spec.id
+		name = if weapon then Noms.dire(weapon.name) else spec.id
 	end
 	if spec.damaged then
 		name = Strings.get("interfaces_objet_abime", name)
@@ -361,7 +362,7 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 					holder.BackgroundTransparency = 1
 					holder.LayoutOrder = order
 					order += 1
-					skillRow(holder, skill.name, text)
+					skillRow(holder, Noms.dire(skill.name), text)
 				end
 			end
 		elseif piece then
@@ -369,7 +370,7 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 				root,
 				Strings.get(
 					"interfaces_objet_armure_theme",
-					piece.name,
+					Noms.dire(piece.name),
 					piece.material,
 					piece.theme
 				),
@@ -387,7 +388,7 @@ function ItemDetail.build(parent: Instance, spec: Spec): Frame
 			holder.BackgroundTransparency = 1
 			holder.LayoutOrder = order
 			order += 1
-			skillRow(holder, piece.skillName, piece.skillText)
+			skillRow(holder, Noms.dire(piece.skillName), Noms.dire(piece.skillText))
 		end
 	elseif spec.kind == "material" then
 		local material = materialById[base]
