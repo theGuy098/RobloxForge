@@ -21,6 +21,7 @@ local RACINES = { "src/client", "src/server" }
 -- ou fiches lues par le seul serveur).
 local FICHIERS_BILINGUES = {
 	["src/server/histoire/Suite.lua"] = true,
+	["src/server/histoire/QuetesRares.lua"] = true,
 	["src/server/factions/FactionsOmbre.lua"] = true,
 	["src/server/donjons/DungeonFiches.lua"] = true,
 	["src/server/amitie/AmitieData.lua"] = true,
