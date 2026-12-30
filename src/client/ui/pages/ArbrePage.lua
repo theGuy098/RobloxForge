@@ -5,6 +5,7 @@
 --
 -- Branchement : PageManager.register(gui, ArbrePage.id, ArbrePage.titleKey, ArbrePage.build), puis ArbrePage.start().
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
@@ -12,8 +13,12 @@ local UserInputService = game:GetService("UserInputService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ArbreEffets = require(Shared.logic.ArbreEffets)
 local ArbreMarque = require(Shared.logic.ArbreMarque)
+local ArbreTechniques = require(Shared.logic.ArbreTechniques)
 local ArbreData = require(Shared.data.ArbreConstellations)
+local Noms = require(Shared.data.noms.Noms)
 local ProgressionData = require(Shared.data.ProgressionData)
+local SkillData = require(Shared.data.SkillData)
+local Skills = require(Shared.logic.Skills)
 local Strings = require(Shared.data.Strings)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
 local SfxController = require(script.Parent.Parent.Parent.controllers.SfxController)
@@ -25,6 +30,8 @@ local ArbrePage = {}
 
 ArbrePage.id = "arbre"
 ArbrePage.titleKey = "arbre_titre"
+
+local competences = Skills.new(SkillData)
 
 local MAX_DESSINES = 80 -- nœuds affichés au plus (téléphone)
 local CASE = { proche = 64, region = 40 } -- px : écart minimal entre deux nœuds voisins
@@ -87,6 +94,12 @@ local function ligneEffet(stat: string, avant: number, apres: number): string?
 	return T(key, pourcent(delta), ProgressionData.arbre.regen.periode)
 end
 
+local function redessiner()
+	if PageManager.page() == ArbrePage.id then
+		PageManager.refresh()
+	end
+end
+
 -- La règle d'une clef et son défaut, avec les chiffres de ProgressionData.
 local function regle(secteur: number): string
 	local r = ProgressionData.arbre.clefs[secteur]
@@ -96,8 +109,13 @@ local function regle(secteur: number): string
 	local ordre: { [number]: { string } } = {
 		[1] = { "ArbreDegats", "ArbreGarde" },
 		[3] = { "ArbreEsquive", "ArbreSubis" },
+		[4] = { "TechRecharge", "TechCout" },
+		[5] = { "TechForce", "TechCout" },
 		[7] = { "ArbreGarde", "ArbreEsquive" },
+		[8] = { "ArbreSubis", "ArbreEsquive" },
 		[9] = { "ArbreRegenCombat", "ArbreSubis" },
+		[10] = { "TechDuree", "TechRecharge" },
+		[11] = { "TechPortee", "ArbreGarde" },
 	}
 	return T("regle_" .. secteur, pourcent(r[ordre[secteur][1]]), pourcent(r[ordre[secteur][2]]))
 end
@@ -122,6 +140,74 @@ local function noeuds(): { string }
 	return if vue then vue.noeuds else {}
 end
 
+local function classe(): string?
+	local classes = State.classes
+	return if classes then classes.classId else nil
+end
+
+-- Ce qu'une technique des premiers anneaux donne ou améliore, et le bouton pour l'avoir dans la barre.
+local function technique(
+	panneau: ScrollingFrame,
+	secteur: number,
+	acquise: boolean,
+	bouton: (string) -> TextButton
+)
+	local rang = ArbreTechniques.rangs(noeuds())[secteur] or 0
+	local def = ArbreTechniques.competence(secteur)
+	local lignes = {}
+	if not acquise then
+		-- Ce que CE nœud apporterait.
+		local suivant = math.min(4, rang + 1)
+		local amelioration = ArbreTechniques.amelioration(secteur, suivant)
+		if amelioration then
+			local part = pourcent(ProgressionData.arbre.techniques.pas[amelioration])
+			table.insert(
+				lignes,
+				T("tech_ameliore", Noms.dire(def.name), T("tech_" .. amelioration, part))
+			)
+		else
+			table.insert(lignes, T("tech_nouvelle", Noms.dire(def.name)))
+			table.insert(lignes, Noms.dire(def.description))
+		end
+	else
+		table.insert(lignes, T("tech_tienne", Noms.dire(def.name), rang))
+		for i = 2, rang do
+			local amelioration = ArbreTechniques.amelioration(secteur, i) :: string
+			local part = pourcent(ProgressionData.arbre.techniques.pas[amelioration])
+			table.insert(lignes, T("tech_" .. amelioration, part))
+		end
+	end
+	Theme.label(panneau, table.concat(lignes, "\n"), 16).LayoutOrder = 5
+	if not acquise then
+		return
+	end
+	local player = Players.LocalPlayer
+	local classId = classe()
+	local barre = ArbreTechniques.barre(
+		competences.forClass(classId),
+		ArbreTechniques.liste(noeuds(), classId),
+		ArbreTechniques.choix(player)
+	)
+	local case: number? = nil
+	for index, autre in barre do
+		if autre.id == def.id then
+			case = index
+		end
+	end
+	local choisie = table.find(ArbreTechniques.choix(player), def.id) ~= nil
+	if case then
+		Theme.label(panneau, T("tech_case", case), 15).LayoutOrder = 5
+	end
+	-- Rien à faire quand elle est déjà là d'elle-même.
+	if choisie or not case then
+		local button = bouton(T(if choisie then "tech_retirer" else "tech_equiper"))
+		button.Activated:Connect(function()
+			ArbreTechniques.choisir(player, def.id)
+			redessiner()
+		end)
+	end
+end
+
 local function recentrer()
 	local liste = noeuds()
 	local dernier = liste[#liste]
@@ -135,12 +221,6 @@ end
 local function niveau(): number
 	local player = State.player
 	return if player then player.level else (if vue then vue.niveau else 1)
-end
-
-local function redessiner()
-	if PageManager.page() == ArbrePage.id then
-		PageManager.refresh()
-	end
 end
 
 local function recevoir(reponse: any)
@@ -664,6 +744,8 @@ local function ficheChoisie(panneau: ScrollingFrame, id: string, libres: number)
 	texte(panneau, 3, table.concat(lignes, "\n"), 17)
 	texte(panneau, 4, T("cout", fiche.cout))
 	local principale = ProgressionData.stats.names[fiche.stat]
+	local competence = fiche.genre == "technique"
+		and anneau <= ProgressionData.arbre.techniques.dernierAnneau
 
 	if acquis[id] then
 		texte(panneau, 5, T("acquis"))
@@ -675,6 +757,11 @@ local function ficheChoisie(panneau: ScrollingFrame, id: string, libres: number)
 		boutonAppui(panneau, 5, id)
 	end
 	-- Sous le bouton : il reste visible sans défiler sur un petit écran.
+	if competence then
+		technique(panneau, secteur, acquis[id] == true, function(legende: string): TextButton
+			return boutonLarge(panneau, 5, legende, Theme.colors.accent)
+		end)
+	end
 	texte(panneau, 5, T("sert_" .. principale))
 	texte(panneau, 6, T("anneau", anneau, T("branche_" .. secteur)))
 	if fiche.constellation then
@@ -682,7 +769,7 @@ local function ficheChoisie(panneau: ScrollingFrame, id: string, libres: number)
 	end
 	if fiche.coeur then
 		texte(panneau, 8, T("coeur_note"))
-	elseif fiche.genre == "technique" then
+	elseif fiche.genre == "technique" and not competence then
 		texte(panneau, 8, T("technique_note"))
 	end
 end
