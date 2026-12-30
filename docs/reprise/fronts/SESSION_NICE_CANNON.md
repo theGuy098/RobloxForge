@@ -14,7 +14,10 @@ Elle ne touche pas aux 12 fronts de la sixième session (tableau de `PROGRES.md`
 | Contrats entre joueurs | `contratsJoueurs` | en cours |
 | Quêtes rares | `quetesRares` | en cours |
 | Grands chantiers (écran) et villes attaquées (vagues) | `chantiers`, `cityAttacks` | en cours |
-| Animations des armes et des compétences | `animArmes` | en cours |
-| Boss sans modèle 3D | hors `prets` | en cours |
+| Poses des compétences de classe (les gestes d'armes sont à la sixième session) | `animCompetences` | en cours |
+| Boss sans modèle 3D : `wyrm_de_la_faille` d'abord | hors `prets` | en cours |
+| Réservés, pas encore commencés : fiche du personnage, succès en anglais, montures, maison, dangers par région, gardes et cellules (pvp, crime, prison), contrats de guilde hors du Val, Croquevase | divers | à lancer |
+
+Coupée par la limite d'usage à 21 h 20 UTC, reprise le 30 décembre à 4 h 30 UTC.
 
 Rien n'est vu dans Studio : tout est essayé hors du jeu.
