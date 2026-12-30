@@ -6,8 +6,8 @@
 1. `ServerConfig.lua` : `nomsAnglais = false,` dans `features` ; `"nomsAnglais",` dans le profil `tranche`. Au besoin dans `FeatureFlags.spec.lua`.
 2. `init.client.lua`, avec les autres `startOptional` (sans ces lignes, rien n'est traduit) :
 ```lua
-	startOptional("nomsAnglais", "NomsAnglais", function()
-		return require(Shared.data.noms.NomsTables)
+	startOptional("nomsAnglais", "NomsController", function()
+		return require(script.controllers.NomsController)
 	end)
 ```
 Ce module traduit aussi les invites et les étiquettes des habitants posées par le serveur.

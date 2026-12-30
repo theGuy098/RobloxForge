@@ -20,6 +20,7 @@ local NpcData = require(Shared.data.NpcData)
 local NpcLines = require(Shared.data.NpcLines)
 local Recit = require(script.Parent.Parent.histoire.Chapitre2Recit) :: any
 local ServerConfig = require(Shared.data.ServerConfig)
+local DialogueTree = require(Shared.logic.DialogueTree)
 local Locale = require(Shared.logic.Locale)
 local Strings = require(Shared.data.Strings)
 local NpcRoster = require(Shared.logic.NpcRoster)
@@ -258,6 +259,17 @@ end
 -- personnage absent : rien ne bouge, il rentre à pied.
 local function bringBack(player: Player, sceneId: string)
 	local retour = if secours() then Lieux.retours[sceneId] else nil
+	-- Retours des chapitres gardés au serveur : une liste, la première destination dont les conditions passent.
+	local data = DataService.get(player)
+	if retour == nil and secours() and data ~= nil and Recit.retours ~= nil then
+		local _, _, context = currentOf(player, data)
+		for _, choice in Recit.retours[sceneId] or {} do
+			if DialogueTree.meets(choice.when, context) then
+				retour = choice
+				break
+			end
+		end
+	end
 	if retour == nil then
 		return
 	end

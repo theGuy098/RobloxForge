@@ -19,6 +19,7 @@ end
 local DialogueFlow = load("logic", "DialogueFlow")
 local DialogueTree = load("logic", "DialogueTree")
 local Routes = load("data", "ReperesMonstresRoutes")
+local Cote = load("data", "ReperesMonstresCote")
 
 -- Types d'objectif. Un objectif avec `scene` se termine quand la scène est jouée jusqu'au bout.
 --   talk (parler), reach (aller), kill (abattre), gather (récolter), craft (fabriquer), deliver (remettre),
@@ -42,6 +43,8 @@ export type Objective = {
 	-- Domaine dont dépend l'objectif (forge, cuisine, donjons... : StoryFlow.readiness). Tant qu'il n'est pas
 	-- prêt, `standIn` prend la place de l'objectif ; sans `standIn`, l'objectif est sauté.
 	lien: string?,
+	-- Domaine de chasse d'un objectif `kill` loin du Val : remplacé seulement si `ready` le dit expressément absent.
+	chasse: string?,
 	standIn: Objective?,
 	label: string,
 }
@@ -162,6 +165,9 @@ local function linked(objective: Objective, context: any): boolean
 	if objective.lien ~= nil then
 		return ready[domain] == true
 	end
+	if objective.chasse ~= nil and ready[objective.chasse] == false then
+		return false
+	end
 	return domain == nil or ready[domain] ~= false
 end
 
@@ -189,6 +195,10 @@ function StoryFlow.readiness(features: any, profile: any): { [string]: boolean }
 			and features.repairesSylve == true
 			and Routes.pret("repairesRoute")
 			and Routes.pret("repairesSylve"),
+		-- La côte et les marais : drapeau `repairesCote` et ses espèces prêtes.
+		chasse_cote = features.monstresVal == true
+			and features.repairesCote == true
+			and Cote.pret(),
 		-- Auréval : les premières bêtes sont à trois minutes de la Tour, à l'opposé de la suite. Toujours le remplaçant.
 		chasse_aureval = false,
 		-- Bois de Hautépine : la récolte par région, avec la Sylve.
@@ -294,10 +304,17 @@ local function settle(story: Story, state: State, context: any, changes: { Chang
 			state.current = nextQuest(story, state.done, position + 1)
 			continue
 		end
+		local objective = quest.objectives[state.index]
+		-- L'embranchement fermé est passé même sous verrou de niveau : quand la récompense qui lève le verrou est versée,
+		-- l'objectif montré est déjà le bon.
+		if objective ~= nil and not DialogueTree.meets(objective.when, context) then
+			state.index += 1
+			state.count = 0
+			continue
+		end
 		if levelLocked(quest, context) then
 			return
 		end
-		local objective = quest.objectives[state.index]
 		if objective == nil then
 			state.done[quest.id] = true
 			table.insert(changes, { kind = "questDone", questId = quest.id, reward = quest.reward })
@@ -310,9 +327,7 @@ local function settle(story: Story, state: State, context: any, changes: { Chang
 			if following ~= nil then
 				table.insert(changes, { kind = "questStarted", questId = following })
 			end
-		elseif
-			not DialogueTree.meets(objective.when, context) or unplayable(objective, context)
-		then
+		elseif unplayable(objective, context) then
 			state.index += 1
 			state.count = 0
 		elseif alreadyMet(objective, context) then
