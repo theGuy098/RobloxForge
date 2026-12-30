@@ -9,6 +9,7 @@ local DataSchema = require("./DataSchema")
 local Forge = require("./Forge")
 local ItemHistory = require("./ItemHistory")
 local ItemStats = require("./ItemStats")
+local Melt = require("./Melt")
 local Smithing = require("./Smithing")
 
 local ForgeGestes = {}
@@ -573,6 +574,12 @@ function ForgeGestes.new(feux: { Data.Choix }?)
 		end
 		item.history = nil
 		ItemHistory.add(item, "forge", demande.jour, court, lieu, signature)
+		-- Ce que les matières valaient : la fonte n'en rendra jamais plus.
+		local cout = 0
+		for cle, quantite in ForgeGestes.cout(decisions) do
+			cout += Melt.price(cle) * quantite
+		end
+		Melt.stampCost(item, cout)
 		if demande.nom ~= nil then
 			local nomme, raison = ItemHistory.setGivenName(item, demande.nom, demande.jour)
 			if not nomme then

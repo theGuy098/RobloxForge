@@ -154,6 +154,7 @@ local ServerConfig: ServerConfig = {
 		reglagesSauves = false, -- langue, volumes, accessibilité et qualité gardés dans le profil (ReglagesService)
 		repairesRoute = false, -- monstres vers Brèchemoulin et la capitale ; à allumer avec repairesSylve et monstresVal
 		repairesSylve = false, -- monstres et bois autour de Hautépine
+		repairesCote = false, -- bêtes et gisements de la Côte des Brisants et des Basses-Fanges ; avec `monstresVal`, `recolte`
 		objets3D = false, -- vrais modèles en main et au prologue (ReplicatedStorage.ObjetsTenus, ObjetsHistoire) ; à voir en Studio
 		marqueAvantBras = false, -- marque sur l'avant-bras, caméra aux yeux, carte sortie du sac ; demande interfaceGestures et emotes
 	},
@@ -355,6 +356,7 @@ ServerConfig.profiles = {
 			"gestesVie",
 			"fauneAmbiance",
 			"nomsAnglais",
+			"repairesCote",
 		},
 		services = with(
 			{ "AntiCheatService", "ErrorTelemetryService", "MarketService" },

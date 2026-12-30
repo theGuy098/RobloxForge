@@ -16,6 +16,7 @@ local Lieux = require(Shared.data.histoire.Lieux)
 local ObjetsTenusData = require(Shared.data.ObjetsTenusData)
 local ServerConfig = require(Shared.data.ServerConfig)
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.noms.Noms)
 local DialogueTree = require(Shared.logic.DialogueTree)
 local HeldObjects = require(script.Parent.Parent.ui.HeldObjects)
 local RemoteClient = require(script.Parent.RemoteClient)
@@ -122,14 +123,14 @@ local function onNode(payload: any)
 			text = if option.index == 0
 				then Strings.get(if keyed then "hist_partir" else "npc_bye")
 				elseif keyed then Strings.get(option.text)
-				else option.text,
+				else Noms.dire(option.text),
 			exit = option.exit,
 		})
 	end
 	current = {
 		npcId = payload.npcId,
-		speaker = if keyed then Strings.get(payload.speaker) else payload.speaker,
-		text = if keyed then Strings.get(payload.text) else payload.text,
+		speaker = if keyed then Strings.get(payload.speaker) else Noms.dire(payload.speaker),
+		text = if keyed then Strings.get(payload.text) else Noms.dire(payload.text),
 		options = list,
 		position = if typeof(payload.position) == "Vector3" then payload.position else nil,
 	}

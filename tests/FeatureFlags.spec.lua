@@ -97,6 +97,7 @@ local RISKY_FLAGS = {
 	"objets3D",
 	"repairesRoute",
 	"repairesSylve",
+	"repairesCote",
 	"reglagesSauves",
 	"nomsAnglais",
 }
@@ -195,6 +196,7 @@ local EXPECTED_FLAGS = {
 	"objets3D",
 	"repairesRoute",
 	"repairesSylve",
+	"repairesCote",
 	"reglagesSauves",
 	"nomsAnglais",
 }

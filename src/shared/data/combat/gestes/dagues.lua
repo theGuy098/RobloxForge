@@ -10,7 +10,7 @@ return {
 			chest = { yaw = 40, lean = 16, tilt = -6 },
 			hand = { -0.85, 0.05, -0.75 },
 			blade = { -0.75, 0.35, 0.3 },
-			off = { -1.1, -0.7, 0.1 },
+			off = { -1.3, -0.7, 0.4 },
 			feet = { L = { -0.6, -0.7, 8, 0.3 } },
 		},
 		s1 = {
@@ -19,13 +19,14 @@ return {
 			hand = { 0.45, -0.25, -1.75 },
 			blade = { 0.25, 0, -1 },
 			feet = { L = { -0.62, -1.2, 5, 0 }, R = { 0.7, 0.8, -30, 0 } },
+			off = { -1.6, -0.5, -0.6 },
 		},
 		f1 = {
 			hips = { yaw = -24 },
 			chest = { yaw = -34, lean = 20, tilt = 8 },
 			hand = { 1.65, -0.05, -0.5 },
 			blade = { 0.95, 0.15, 0.1 },
-			off = { -0.7, -0.45, -1.2 },
+			off = { -1.0, -0.5, -1.6 },
 		},
 		T1 = {
 			hips = { yaw = -18, y = -0.78, z = -0.1 },
@@ -46,7 +47,7 @@ return {
 			chest = { yaw = 10, lean = 24, tilt = 0 },
 			hand = { 0.15, -0.35, -1.75 },
 			blade = { -0.3, 0, -0.95 },
-			off = { -1.15, -0.5, 0.1 },
+			off = { -1.6, -0.5, -0.4 },
 			feet = { R = { 0.65, -0.85, -8, 0 }, L = { -0.62, 0.1, 15, 0 } },
 		},
 		f2 = {
@@ -54,14 +55,14 @@ return {
 			chest = { yaw = 42, lean = 20, tilt = -8 },
 			hand = { -1.05, -0.2, -0.6 },
 			blade = { -0.9, 0.1, 0.35 },
-			off = { -0.9, -0.5, 0.75 },
+			off = { -1.2, -0.5, 0.9 },
 		},
 		T2 = {
 			hips = { yaw = 6, y = -0.78, z = -0.05 },
 			chest = { yaw = 12, lean = 20, tilt = 0 },
 			hand = { 0.1, -0.4, -0.95 },
 			blade = { -0.35, 0.1, -0.9 },
-			off = { -1.05, -0.55, -0.2 },
+			off = { -1.5, -0.6, -0.4 },
 			feet = { R = { 0.68, -0.1, -15 }, L = { -0.62, -0.3, 12 } },
 		},
 		-- Coup 3 : un estoc au corps, un estoc au visage.
@@ -70,15 +71,15 @@ return {
 			chest = { yaw = -30, lean = 14 },
 			hand = { 1.05, -0.45, 0.05 },
 			blade = { 0, 0, -1 },
-			off = { -0.7, -0.35, -1.25 },
+			off = { -1.1, -0.5, -1.5 },
 			feet = { L = { -0.6, -0.6, 5, 0.3 }, R = { 0.7, 0.4, -30, 0 } },
 		},
 		s3 = {
 			hips = { yaw = 8, lean = 20, z = -0.3, y = -0.95 },
 			chest = { yaw = 22, lean = 20 },
-			hand = { 0.2, -0.45, -2.0 },
+			hand = { 0.6, -0.25, -1.95 },
 			blade = { 0, -0.05, -1 },
-			off = { -1.1, -0.45, 0.4 },
+			off = { -1.6, -0.5, 0.1 },
 			feet = { L = { -0.55, -1.35, 0, 0 }, R = { 0.68, 0.85, -35, 0 } },
 		},
 		w3b = {
@@ -86,6 +87,7 @@ return {
 			chest = { yaw = -10, lean = 16 },
 			hand = { 0.95, -0.05, -0.55 },
 			blade = { 0, 0.05, -1 },
+			off = { -1.5, -0.5, -0.7 },
 		},
 		s3b = {
 			hips = { yaw = 12, y = -0.75 },
@@ -107,22 +109,22 @@ return {
 			chest = { yaw = -40, lean = 26 },
 			hand = { 1.5, -0.95, 0.15 },
 			blade = { 0.85, -0.15, 0.5 },
-			off = { -0.55, -0.6, -1.2 },
+			off = { -0.9, -0.6, -1.6 },
 			feet = { L = { -0.7, -0.6, 0, 0 }, R = { 0.8, 0.6, -45, 0 } },
 		},
 		s4 = {
 			hips = { yaw = 6, lean = 20, y = -1.4, z = -0.2 },
 			chest = { yaw = 10, lean = 34 },
-			hand = { 0.35, -1.25, -1.45 },
-			blade = { -0.15, -0.3, -0.95 },
-			off = { -1.15, -0.5, 0.2 },
+			hand = { 0.75, -1.15, -1.4 },
+			blade = { 0.35, -0.25, -0.9 },
+			off = { -1.6, -0.5, -0.4 },
 		},
 		l4 = {
 			hips = { yaw = 44, y = -1.35 },
 			chest = { yaw = 48, lean = 28 },
 			hand = { -1.0, -0.95, -0.65 },
 			blade = { -0.9, -0.1, 0.4 },
-			off = { -0.7, -0.5, 0.85 },
+			off = { -1.2, -0.5, 0.9 },
 		},
 		T4 = {
 			hips = { yaw = 16, lean = 14, y = -0.95, z = 0 },
@@ -138,7 +140,7 @@ return {
 			chest = { yaw = -34, lean = 24 },
 			hand = { 1.35, -1.15, -0.2 },
 			blade = { 0.75, -0.6, 0.1 },
-			off = { -0.6, -0.4, -1.1 },
+			off = { -1.0, -0.5, -1.6 },
 		},
 		j5 = {
 			air = 0.5,
@@ -154,7 +156,7 @@ return {
 			chest = { yaw = 14, lean = 2 },
 			hand = { 0.1, 0.35, -1.7 },
 			blade = { -0.35, 0.55, -0.75 },
-			off = { -1.2, -0.3, 0.3 },
+			off = { -1.6, -0.2, -0.2 },
 		},
 		u5 = {
 			air = 0.85,
@@ -162,14 +164,15 @@ return {
 			chest = { yaw = -16, lean = -10 },
 			hand = { 0.6, 1.35, -0.45 },
 			blade = { 0.2, 0.75, 0.55 },
+			off = { -1.4, 0.3, -1.1 },
 		},
 		s5b = {
 			air = 0,
 			hips = { yaw = 6, y = -1.3, lean = 24, z = -0.25 },
 			chest = { yaw = 14, lean = 28 },
-			hand = { 0.1, -0.65, -1.7 },
-			blade = { -0.35, -0.5, -0.8 },
-			off = { -1.1, -0.2, 0.6 },
+			hand = { 0.6, -0.45, -1.65 },
+			blade = { 0.3, -0.25, -0.92 },
+			off = { -1.6, -0.3, -0.2 },
 			feet = { R = { 0.72, 0.95, -35, 0 }, L = { -0.62, -1.2, 0, 0 } },
 		},
 		f5 = {
@@ -182,23 +185,23 @@ return {
 	combo = {
 		Temps.vif(0.24, 0.09, "guard", "w1", "s1", "f1", "T1"),
 		Temps.vif(0.24, 0.09, "T1", "w2", "s2", "f2", "T2"),
-		{
+		Temps.trajets({
 			{ t = 0, pose = "T2" },
 			{ t = 0.035, pose = "w3", ease = { "Sine", "Out" } },
 			{ t = 0.07, pose = "s3", ease = { "Quad", "In" } },
 			{ t = 0.115, pose = "w3b", ease = { "Quad", "Out" } },
 			{ t = 0.15, pose = "s3b", ease = { "Quad", "In" } },
-			{ t = 0.18, pose = "s3b", ease = { "Linear", "InOut" } },
+			{ t = 0.18, pose = "s3b", ease = { "Linear", "InOut" }, tenir = true },
 			{ t = 0.26, pose = "T3", ease = { "Sine", "InOut" } },
-		},
-		{
+		}),
+		Temps.trajets({
 			{ t = 0, pose = "T3" },
 			{ t = 0.055, pose = "w4", ease = { "Sine", "Out" } },
 			{ t = 0.12, pose = "s4", ease = { "Quad", "In" } },
 			{ t = 0.165, pose = "l4", ease = { "Quad", "Out" } },
 			{ t = 0.28, pose = "T4", ease = { "Sine", "InOut" } },
-		},
-		{
+		}),
+		Temps.trajets({
 			{ t = 0, pose = "T4" },
 			{ t = 0.08, pose = "w5", ease = { "Sine", "Out" } },
 			{ t = 0.13, pose = "j5", ease = { "Quad", "In" } },
@@ -206,8 +209,8 @@ return {
 			{ t = 0.21, pose = "u5", ease = { "Quad", "Out" } },
 			{ t = 0.26, pose = "s5b", ease = { "Quad", "In" } },
 			{ t = 0.30, pose = "f5", ease = { "Quad", "Out" } },
-			{ t = 0.37, pose = "f5", ease = { "Linear", "InOut" } },
+			{ t = 0.37, pose = "f5", ease = { "Linear", "InOut" }, tenir = true },
 			{ t = 0.48, pose = "guard", ease = { "Sine", "InOut" } },
-		},
+		}),
 	},
 }

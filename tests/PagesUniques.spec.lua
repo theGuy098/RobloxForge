@@ -40,7 +40,6 @@ return function()
 		end,
 	}
 
-	local only = require("@lune/process").env.ONLY
 	local function open(page, size, language, flag)
 		for _, ecran in Scenes.ecrans do
 			if ecran.name == size then
@@ -133,15 +132,9 @@ return function()
 	}
 	local CASES =
 		{ { "640x360", "fr" }, { "667x375", "en" }, { "844x390", "fr" }, { "1280x720", "en" } }
-	if only then
-		CASES = { CASES[1] }
-	end
 
 	describe("pages uniques sur téléphone et au bureau", function()
 		for page, tabs in PAGES do
-			if only and only ~= page then
-				continue
-			end
 			for _, case in CASES do
 				it(`{page} : aucune faute sur {case[1]} en {case[2]}`, function()
 					expect(tour(page, tabs, case[1], case[2])).to.equal("")

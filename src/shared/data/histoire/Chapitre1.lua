@@ -852,7 +852,7 @@ Chapitre1.gens = {
 } :: { Gens.Person }
 
 Chapitre1.postes = {
-	hautepine_habitant = { x = -964, z = -10696, nom = "maelis" },
+	hautepine_habitant = { x = -966, z = -10692, nom = "maelis" },
 	hautepine_donneur = { x = -1030, z = -10780, nom = "redan" },
 } :: { [string]: { x: number, z: number, nom: string } }
 
@@ -879,9 +879,9 @@ Chapitre1.points = {
 	cloche_muette = at(-500, -7540, "ecouter", "Cloche muette", "Silent bell"),
 	dix_lits = at(-1058, -10716, "regarder", "Le dortoir", "The dormitory"),
 	trace_1 = at(-790, -10840, "suivre", "Traces de pas", "Footprints"),
-	trace_2 = at(-670, -10910, "suivre", "Traces de pas", "Footprints"),
+	trace_2 = at(-673, -10904, "suivre", "Traces de pas", "Footprints"),
 	trace_3 = at(-530, -10960, "suivre", "Lisière de brume", "Edge of the mist"),
-	vieux_chene = at(-910, -10670, "main", "Le vieux chêne", "The old oak"),
+	vieux_chene = at(-972, -10748, "main", "Le vieux chêne", "The old oak"),
 	etabli_de_maelis = at(-960, -10692, "travailler", "Établi de Maëlis", "Maëlis's bench"),
 	affut = at(-560, -10950, "attendre", "L'affût de Rédan", "Rédan's hide"),
 	cerf_1 = at(-480, -11010, "suivre", "La bête blanche", "The white beast"),

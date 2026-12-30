@@ -11,14 +11,29 @@ local CHUTE = 0.08 -- de la suspension à l'impact pour une arme lourde (s)
 local SUITE = 0.05 -- de l'impact au bout du geste (s)
 local TENUE = 0.62 -- part du coup où la pose de fin est tenue (juste après la fenêtre d'annulation)
 
+local ETAPE = 0.03 -- écart visé entre deux poses résolues d'un même trajet (s)
+local ETAPES_MAX = 4
+
+-- Le retour en garde reste direct : sa pose finale est recalée sur l'attente (Moveset.settle).
+-- Demande à Choreo de résoudre les trajets en route, pas seulement leurs deux bouts.
+function Temps.trajets(keys: { Key }): { Key }
+	for i = 2, #keys do
+		local key = keys[i]
+		if not key.tenir and not key.direct and key.pose ~= "guard" then
+			key.pas = math.clamp(math.round((key.t - keys[i - 1].t) / ETAPE), 1, ETAPES_MAX)
+		end
+	end
+	return keys
+end
+
 local function fin(keys: { Key }, duration: number, hit: number, through: string, rest: string)
 	table.insert(keys, { t = hit + SUITE, pose = through, ease = { "Quad", "Out" } })
 	local held = duration * TENUE
 	if held > hit + SUITE + 0.01 then
-		table.insert(keys, { t = held, pose = through, ease = { "Linear", "InOut" } })
+		table.insert(keys, { t = held, pose = through, ease = { "Linear", "InOut" }, tenir = true })
 	end
 	table.insert(keys, { t = duration, pose = rest, ease = { "Sine", "InOut" } })
-	return keys
+	return Temps.trajets(keys)
 end
 
 -- Arme vive : l'élan se prend d'un trait, la frappe suit sans attendre.

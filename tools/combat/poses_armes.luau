@@ -34,11 +34,8 @@ local function dedans(f, p, pieces)
 	local pire, ou = 0, ""
 	for nom, demi in pieces do
 		local l = Vec.invApply(f[nom].rot, p - f[nom].pos)
-		local d = math.min(
-			demi[1] - math.abs(l.x),
-			demi[2] - math.abs(l.y),
-			demi[3] - math.abs(l.z)
-		)
+		local d =
+			math.min(demi[1] - math.abs(l.x), demi[2] - math.abs(l.y), demi[3] - math.abs(l.z))
 		if d > pire then
 			pire, ou = d, nom
 		end
@@ -161,7 +158,8 @@ for _, id in string.split(process.args[3], ",") do
 		table.insert(images, { coup = coup, t = t, avance = avance, pieces = pieces, f = f })
 	end
 	local function lancer(def, court)
-		dureeFondu = AnimDef.blendTime(ecart(montre, def.keyposes[1].joints), court, Balance.blend.enter)
+		dureeFondu =
+			AnimDef.blendTime(ecart(montre, def.keyposes[1].joints), court, Balance.blend.enter)
 		depuis, fondu = copie(montre), 0
 	end
 	for index, action in set.combo do
@@ -193,6 +191,7 @@ for _, id in string.split(process.args[3], ",") do
 		local yawMin, yawMax = 999, -999
 		local recul, debut = 0, pointe(images[c.premiere])
 		local hanches = {}
+		local lache = 0
 		local h = c.impacts[1]
 		for i = c.premiere, c.derniere do
 			local im, avant = images[i], images[math.max(1, i - 1)]
@@ -200,10 +199,7 @@ for _, id in string.split(process.args[3], ",") do
 			local manche = f[main]
 			for k = 0, 10 do
 				local p = manche.pos
-					+ Vec.apply(
-						manche.rot,
-						vector.create(0, 0, -(0.6 + (longueur - 0.6) * k / 10))
-					)
+					+ Vec.apply(manche.rot, vector.create(0, 0, -(0.6 + (longueur - 0.6) * k / 10)))
 				local d, ou = dedans(f, p, CORPS)
 				if d > arme then
 					arme, ouArme = d, string.format("%s a %.2f", ou, im.t)
@@ -243,11 +239,16 @@ for _, id in string.split(process.args[3], ",") do
 				yawMin, yawMax = math.min(yawMin, yaw), math.max(yawMax, yaw)
 			end
 			table.insert(hanches, f.LowerTorso.pos.y)
+			-- Distance de la seconde main à la hampe (armes tenues à deux mains).
+			local autre = f[(if set.weaponSide == "Right" then "Left" else "Right") .. "Hand"].pos
+				- manche.pos
+			local axe = Vec.apply(manche.rot, vector.create(0, 0, -1))
+			lache = math.max(lache, vector.magnitude(autre - axe * vector.dot(autre, axe)))
 		end
 		table.insert(
 			lignes,
 			string.format(
-				"%-7s %-6s coup %d impact %.2f | arme dans corps %.2f (%s) | bras dans buste %.2f (%s) | pied G %.2f D %.2f | pointe max %3.0f st/s a %+.3f | buste %3.0f deg | bassin %.2f",
+				"%-7s %-6s coup %d impact %.2f | arme dans corps %.2f (%s) | bras dans buste %.2f (%s) | pied G %.2f D %.2f | pointe max %3.0f st/s a %+.3f | buste %3.0f deg | bassin %.2f | 2e main a %.2f",
 				id,
 				variante,
 				index,
@@ -261,7 +262,8 @@ for _, id in string.split(process.args[3], ",") do
 				vmax,
 				tmax - h,
 				yawMax - yawMin,
-				math.max(table.unpack(hanches)) - math.min(table.unpack(hanches))
+				math.max(table.unpack(hanches)) - math.min(table.unpack(hanches)),
+				lache
 			)
 		)
 	end

@@ -244,7 +244,7 @@ local function buildUnique(content: ScrollingFrame)
 		for _, owned in state.consumables do
 			local id = "UseConsumable:" .. owned.id
 			local name = nameOf("consumable", owned.id)
-			local icon = iconOf({ kind = "consumable", id = owned.id, count = owned.count })
+			local icon = iconOf({ kind = "consumable", id = owned.id })
 			table.insert(rows, {
 				id = id,
 				title = `{name} ×{owned.count}`,

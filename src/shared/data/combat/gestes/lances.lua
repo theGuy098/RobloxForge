@@ -7,9 +7,9 @@ local Temps = require("./Temps")
 return {
 	poses = {
 		w1 = {
-			hips = { yaw = -44, lean = -2, y = -0.5, z = 0.28 },
-			chest = { yaw = -28, lean = 0 },
-			hand = { 0.95, -1.0, 0.5 },
+			hips = { yaw = -36, lean = -2, y = -0.5, z = 0.28 },
+			chest = { yaw = -20, lean = 0 },
+			hand = { 1.0, -0.95, 0.4 },
 			blade = { -0.1, 0.06, -1 },
 			off = { grip = 1.2 },
 			feet = { L = { -0.52, -0.65, 0, 0.45 }, R = { 0.72, 0.72, -48, 0 } },
@@ -77,7 +77,7 @@ return {
 			hips = { yaw = 0, lean = 18, y = -1.08, z = -0.2 },
 			chest = { yaw = 4, lean = 20 },
 			hand = { 0.45, -1.1, -1.0 },
-			blade = { -0.1, -0.28, -0.96 },
+			blade = { 0.3, -0.25, -0.92 },
 			off = { grip = 0.45 },
 			feet = { L = { -0.7, -1.15, 5, 0 }, R = { 0.88, 0.7, -40, 0 } },
 		},
@@ -98,9 +98,9 @@ return {
 			feet = { L = { -0.55, -0.95, 0 }, R = { 0.7, 0.7, -40 } },
 		},
 		w4 = {
-			hips = { yaw = -46, lean = 6, y = -0.9, z = 0.3 },
-			chest = { yaw = -34, lean = 2 },
-			hand = { 1.0, -0.75, 0.6 },
+			hips = { yaw = -38, lean = 6, y = -0.9, z = 0.3 },
+			chest = { yaw = -22, lean = 2 },
+			hand = { 1.05, -0.8, 0.5 },
 			blade = { -0.1, 0.08, -1 },
 			off = { grip = 1.25 },
 			feet = { L = { -0.5, -0.65, 0, 0.15 }, R = { 0.72, 0.75, -50, 0 } },
@@ -117,22 +117,22 @@ return {
 			hand = { 0.45, -0.45, -1.3 },
 			blade = { 0, 0.05, -1 },
 			off = { grip = 0.2 },
-			feet = { L = { -0.55, -1.7, 0, 0 }, R = { 0.7, 1.15, -55, 0 } },
+			feet = { L = { -0.55, -1.7, 0, 0.2 }, R = { 0.7, 1.15, -55, 0 } },
 		},
-		h4 = { hand = { 0.42, -0.42, -1.4 } },
+		h4 = { hand = { 0.42, -0.42, -1.4 }, feet = { L = { -0.55, -1.7, 0, 0 } } },
 	},
 	combo = {
 		Temps.vif(0.40, 0.16, "guard", "w1", "s1", "f1", "T1"),
 		Temps.vif(0.38, 0.14, "T1", "w2", "s2", "f2", "T2"),
 		Temps.vif(0.44, 0.20, "T2", "w3", "s3", "f3", "T3"),
-		{
+		Temps.trajets({
 			{ t = 0, pose = "T3" },
 			{ t = 0.15, pose = "w4", ease = { "Sine", "Out" } },
 			{ t = 0.23, pose = "m4", ease = { "Sine", "InOut" } },
 			{ t = 0.30, pose = "s4", ease = { "Quad", "In" } },
 			{ t = 0.35, pose = "h4", ease = { "Quad", "Out" } },
-			{ t = 0.45, pose = "h4", ease = { "Linear", "InOut" } },
+			{ t = 0.45, pose = "h4", ease = { "Linear", "InOut" }, tenir = true },
 			{ t = 0.60, pose = "guard", ease = { "Sine", "InOut" } },
-		},
+		}),
 	},
 }

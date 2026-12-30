@@ -249,10 +249,9 @@ local function renderUnique(content: ScrollingFrame)
 		local name = if tutorial.stepTitle
 			then Noms.dire(tutorial.stepTitle)
 			else text("pages_tutoriel")
-		table.insert(
-			rows,
+		local step: PageListeFiche.Row =
 			{ id = id, title = name, note = text("pages_tutoriel"), filter = current }
-		)
+		table.insert(rows, step)
 		fiches[id] = function(): PageListeFiche.Fiche
 			return {
 				title = name,

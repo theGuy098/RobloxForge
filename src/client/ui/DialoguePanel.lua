@@ -141,7 +141,7 @@ local function request(remote: string, ...: any)
 	end
 	if result.view then
 		current = result.view
-		message = result.message or ""
+		message = Noms.dire(result.message or "")
 		page = 1
 		render()
 	end
@@ -241,14 +241,14 @@ render = function()
 
 	-- Page 1 : ce que dit le PNJ, et ses quêtes en bref.
 	if view.job then
-		line(pageText, view.job, 14, MUTED)
+		line(pageText, Noms.dire(view.job), 14, MUTED)
 	end
 	-- Réplique dans la langue du joueur quand le serveur envoie la clé et qu'elle existe ; sinon le texte brut.
 	local speech: string = view.text
 	if type(view.textKey) == "string" and Strings.has(view.textKey) then
 		speech = Strings.get(view.textKey)
 	end
-	line(pageText, speech, 19)
+	line(pageText, Noms.dire(speech), 19)
 	-- Récit de la quête principale quand ce PNJ en est le donneur : titre et répliques, dans la langue du joueur.
 	local story = view.story
 	if type(story) == "table" and type(story.lines) == "table" then
@@ -379,7 +379,7 @@ render = function()
 
 	for _, choice in view.choices do
 		table.insert(specs, {
-			caption = choice.label,
+			caption = Noms.dire(choice.label),
 			color = DEEP_LEATHER,
 			action = function()
 				if choice.next then
@@ -557,7 +557,7 @@ function DialoguePanel.start()
 		ShopPage.open(npcId)
 	end)
 	RemoteClient.listen("NpcNotice", function(payload: any)
-		DialoguePanel.notify(payload.text)
+		DialoguePanel.notify(Noms.dire(payload.text))
 	end)
 	PageManager.onChange(function(id: string?)
 		if id ~= nil then

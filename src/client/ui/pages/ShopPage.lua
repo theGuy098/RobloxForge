@@ -462,7 +462,7 @@ local function compareOffer(offer: any): (any, number?)
 	for _, item in forge.items or {} do
 		if item.id == wornId then
 			worn = {
-				kind = offer.kind,
+				kind = offer.kind :: string,
 				id = item.defId,
 				itemLevel = item.itemLevel,
 				rarity = item.rarity,
@@ -547,12 +547,7 @@ local function offerFiche(offer: any): PageListeFiche.Fiche
 	return {
 		title = nameOf(offer),
 		subtitle = subtitle(offer),
-		icon = iconOf({
-			kind = offer.kind,
-			id = offer.ref,
-			rarity = offer.rarity,
-			itemLevel = offer.itemLevel,
-		}),
+		icon = iconOf({ kind = offer.kind, id = offer.ref, rarity = offer.rarity }),
 		verdict = verdict,
 		changes = changes,
 		notes = notes,
@@ -674,12 +669,7 @@ local function buildUnique(content: ScrollingFrame)
 				note = note,
 				tone = tone,
 				filter = "buy",
-				icon = iconOf({
-					kind = offer.kind,
-					id = offer.ref,
-					rarity = offer.rarity,
-					itemLevel = offer.itemLevel,
-				}),
+				icon = iconOf({ kind = offer.kind, id = offer.ref, rarity = offer.rarity }),
 			})
 			fiches[id] = function()
 				return offerFiche(offer)
