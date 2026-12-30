@@ -10,6 +10,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Visee = require(Shared.logic.combat.Visee)
+local HudCurtain = require(script.Parent.Parent.Parent.ui.HudCurtain)
 local Theme = require(script.Parent.Parent.Parent.ui.Theme)
 local TouchMode = require(script.Parent.Parent.Parent.ui.TouchMode)
 
@@ -165,6 +166,7 @@ function Verrouillage.start(monsters: () -> { BasePart })
 	RunService.Heartbeat:Connect(function(dt: number)
 		local character = Players.LocalPlayer.Character
 		gui.Enabled = TouchMode.isTouch()
+			and not HudCurtain.covered()
 			and character ~= nil
 			and type(character:GetAttribute("WeaponCategory")) == "string"
 		elapsed += dt

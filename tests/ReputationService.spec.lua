@@ -50,6 +50,10 @@ local function charger(allume)
 				GetService = function()
 					return {
 						PlayerRemoving = { Connect = function() end },
+						-- Workspace : pas de `World`, on est sur la nouvelle carte.
+						FindFirstChild = function()
+							return monde.ancienMonde
+						end,
 						WaitForChild = function()
 							return noeud("src/shared")
 						end,
@@ -269,6 +273,125 @@ return function()
 				end
 			end
 		)
+	end)
+
+	-- Un personnage factice debout au milieu d'une ville, ou en (x, z).
+	local RegionMap = require("../src/shared/data/RegionMap")
+	local function placer(joueur, x, z)
+		local racine = { Position = { X = x, Y = 0, Z = z } }
+		joueur.Character = {
+			FindFirstChild = function(_, nom)
+				return if nom == "HumanoidRootPart" then racine else nil
+			end,
+		}
+	end
+	local function auMilieu(joueur, ville)
+		for _, town in RegionMap.towns do
+			if town.id == ville then
+				placer(joueur, town.x + 10, town.z - 10)
+				return
+			end
+		end
+		error("ville inconnue : " .. ville)
+	end
+
+	describe("la ville d'un fait", function()
+		it("vient de la position réelle, Val d'Aube compris", function()
+			local monde = charger(true)
+			local joueur, data = monde.joueur(1, { lastPlace = "aureval" })
+			auMilieu(joueur, "val_daube")
+			monde.service.receive(joueur, "monsterKilled", { species = "loup" })
+			expect(data.reputation.val_daube.acts.monster).to.equal(1)
+			expect(data.reputation.aureval).to.equal(nil)
+		end)
+
+		it("retombe sur la dernière ville hors de toute ville et dans l'ancien monde", function()
+			local monde = charger(true)
+			local joueur, data = monde.joueur(1, { lastPlace = "brechemoulin" })
+			placer(joueur, 9000, 9000)
+			monde.service.receive(joueur, "monsterKilled", {})
+			expect(data.reputation.brechemoulin.acts.monster).to.equal(1)
+			monde.ancienMonde = {}
+			auMilieu(joueur, "val_daube")
+			monde.service.receive(joueur, "monsterKilled", {})
+			expect(data.reputation.val_daube).to.equal(nil)
+		end)
+	end)
+
+	describe("aide", function()
+		it("se souvient d'une remise ou d'une quête rendue à un habitant nommé", function()
+			local monde = charger(true)
+			local joueur, data = monde.joueur(1)
+			monde.service.receive(
+				joueur,
+				"deliveryDone",
+				{ target = "brechemoulin_habitant", item = "cereale_ble", amount = 1 }
+			)
+			local gens = data.reputation.brechemoulin.people
+			expect(gens.brechemoulin_habitant.aide).to.equal(true)
+			monde.service.receive(
+				joueur,
+				"questCompleted",
+				{ kind = "side", npc = "brechemoulin_donneur" }
+			)
+			gens = data.reputation.brechemoulin.people
+			expect(gens.brechemoulin_donneur.aide).to.equal(true)
+		end)
+	end)
+
+	describe("actes portés par les faits du jeu", function()
+		it("compte la forge, le repas à la table du village et l'achat", function()
+			local monde = charger(true)
+			local joueur, data = monde.joueur(1)
+			auMilieu(joueur, "val_daube")
+			local function acte(id)
+				local ville = data.reputation.val_daube
+				return if ville and ville.acts then ville.acts[id] else nil
+			end
+			monde.service.receive(joueur, "weaponForged", { rarity = "commun" })
+			expect(acte("fine_work")).to.equal(nil)
+			monde.service.receive(joueur, "weaponForged", { rarity = "rare" })
+			monde.service.receive(joueur, "weaponForged", nil)
+			expect(acte("fine_work")).to.equal(2)
+			monde.service.receive(joueur, "objectUsed", { target = "enclume" })
+			expect(acte("shared_fire")).to.equal(nil)
+			monde.service.receive(joueur, "objectUsed", { target = "table_du_village" })
+			expect(acte("shared_fire")).to.equal(1)
+			monde.service.receive(joueur, "shopPurchase", nil)
+			expect(acte("trade")).to.equal(1)
+		end)
+	end)
+
+	describe("jusqu'au dernier palier, par de vrais faits de jeu", function()
+		-- Quatorze jours : on parle, on fait le fait de jeu, on offre (refusé avant le palier 1, sans conséquence).
+		local function frequenter(npc, ville, fait, charge)
+			local monde = charger(true)
+			local joueur, data = monde.joueur(1)
+			auMilieu(joueur, ville)
+			local cadeaux = AmitieData.people[npc].loves
+			for jour = 1, 14 do
+				monde.now += JOUR
+				local objet = cadeaux[jour % #cadeaux + 1]
+				data.materials[objet] = 1
+				monde.service.receive(joueur, "npcConversation", { target = npc })
+				monde.service.receive(joueur, fait, charge)
+				monde.remotes.LiensCadeau(joueur, npc, objet)
+			end
+			return data.friendship[npc]
+		end
+
+		it("un ami du Val d'Aube, à la table du village", function()
+			local charge = { target = "table_du_village" }
+			expect(frequenter("val_daube_nils", "val_daube", "objectUsed", charge)).to.equal(4)
+		end)
+
+		it("un ami de Brèchemoulin, en chassant sur la route", function()
+			for _, npc in
+				{ "brechemoulin_habitant", "brechemoulin_donneur", "brechemoulin_passeur" }
+			do
+				expect(frequenter(npc, "brechemoulin", "monsterKilled", {})).to.equal(4)
+			end
+		end)
 	end)
 
 	describe("secret", function()

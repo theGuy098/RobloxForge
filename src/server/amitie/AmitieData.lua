@@ -11,7 +11,8 @@ export type Person = {
 	-- Objets (identifiants de MaterialData) qui touchent juste ; objets ou familles mal reçus.
 	loves: { string },
 	dislikes: { string },
-	-- Acte de réputation (ReputationData.acts) qui compte pour cette personne.
+	-- Acte de réputation (ReputationData.acts) qui compte pour cette personne. Il doit venir d'un fait de jeu que
+	-- l'on peut refaire : monster, shared_fire (table du Val d'Aube) ou fine_work.
 	moment: string,
 	-- Quête de l'histoire à finir avant la confidence (dernier palier).
 	after: string?,
@@ -66,7 +67,7 @@ AmitieData.people = {
 		name = line("Doyenne Odile", "Elder Odile"),
 		loves = { "fleur_violette", "herbe_sauge_des_rives" },
 		dislikes = { "os" },
-		moment = "worksite",
+		moment = "shared_fire",
 		after = "c6_05",
 		scenes = {
 			line(
@@ -117,7 +118,7 @@ AmitieData.people = {
 		name = line("Meunière Jorna", "Miller Jorna"),
 		loves = { "cereale_ble", "fruit_prune_de_la_sylve_grise" },
 		dislikes = { "monstre" },
-		moment = "delivery",
+		moment = "monster",
 		scenes = {
 			line(
 				"Tu as de la farine sur le nez. Déjà.",
@@ -142,7 +143,7 @@ AmitieData.people = {
 		name = line("Sergent Ulric", "Sergeant Ulric"),
 		loves = { "legume_oignon", "herbe_camomille_des_salines" },
 		dislikes = { "gemme" },
-		moment = "grave",
+		moment = "monster",
 		scenes = {
 			line("Repos. Tu n'es pas sous mes ordres.", "At ease. You're not under my orders."),
 			line(
@@ -164,7 +165,7 @@ AmitieData.people = {
 		name = line("Charretière Nell", "Carter Nell"),
 		loves = { "legume_carotte", "fruit_noix_des_rives" },
 		dislikes = { "viande" },
-		moment = "trade",
+		moment = "monster",
 		scenes = {
 			line("Attention à la mule. Elle juge.", "Mind the mule. She judges."),
 			line("Elle t'a laissé la toucher. C'est rare.", "She let you touch her. That's rare."),
@@ -205,7 +206,7 @@ AmitieData.people = {
 		name = line("Cuisinier Gaspard", "Cook Gaspard"),
 		loves = { "legume_ail", "champi_cepe" },
 		dislikes = { "metal" },
-		moment = "shared_fire",
+		moment = "monster",
 		scenes = {
 			line(
 				"Tu as une tête à sauter des repas. Assieds-toi.",
