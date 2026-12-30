@@ -457,9 +457,7 @@ local function compareOffer(offer: any): (any, number?)
 	local weapon = weaponById[offer.ref]
 	local itemLevel = offer.itemLevel
 		or (if piece then piece.level elseif weapon then weapon.itemLevel else 1)
-	local wornId = if piece
-		then (forge.equipment or {})[piece.slot]
-		else forge.equippedWeaponId
+	local wornId = if piece then (forge.equipment or {})[piece.slot] else forge.equippedWeaponId
 	local worn: PageListe.Gear? = nil
 	for _, item in forge.items or {} do
 		if item.id == wornId then

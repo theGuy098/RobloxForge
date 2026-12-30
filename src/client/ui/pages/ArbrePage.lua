@@ -15,6 +15,7 @@ local ArbreEffets = require(Shared.logic.ArbreEffets)
 local ArbreMarque = require(Shared.logic.ArbreMarque)
 local ArbreTechniques = require(Shared.logic.ArbreTechniques)
 local ArbreData = require(Shared.data.ArbreConstellations)
+local Noms = require(Shared.data.noms.Noms)
 local ProgressionData = require(Shared.data.ProgressionData)
 local SkillData = require(Shared.data.SkillData)
 local Skills = require(Shared.logic.Skills)
@@ -160,13 +161,16 @@ local function technique(
 		local amelioration = ArbreTechniques.amelioration(secteur, suivant)
 		if amelioration then
 			local part = pourcent(ProgressionData.arbre.techniques.pas[amelioration])
-			table.insert(lignes, T("tech_ameliore", def.name, T("tech_" .. amelioration, part)))
+			table.insert(
+				lignes,
+				T("tech_ameliore", Noms.dire(def.name), T("tech_" .. amelioration, part))
+			)
 		else
-			table.insert(lignes, T("tech_nouvelle", def.name))
-			table.insert(lignes, def.description)
+			table.insert(lignes, T("tech_nouvelle", Noms.dire(def.name)))
+			table.insert(lignes, Noms.dire(def.description))
 		end
 	else
-		table.insert(lignes, T("tech_tienne", def.name, rang))
+		table.insert(lignes, T("tech_tienne", Noms.dire(def.name), rang))
 		for i = 2, rang do
 			local amelioration = ArbreTechniques.amelioration(secteur, i) :: string
 			local part = pourcent(ProgressionData.arbre.techniques.pas[amelioration])

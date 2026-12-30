@@ -50,11 +50,10 @@ function Moveset.choisirGestes(actif: boolean)
 	end
 	gestes = actif
 	table.clear(cache)
-	table.clear(actionCache)
 end
 
 -- Chorégraphie à compiler. Seules les poses et les images clés changent : durée, impacts et avance sont
--- toujours lus dans le coup d'origine.
+-- toujours lus dans le coup d'origine. Les briques (capacités, ultimes) gardent les poses d'origine.
 local refaits: { [string]: any } = {}
 local function choregraphie(moveset: any): any
 	local neuf = if gestes then GestesArmes[moveset.id] else nil
@@ -215,7 +214,7 @@ end
 -- Brique compilée pour une catégorie et des paramètres donnés (capacités et ultimes).
 function Moveset.brick(categoryId: string, name: string, params: { [string]: any }?): Action
 	local category = Categories.get(categoryId)
-	local moveset = choregraphie(category.moveset)
+	local moveset = category.moveset
 	local key = moveset.id .. "/" .. name
 	local full = Bricks.defaults(name)
 	local given: { [string]: any } = params or {}

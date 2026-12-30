@@ -24,7 +24,7 @@ W, HAUT, COLONNES, SOL = 230, 230, 7, -3.733
 TMP = pathlib.Path(tempfile.mkdtemp())
 S = {}
 for v in VARIANTES:
-    subprocess.run(["lune", "run", str(DEPOT / "tools/combat/poses_armes.luau"), v, str(TMP / f"{v}.json"), ARME], check=True, cwd=str(DEPOT), stdin=subprocess.DEVNULL)
+    subprocess.run(["lune", "run", str(DEPOT / "tools/combat/poses_armes.luau"), v, str(TMP / f"{v}.json"), ARME], check=True, cwd=str(DEPOT), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
     S[v] = json.loads((TMP / f"{v}.json").read_text())[ARME]
 COUPS = [int(c) for c in option("--coups", ",".join(str(i + 1) for i in range(len(S[VARIANTES[0]]["coups"])))).split(",")]
 
@@ -121,7 +121,7 @@ cam.ortho_scale = 10.5
 co = bpy.data.objects.new("c", cam)
 sc.collection.objects.link(co)
 sc.camera = co
-direction = {"joueur": (0.55, -1, 0.5), "cote": (1, 0.1, 0.12), "face": (0.5, 1, 0.25)}[VUE]
+direction = {"joueur": (0.3, -1, 0.5), "cote": (1, 0.1, 0.12), "face": (0.5, 1, 0.25)}[VUE]
 vise = Vector((0, 0.5, -1.0))
 co.location = vise + Vector(direction).normalized() * 40
 co.rotation_euler = (vise - co.location).to_track_quat("-Z", "Y").to_euler()

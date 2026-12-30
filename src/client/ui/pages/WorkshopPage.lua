@@ -191,7 +191,7 @@ local function recipeEntry(
 		how = whereToFind(missingId)
 	end
 	local id = "CraftRecipe:" .. recipe.id
-	local row: PageListeFiche.Row = {
+	local entry: PageListeFiche.Row = {
 		id = id,
 		title = name,
 		note = reason or text("pages_pret"),
@@ -199,7 +199,7 @@ local function recipeEntry(
 		filter = "recipes",
 		icon = icon,
 	}
-	return row,
+	return entry,
 		function(): PageListeFiche.Fiche
 			local notes = { text("pages_donne", output.count, name) }
 			for _, input in recipe.inputs do
@@ -295,9 +295,9 @@ local function buildUnique(content: ScrollingFrame)
 		local owned = ownedMaterials(state)
 		local ready, blocked = {}, {}
 		for _, recipe in state.recipes do
-			local row, fiche = recipeEntry(state, owned, recipe)
-			table.insert(if row.tone == "positif" then ready else blocked, row)
-			fiches[row.id] = fiche
+			local entry, fiche = recipeEntry(state, owned, recipe)
+			table.insert(if entry.tone == "positif" then ready else blocked, entry)
+			fiches[entry.id] = fiche
 		end
 		-- Ce qui est prêt d'abord.
 		rows = ready
@@ -305,9 +305,7 @@ local function buildUnique(content: ScrollingFrame)
 	end
 	local ecus = if State.player then State.player.ecus else state.ecus
 	PageListeFiche.build(content, {
-		help = if message ~= "" and not messageIsError
-			then message
-			else text("pages_atelier_aide"),
+		help = if message ~= "" and not messageIsError then message else text("pages_atelier_aide"),
 		money = Strings.get("hud_ecus_short", ecus),
 		empty = empty,
 		filters = {},

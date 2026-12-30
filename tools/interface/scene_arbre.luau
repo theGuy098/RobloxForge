@@ -209,25 +209,38 @@ scene("arbre_technique", function(w)
 	monte(w, vue(list, 30), 30)
 	toucher(w, w.texte("arbre_proche"))
 	toucher(w, w.texte("arbre_recentrer"))
-	local case = string.format(w.texte("arbre_tech_case"), 1)
+	-- La case dépend de la classe du joueur d'essai : n'importe laquelle des quatre.
 	local function lu()
 		for _, e in w.controle.affiches(w) do
-			if e.node:IsA("TextLabel") and e.node.Text == case then
-				return true
+			for case = 1, 4 do
+				local attendu = string.format(w.texte("arbre_tech_case"), case)
+				if e.node:IsA("TextLabel") and e.node.Text == attendu then
+					return true
+				end
 			end
 		end
 		return false
 	end
+	-- « Recentrer » met le dernier nœud pris (la technique 6.1.2) au milieu de la toile.
+	local toile
 	for _, e in w.controle.affiches(w) do
-		local parent = e.node.Parent
-		if e.node:IsA("TextButton") and parent.Parent and parent.Parent.Name == "Toile" then
-			w.fire(e.node, "Activated")
-			w.avance(0.3)
-			if lu() then
-				break
+		if e.node.Name == "Toile" then
+			toile = e.node
+		end
+	end
+	local milieu = toile.AbsolutePosition + toile.AbsoluteSize / 2
+	local centre, proche = nil, math.huge
+	for _, e in w.controle.affiches(w) do
+		local n = e.node
+		if n:IsA("TextButton") and n.Parent.Parent and n.Parent.Parent.Name == "Toile" then
+			local ecart = (n.AbsolutePosition + n.AbsoluteSize / 2 - milieu).Magnitude
+			if ecart < proche then
+				centre, proche = n, ecart
 			end
 		end
 	end
+	w.fire(centre, "Activated")
+	w.avance(0.3)
 	assert(lu(), "la fiche de la technique ne dit pas sa case")
 end)
 

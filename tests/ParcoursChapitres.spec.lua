@@ -37,13 +37,14 @@ return function()
 	local NpcData = Loader.load("data", "NpcData")
 	local Carte = Loader.load("data", "carte")
 	local Galeries = (require :: any)("../src/server/donjons/GaleriesDuPhare")
+	local Equilibrage = Loader.load("data", "monstres/equilibrage")
 
 	local schema = DataSchema.new(PlayerDefaults)
 	local progression = Progression.new(ProgressionData.xp)
 	local reader = CarteRelief.new(Carte)
 	local NOW = 1800000000
 	local VAL = { x = -250, z = 7150 }
-	local SPEED, FIGHT, SCENE, GESTURE, FORGE, DUNGEON = 16, 6, 25, 5, 90, 17 * 60
+	local SPEED, FIGHT, SCENE, GESTURE, FORGE, DUNGEON = 16, 7, 25, 5, 90, 17 * 60
 	local NEAR = 2000
 	local LONG_WALK, LONG_HUNT = 8 * 60, 5 * 60
 	local DETAIL = false
@@ -146,6 +147,11 @@ return function()
 			data.unspentPoints += math.max(0, result.level - data.level) * PlayerDefaults.pointsPerLevel
 			data.level, data.xp = result.level, result.xp
 		end
+		-- Expérience d'une bête de repaire (drapeau `combatsVal` : 0,75, comme ReperesMonstresService).
+		local function prime(level)
+			local part = if features.combatsVal then Equilibrage.combatsVal.experience else 1
+			return math.floor(progression.monsterXp(data.level, level) * part)
+		end
 		local function current()
 			local state = StoryFlow.load(Recit, data.mainQuest)
 			local context = StoryFlow.contextOf(state, data, extra, ready)
@@ -185,7 +191,7 @@ return function()
 			while (current()).locked do
 				local best, rate = nil, 0
 				for _, beast in beasts do
-					local r = progression.monsterXp(data.level, beast.level)
+					local r = prime(beast.level)
 						/ (distance(game_.at, beast) / SPEED / 4 + FIGHT + 6)
 					if r > rate then
 						best, rate = beast, r
@@ -201,7 +207,7 @@ return function()
 				kills += 1
 				game_.at = { x = best.x, z = best.z }
 				game_.seconds += FIGHT + 6
-				earn(progression.monsterXp(data.level, best.level))
+				earn(prime(best.level))
 			end
 			if kills > 0 then
 				table.insert(game_.hunts, {
@@ -366,7 +372,7 @@ return function()
 				end
 				walk(best, where)
 				game_.seconds += FIGHT
-				earn(progression.monsterXp(data.level, best.level))
+				earn(prime(best.level))
 				fact("monsterKilled", { target = best.species, species = best.species })
 			elseif o.type == "forge" then
 				-- Le forgeron de l'anse tient une forge ; au village, l'enclume.
