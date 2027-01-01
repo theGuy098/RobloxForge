@@ -20,6 +20,14 @@
 - Secret d'auteur (plan directeur §3) : aucun nom d'instance, de fichier ou de texte envoyé aux joueurs ne révèle l'histoire à l'avance.
 
 ## Décisions du créateur
+
+### 1er janvier 2027 (soir), dans le chat
+- **Guildes de joueurs** : autant qu'on veut. Au rez-de-chaussée du bâtiment principal, un endroit réservé aux guildes ; on y choisit l'étage de SA guilde. Ce n'est pas un vrai étage de la tour : on est téléporté dans une zone à part, une par guilde. Un serveur privé pour les guildes : « ça peut être pas mal », pas exigé.
+- **Factions des villes** : chaque ville a sa faction, avec un étage qui s'améliore selon la richesse et la puissance de la faction, et un classement (hiérarchie) des joueurs qui en font partie. Guerres entre factions : plus tard, ne pas les faire maintenant.
+- **Chambre** : chaque joueur en a une, dans une place à part (serveur privé) où il n'y a que sa chambre. On la personnalise, on la meuble, on l'améliore jusqu'à une maison, on l'agrandit, et on y fait certaines activités. Cela remplace l'ancien choix « pas de maison individuelle » (plan §17.3).
+- **Chapitre 6** : l'histoire lui va. Il nous laisse gérer l'histoire, à condition que tout soit cohérent.
+- **Prison** : la peine continue quand le joueur est AFK ou hors du jeu.
+- **Fichiers publics avec une adresse e-mail et des chemins du PC** : on les laisse, ça ne le dérange pas. Ne plus poser la question.
 - **La 3D vient d'Atelier.** Studio ne fait que de petits assets rapides (texture, icône, petit objet simple), avec Sonnet 5.6 : limites dans `10_SEUIL_DE_QUALITE.md` §4. Tout le reste : une demande à Atelier, puis tâche suivante, sans attendre. Cela assouplit la règle du 27 décembre.
 - **Juste au-dessus du seuil de qualité, pas plus** : `10_SEUIL_DE_QUALITE.md`. S'applique au code, aux interfaces et à la 3D.
 - **Monstres** : la première génération est retirée du jeu ; les 38 sont la référence de détail ; les 127 nouveaux ne se retouchent pas.

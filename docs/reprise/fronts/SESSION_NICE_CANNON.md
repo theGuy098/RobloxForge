@@ -43,15 +43,15 @@ Rien n'est vu dans Studio : tout est essayé hors du jeu. Tous les drapeaux ci-d
 | Magasins de données à part pour les essais | aucun |
 | Grands rôles des chapitres 4 à 8 en 3D | à venir |
 | Feuillancre, Cruxmont, Brasillon, Port-de-Mareval prêtes à poser ; bord des routes | aucun |
+| Chambre du joueur, puis maison, dans une place à part | `chambre` |
+| Factions des villes : étage, richesse, puissance, hiérarchie | `factionsVilles` |
 | Gestes de métiers et de vie | `animMetiers` |
 
 ## Libre
 9e entrée de roue ; textures d'effets sans numéro ; éclats de Fêlure comptés dans la sauvegarde ; Anse-aux-Mouettes ; pièces mobiles d'armes.
 
 ## À demander au créateur
-1. Chapitre 6 : Haldren dit qui est le Primat. D'accord ?
-2. La peine de prison court aussi quand on a quitté le jeu (15 min au plus). D'accord ?
-3. Fins des huit donjons et prix (étals, contrats, guilde) : inventés faute de chiffres dans le plan.
-4. Éclats de Fêlure : 4 par joueur et par serveur ; changer de serveur en redonne.
-5. L'étage de guilde remplace la maison individuelle, comme le dit le plan §17.3. D'accord ?
-6. Deux fichiers publics contiennent une adresse e-mail et des chemins du PC. Les retirer, ou rendre le dépôt privé ?
+1. Fins des huit donjons et prix (étals, contrats, guilde) : inventés faute de chiffres dans le plan.
+2. Créer la deuxième place Roblox pour les chambres (à faire par lui, quand le code sera prêt).
+
+Réponses du 1er janvier au soir (guildes, factions des villes, chambre, chapitre 6, prison, fichiers publics) : `../02_REGLES.md`.
