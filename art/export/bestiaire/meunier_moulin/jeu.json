@@ -1,0 +1,18 @@
+{
+ "id": "meunier_moulin",
+ "morphotype": "Massif",
+ "taille": 10.4,
+ "rang": "boss",
+ "style": {
+  "m1": "lame",
+  "allure": "lourd",
+  "cone": {
+   "variante": "tourbillon",
+   "effet": "repousse"
+  },
+  "charge": {
+   "variante": "ruee",
+   "effet": "etourdit"
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "id": "wyrm_faille",
+ "morphotype": "Serpentiforme",
+ "taille": 10.8,
+ "rang": "boss",
+ "style": {
+  "m1": "morsure",
+  "allure": "rampant",
+  "cone": {
+   "variante": "souffle",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "plongeon",
+   "effet": "repousse"
+  }
+ }
+}

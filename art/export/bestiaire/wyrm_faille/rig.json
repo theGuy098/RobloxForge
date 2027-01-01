@@ -1,0 +1,40 @@
+{
+ "id": "wyrm_faille",
+ "morphotype": "Serpentiforme",
+ "rang": "boss",
+ "hauteur": 10.8,
+ "triangles": 4526,
+ "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
+ "articulations": [
+  {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
+  {"nom": "Tete", "parent": "Racine", "pivot": [0.0403, 6.7695, -1.1054], "c0": [0.0403, 6.7695, -1.1054]},
+  {"nom": "S1", "parent": "Tete", "pivot": [0.0403, 6.6838, 0.0951], "c0": [0.0, -0.0857, 1.2005]},
+  {"nom": "Machoire", "parent": "Tete", "pivot": [0.0403, 6.2979, -1.7057], "c0": [0.0, -0.4716, -0.6003]},
+  {"nom": "S2", "parent": "S1", "pivot": [0.0403, 4.5828, 1.1242], "c0": [0.0, -2.101, 1.0291]},
+  {"nom": "S3", "parent": "S2", "pivot": [-0.0883, 2.3103, -0.1193], "c0": [-0.1286, -2.2725, -1.2435]},
+  {"nom": "S4", "parent": "S3", "pivot": [-2.3608, 1.3241, -0.0335], "c0": [-2.2725, -0.9862, 0.0858]},
+  {"nom": "S5", "parent": "S4", "pivot": [-2.6181, 1.1526, 3.1823], "c0": [-0.2573, -0.1715, 3.2158]},
+  {"nom": "S6", "parent": "S5", "pivot": [1.7554, 0.8954, 3.0965], "c0": [4.3735, -0.2572, -0.0858]},
+  {"nom": "S7", "parent": "S6", "pivot": [4.0708, 0.6381, 0.0094], "c0": [2.3154, -0.2573, -3.0871]}
+ ],
+ "pieces": [
+  {"nom": "Monstre_wyrm_faille__Machoire__lueur", "articulation": "Machoire", "role": "lueur", "triangles": 14, "materiau": "Neon", "couleur": [255, 210, 122], "centre": [0.0403, 5.3183, -2.45], "taille": [0.7203, 1.3377, 1.3473]},
+  {"nom": "Monstre_wyrm_faille__Machoire__peau", "articulation": "Machoire", "role": "peau", "triangles": 356, "materiau": "SmoothPlastic", "texture": "wyrm_faille.png", "centre": [0.0403, 4.9778, -2.738], "taille": [2.828, 2.9456, 3.3079]},
+  {"nom": "Monstre_wyrm_faille__S1__lueur", "articulation": "S1", "role": "lueur", "triangles": 68, "materiau": "Neon", "couleur": [255, 210, 122], "centre": [0.0394, 6.0311, 1.4664], "taille": [6.4042, 3.3655, 2.062]},
+  {"nom": "Monstre_wyrm_faille__S1__peau", "articulation": "S1", "role": "peau", "triangles": 508, "materiau": "SmoothPlastic", "texture": "wyrm_faille.png", "centre": [0.0446, 5.7905, 1.4336], "taille": [7.3439, 3.7432, 4.1369]},
+  {"nom": "Monstre_wyrm_faille__S2__lueur", "articulation": "S2", "role": "lueur", "triangles": 68, "materiau": "Neon", "couleur": [255, 210, 122], "centre": [0.0525, 3.0734, 1.6594], "taille": [6.4401, 2.7273, 1.6649]},
+  {"nom": "Monstre_wyrm_faille__S2__peau", "articulation": "S2", "role": "peau", "triangles": 508, "materiau": "SmoothPlastic", "texture": "wyrm_faille.png", "centre": [0.0286, 2.9167, 0.736], "taille": [7.3536, 4.6602, 4.3915]},
+  {"nom": "Monstre_wyrm_faille__S3__lueur", "articulation": "S3", "role": "lueur", "triangles": 36, "materiau": "Neon", "couleur": [255, 210, 122], "centre": [-1.5902, 2.3418, 0.2253], "taille": [1.7542, 1.2075, 1.7326]},
+  {"nom": "Monstre_wyrm_faille__S3__peau", "articulation": "S3", "role": "peau", "triangles": 384, "materiau": "SmoothPlastic", "texture": "wyrm_faille.png", "centre": [-1.0688, 2.0618, -0.1827], "taille": [4.6675, 3.9784, 4.0297]},
+  {"nom": "Monstre_wyrm_faille__S4__lueur", "articulation": "S4", "role": "lueur", "triangles": 36, "materiau": "Neon", "couleur": [255, 210, 122], "centre": [-2.9002, 2.4108, 1.604], "taille": [1.2607, 0.6941, 3.2914]},
+  {"nom": "Monstre_wyrm_faille__S4__peau", "articulation": "S4", "role": "peau", "triangles": 364, "materiau": "SmoothPlastic", "texture": "wyrm_faille.png", "centre": [-3.0979, 1.8191, 1.5593], "taille": [3.5345, 3.6383, 5.4221]},
+  {"nom": "Monstre_wyrm_faille__S5__lueur", "articulation": "S5", "role": "lueur", "triangles": 36, "materiau": "Neon", "couleur": [255, 210, 122], "centre": [-0.391, 2.0027, 3.4392], "taille": [4.4098, 0.7975, 1.0702]},
+  {"nom": "Monstre_wyrm_faille__S5__peau", "articulation": "S5", "role": "peau", "triangles": 364, "materiau": "SmoothPlastic", "texture": "wyrm_faille.png", "centre": [-0.4936, 1.5317, 3.5117], "taille": [6.053, 3.0074, 3.0237]},
+  {"nom": "Monstre_wyrm_faille__S6__lueur", "articulation": "S6", "role": "lueur", "triangles": 36, "materiau": "Neon", "couleur": [255, 210, 122], "centre": [2.9008, 1.5043, 1.5396], "taille": [2.3908, 0.7238, 3.1308]},
+  {"nom": "Monstre_wyrm_faille__S6__peau", "articulation": "S6", "role": "peau", "triangles": 364, "materiau": "SmoothPlastic", "texture": "wyrm_faille.png", "centre": [2.9859, 1.1522, 1.6997], "taille": [3.7586, 2.2633, 4.369]},
+  {"nom": "Monstre_wyrm_faille__S7__lueur", "articulation": "S7", "role": "lueur", "triangles": 34, "materiau": "Neon", "couleur": [255, 210, 122], "centre": [3.522, 1.254, -1.7906], "taille": [1.4418, 0.7498, 3.5739]},
+  {"nom": "Monstre_wyrm_faille__S7__peau", "articulation": "S7", "role": "peau", "triangles": 276, "materiau": "SmoothPlastic", "texture": "wyrm_faille.png", "centre": [3.3178, 1.2301, -2.0702], "taille": [2.7799, 2.3772, 4.8068]},
+  {"nom": "Monstre_wyrm_faille__Tete__lueur", "articulation": "Tete", "role": "lueur", "triangles": 128, "materiau": "Neon", "couleur": [255, 210, 122], "centre": [0.0403, 7.0292, -2.2313], "taille": [3.4079, 2.3097, 5.5845]},
+  {"nom": "Monstre_wyrm_faille__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 946, "materiau": "SmoothPlastic", "texture": "wyrm_faille.png", "centre": [0.0403, 7.9058, -2.0886], "taille": [5.6598, 5.7884, 5.8274]}
+ ]
+}
