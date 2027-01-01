@@ -56,6 +56,7 @@ local builders: { Builder } = {
 	require("./remotes/Etage") :: any,
 	require("./remotes/ProjetsGuilde") :: any,
 	require("./remotes/Courrier") :: any,
+	require("./remotes/FactionsVilles") :: any,
 	require("./remotes/ContratsJoueurs") :: any,
 	require("./remotes/Boss") :: any,
 }

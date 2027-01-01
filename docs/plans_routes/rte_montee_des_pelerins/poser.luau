@@ -162,21 +162,21 @@ end
 
 -- Panneaux : nom du lieu suivant et distance, des deux côtés d'une planche sur le poteau.
 for ligne in string.gmatch([[
-panneau_0|La Cathédrale|15700
+panneau_0|La Cathédrale / The Cathedral|15700
 panneau_1|Vigile-sur-Neige|15900
-panneau_2|La Cathédrale|13500
-panneau_3|La Cathédrale|11400
-panneau_4|La Cathédrale|9200
-panneau_5|La Cathédrale|7000
-panneau_6|La Cathédrale|4800
-panneau_7|La Cathédrale|2700
+panneau_2|La Cathédrale / The Cathedral|13500
+panneau_3|La Cathédrale / The Cathedral|11400
+panneau_4|La Cathédrale / The Cathedral|9200
+panneau_5|La Cathédrale / The Cathedral|7000
+panneau_6|La Cathédrale / The Cathedral|4800
+panneau_7|La Cathédrale / The Cathedral|2700
 ]], "[^\n]+") do
 	local cle, nom, distance = table.unpack(string.split(ligne, "|"))
 	local poteau = ville:FindFirstChild(cle)
 	if poteau and not poteau:FindFirstChild("Ecriteau") then
 		local p = Instance.new("Part")
-		p.Name, p.Anchored, p.CanCollide, p.Size = "Ecriteau", true, false, Vector3.new(7, 2.4, 0.3)
-		p.CFrame = poteau:GetPivot() * CFrame.new(0, 10.4, 0)
+		p.Name, p.Anchored, p.CanCollide, p.Size = "Ecriteau", true, false, Vector3.new(7, 3.2, 0.3)
+		p.CFrame = poteau:GetPivot() * CFrame.new(0, 10.8, 0)
 		p.Color, p.Material = Color3.fromRGB(104, 78, 52), Enum.Material.WoodPlanks
 		for _, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
 			local g = Instance.new("SurfaceGui")
@@ -185,7 +185,7 @@ panneau_7|La Cathédrale|2700
 			local t = Instance.new("TextLabel")
 			t.Size, t.BackgroundTransparency, t.TextScaled = UDim2.fromScale(1, 1), 1, true
 			t.TextColor3, t.Font = Color3.fromRGB(245, 235, 210), Enum.Font.GothamBold
-			t.Text = nom .. "\n" .. distance
+			t.Text = string.gsub(nom, " / ", "\n") .. (distance ~= "" and "\n" .. distance or "")
 			t.Parent, g.Parent = g, p
 		end
 		p.Parent = poteau

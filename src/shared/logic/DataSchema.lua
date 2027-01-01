@@ -199,11 +199,15 @@ export type PlayerData = {
 	quetesRares: any?, -- logic/QueteRare
 	boutiques: any?, -- logic/BoutiqueLouee
 	guildOutbox: any?, -- logic/GuildeJoueurs
+	factionOutbox: any?, -- logic/FactionsVilles : don en attente
 	contratsJoueurs: any?, -- logic/ContratJoueur
 	-- Montures possédées et monture choisie (logic/Ecurie), facultatif comme les quatre précédents.
 	mounts: any?,
 	-- Éclats pris à la dernière ouverture de Fêlure : { id, pris } (logic/Rift). Jamais refusé : voir DataHealth.
 	felure: any?,
+	-- Fêtes de saison (logic/Fetes) et lieux trouvés (logic/Decouvertes) : facultatifs, jamais refusés.
+	fetes: any?,
+	decouvertes: any?,
 }
 
 export type Schema = {
@@ -313,7 +317,8 @@ DataSchema.LIMITS = {
 	pendingBytes = 2000000,
 }
 
-DataSchema.PENDING_FIELDS = { "quetesRares", "boutiques", "guildOutbox", "contratsJoueurs" }
+DataSchema.PENDING_FIELDS =
+	{ "quetesRares", "boutiques", "guildOutbox", "contratsJoueurs", "factionOutbox" }
 
 local GOOD_KINDS = { item = true, book = true, material = true, consumable = true }
 DataSchema.GOOD_KINDS = GOOD_KINDS
@@ -1165,6 +1170,18 @@ local PENDING_CHECKS: { [string]: (any) -> boolean } = {
 	end,
 	contratsJoueurs = function(value: any): boolean
 		return isHeldState(value, isContractOp, true)
+	end,
+	factionOutbox = function(value: any): boolean
+		local function isGift(op: any): boolean
+			return type(op) == "table"
+				and isShort(op.id)
+				and isWhole(op.seq)
+				and isShort(op.city)
+				and optional(op.ecus, isWhole)
+				and optional(op.itemKey, isShort)
+				and optional(op.quantity, isWhole)
+		end
+		return type(value) == "table" and isWhole(value.seq) and optional(value.op, isGift)
 	end,
 }
 

@@ -44,6 +44,7 @@ local ClassService = require(script.Parent.ClassService)
 local CraftingService = require(script.Parent.CraftingService)
 local ForgeService = require(script.Parent.ForgeService)
 local NpcAssembler = require(script.Parent.NpcAssembler)
+local ApparencesRoles = require(script.Parent.Parent.histoire.ApparencesRoles)
 local NpcOutfit = require(script.Parent.NpcOutfit)
 local DestinyService = require(script.Parent.DestinyService)
 local ProgressionService = require(script.Parent.ProgressionService)
@@ -883,8 +884,21 @@ local function groundAt(x: number, z: number, hint: number): number?
 	return if hit then hit.Position.Y else nil
 end
 
+-- Apparence imposée d'un grand rôle (drapeau grandsRoles), si toutes ses pièces sont rangées ; sinon nil.
+local function roleLook(npcId: string): NpcComposer.Composition?
+	if (ServerConfig.features :: any).grandsRoles ~= true then
+		return nil
+	end
+	local assets = game:GetService("ServerStorage"):FindFirstChild("Assets")
+	local root = assets and assets:FindFirstChild("Pnj")
+	return ApparencesRoles.pour(npcId, function(folderName: string, id: string): boolean
+		local group = root and root:FindFirstChild(folderName)
+		return group ~= nil and group:FindFirstChild(id) ~= nil
+	end) :: any
+end
+
 local function spawnNpc(npc: NpcData.Npc, folder: Folder)
-	local composition = compositions[npc.id]
+	local composition = roleLook(npc.id) or compositions[npc.id]
 	local build = if composition
 		then composition.build
 		else NpcComposer.buildFor(NpcModules.builds, npc.id)

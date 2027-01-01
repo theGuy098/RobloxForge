@@ -11,22 +11,20 @@ Refaire les calculs : `python3 tools/carte/routes.py tous` (environ 40 s). Sorti
 4. Annuler : `VIDER = true` en haut du script (retire `Carte.Routes.<route>` et remet la végétation déplacée).
 
 ## Ce qui est posé
-Bornes tous les 500 studs hors des villes, panneaux (ville suivante et distance, en français seulement), lanternes près des villes, haltes tous les 1 500 à 2 500 studs (abri ou tente, feu, banc, bois ; relais une fois sur trois ; seulement feu et banc sur les versants raides), ponts d'Atelier, rampes de pierre aux bouts de pont en l'air. Aucune peinture : la route est déjà peinte par le terrain et la végétation automatique l'évite ; seuls les végétaux posés à la main sont écartés.
+Bornes tous les 500 studs hors des villes, panneaux (ville suivante et distance ; les noms de lieux sont les mêmes en anglais, sauf « La Cathédrale / The Cathedral » et « Sentier de cendre / Ash Trail », écrits dans les deux langues), lanternes près des villes, haltes tous les 1 500 à 2 500 studs (abri ou tente, feu, banc, bois ; relais une fois sur trois ; seulement feu et banc sur les versants raides), ponts d'Atelier, rampes de pierre aux bouts de pont en l'air. Aucune peinture : la route est déjà peinte par le terrain et la végétation automatique l'évite ; seuls les végétaux posés à la main sont écartés.
 Un tronçon commun à deux routes n'est meublé qu'une fois, par la première dans l'ordre du script. Les deux ponts du Val d'Aube sont déjà posés.
 
 ## Résultat (1er janvier 2027)
 - Les 5 routes du début : **0 faute**. Écart le plus long entre deux haltes : 2 184 studs.
-- 19 routes : 3 fautes, toutes du côté des villes (ci-dessous).
+- 19 routes : **0 faute** (porte du pont de Cantelame tournée dans le bon sens, yourte `lot_43` de Dernier-Feu écartée du sentier).
+- « Dernier-Feu » n'est écrit qu'une fois le sentier dans son paysage ; avant, les panneaux disent « Sentier de cendre ».
 
-## À corriger ailleurs (pas touché)
-- **Porte du Pont de Cantelame tournée d'un quart de tour** : `docs/plans_villes/cantelame/plan.json:114` (`lacet: -30`) met le passage en travers de la rue ; la route entre dans les tours (2 fautes : route du midi, piste du sel brûlé). Lacet attendu : environ 51 ou 231. Vérifier aussi `porte_des_dunes`.
-- Dernier-Feu : la yourte grise vers (-9612, -9025) (`docs/plans_villes/dernier_feu/pose.json`, cle `lot_43`) mord sur le sentier (1 faute).
-- Hautépine : la route de la sylve et la route du gel finissent dans le vieux chêne (avis : à contourner à pied).
+## À regarder
+- Hautépine : la route de la sylve et la route du gel finissent dans le vieux chêne (à contourner à pied).
 - Ponts figés dont un bout s'enfonce dans la rive (3 à 10 studs, à regarder dans Studio) : voir les « avis » de `routes.py tous`.
 
 ## Manques et points non prouvés
 - Rien vu dans Studio : hauteurs, orientation des modèles, panneaux écrits, passage sur les ponts.
-- Pas de gué posé, pas de personnage aux haltes, pas de panneau en anglais.
+- Pas de gué posé, pas de personnage aux haltes.
 - Pentes contrôlées à 0,6 au plus ; piste du mirage (0,51) et route du gel (0,45) sont raides : à essayer à cheval.
 - Bâtiments non contrôlés : Mareval (ville déjà dans Studio) et `arbre_pilier_*_consoles` de Feuillancre (pas de manifeste). Les villes sont en cours de travail : relancer `routes.py tous` avant de poser.
-- À décider par le créateur : le sentier affiche des panneaux « Dernier-Feu » dès Auréval (retirer les lignes `panneau_` s'il doit rester caché).

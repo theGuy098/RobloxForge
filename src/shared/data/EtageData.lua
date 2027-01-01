@@ -18,13 +18,14 @@ EtageData.rights =
 		recrue = { place = false, remove = false, buy = false, invite = false },
 	} :: { [string]: { place: boolean, remove: boolean, buy: boolean, invite: boolean } }
 
--- Ascenseur de la Tour, au pied de la Tour (ServicesVilleData.tour). La Tour n'est pas posée : point inventé.
+-- Coin des guildes, au rez-de-chaussée : l'ascenseur de la Tour, au pied de la Tour (ServicesVilleData.tour). La Tour n'est pas posée : point inventé.
 EtageData.elevator = { x = -3800, y = 51.3, z = -5368 }
 EtageData.elevatorRange = 25
 
 -- Les étages sont des pièces fermées loin du continent et des donjons (-70000), une par guilde présente.
 EtageData.base = { x = 70000, y = 300, z = 70000 }
 EtageData.slotSpacing = 200
+-- Zones par rangée (le long de x) ; la suivante commence plus loin en z. Le nombre de guildes n'est pas limité.
 EtageData.slots = 60
 EtageData.wallHeight = 18
 

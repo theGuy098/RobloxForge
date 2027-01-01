@@ -114,6 +114,9 @@ local OPTIONAL_PAGES: { [string]: () -> any } = {
 	quests = function()
 		return require(script.Parent.pages.QuestJournalPage)
 	end,
+	bannieres = function()
+		return require(script.Parent.pages.BannierePage)
+	end,
 	ecurie = function()
 		return require(script.Parent.pages.EcuriePage)
 	end,
@@ -248,6 +251,10 @@ end
 
 -- Démarrage protégé d'un panneau : un échec n'empêche ni les autres panneaux ni le HUD.
 local function startPanel(name: string, panel: any)
+	-- Certaines pages (Compétences, Boss) n'ont rien à démarrer.
+	if panel.start == nil then
+		return
+	end
 	local ok, err = pcall(panel.start)
 	if not ok then
 		warn("[RobloxForge] " .. name .. ".start : " .. tostring(err))

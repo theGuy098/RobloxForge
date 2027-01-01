@@ -259,6 +259,10 @@ local function full()
 	data.contratsJoueurs = contractProfile().contratsJoueurs
 	data.guildOutbox = guildProfile().guildOutbox
 	data.quetesRares = rareProfile().quetesRares
+	-- Cinquième champ : le don à la bannière de ville, produit par sa logique.
+	data.ecus += 100
+	local FactionsVilles = require("../src/shared/logic/FactionsVilles")
+	assert(FactionsVilles.begin(data, 4242, "aureval", "ecus", 100, NOW), "don")
 	return data
 end
 

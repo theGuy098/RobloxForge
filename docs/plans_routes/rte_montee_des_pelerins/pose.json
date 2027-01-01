@@ -80,14 +80,14 @@
 "poteau_indicateur 11083.9 -17372.2 162.8 y=1848.14 sol=garder cle=panneau_7"
 ],
 "panneaux": [
-"panneau_0|La Cathédrale|15700",
+"panneau_0|La Cathédrale / The Cathedral|15700",
 "panneau_1|Vigile-sur-Neige|15900",
-"panneau_2|La Cathédrale|13500",
-"panneau_3|La Cathédrale|11400",
-"panneau_4|La Cathédrale|9200",
-"panneau_5|La Cathédrale|7000",
-"panneau_6|La Cathédrale|4800",
-"panneau_7|La Cathédrale|2700"
+"panneau_2|La Cathédrale / The Cathedral|13500",
+"panneau_3|La Cathédrale / The Cathedral|11400",
+"panneau_4|La Cathédrale / The Cathedral|9200",
+"panneau_5|La Cathédrale / The Cathedral|7000",
+"panneau_6|La Cathédrale / The Cathedral|4800",
+"panneau_7|La Cathédrale / The Cathedral|2700"
 ],
 "rampes": []
 }

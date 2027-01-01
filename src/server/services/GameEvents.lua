@@ -191,6 +191,13 @@ function GameEvents.emit(player: Player, eventName: string, payload: any?)
 			warn("[GameEvents] réputation en erreur : " .. tostring(err))
 		end
 	end
+	local bannieres = serviceNamed("FactionsVillesService", "receive", "factionsVilles")
+	if bannieres ~= nil then
+		local ok, err = pcall(bannieres.receive, player, eventName, payload)
+		if not ok then
+			warn("[GameEvents] faction de ville en erreur : " .. tostring(err))
+		end
+	end
 	local plan, reason
 	if SuccesFaits.NOUVEAUX[eventName] then
 		plan = { quests = {}, stats = {} }

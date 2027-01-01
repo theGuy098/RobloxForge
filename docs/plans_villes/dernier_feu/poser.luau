@@ -105,7 +105,7 @@ dernier_feu_yourte_grise -9546.9 -9276.5 340 y=83.10 sol=garder cle=lot_39
 dernier_feu_abri_lances -9514.2 -9249.2 312 y=82.30 sol=garder cle=lot_40
 dernier_feu_hutte_ossements -9520.7 -9071.5 54 y=79.30 sol=garder cle=lot_41
 dernier_feu_abri_bouclier -9551.1 -9042.3 30 y=79.30 sol=garder cle=lot_42
-dernier_feu_yourte_grise -9612.1 -9025.5 358 y=79.50 sol=garder cle=lot_43
+dernier_feu_yourte_grise -9619.1 -9019.8 358 y=79.10 sol=garder cle=lot_43
 dernier_feu_abri_bouclier -9649.1 -9024.5 2 y=79.30 sol=garder cle=lot_44
 dernier_feu_abri_chariot -9687.0 -9031.7 325 y=80.20 sol=garder cle=lot_45
 dernier_feu_hutte_dalles -9719.9 -9055.7 308 y=81.30 sol=garder cle=lot_46

@@ -30,7 +30,9 @@ SORTIES = R / "docs/plans_routes"
 GABARIT = pathlib.Path(__file__).resolve().parent / "rte_poser.gabarit.luau"
 DEBUT = ["route_du_festival", "route_de_la_farine", "porte_sud", "route_de_l_ouest", "corniche_des_brisants"]
 CARTE = json.loads((R / "docs/refonte/donnees/carte_orrevane.json").read_text(encoding="utf-8"))
-NOMS = {v["id"]: v["nom"] for v in CARTE["villes"]} | {"cathedrale": "La Cathédrale", "val_daube": "Val d'Aube"}
+# Lieu caché : (paysage de sa région, ce que dit le panneau avant). " / " sépare le français de l'anglais.
+CACHES = {"dernier_feu": ("champ_bataille_ancien", "Sentier de cendre / Ash Trail")}
+NOMS = {v["id"]: v["nom"] for v in CARTE["villes"]} | {"cathedrale": "La Cathédrale / The Cathedral", "val_daube": "Val d'Aube"}
 CENTRES = {v["id"]: (v["x"], v["z"]) for v in CARTE["villes"]} | {"cathedrale": (9500, -16500)}
 # Rayon bâti de chaque lieu (studs) : dedans, la route appartient à la ville et on n'y pose rien.
 RAYONS = {"val_daube": 900, "aureval": 3300, "port_de_mareval": 1200, "vigile_sur_neige": 650, "cathedrale": 500,
@@ -308,6 +310,15 @@ def habiller(ident, q, tous_arbres, murs, murs_ponts, assemblages, deja):
     ks = np.flatnonzero(dehors)
     troncons = [(float(route.s[g[0]]), float(route.s[g[-1]])) for g in
                 (np.split(ks, np.flatnonzero(np.diff(ks) > 1) + 1) if len(ks) else [])]
+    # Un lieu qu'on ne doit pas nommer avant d'être dans sa région (son paysage).
+    entrees = {v: float(route.s[max([k for k, n in enumerate(biome) if n != sol], default=0)])
+               for v, (sol, _) in CACHES.items() if v in route.bouts}
+
+    def libelle(vers, s, distance):
+        if vers in CACHES and s <= entrees.get(vers, 0):
+            return (CACHES[vers][1], "")
+        return (NOMS.get(vers, vers), int(round(distance / 100) * 100))
+
     panneaux = {}
     haltes = []
     numero = 0
@@ -317,7 +328,7 @@ def habiller(ident, q, tous_arbres, murs, murs_ponts, assemblages, deja):
         for bout, s, vers, dist in ((0, a + 30, route.bouts[1], route.long - a), (1, b - 30, route.bouts[0], b)):
             if vers and propre(s):
                 cle = f"panneau_{len(panneaux)}"
-                panneaux[cle] = (NOMS.get(vers, vers), int(round(dist / 100) * 100), bout)
+                panneaux[cle] = (*libelle(vers, s, dist), bout)
                 demandes.append(("panneau", essais_meuble("poteau_indicateur", s, 5.5, cle, 1 if bout else -1), 2.5))
         nb = max(0, math.ceil((b - a) / ENTRE_HALTES) - 1)
         for i in range(nb):
@@ -347,7 +358,7 @@ def habiller(ident, q, tous_arbres, murs, murs_ponts, assemblages, deja):
             if vers:
                 cle = f"panneau_{len(panneaux)}"
                 dist = route.long - s if vers == route.bouts[1] else s
-                panneaux[cle] = (NOMS.get(vers, vers), int(round(dist / 100) * 100), 0)
+                panneaux[cle] = (*libelle(vers, s - 40, dist), 0)
                 demandes.append(("panneau", essais_meuble("poteau_indicateur", s - 40, 5.5, cle), 2.5))
             haltes.append((numero, s, relais))
             numero += 1

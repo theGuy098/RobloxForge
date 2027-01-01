@@ -183,18 +183,19 @@ local function roomFor(guild: string, doc: any): Room?
 	end
 	local room = rooms[guild]
 	if room == nil then
-		for slot = 1, EtageData.slots do
-			if slots[slot] == nil then
-				local base = EtageData.base
-				local corner =
-					Vector3.new(base.x + (slot - 1) * EtageData.slotSpacing, base.y, base.z)
-				local model = EtagePiece.build(corner, slot)
-				slots[slot] = guild
-				room = { slot = slot, corner = corner, model = model, plan = "" }
-				rooms[guild] = room
-				break
-			end
+		-- Aucune limite : la première zone libre ; au bout d'une rangée, on passe à la suivante.
+		local slot = 1
+		while slots[slot] ~= nil do
+			slot += 1
 		end
+		local base = EtageData.base
+		local column, row = (slot - 1) % EtageData.slots, (slot - 1) // EtageData.slots
+		local spacing = EtageData.slotSpacing
+		local corner = Vector3.new(base.x + column * spacing, base.y, base.z + row * spacing)
+		local model = EtagePiece.build(corner, slot)
+		slots[slot] = guild
+		room = { slot = slot, corner = corner, model = model, plan = "" }
+		rooms[guild] = room
 	end
 	if room ~= nil and room.plan ~= plan then
 		room.plan = plan

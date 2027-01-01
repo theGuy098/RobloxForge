@@ -253,10 +253,16 @@ function PageManager.dismissCaptured()
 	end
 end
 
+-- Vrai si une page ou une fenêtre venue d'elle-même occupe l'écran.
+function PageManager.occupied(): boolean
+	return PageManager.current() ~= nil or captured ~= nil
+end
+
 -- Appelle `callback` quand plus rien n'occupe l'écran : une fenêtre qui arrive d'elle-même attend son tour.
 function PageManager.whenFree(callback: () -> ())
 	task.spawn(function()
-		while PageManager.current() ~= nil do
+		-- Une autre fenêtre venue d'elle-même compte aussi : sinon la seconde fermerait la première.
+		while PageManager.occupied() do
 			task.wait(0.5)
 		end
 		callback()

@@ -136,8 +136,8 @@ end
 -- Panneaux : nom du lieu suivant et distance, des deux côtés d'une planche sur le poteau.
 for ligne in string.gmatch([[
 panneau_0|Auréval|15700
-panneau_1|Dernier-Feu|8200
-panneau_2|Dernier-Feu|6200
+panneau_1|Sentier de cendre / Ash Trail|
+panneau_2|Sentier de cendre / Ash Trail|
 panneau_3|Dernier-Feu|4200
 panneau_4|Dernier-Feu|2300
 ]], "[^\n]+") do
@@ -145,8 +145,8 @@ panneau_4|Dernier-Feu|2300
 	local poteau = ville:FindFirstChild(cle)
 	if poteau and not poteau:FindFirstChild("Ecriteau") then
 		local p = Instance.new("Part")
-		p.Name, p.Anchored, p.CanCollide, p.Size = "Ecriteau", true, false, Vector3.new(7, 2.4, 0.3)
-		p.CFrame = poteau:GetPivot() * CFrame.new(0, 10.4, 0)
+		p.Name, p.Anchored, p.CanCollide, p.Size = "Ecriteau", true, false, Vector3.new(7, 3.2, 0.3)
+		p.CFrame = poteau:GetPivot() * CFrame.new(0, 10.8, 0)
 		p.Color, p.Material = Color3.fromRGB(104, 78, 52), Enum.Material.WoodPlanks
 		for _, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
 			local g = Instance.new("SurfaceGui")
@@ -155,7 +155,7 @@ panneau_4|Dernier-Feu|2300
 			local t = Instance.new("TextLabel")
 			t.Size, t.BackgroundTransparency, t.TextScaled = UDim2.fromScale(1, 1), 1, true
 			t.TextColor3, t.Font = Color3.fromRGB(245, 235, 210), Enum.Font.GothamBold
-			t.Text = nom .. "\n" .. distance
+			t.Text = string.gsub(nom, " / ", "\n") .. (distance ~= "" and "\n" .. distance or "")
 			t.Parent, g.Parent = g, p
 		end
 		p.Parent = poteau
