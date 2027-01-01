@@ -27,6 +27,13 @@ Drapeaux (déjà dans ServerConfig, éteints) : `hazards`, `rifts`. Rien à y aj
 `lune run tools/lune/run_tests DangersFelure` (aussi Hazard, Rift, Materials, Catalog, StringsExtra).
 `tests/Materials.spec.lua` connaît la provenance `felure` de la matière `eclat_de_felure`.
 
+## Limite d'éclats
+
+4 par joueur et **par ouverture**, comptés dans la sauvegarde (`felure = { id, pris }`) : changer de serveur n'en redonne pas.
+Compteur écrit juste avant le don, sans attente entre les deux (`Rift.harvest`). Champ facultatif, jamais refusé :
+abîmé, `DataHealth` le retire, ou le compte comme plein si seul `pris` est illisible. Profil non chargé : pas de récolte.
+Drapeau `rifts` éteint : rien n'est écrit.
+
 ## À regarder dans Studio (rien n'y a été essayé)
 
 - Matières des sols : chemins (Cobblestone, Pavement, Brick ou tracé de `carte/Routes`), pontons (Wood, WoodPlanks),

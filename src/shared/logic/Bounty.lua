@@ -125,7 +125,7 @@ function Bounty.hasContract(hunterData: any, targetId: number, now: number): boo
 		and now < hunt.until_
 end
 
-export type Claim = { paid: number, sentence: number, refusal: string? }
+export type Claim = { paid: number, sentence: number, refusal: string?, cut: number }
 
 -- Le chasseur sous contrat a fait tomber sa cible. Elle va en prison ; il est payé si aucune protection ne
 -- s'y oppose (`refusal` : pair, level_gap, daily_count, daily_ecus). Tout est calculé avant d'écrire.

@@ -219,6 +219,7 @@ function CrimeService.claim(
 		target = target.userId,
 		paid = claim.paid,
 		refusal = claim.refusal,
+		cut = claim.cut,
 	})
 	if deps.onChanged then
 		(pcall :: any)(deps.onChanged, hunter)

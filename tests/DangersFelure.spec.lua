@@ -221,17 +221,17 @@ return function()
 			local function no()
 				return false
 			end
-			local _, full = Rift.harvest(field, opening, 1, "a", now, no, yes)
+			local _, full = Rift.harvest(field, opening, 1, "a", now, no, yes, {})
 			expect(full).to.equal("bag")
 			expect(field.taken[1]).to.equal(nil)
-			local _, refused = Rift.harvest(field, opening, 1, "a", now, yes, no)
+			local _, refused = Rift.harvest(field, opening, 1, "a", now, yes, no, {})
 			expect(refused).to.equal("bag")
 			expect(field.taken[1]).to.equal(nil)
-			expect((Rift.harvest(field, opening, 1, "a", now, yes, yes))).to.equal(true)
-			local _, taken = Rift.harvest(field, opening, 1, "b", now, yes, yes)
+			expect((Rift.harvest(field, opening, 1, "a", now, yes, yes, {}))).to.equal(true)
+			local _, taken = Rift.harvest(field, opening, 1, "b", now, yes, yes, {})
 			expect(taken).to.equal("taken")
 			local _, closed =
-				Rift.harvest(field, opening, 2, "b", now + RiftData.DURATION, yes, yes)
+				Rift.harvest(field, opening, 2, "b", now + RiftData.DURATION, yes, yes, {})
 			expect(closed).to.equal("closed")
 		end)
 

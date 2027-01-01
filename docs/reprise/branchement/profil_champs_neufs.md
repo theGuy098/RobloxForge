@@ -11,5 +11,10 @@
 - Champ abîmé (mauvaise forme) : le profil est **refusé** (joueur expulsé, rien d'écrasé), comme pour la maison ou le coffre.
 - Plafonds des dépôts, écus dus et calcul de taille : `plafonds.md`.
 
+## Champ `felure` (éclats de la Fêlure)
+
+Facultatif, absent d'un profil neuf, version toujours 12. Contrairement aux champs en attente ci-dessus, un champ abîmé **ne fait jamais
+refuser** le profil (voir `dangers_felure.md`). Tests : `Rift`.
+
 ## Tests
 `lune run tools/lune/run_tests ProfilChampsNeufs`. Rien vu dans Studio, DataStore réel non essayé.
