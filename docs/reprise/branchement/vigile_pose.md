@@ -23,7 +23,7 @@ La pose repeint les rues (réversible). Si le terrain de Vigile n'est pas encore
 
 ## Lignes pour le pilote
 - `src/shared/data/NightLightsData.lua`, fin de `ROOTS` : `{ path = { "Carte", "Vigile" }, map = true },`
-- `src/shared/data/GardesData.lua` : `sortieEvasion = { x = 6138, z = -21248 },`. La valeur actuelle (5850, -20150) est à 225 studs de haut, sur un flanc (19 studs de dénivelé sur 24). La neuve : bord de la Montée, sol à 77, 1,7 de dénivelé, sec, reliée à la ville à pied, à 735 studs du centre. Puis tests `Gardes`.
+- `src/shared/data/GardesData.lua` : `sortieEvasion = { x = 6861, z = -20501 },` (la valeur calculée 6138, -21248 était encore dans le rayon de la ville, où patrouillent les gardes ; celle-ci est sur la Montée des pèlerins, hors du rayon). La valeur actuelle (5850, -20150) est à 225 studs de haut, sur un flanc (19 studs de dénivelé sur 24). La neuve : bord de la Montée, sol à 77, 1,7 de dénivelé, sec, reliée à la ville à pied, à 735 studs du centre. Puis tests `Gardes`.
 - `ServicesVilleData.vigile_sur_neige` : x et z bons ; hauteurs du sol calculées : coffre 83,7 (écrit 86), passeur 76,5 (75), poste 102,6 (97).
 - `Chapitre6.lua` : les 6 positions dans la ville sont bonnes, rien à changer. Refuge, montée, col et cloître sont hors de la ville : **non contrôlés**. Les modèles portent aussi leurs points « Lunne » et « Thessa » à l'intérieur des soins et du poste ; le chapitre les met dehors.
 
