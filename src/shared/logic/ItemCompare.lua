@@ -104,7 +104,7 @@ function ItemCompare.resolve(descriptor: any): (Item?, string?)
 			name = piece.name,
 			itemLevel = piece.level,
 			rarity = "commun", -- les pièces d'armure n'ont pas de rareté dans les données
-			variant = piece.index,
+			variant = piece.level, -- comme ForgeService.variantOf, ItemDetail, Loot et Shop
 			category = nil,
 			setId = piece.setId,
 			setName = piece.setName,

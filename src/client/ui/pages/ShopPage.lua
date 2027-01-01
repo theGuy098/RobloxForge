@@ -8,12 +8,17 @@ local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ArmorData = require(Shared.data.ArmorData)
+local Noms = require(Shared.data.noms.Noms)
+local ItemCompare = require(Shared.logic.ItemCompare)
+local PageListe = require(Shared.logic.PageListe)
+local ServerConfig = require(Shared.data.ServerConfig)
 local Strings = require(Shared.data.Strings)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.Parent.controllers.State)
 local ItemDetail = require(script.Parent.Parent.ItemDetail)
 local ItemIcon = require(script.Parent.Parent.ItemIcon)
+local PageListeFiche = require(script.Parent.Parent.PageListeFiche)
 local PageManager = require(script.Parent.Parent.PageManager)
 local RarityFrame = require(script.Parent.Parent.RarityFrame)
 local Theme = require(script.Parent.Parent.Theme)
@@ -48,6 +53,11 @@ local message = ""
 local messageIsError = false
 local receivedAt = os.clock()
 local tick: RBXScriptConnection? = nil
+-- Page unique : ligne choisie, quantité choisie, et la ligne que concerne le dernier message.
+local view = PageListeFiche.newView()
+view.filter = "buy"
+local quantity = 1
+local messageFor = ""
 
 local weaponById: { [string]: any } = {}
 for _, weapon in WeaponCatalog.weapons do
@@ -56,15 +66,15 @@ end
 
 local function nameOf(offer: any): string
 	if offer.kind == "consumable" then
-		return Strings.get("consumable_" .. offer.ref)
+		return Noms.dire(Strings.get("consumable_" .. offer.ref))
 	elseif offer.kind == "material" then
 		return ItemIcon.materialName(offer.ref)
 	elseif offer.kind == "armor" then
 		local piece = ArmorData.byId[offer.ref]
-		return if piece then piece.name else offer.ref
+		return if piece then Noms.dire(piece.name) else offer.ref
 	end
 	local weapon = weaponById[offer.ref]
-	return if weapon then weapon.name else offer.ref
+	return if weapon then Noms.dire(weapon.name) else offer.ref
 end
 
 local function subtitle(offer: any): string
@@ -78,7 +88,7 @@ local function subtitle(offer: any): string
 				"ui_boutique_armure_sous_titre",
 				slotName,
 				piece.material,
-				piece.skillName
+				Noms.dire(piece.skillName)
 			)
 		end
 	end
@@ -105,6 +115,7 @@ end
 
 local function buy(offer: any, count: number)
 	local shop = State.shop
+	messageFor = "buy:" .. offer.id
 	local ok, result = RemoteClient.invoke("ShopBuy", shop.npcId, offer.id, count)
 	if not ok or result == nil then
 		message, messageIsError = Strings.get("forge_err_generic"), true
@@ -120,6 +131,7 @@ local function buy(offer: any, count: number)
 end
 
 local function sell(materialId: string, count: number)
+	messageFor = "sell:" .. materialId
 	local ok, result = RemoteClient.invoke("SellMaterial", materialId, count)
 	if ok and result ~= nil and result.ok then
 		message, messageIsError = Strings.get("ui_boutique_vendu"), false
@@ -417,6 +429,287 @@ local function tabButton(parent: Instance, caption: string, id: string)
 	end)
 end
 
+-- ───── Page unique (drapeau pageUnique) : liste, fiche, un seul bouton ─────
+
+local VERDICT = {
+	better = { "pageunique_meilleur", "positif" },
+	worse = { "pageunique_moins_bon", "negatif" },
+	same = { "pageunique_pareil", "neutre" },
+	mixed = { "pageunique_mitige", "neutre" },
+	empty = { "pageunique_libre", "positif" },
+}
+
+local function iconOf(spec: ItemIcon.Spec): (Instance, number) -> GuiObject
+	return function(parent: Instance, size: number): GuiObject
+		local icon = ItemIcon.create(parent, spec, size)
+		icon.Active = false
+		return icon
+	end
+end
+
+-- Avant et après : l'offre contre ce que le joueur porte au même emplacement.
+local function compareOffer(offer: any): (any, number?)
+	local forge = State.forge
+	local piece = ArmorData.byId[offer.ref]
+	if forge == nil or (offer.kind ~= "weapon" and offer.kind ~= "armor") then
+		return nil, nil
+	end
+	local weapon = weaponById[offer.ref]
+	local itemLevel = offer.itemLevel
+		or (if piece then piece.level elseif weapon then weapon.itemLevel else 1)
+	local wornId = if piece then (forge.equipment or {})[piece.slot] else forge.equippedWeaponId
+	local worn: PageListe.Gear? = nil
+	for _, item in forge.items or {} do
+		if item.id == wornId then
+			worn = {
+				kind = offer.kind :: string,
+				id = item.defId,
+				itemLevel = item.itemLevel,
+				rarity = item.rarity,
+				damaged = item.damaged,
+				upgrade = item.upgrade,
+				smithName = item.smithName,
+				quality = item.quality,
+			}
+		end
+	end
+	local result = PageListe.compare(worn, {
+		kind = offer.kind,
+		id = offer.ref,
+		itemLevel = itemLevel,
+		rarity = offer.rarity or "commun",
+	}, forge.playerLevel or 1)
+	return result, itemLevel
+end
+
+local function number(value: number): string
+	local out = ItemCompare.formatNumber(value)
+	if Strings.getLanguage() == "en" then
+		out = (string.gsub(out, ",", "."))
+	end
+	return out
+end
+
+local function offerFiche(offer: any): PageListeFiche.Fiche
+	local text = PageListeFiche.text
+	local shop = State.shop
+	local rowId = "buy:" .. offer.id
+	local left = offer.limit - offer.bought
+	local many = left >= 5 and offer.kind ~= "armor" and offer.kind ~= "weapon"
+	local count = if many then quantity else 1
+	if count ~= 1 and count ~= 5 then
+		count = 1
+	end
+	local total = offer.price * count
+	local comparison, itemLevel = compareOffer(offer)
+	local changes = {}
+	local verdict = nil
+	if comparison then
+		local judged = VERDICT[comparison.verdict]
+		verdict = { text = text(judged[1]), tone = judged[2] }
+		for _, change in comparison.lines do
+			local name = text("pageunique_stat_" .. change.stat)
+			table.insert(changes, {
+				text = `{name} : {number(change.from)} → {number(change.to)}`,
+				tone = ItemCompare.format(change).tone,
+			})
+		end
+	end
+	local notes = {}
+	if left >= 1 then
+		table.insert(notes, text("pages_restant", left, offer.limit))
+	end
+	if offer.rotating then
+		table.insert(notes, text("pages_offre_jour"))
+	end
+	local forge = State.forge
+	if itemLevel and forge then
+		local state = PageListe.equipState(itemLevel, forge.playerLevel or 1, false)
+		if state.blocked then
+			table.insert(notes, text("pageunique_niveau_requis", state.need))
+		end
+	end
+	local action: PageListeFiche.Action = {
+		caption = text("pages_acheter", total),
+		run = function()
+			buy(offer, count)
+		end,
+	}
+	if left < 1 then
+		action.caption, action.blocked = text("pages_epuise"), true
+		action.how = text("pages_epuise_comment")
+	elseif shop.ecus < total then
+		action.caption, action.blocked = text("pages_il_manque_ecus", total - shop.ecus), true
+		action.how = text("pages_gagner_ecus")
+	elseif messageIsError and messageFor == rowId then
+		action.how = message
+	end
+	return {
+		title = nameOf(offer),
+		subtitle = subtitle(offer),
+		icon = iconOf({ kind = offer.kind, id = offer.ref, rarity = offer.rarity }),
+		verdict = verdict,
+		changes = changes,
+		notes = notes,
+		choices = if many
+			then {
+				{
+					label = text("pages_quantite", 1),
+					selected = count == 1,
+					run = function()
+						quantity = 1
+						PageManager.refresh()
+					end,
+				},
+				{
+					label = text("pages_quantite", 5),
+					selected = count == 5,
+					run = function()
+						quantity = 5
+						PageManager.refresh()
+					end,
+				},
+			}
+			else nil,
+		more = if offer.kind == "armor" or offer.kind == "weapon"
+			then function(parent: Instance)
+				ItemDetail.build(parent, {
+					kind = offer.kind,
+					id = offer.ref,
+					rarity = offer.rarity,
+					itemLevel = offer.itemLevel,
+					playerLevel = if State.player then State.player.level else 1,
+				}).LayoutOrder =
+					1
+			end
+			else nil,
+		action = action,
+	}
+end
+
+local function sellFiche(material: any): PageListeFiche.Fiche
+	local text = PageListeFiche.text
+	local rowId = "sell:" .. material.id
+	local all = math.min(material.count, 999)
+	local count = if quantity == 1 then 1 else all
+	local action: PageListeFiche.Action = {
+		caption = text("pages_vendre", count, material.sellValue * count),
+		hold = true,
+		how = if messageIsError and messageFor == rowId then message else nil,
+		run = function()
+			sell(material.id, count)
+		end,
+	}
+	local function choice(label: string, value: number): any
+		return {
+			label = label,
+			selected = (quantity == 1) == (value == 1),
+			run = function()
+				quantity = value
+				PageManager.refresh()
+			end,
+		}
+	end
+	return {
+		title = ItemIcon.materialName(material.id),
+		subtitle = text("pages_vente_piece", material.sellValue),
+		icon = iconOf({ kind = "material", id = material.id }),
+		notes = { text("pages_tu_en_as", material.count) },
+		choices = if all > 1
+			then { choice(text("pages_vendre_un"), 1), choice(text("pages_vendre_tout", all), 999) }
+			else nil,
+		action = action,
+	}
+end
+
+local function helpText(): string
+	if message ~= "" and not messageIsError then
+		return message
+	end
+	local remaining = State.shop.restockSeconds - (os.clock() - receivedAt)
+	if remaining <= 0 then
+		return PageListeFiche.text("pages_boutique_aide_fini")
+	end
+	return PageListeFiche.text("pages_boutique_aide", clock(remaining))
+end
+
+local function buildUnique(content: ScrollingFrame)
+	local text = PageListeFiche.text
+	local shop = State.shop
+	local rows: { PageListeFiche.Row } = {}
+	local fiches: { [string]: () -> PageListeFiche.Fiche } = {}
+	if view.filter == "sell" then
+		local materials = if State.crafting then State.crafting.materials else {}
+		for _, material in materials do
+			local id = "sell:" .. material.id
+			table.insert(rows, {
+				id = id,
+				title = `{ItemIcon.materialName(material.id)} ×{material.count}`,
+				note = text("pages_vente_piece", material.sellValue),
+				filter = "sell",
+				icon = iconOf({ kind = "material", id = material.id }),
+			})
+			fiches[id] = function()
+				return sellFiche(material)
+			end
+		end
+	else
+		view.filter = "buy"
+		for _, offer in shop.offers do
+			local id = "buy:" .. offer.id
+			local note, tone = text("pages_prix", offer.price), nil
+			if offer.limit - offer.bought < 1 then
+				note, tone = text("pages_epuise"), "negatif"
+			elseif shop.ecus < offer.price then
+				note, tone = text("pages_il_manque_ecus", offer.price - shop.ecus), "negatif"
+			end
+			table.insert(rows, {
+				id = id,
+				title = nameOf(offer),
+				note = note,
+				tone = tone,
+				filter = "buy",
+				icon = iconOf({ kind = offer.kind, id = offer.ref, rarity = offer.rarity }),
+			})
+			fiches[id] = function()
+				return offerFiche(offer)
+			end
+		end
+	end
+	local help = PageListeFiche.build(content, {
+		help = helpText(),
+		money = Strings.get("hud_ecus_short", shop.ecus),
+		empty = text(
+			if view.filter == "sell" then "pages_boutique_sac_vide" else "pages_boutique_vide"
+		),
+		filters = {},
+		tabs = {
+			{ id = "buy", label = Strings.get("ui_boutique_onglet_acheter") },
+			{ id = "sell", label = Strings.get("ui_boutique_onglet_vendre") },
+		},
+		rows = rows,
+		fiche = function(id: string)
+			local make = fiches[id]
+			return if make then make() else nil
+		end,
+	}, view)
+	local last = 0
+	tick = RunService.Heartbeat:Connect(function()
+		if help.Parent == nil then
+			if tick then
+				tick:Disconnect()
+				tick = nil
+			end
+			return
+		end
+		local now = os.clock()
+		if now - last >= 1 then
+			last = now
+			help.Text = helpText()
+		end
+	end)
+end
+
 function ShopPage.build(content: ScrollingFrame)
 	if tick then
 		tick:Disconnect()
@@ -439,6 +732,11 @@ function ShopPage.build(content: ScrollingFrame)
 			Strings.get("ui_boutique_vide"),
 			Strings.get("ui_boutique_vide_indice")
 		)
+		return
+	end
+
+	if (ServerConfig.features :: any).pageUnique == true then
+		buildUnique(content)
 		return
 	end
 
@@ -600,6 +898,9 @@ function ShopPage.open(npcId: string)
 		apply(result)
 	end
 	tab = "buy"
+	view = PageListeFiche.newView()
+	view.filter = "buy"
+	quantity, messageFor = 1, ""
 	PageManager.open("shop")
 end
 

@@ -10,6 +10,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local PageListe = require(Shared.logic.PageListe)
 local Strings = require(Shared.data.Strings)
 local Texts = require(Shared.data.textes.PageUnique)
+local PageTexts = require(Shared.data.textes.Pages)
 local ItemCompareBadge = require(script.Parent.ItemCompareBadge)
 local PageManager = require(script.Parent.PageManager)
 local Theme = require(script.Parent.Theme)
@@ -41,6 +42,9 @@ export type Fiche = {
 	changes: { { text: string, tone: string } }?, -- avant et après
 	notes: { string }?,
 	more: ((parent: Instance) -> ())?,
+	-- Petits choix qui règlent l'action (« ×1 » ou « ×5 »), et liens secondaires en bas de fiche.
+	choices: { { label: string, selected: boolean, run: () -> () } }?,
+	links: { { caption: string, run: () -> () } }?,
 	action: Action?,
 }
 
@@ -49,6 +53,8 @@ export type Spec = {
 	money: string,
 	empty: string,
 	filters: { { id: string, label: string } }, -- sans « tout », ajouté ici
+	-- Sous-pages en ruban (5 au plus) : remplacent le tiroir ; `view.filter` est l'identifiant choisi.
+	tabs: { { id: string, label: string } }?,
 	rows: { Row },
 	fiche: (id: string) -> Fiche?,
 	extra: { caption: string, run: () -> () }?, -- bouton en fin de liste (outils d'essai)
@@ -78,8 +84,10 @@ function PageListeFiche.text(key: string, ...: any): string
 	if Strings.has(key) then
 		return Strings.get(key, ...)
 	end
-	local pack: { [string]: string } = if Strings.getLanguage() == "en" then Texts.en else Texts.fr
-	local template = pack[key]
+	local english = Strings.getLanguage() == "en"
+	local pack: { [string]: string } = if english then Texts.en else Texts.fr
+	local extra: { [string]: string } = if english then PageTexts.en else PageTexts.fr
+	local template = pack[key] or extra[key]
 	if template == nil then
 		return key
 	end
@@ -196,6 +204,32 @@ local function list(spec: Spec, view: View, shownId: string?, frame: Frame)
 	local scroll = scroller(frame, UDim2.fromScale(1, 1), UDim2.new())
 	scroll.Name = "List"
 	local text = PageListeFiche.text
+	local tabs = spec.tabs
+	if tabs then
+		local ribbon = holder(scroll, UDim2.new(1, 0, 0, Theme.touchSize))
+		ribbon.Name = "Tabs"
+		ribbon.LayoutOrder = -1
+		for index, tab in tabs do
+			local active = tab.id == view.filter
+			local button = Theme.button(
+				ribbon,
+				tab.label,
+				if active then Theme.colors.accent else Theme.colors.panelAlt,
+				UDim2.new(1 / #tabs, -Theme.gap, 1, 0)
+			)
+			button.Name = "Tab_" .. tab.id
+			button.Position = UDim2.fromScale((index - 1) / #tabs, 0)
+			button.TextSize = 13
+			button.TextWrapped = true
+			if not active then
+				button.TextColor3 = Theme.colors.text
+			end
+			button.Activated:Connect(function()
+				view.filter, view.selected, view.scroll, view.more = tab.id, nil, 0, false
+				PageManager.refresh()
+			end)
+		end
+	end
 	local filters = { { id = "all", label = text("pageunique_tout") } }
 	for _, filter in spec.filters do
 		table.insert(filters, filter)
@@ -349,8 +383,34 @@ local function sheet(frame: Frame, fiche: Fiche, view: View, back: (() -> ())?)
 		for index, note in notes do
 			line(scroll, note, 15, Theme.colors.text, 10 + index)
 		end
+		local choices = fiche.choices
+		if choices then
+			local row = holder(scroll, UDim2.new(1, 0, 0, Theme.touchSize))
+			row.Name = "Choices"
+			row.LayoutOrder = 20
+			for index, choice in choices do
+				local button = Theme.button(
+					row,
+					choice.label,
+					if choice.selected then Theme.colors.accent else Theme.colors.panelAlt,
+					UDim2.new(1 / #choices, -Theme.gap, 1, 0)
+				)
+				button.Name = "Choice"
+				button.Position = UDim2.fromScale((index - 1) / #choices, 0)
+				if not choice.selected then
+					button.TextColor3 = Theme.colors.text
+				end
+				button.Activated:Connect(choice.run)
+			end
+		end
+		local links = fiche.links
+		if links then
+			for index, link in links do
+				wideButton(scroll, link.caption, 30 + index, link.run)
+			end
+		end
 		if fiche.more then
-			wideButton(scroll, text("pageunique_voir_plus"), 30, function()
+			wideButton(scroll, text("pageunique_voir_plus"), 50, function()
 				view.more = true
 				PageManager.refresh()
 			end)
@@ -393,7 +453,8 @@ local function sheet(frame: Frame, fiche: Fiche, view: View, back: (() -> ())?)
 	end
 end
 
-function PageListeFiche.build(content: ScrollingFrame, spec: Spec, view: View)
+-- Renvoie la ligne d'aide (la boutique y fait tourner son compte à rebours).
+function PageListeFiche.build(content: ScrollingFrame, spec: Spec, view: View): TextLabel
 	local width, height = PageManager.contentWidth(), PageManager.contentHeight()
 	content.ScrollingEnabled = false
 	local root = holder(content, UDim2.new(1, 0, 0, height))
@@ -411,6 +472,8 @@ function PageListeFiche.build(content: ScrollingFrame, spec: Spec, view: View)
 	help.AutomaticSize = Enum.AutomaticSize.None
 	help.Size = UDim2.new(0.6, -8, 0, TOP_HEIGHT)
 	help.Position = UDim2.fromOffset(4, 0)
+	help.TextTruncate = Enum.TextTruncate.AtEnd
+	help.Name = "Help"
 
 	-- L'objet choisi a pu disparaître (vendu, bu, empilé ailleurs).
 	local found = false
@@ -436,7 +499,7 @@ function PageListeFiche.build(content: ScrollingFrame, spec: Spec, view: View)
 		else
 			list(spec, view, nil, column(0, width))
 		end
-		return
+		return help
 	end
 	local listWidth = math.floor(width * LIST_SHARE)
 	local shown = view.selected
@@ -453,6 +516,7 @@ function PageListeFiche.build(content: ScrollingFrame, spec: Spec, view: View)
 	if fiche then
 		sheet(column(listWidth + 12, width - listWidth - 12), fiche, view, nil)
 	end
+	return help
 end
 
 return PageListeFiche
