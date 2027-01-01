@@ -9,7 +9,9 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local EtageData = require(Shared.data.EtageData)
 local HouseData = require(Shared.data.HouseData)
+local ServerConfig = require(Shared.data.ServerConfig)
 local Textes = require(Shared.data.textes.Etage)
+local ProjetsTextes = require(Shared.data.textes.ProjetsGuilde)
 local HousePlan = require(Shared.logic.HousePlan)
 
 local WALL = 2
@@ -159,6 +161,18 @@ local function fixture(room: Instance, corner: Vector3, spec: any, slot: number)
 		mark:SetAttribute("Village", false)
 	end
 	CollectionService:AddTag(mark, spec.tag)
+	if
+		(ServerConfig.features :: any).projetsGuilde == true
+		and (spec.tag == "TableauDesProjets" or spec.tag == "PorteBossGuilde")
+	then
+		local prompt = Instance.new("ProximityPrompt")
+		prompt.Name = "GuildeProjets"
+		-- En français ici ; chaque client la remplace dans sa langue (ProjetsGuildePage).
+		prompt.ActionText = ProjetsTextes.fr.projets_prompt
+		prompt.RequiresLineOfSight = false
+		prompt.MaxActivationDistance = 12
+		prompt.Parent = mark
+	end
 end
 
 -- Invite d'ascenseur : la page s'ouvre dessus (EtagePage).

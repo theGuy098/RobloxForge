@@ -317,7 +317,8 @@ function InventoryTransfer.transfer(
 			end
 		end
 		stage.ecus += offers[other].ecus
-		if stage.ecus > MAX_ECUS then
+		-- La bourse a un plafond (l'excès serait rogné au chargement). Donner plus qu'on ne reçoit reste permis.
+		if stage.ecus > DataSchema.LIMITS.counter and offers[other].ecus > offers[index].ecus then
 			return false, "too_much"
 		end
 		if tooHeavy(data[index], stage, opts) then

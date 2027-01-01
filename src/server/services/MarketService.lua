@@ -41,6 +41,12 @@ local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 local ServicesVilleService = require(script.Parent.ServicesVilleService)
 local TradeGel = require(script.Parent.TradeGel)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
+-- Drapeau `courrier` : un joueur présent est prévenu de ses ventes et commandes remplies.
+local Courrier = require(Shared.logic.Courrier)
+local CourrierService = if (ServerConfig.features :: any).courrier == true
+	then require(script.Parent.CourrierService)
+	else nil
 
 local EXPIRY_PERIOD = 60
 
@@ -428,6 +434,16 @@ local function trade(
 			TradeGel.frozenEcus(player),
 			TradeGel.frozenQuantity(player, itemKey)
 		)
+		local sold: any = nil
+		if CourrierService ~= nil then
+			-- De quoi nommer un objet unique, avant qu'il ne change de mains.
+			sold = MarketLedger.detail(data, itemKey)
+			for _, order in book.orders do
+				if order.itemKey == itemKey and order.detail ~= nil then
+					sold = order.detail
+				end
+			end
+		end
 		local result = operation(book, wallet, trader, itemKey, quantity, unitPrice, now)
 		if not result.ok then
 			return false, result.reason, nil
@@ -441,6 +457,15 @@ local function trade(
 			affected[fill.buyerId] = true
 		end
 		settle(affected, playerId)
+		pcall(SuccesEnvois.ventes, result.fills, sessions)
+		if CourrierService ~= nil then
+			for _, note in Courrier.ventesHalles(result.fills, playerId, cityId, sold, now) do
+				local other = sessions[note.pour]
+				if other then
+					CourrierService.recevoir(other, note.ligne)
+				end
+			end
+		end
 		AuditLog.record("market_" .. action, {
 			userId = player.UserId,
 			city = cityId,
@@ -690,6 +715,21 @@ function MarketService.start()
 			placeBuildings()
 		end
 	end)
+	if CourrierService ~= nil then
+		-- Lecture seule : ce que les Halles doivent (carnet chargé), sinon ce que le profil en garde.
+		CourrierService.inscrireHalles(function(player: Player): any
+			local data: any = DataService.get(player)
+			local playerId = idOf(player)
+			if sessions[playerId] ~= player then
+				return data and data.market
+			end
+			local claims = {}
+			for cityId, book in books do
+				claims[cityId] = book.claims[playerId]
+			end
+			return claims
+		end)
+	end
 	RemoteService.on("GetMarketState", function(player: Player): any
 		local data = DataService.get(player)
 		if data == nil or player.Parent ~= Players then

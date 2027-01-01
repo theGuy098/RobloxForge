@@ -419,6 +419,29 @@ return function()
 			end)
 		end)
 
+		it(
+			"la dernière personne ne part pas avec des meubles : carton rendu au coffre, sans rien créer",
+			function()
+				essai(function(store, a)
+					local id, chief = founded(store, a)
+					store.docs["g/" .. id].bank =
+						{ ecus = 30, ["item:material:planche_cendre"] = 1 }
+					a.call(chief, "EtageEntrer", "")
+					expect(a.call(chief, "EtagePoser", "chaise", 4, 6, 0).ok).to.equal(true)
+					expect(a.call(chief, "GuildeJoueursPartir").reason).to.equal("etage_non_vide")
+					a.call(chief, "EtageRetirer", "chaise", 4, 6)
+					expect(a.call(chief, "GuildeJoueursPartir").reason).to.equal("etage_non_vide")
+					expect(a.call(chief, "EtageRendre", "chaise").ok).to.equal(true)
+					expect(a.call(chief, "EtageRendre", "chaise").reason).to.equal("introuvable")
+					expect(store.docs["g/" .. id].bank.ecus).to.equal(30)
+					expect(store.docs["g/" .. id].bank["item:material:planche_cendre"]).to.equal(1)
+					expect(a.call(chief, "GuildeJoueursPartir").reason).to.equal("coffre_non_vide")
+					store.docs["g/" .. id].bank = {}
+					expect(a.call(chief, "GuildeJoueursPartir").ok).to.equal(true)
+				end)
+			end
+		)
+
 		it("ne propose que des meubles et des repères qui ont un modèle et un nom", function()
 			local fs = (require :: any)("@lune/fs")
 			local known = {}
@@ -442,7 +465,7 @@ return function()
 			for key in Textes.en do
 				expect(Textes.fr[key]).to.be.ok()
 			end
-			expect(#definitions).to.equal(8)
+			expect(#definitions).to.equal(9)
 		end)
 	end)
 end

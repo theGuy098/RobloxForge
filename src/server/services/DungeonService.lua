@@ -375,6 +375,18 @@ function DungeonService.dispatch(live: Live, events: { any })
 			end
 		elseif kind == "victoire" then
 			toAll(live, "donjon_victoire")
+			-- Un fait par vainqueur présent, pour les succès et les quêtes : ni butin ni XP en plus.
+			local boss = live.def.boss
+			for _, userId in event.userIds do
+				local winner = deps.playerOf(userId)
+				if winner ~= nil then
+					deps.emit(winner, "bossKilled", {
+						target = boss.id,
+						species = boss.species,
+						region = live.def.region,
+					})
+				end
+			end
 			local choice = DungeonChoix[live.def.id]
 			if choice ~= nil and live.run.phase == "choix" then
 				host.choice(id, choice)

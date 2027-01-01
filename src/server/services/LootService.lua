@@ -29,6 +29,7 @@ local ForgeService = require(script.Parent.ForgeService)
 local GameEvents = require(script.Parent.GameEvents)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 local LootService = {}
 
@@ -134,7 +135,15 @@ function LootService.apply(
 			if n and n > 0 then
 				local key = ItemStats.materialKey(material.id, rarity)
 				-- La pile ne dépasse jamais le plafond du profil.
-				n = math.min(n, DataSchema.LIMITS.counter - (data.materials[key] or 0))
+				local room = DataSchema.LIMITS.counter - (data.materials[key] or 0)
+				if n > room then
+					AuditLog.record(
+						"reward_cut",
+						{ userId = player.UserId, material = key, count = n - math.max(0, room) },
+						"warn"
+					)
+				end
+				n = math.min(n, room)
 				if n > 0 and ForgeService.addMaterial(player, key, n) then
 					table.insert(given.materials, { id = key, count = n })
 				end
@@ -154,6 +163,7 @@ function LootService.apply(
 		then
 			table.insert(given.items, drop)
 		elseif holdDrop(data, drop) then
+			pcall(SuccesEnvois.objets, player, data, drop)
 			table.insert(given.items, drop)
 			given.waiting = (given.waiting or 0) + 1
 		else
@@ -176,7 +186,8 @@ function LootService.apply(
 		and source ~= "coffre"
 		and (given.ecus > 0 or #given.materials > 0 or #given.items > 0)
 	then
-		pcall(GameEvents.emit, player, "lootCollected")
+		local boss = (reward :: any).boss
+		pcall(GameEvents.emit, player, "lootCollected", if boss then { boss = boss } else nil)
 	end
 	return given
 end
@@ -196,6 +207,7 @@ function LootService.sharedDrop(winners: { Winner }, source: string, reward: Loo
 		local userId = winner.player.UserId
 		shares[index] = winner.share
 		parts[index] = { ecus = 0, materials = {}, equipment = {} }
+		(parts[index] :: any).boss = (reward :: any).boss
 		byId[userId] = parts[index]
 		table.insert(participants, { userId = userId, damage = winner.share, support = 0 })
 	end

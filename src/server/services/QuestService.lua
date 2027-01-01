@@ -329,9 +329,16 @@ local function grantReward(player: Player, data: DataService.PlayerData, reward:
 	if not ok then
 		AuditLog.record("reward_failed", { userId = player.UserId, error = tostring(err) }, "warn")
 	end
-	local stock, refused =
+	local stock, refused, cut =
 		RewardFlow.creditConsumables(data.consumables, reward.consumables, knownConsumables)
 	data.consumables = stock
+	for id, count in cut do
+		AuditLog.record(
+			"reward_cut",
+			{ userId = player.UserId, consumable = id, count = count },
+			"warn"
+		)
+	end
 	for _, id in refused do
 		AuditLog.record(
 			"reward_consumable_refused",

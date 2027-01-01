@@ -21,12 +21,14 @@ local EtageData = sibling("data", "EtageData")
 local HouseData = sibling("data", "HouseData")
 local SocialConfig = sibling("data", "SocialConfig")
 local HousePlan = sibling("logic", "HousePlan")
+local GuildeData = sibling("data", "GuildeJoueursData")
+local DataSchema = sibling("logic", "DataSchema")
 
 export type Action = {
-	kind: string, -- "place" | "remove"
+	kind: string, -- "place" | "remove" | "refund"
 	id: string,
-	x: number,
-	z: number,
+	x: number?,
+	z: number?,
 	rot: number?,
 }
 
@@ -176,6 +178,15 @@ local function journal(doc: any, userId: number, kind: string, detail: string, n
 	end
 end
 
+-- Vrai s'il reste un meuble posé ou au carton (un plan illisible compte : on ne le jette pas).
+function Etage.furnished(doc: any): boolean
+	if type(doc) ~= "table" or type(doc.etage) ~= "table" then
+		return false
+	end
+	local layout, box = Etage.read(doc)
+	return layout == nil or #layout.items > 0 or next(box) ~= nil
+end
+
 -- Renvoie (document à écrire, nil) ou (nil, code de refus). Ne modifie jamais `raw` ; peut être rappelée.
 function Etage.apply(raw: any, userId: number, action: Action, now: number): (any, string?)
 	if type(raw) ~= "table" or raw.members == nil or raw.dead then
@@ -199,7 +210,8 @@ function Etage.apply(raw: any, userId: number, action: Action, now: number): (an
 		if byId[id] == nil or (stored == 0 and EtageData.models[id] == nil) then
 			return nil, "inconnu"
 		end
-		local after, reason = Etage.fit(layout, id, action.x, action.z, action.rot or 0)
+		local after, reason =
+			Etage.fit(layout, id, action.x :: number, action.z :: number, action.rot or 0)
 		if after == nil then
 			return nil, reason
 		end
@@ -246,6 +258,40 @@ function Etage.apply(raw: any, userId: number, action: Action, now: number): (an
 			end
 		end
 		return nil, "introuvable"
+	elseif action.kind == "refund" then
+		-- Un meuble du carton redevient écus et matériaux au coffre : exactement son coût, donc rien n'est créé.
+		if not rights.buy then
+			return nil, "rang"
+		end
+		local id = action.id
+		local stored = box[id] or 0
+		if byId[id] == nil or stored == 0 then
+			return nil, "introuvable"
+		end
+		local bank = doc.bank or {}
+		local cost = byId[id].cost
+		local function give(key: string, amount: number)
+			if amount > 0 then
+				bank[key] = (bank[key] or 0) + amount
+			end
+		end
+		give("ecus", cost.ecus)
+		for _, need in cost.materials do
+			give(bankKey(need.id), need.count)
+		end
+		local used = 0
+		for _ in bank do
+			used += 1
+		end
+		if used > GuildeData.bankSlots or (bank.ecus or 0) > DataSchema.LIMITS.counter then
+			return nil, "coffre_plein"
+		end
+		local left: any = if stored > 1 then stored - 1 else nil
+		box[id] = left
+		doc.bank = bank
+		doc.etage = { plan = HousePlan.encode(layout), box = box }
+		journal(doc, userId, "etage_rendu", id, now)
+		return doc, nil
 	end
 	return nil, "generique"
 end

@@ -18,6 +18,7 @@ local DestinyService = require(script.Parent.DestinyService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local GameEvents = require(script.Parent.GameEvents)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 local crafting = Crafting.new(CraftingData, MaterialData, ConsumableData, CraftRecipeData)
 
@@ -158,6 +159,7 @@ function CraftingService.start()
 		local result = crafting.craft(data :: any, recipeId, os.time())
 		if result.ok then
 			DestinyService.action(player, "craft")
+			pcall(SuccesEnvois.metiers, player, data)
 			local output = outputOf(recipeId)
 			if output ~= nil then
 				pcall(

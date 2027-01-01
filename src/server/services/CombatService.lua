@@ -19,6 +19,7 @@ local VfxRules = require(Shared.logic.VfxRules)
 local ProgressionService = require(script.Parent.ProgressionService)
 local VfxService = require(script.Parent.VfxService)
 local DataService = require(script.Parent.Parent.persistence.DataService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 export type Foe = {
 	-- Identité stable du monstre (sert à suivre les effets dans la durée).
@@ -278,7 +279,9 @@ function CombatService.hitPlayer(
 		event = "block"
 	end
 	armorVfx(humanoid, event)
-	return math.max(0, before - humanoid.Health)
+	local lost = math.max(0, before - humanoid.Health)
+	pcall(SuccesEnvois.subi, player, lost / humanoid.MaxHealth * pool, source, attacker)
+	return lost
 end
 
 Players.PlayerRemoving:Connect(function(player: Player)

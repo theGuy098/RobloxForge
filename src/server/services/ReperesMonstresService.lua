@@ -28,6 +28,7 @@ local Retires = require(Shared.data.monstres.retires)
 local ReperesMonstres = require(Shared.logic.ReperesMonstres)
 local Activite = require(Shared.logic.ReperesMonstresActivite)
 local ServerConfig = require(Shared.data.ServerConfig)
+local GameClock = require(Shared.logic.GameClock)
 local Veille = require(Shared.logic.MonsterAIVeille)
 local Spawning = require(Shared.logic.Spawning)
 local AuditLog = require(script.Parent.AuditLog)
@@ -37,6 +38,7 @@ local LootService = require(script.Parent.LootService)
 local MonsterModelService = require(script.Parent.MonsterModelService)
 local MonsterService = require(script.Parent.MonsterService)
 local ProgressionService = require(script.Parent.ProgressionService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 type Monster = MonsterService.Monster
 
@@ -190,6 +192,14 @@ for _, zone in Bestiary.zones :: any do
 	end
 end
 
+local function gameHour(): number
+	return GameClock.hour(
+		ServerConfig.features.dayNightWeather,
+		Workspace:GetServerTimeNow(),
+		game:GetService("Lighting").ClockTime
+	)
+end
+
 local function kill(monster: Monster, player: Player)
 	local at = monster.part.Position
 	local fact = {
@@ -199,6 +209,8 @@ local function kill(monster: Monster, player: Player)
 		position = at,
 		camp = monster.part.Name,
 	}
+	pcall(SuccesEnvois.monstre, fact, monster.part:GetAttribute("Rare") == true, gameHour)
+	local winnerCount = 1
 	-- `share` : part de l'expérience et des écus (1 pour un monstre ordinaire).
 	local function reward(winner: Player, share: number)
 		local xp, ecus = ProgressionService.rewardKill(winner, monster.level, share, monster.vfxId)
@@ -207,12 +219,17 @@ local function kill(monster: Monster, player: Player)
 			{ userId = winner.UserId, monsterLevel = monster.level, xp = xp, ecus = ecus }
 		)
 		if monster.body.boss then
+			local charge = { target = monster.vfxId, species = monster.vfxId, region = fact.region }
 			pcall(
-				GameEvents.emit,
+				SuccesEnvois.bossTue,
+				ledgers[monster],
+				monster.part,
 				winner,
-				"bossKilled",
-				{ target = monster.vfxId, species = monster.vfxId, region = fact.region }
+				player,
+				winnerCount,
+				charge
 			)
+			pcall(GameEvents.emit, winner, "bossKilled", charge)
 			pcall(GameEvents.emit, winner, "kill", { target = monster.vfxId })
 		else
 			pcall(GameEvents.emit, winner, "monsterKilled", fact)
@@ -249,14 +266,13 @@ local function kill(monster: Monster, player: Player)
 		if #winners == 0 then
 			table.insert(winners, { player = player, share = 1 })
 		end
+		winnerCount = #winners
 		for _, winner in winners do
 			reward(winner.player, winner.share)
 		end
-		LootService.sharedDrop(
-			winners,
-			"boss",
-			LootService.bossReward(monster.vfxId, monster.level)
-		)
+		local loot = LootService.bossReward(monster.vfxId, monster.level)
+		pcall(SuccesEnvois.butinDe, loot, monster.vfxId)
+		LootService.sharedDrop(winners, "boss", loot)
 		ledgers[monster] = nil
 	else
 		reward(player, if combatsCourts() then Equilibrage.combatsVal.experience else 1)
@@ -293,6 +309,7 @@ local function damageMonster(monster: Monster, amount: number, player: Player)
 			ledgers[monster] = ledger
 		end
 		DungeonLedger.damage(ledger, player.UserId, dealt)
+		pcall(SuccesEnvois.combat, ledger, monster.part, monster.vfxId, player)
 	end
 	refreshAttributes(monster)
 	if monster.health <= 0 then

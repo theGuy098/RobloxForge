@@ -35,13 +35,13 @@ payer le joueur demandait deux écritures et un journal de reprise. Les joueurs 
 |---|---|
 | Atelier (étiquette `Forge`) | la forge doit marcher telle quelle |
 | Grande table (`TableRepas`) | le repas doit marcher si `cuisine` est allumé |
-| Tableau des projets (`TableauDesProjets`) | décor : service à relier |
-| Porte du boss (`PorteBossGuilde`) | décor : service à relier |
+| Tableau des projets (`TableauDesProjets`) | invite vers la page des projets (`projets_guilde.md`) |
+| Porte du boss (`PorteBossGuilde`) | invite vers la page des projets (`projets_guilde.md`) |
 Les deux premiers : lu dans le code, jamais essayé en jeu. Le coffre partagé reste à Auréval, il n'est pas à l'étage.
 
 ## Limites connues
-- La dernière personne qui quitte une guilde perd les meubles et le carton (le coffre, lui, bloque le départ). Pour
-  l'empêcher : même garde dans `GuildeJoueursService.leave`.
+- Dernier départ : meubles posés ou au carton = refus (`etage_non_vide`, drapeau `etageGuilde`). Pour dissoudre :
+  ranger au carton, « Rendre au coffre » (`EtageRendre`, rend exactement le coût, chef ou officier), vider le coffre.
 - Une guilde très active partage une seule clé de magasin : les écritures peuvent attendre.
 
 ## Modèles à importer (à envoyer)
@@ -49,7 +49,7 @@ Les deux premiers : lu dans le code, jamais essayé en jeu. Le coffre partagé r
 `ReplicatedStorage.CarteVisuals.<dossier>.<nom>`. Absent : une boîte prend sa place.
 
 ## Tests
-`lune run tools/lune/run_tests --seulement Etage` (8 verts). Après la ligne des remotes : `WiringStatic`,
+`lune run tools/lune/run_tests --seulement Etage` (9 verts). Après la ligne des remotes : `WiringStatic`,
 `RemotesCroises`, `RemotesAudit`, puis `FeatureFlags PagesStrings TextesEnDur`.
 
 ## Studio, jamais vu

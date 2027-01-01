@@ -20,6 +20,7 @@ local GestureService = require(script.Parent.GestureService)
 local TradeGel = require(script.Parent.TradeGel)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 local ForgeGestesService = {}
 
@@ -109,6 +110,7 @@ function ForgeGestesService.start()
 			ForgeService.pushInitial(player)
 			pcall(DestinyService.action, player, "forge")
 			pcall(GameEvents.emit, player, "weaponForged", { rarity = item.rarity })
+			pcall(SuccesEnvois.objets, player, DataService.get(player), item)
 		end,
 		decrireFeu = function(id: string, player: Player): string?
 			for _, feu in ForgeFeux.feux do

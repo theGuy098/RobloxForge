@@ -40,6 +40,25 @@ return function(validators: any): { Definition }
 			args = {},
 			rate = { capacity = 4, refill = 1 },
 		},
+		-- Écurie : voir ses montures, en choisir une, en acheter une. Réponses { ok, reason?, view, blocked? }.
+		{
+			name = "EcurieEtat",
+			kind = "function",
+			args = {},
+			rate = { capacity = 4, refill = 1 },
+		},
+		{
+			name = "EcurieChoisir",
+			kind = "function",
+			args = { validators.oneOf(knownMountIds) },
+			rate = { capacity = 4, refill = 1 },
+		},
+		{
+			name = "EcurieAchat",
+			kind = "function",
+			args = { validators.oneOf(knownMountIds) },
+			rate = { capacity = 3, refill = 0.5 },
+		},
 		-- Ouvrir ou fermer le planeur (client vers serveur, fonction) : { ok, reason? }.
 		{
 			name = "GliderToggle",

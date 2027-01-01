@@ -17,7 +17,10 @@ local MarketData = require(Shared.data.MarketData)
 local ProgressionData = require(Shared.data.ProgressionData)
 local SocialConfig = require(Shared.data.SocialConfig)
 local Coffres = require(Shared.logic.Coffres)
+local ServerConfig = require(Shared.data.ServerConfig)
+local Courrier = require(Shared.logic.Courrier)
 local DataSchema = require(Shared.logic.DataSchema)
+local Etage = require(Shared.logic.Etage)
 local Guild = require(Shared.logic.Guild)
 local Logic = require(Shared.logic.GuildeJoueurs)
 local MarketDepot = require(Shared.logic.MarketDepot)
@@ -33,6 +36,12 @@ local CraftingService = require(script.Parent.CraftingService)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local ForgeService = require(script.Parent.ForgeService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
+local NomMagasin = require(script.Parent.Parent.persistence.NomMagasin)
+-- Drapeau `courrier` : les dépôts sont notés dans le document de guilde (lecture ailleurs).
+local CourrierService = if (ServerConfig.features :: any).courrier == true
+	then require(script.Parent.CourrierService)
+	else nil
 
 export type Store = {
 	get: (key: string) -> (boolean, any),
@@ -394,6 +403,18 @@ local function townOrHome(player: Player): string
 	return townOf(player) or DataSchema.HOME_TOWN
 end
 
+-- Ce que la guilde a reçu depuis la dernière fois : pas ses propres dépôts, rien d'avant son arrivée.
+local function mail(player: Player, id: string, doc: any)
+	local member = doc and doc.members and doc.members[tostring(player.UserId)]
+	if CourrierService ~= nil and member ~= nil and doc.courrier ~= nil then
+		local me = tostring(player.UserId)
+		local bloc = doc.courrier[Courrier.GUILDE]
+		CourrierService.relever(player, "guilde:" .. id, bloc, function(line: any): boolean
+			return line.par ~= me and line.at >= (member.joinedAt or 0)
+		end)
+	end
+end
+
 -- Envoie une opération déjà sauvegardée et range la réponse. nil : sans réponse, elle reste en attente.
 local function send(player: Player, data: any, op: any): Logic.Outcome?
 	local outcome: Logic.Outcome? = nil
@@ -401,6 +422,10 @@ local function send(player: Player, data: any, op: any): Logic.Outcome?
 	local ok = store.update(docKey(op.guild), function(raw: any): any
 		local doc, result = Logic.apply(raw, op, player.UserId, GuildeData, clock())
 		outcome, written = result, doc
+		if CourrierService ~= nil and doc ~= nil and result.ok and op.kind == "deposit" then
+			local line = Courrier.depotGuilde(op, tostring(player.UserId), player.DisplayName)
+			pcall(Courrier.noter, doc, Courrier.GUILDE, line, clock())
+		end
 		return doc
 	end)
 	-- Profil libéré pendant l'attente : la prochaine connexion relira l'opération et la renverra.
@@ -411,6 +436,9 @@ local function send(player: Player, data: any, op: any): Logic.Outcome?
 	Logic.settle(data, op.id, outcome, townOrHome(player), ClassData.maxBooksPerPlayer)
 	if written ~= nil then
 		notify(written, op.guild)
+		for _, other in Players:GetPlayers() do
+			mail(other, op.guild, written)
+		end
 	else
 		cache[op.guild] = nil
 	end
@@ -589,6 +617,7 @@ local function found(player: Player, name: string): any
 	end
 	known[userId] = id
 	AuditLog.record("guild_found", { userId = userId, guild = id })
+	pcall(SuccesEnvois.envoyer, player, "guildJoined")
 	return reply(player, true)
 end
 
@@ -612,7 +641,8 @@ local function invite(player: Player, targetId: number): any
 		local offers = invites[targetId] or {}
 		invites[targetId] = offers
 		offers[id] = { name = doc.name, from = player.DisplayName, at = clock() }
-		RemoteService.push(target :: Player, "GuildeJoueursInvite", {
+		local invited = target :: Player
+		RemoteService.push(invited, "GuildeJoueursInvite", {
 			guild = id,
 			name = display(doc.name, player.UserId),
 			from = player.DisplayName,
@@ -661,6 +691,7 @@ local function answer(player: Player, id: string, accept: boolean): any
 	end
 	known[userId] = id
 	AuditLog.record("guild_join", { userId = userId, guild = id })
+	pcall(SuccesEnvois.envoyer, player, "guildJoined")
 	return reply(player, true)
 end
 
@@ -674,13 +705,17 @@ local function leave(player: Player): any
 	if id == nil then
 		return reply(player, false, "pas_membre")
 	end
-	local ok, reason, doc = mutate(id, function(guild, _, now)
+	local ok, reason, doc = mutate(id, function(guild, raw, now)
 		local sole = next(guild.members) == userId and next(guild.members, userId) == nil
 		if sole then
 			for _, amount in guild.bank do
 				if amount > 0 then
 					return false, "coffre_non_vide"
 				end
+			end
+			-- Les meubles de l'étage et du carton partiraient avec la guilde : même refus (drapeau `etageGuilde`).
+			if (ServerConfig.features :: any).etageGuilde == true and Etage.furnished(raw) then
+				return false, "etage_non_vide"
 			end
 		end
 		return Guild.leave(guild, userId, now)
@@ -801,7 +836,8 @@ function GuildeJoueursService.replayAll()
 end
 
 local function dataStore(): Store
-	local remote = game:GetService("DataStoreService"):GetDataStore(GuildeData.storeName)
+	local remote = game:GetService("DataStoreService")
+		:GetDataStore(NomMagasin(GuildeData.storeName))
 	return {
 		get = function(key: string): (boolean, any)
 			return pcall(function(): any
@@ -839,6 +875,14 @@ function GuildeJoueursService.start(injected: Deps?)
 		or function(): string
 			return game:GetService("HttpService"):GenerateGUID(false)
 		end
+	if CourrierService ~= nil then
+		CourrierService.inscrire(function(player: Player)
+			local sure, id, doc = lookup(player.UserId)
+			if sure and id ~= nil then
+				mail(player, id, doc)
+			end
+		end)
+	end
 	local function on(name: string, handler: (player: Player, ...any) -> any)
 		RemoteService.on(name, function(player: Player, ...: any): any
 			local args = table.pack(...)

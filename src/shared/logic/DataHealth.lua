@@ -17,6 +17,9 @@ export type Report = { ok: boolean, problems: { string } }
 local DataSchema = if script ~= nil
 	then require(script.Parent.DataSchema)
 	else (require :: any)("./DataSchema")
+local RiftData = (require :: any)(
+	if game ~= nil then script.Parent.Parent.data.RiftData else "../data/RiftData"
+)
 
 -- Une anomalie détectée. `fixed` indique si la réparation l'a corrigée.
 type Entry = { message: string, fixed: boolean }
@@ -1727,6 +1730,50 @@ local function checkPoints(entries: { Entry }, data: { [any]: any }, rules: Poin
 end
 
 -- Parcourt le profil sur une copie et renvoie cette copie avec la liste des anomalies.
+-- Montures : on garde tout ce qui est lisible, car elles se paient en écus.
+local function checkMounts(entries: { Entry }, data: any)
+	local value = data.mounts
+	if value == nil or DataSchema.mountsValid(value) then
+		return
+	end
+	local owned: { [string]: boolean } = {}
+	local chosen: string? = nil
+	if type(value) == "table" then
+		if type(value.owned) == "table" then
+			for id, held in value.owned do
+				if type(id) == "string" and #id <= 64 and held then
+					owned[id] = true
+				end
+			end
+		end
+		if type(value.chosen) == "string" then
+			chosen = value.chosen
+		end
+	end
+	data.mounts = { owned = owned, chosen = chosen }
+	note(entries, "mounts : forme illisible, montures lisibles gardées", true)
+end
+
+-- Compteur d'éclats de la Fêlure : jamais refusé. Ouverture lisible mais nombre illisible : compté comme plein.
+local function checkRiftShards(entries: { Entry }, data: any)
+	local value = data.felure
+	if value == nil then
+		return
+	end
+	if type(value) ~= "table" or type(value.id) ~= "string" or #value.id > 64 then
+		data.felure = nil
+		note(entries, "felure : illisible, retiré", true)
+	elseif
+		type(value.pris) ~= "number"
+		or value.pris % 1 ~= 0
+		or value.pris < 0
+		or value.pris > DataSchema.LIMITS.counter
+	then
+		value.pris = RiftData.PER_PLAYER
+		note(entries, "felure.pris : illisible, limite comptée comme atteinte", true)
+	end
+end
+
 local function scan(data: any, rules: PointRules?): (any, { Entry })
 	local entries: { Entry } = {}
 	if type(data) ~= "table" then
@@ -1738,6 +1785,8 @@ local function scan(data: any, rules: PointRules?): (any, { Entry })
 		restoreLevel(entries, copy, rules)
 	end
 	checkProfile(entries, copy)
+	checkMounts(entries, copy)
+	checkRiftShards(entries, copy)
 	if rules ~= nil then
 		checkPoints(entries, copy, rules)
 	end

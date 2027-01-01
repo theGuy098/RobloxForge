@@ -1,15 +1,22 @@
 # Branchement : combats des boss qui n'en avaient pas (agent phases_boss)
 
-Drapeau `bossPhasesNouveaux` (éteint). **Les fiches sont prêtes et simulées, mais aucun service ne les joue encore dans le monde** : allumer le drapeau seul ne change rien. Rien n'est vu dans Studio.
+Drapeaux `bossPhasesNouveaux` **et** `bossTelegraph` (il faut les deux : sans le second le joueur ne verrait pas les zones). Éteints : rien ne change. Rien n'est vu dans Studio.
 
-Fichiers : `src/shared/data/boss/` (`Formes`, `Catalogue`, une fiche par boss), `src/shared/data/textes/BossNouveaux.lua`, `tests/BossNouveaux.spec.lua`.
+Fichiers : `src/shared/data/boss/`, `src/shared/data/textes/BossNouveaux.lua`, `src/server/services/BossMondeCombat.lua` (neuf), `tests/{BossNouveaux,BossMondeCombat}.spec.lua`.
+Raccords : `WorldService.lua` (création, gardien, coups, réapparition), `MonsterService.lua` (un boss piloté ne poursuit ni n'attaque), `DungeonService.lua` (`bossKilled` à la victoire, sans drapeau : succès et quêtes seulement, ni butin ni XP en plus), un test ajouté à `DungeonService.spec.lua`.
 
-## À brancher (pilote)
-1. `ServerConfig.lua` `features` : `bossPhasesNouveaux = false,` (et `FeatureFlags.spec.lua`).
-2. `StringsExtra.lua` : `BossNouveaux = optional("BossNouveaux", "bossPhasesNouveaux"),`
-3. Le jouer (à écrire) : `Catalogue.pour(espece, ServerConfig.features)` rend une fiche au format de `logic/DungeonBoss` (`new`, `tick`, `hurt`, `stagger`), comme `DungeonRun` le fait pour un donjon ; annonces par le même message `BossTelegraph` que `DungeonLocalHost.telegraph`. Côté monde, les 11 créatures sont aujourd'hui des monstres rares (`creatures_rares`, `Boss = false`, PV x1,6) : il faut que `WorldService` leur donne `healthSeconds` x dégâts de référence, `Boss = true`, et coupe leurs attaques ordinaires (`MonsterService`).
-4. Poses : ajouter dans `data/monstres/gestes_attaques.lua`, `boss`, la ligne `[id] = { [attaque] = skill.gesture }` de chaque fiche (gestes communs déjà vérifiés pour chaque corps).
-5. `gardien_de_la_forge` (quête c8_09) n'a ni modèle ni apparition : à poser au repère `gardien_de_la_forge`.
+## Fichiers réservés (pilote)
+- `ServerConfig.lua` : le drapeau et le texte sont déjà déclarés. Pour essayer, ajouter `"bossPhasesNouveaux",` au profil qui a déjà `"bossTelegraph"` (commentaire du drapeau : « service prêt »).
+- Aucun `init` : `WorldService` démarre le service. Aucun remote neuf.
+- `data/monstres/gestes_attaques.lua`, table `boss` (autre agent) : `[id] = { [attaque] = skill.gesture }` de chaque fiche pour les poses (gestes vérifiés pour chaque corps).
+
+## Ce qui se passe en jeu
+- Le repaire de la créature rare n'en a plus qu'une : boss endormi, réveil à 45 studs, attaques annoncées, vie pour un joueur = `healthSeconds`, renforcé par combattant (`BossScaling`, même sans `bossEchelle`).
+- Plus personne à 90 studs pendant 6 s : il rentre, vie rendue, anciens coups oubliés. Mort : butin de boss partagé, un `bossKilled` par vainqueur, retour après 900 s.
+- `gardien_de_la_forge` : niveau 191, modèle `golem_duo_noir_blanc` x2 (les espèces de forge du bestiaire sont retirées tant que leur modèle n'est pas prêt). Posé à (9760, -16720), replat sec de la terrasse de la cathédrale : à plus de 250 studs de tout point d'histoire (test : plus de 150) et hors des villes. Il ne frappe pas à plus de 90 studs : aucune scène de c8_09 n'est à sa portée. Hauteur : le terrain, sinon la carte si `terrainContinent` est allumé, sinon il n'apparaît pas.
+
+## À regarder dans Studio
+Zones visibles et au bon endroit (sol en pente), taille du boss face à ses zones, la poussée de certaines attaques, le replat du gardien (bâtiments de la cathédrale : non vérifiés ici).
 
 ## Boss (simulation : joueur moyen au niveau du boss, le vrai moteur `DungeonBoss`)
 Seul : 60 combats. Trois : 40. Sans esquiver, personne ne gagne (0 %). Toutes les attaques ont au moins 1,2 s de signal.
@@ -30,7 +37,7 @@ Seul : 60 combats. Trois : 40. Sans esquiver, personne ne gagne (0 %). Toutes le
 | gardien_de_la_forge | 191, forge | soufflet, marteau à parer, trempe | 3 | 85 %, 3 min 50 | 100 %, 2 min 52 |
 
 ## Tests
-`lune run tools/lune/run_tests BossNouveaux` (5/5, imprime le tableau). Après branchement : `StringsExtra FeatureFlags`.
+`BossNouveaux` 5/5, `BossMondeCombat` 10/10 (drapeaux éteints, réveil, trois joueurs, phase, départ, mort, gardien et sa distance), `DungeonService` 20/20, `BossMondeServeur` 12/12, `DungeonSimulation` 35/35.
 
 ## Non prouvé
-Durées calculées avec les dégâts de référence (plus courtes avec une bonne arme). Le joueur simulé se place sans erreur quand il réagit : le ressenti au téléphone reste à régler. Lisibilité des zones nombreuses (pétales, bordées) à regarder dans Studio.
+Durées calculées avec les dégâts de référence (plus courtes avec une bonne arme). Le joueur simulé se place sans erreur quand il réagit. Le dessin côté client, l'animation et le modèle agrandi du gardien n'ont pas été vus.

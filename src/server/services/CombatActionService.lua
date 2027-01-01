@@ -24,6 +24,7 @@ local GameEvents = require(script.Parent.GameEvents)
 local LoadoutService = require(script.Parent.LoadoutService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 local HEIGHT = 14 -- écart vertical maximal entre l'attaquant et sa cible
 local VIEW = 240 -- distance de diffusion des effets aux autres joueurs
@@ -177,6 +178,7 @@ type Strike = {
 	knockback: number,
 	stun: number,
 	finisher: boolean,
+	combo: boolean?, -- dernier coup d'un enchaînement d'attaques (succès)
 }
 
 local function statusesOn(): boolean
@@ -236,6 +238,7 @@ local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe 
 			)
 		end
 		foe.damage(amount, actor.player)
+		pcall(SuccesEnvois.degats, actor.player, foe, amount)
 		if statusesOn() and not foe.player and foe.alive() then
 			Statuts.frapper(statusBoard, foe.key, foe, {
 				category = actor.category,
@@ -250,6 +253,9 @@ local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe 
 			hits,
 			{ position = at, size = foe.part.Size.X, amount = amount, critical = isCritical }
 		)
+	end
+	if strike.combo and #hits > 0 then
+		pcall(SuccesEnvois.combo, actor.player, targets)
 	end
 	if #hits > 0 then
 		broadcast(actor, {
@@ -424,6 +430,7 @@ local function attack(actor: Actor, yaw: number, aim: Vector3)
 				knockback = data.knockback[index],
 				stun = if finisher then 0.35 else 0,
 				finisher = finisher,
+				combo = finisher,
 			})
 		end)
 	end
@@ -664,6 +671,7 @@ local function defend(player: Player, source: { part: BasePart, effects: any }?)
 	inCombat(player, state)
 	local now = os.clock()
 	if now < state.invulnerableUntil then
+		pcall(SuccesEnvois.esquive, player, source, state.invulnerableUntil)
 		return 0
 	end
 	if not state.guarding then
@@ -685,6 +693,7 @@ local function defend(player: Player, source: { part: BasePart, effects: any }?)
 	end
 	local parried = now - state.guardSince <= Balance.guard.parryWindow
 	if parried then
+		pcall(SuccesEnvois.parade, player, source, state.guardSince)
 		table.insert(
 			source.effects,
 			{ type = "stun", expiresAt = now + Balance.guard.parryStun, magnitude = 1 }

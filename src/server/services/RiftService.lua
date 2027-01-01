@@ -13,6 +13,8 @@ local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 export type Deps = {
 	-- Place de l'éclat `index` ; nil = pas encore posable (terrain absent), on réessaiera.
 	shardPosition: (opening: Rift.Opening, index: number) -> Vector3?,
+	-- Profil du joueur (le compteur d'éclats y est écrit) ; nil s'il n'est pas chargé.
+	profile: (player: Player) -> any?,
 	-- Reste-t-il de la place dans le sac ?
 	hasRoom: (player: Player, materialId: string) -> boolean,
 	-- Ajoute la matière au sac ; faux si le profil refuse.
@@ -46,6 +48,10 @@ local function harvest(player: Player, shard: number): any
 	if position == nil or root == nil or (root.Position - position).Magnitude > RiftData.REACH then
 		return { ok = false, reason = "too_far" }
 	end
+	local profile = injected.profile(player)
+	if profile == nil then
+		return { ok = false, reason = "closed" }
+	end
 	local ok, reason = Rift.harvest(
 		current,
 		opening,
@@ -57,7 +63,8 @@ local function harvest(player: Player, shard: number): any
 		end,
 		function()
 			return injected.grant(player, RiftData.MATERIAL, 1)
-		end
+		end,
+		profile
 	)
 	if not ok then
 		return { ok = false, reason = reason }
@@ -224,6 +231,9 @@ local function worldDeps(): Deps
 			end
 			local at = ground(x, z)
 			return if at ~= nil then at + Vector3.new(0, 1.6, 0) else nil
+		end,
+		profile = function(player)
+			return DataService.get(player)
 		end,
 		hasRoom = function(player, materialId)
 			local data: any = DataService.get(player)

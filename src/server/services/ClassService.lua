@@ -16,6 +16,7 @@ local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 local classes = Classes.new(ClassData, ProgressionData.stats.affinity)
 local books = Books.new({
@@ -97,6 +98,9 @@ function ClassService.grantBook(player: Player, classId: string): (boolean, stri
 		"book_granted",
 		{ userId = player.UserId, classId = classId, ok = ok, reason = reason }
 	)
+	if ok then
+		pcall(SuccesEnvois.envoyer, player, "bookObtained")
+	end
 	push(player, data)
 	return ok, reason, classId
 end
@@ -118,6 +122,9 @@ function ClassService.start()
 			return reply(player, data, false, "too_far")
 		end
 		local ok, reason = books.buy(data, classId, newBookId())
+		if ok then
+			pcall(SuccesEnvois.envoyer, player, "bookObtained")
+		end
 		AuditLog.record(
 			"book_bought",
 			{ userId = player.UserId, classId = classId, ok = ok, reason = reason }
@@ -133,6 +140,7 @@ function ClassService.start()
 		local ok, reason = books.equip(data, bookId, os.time())
 		if ok then
 			AuditLog.record("class_equipped", { userId = player.UserId, classId = data.classId })
+			pcall(SuccesEnvois.envoyer, player, "classChosen")
 			print(
 				string.format(
 					"[RobloxForge] %s : classe équipée (%s)",

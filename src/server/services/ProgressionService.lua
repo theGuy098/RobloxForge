@@ -26,6 +26,7 @@ local ForgeFeux = require(script.Parent.ForgeFeux)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local GameEvents = require(script.Parent.GameEvents)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 local progression = Progression.new(ProgressionData.xp)
 local goldRandom = Random.new()
@@ -170,7 +171,13 @@ function ProgressionService.grant(player: Player, xpAmount: number, ecuAmount: n
 	local result = progression.applyXp(data.level, data.xp, xpAmount)
 	data.level = result.level
 	data.xp = result.xp
+	local ecusBefore = data.ecus
 	data.ecus = math.min(DataSchema.LIMITS.counter, data.ecus + math.max(0, math.floor(ecuAmount)))
+	pcall(SuccesEnvois.cumuler, player, "goldEarned", data.ecus - ecusBefore)
+	local cut = math.max(0, math.floor(ecuAmount)) - (data.ecus - ecusBefore)
+	if cut > 0 then
+		AuditLog.record("reward_cut", { userId = player.UserId, ecus = cut }, "warn")
+	end
 	if result.levelsGained > 0 then
 		-- Profil converti : les stats montent seules, aucun point à répartir.
 		local points = if StatsAuto.converti(data)
@@ -255,6 +262,7 @@ function ProgressionService.start()
 		local data = DataService.get(player)
 		if data ~= nil then
 			data.introSeen = true
+			pcall(SuccesEnvois.envoyer, player, "introSeen")
 		end
 		return nil
 	end)

@@ -151,6 +151,14 @@ local function buy(player: Player, npcId: string, offerId: string, count: number
 	if data.ecus - TradeGel.frozenEcus(player) < total then
 		return reply(player, npc, false, "in_trade")
 	end
+	-- Un achat payé ne doit jamais être rogné par le plafond d'une pile.
+	local stack = if offer.kind == "consumable"
+		then data.consumables
+		elseif offer.kind == "material" then data.materials
+		else nil
+	if stack and (stack[offer.ref] or 0) + count > DataSchema.LIMITS.counter then
+		return reply(player, npc, false, "inventory_full")
+	end
 	-- Livraison d'abord (le sac peut être plein), paiement ensuite.
 	if offer.kind == "consumable" then
 		data.consumables[offer.ref] =

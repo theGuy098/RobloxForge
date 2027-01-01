@@ -13,6 +13,7 @@ local BalanceTuningApply = require(Shared.logic.BalanceTuningApply)
 local Bestiary = require(Shared.data.Bestiary)
 local BossRespawn = require(Shared.data.donjons.Reapparition)
 local BossScaling = require(Shared.logic.BossScaling)
+local CarteRelief = require(Shared.logic.CarteRelief)
 local LocalZones = require(Shared.logic.LocalZones)
 local Reapparition = require(Shared.logic.MonsterAIReapparition)
 local CombatConfig = require(Shared.data.CombatConfig)
@@ -37,6 +38,8 @@ local FinisherService = require(script.Parent.FinisherService)
 local MonsterService = require(script.Parent.MonsterService)
 local GameEvents = require(script.Parent.GameEvents)
 local ProgressionService = require(script.Parent.ProgressionService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
+local BossMondeCombat = require(script.Parent.BossMondeCombat)
 
 type Monster = MonsterService.Monster
 
@@ -326,6 +329,20 @@ local function makeMonster(nameKey: string, level: number, ground: Vector3, yaw:
 		),
 	}
 	addLabel(part, "", size.Y / 2 + 1.6)
+	-- Boss de data/boss (drapeaux bossPhasesNouveaux et bossTelegraph) : nil, donc rien ne change, s'ils sont éteints.
+	local fiche = if rare ~= nil then BossMondeCombat.fiche(rare.id) else nil
+	if fiche ~= nil then
+		part:SetAttribute("Boss", true)
+		monster.body.boss = true
+		monster.health = math.floor(
+			ProgressionService.referenceDamage(level)
+					/ CombatConfig.attackCooldown
+					* fiche.healthSeconds
+				+ 0.5
+		)
+		monster.maxHealth = monster.health
+		BossMondeCombat.adopte(monster, fiche)
+	end
 	refreshLabel(monster)
 	return monster
 end
@@ -347,6 +364,11 @@ local function setupMonsters(world: Instance, folder: Instance)
 		local count = camp:GetAttribute("Count") :: number
 		local radius = camp:GetAttribute("Radius") :: number
 		local nameKey = camp:GetAttribute("NameKey") :: string
+		-- Un boss est seul dans son repaire.
+		local rare = CreaturesRares.byKey[nameKey]
+		if rare ~= nil and BossMondeCombat.fiche(rare.id) ~= nil then
+			count = 1
+		end
 		for i = 1, count do
 			local angle = i / count * math.pi * 2
 			local reach = radius * (0.35 + 0.2 * (i % 3))
@@ -986,7 +1008,10 @@ local function joinFight(monster: Monster, player: Player, amount: number)
 	if fight.damage[id] == nil then
 		fight.damage[id] = 0
 		table.insert(fight.order, id)
-		if (ServerConfig.features :: any).bossEchelle == true then
+		if
+			(ServerConfig.features :: any).bossEchelle == true
+			and not BossMondeCombat.pilote(monster)
+		then
 			local factors = BossScaling.factors(#fight.order)
 			local maxHealth = math.floor(fight.baseHealth * factors.hpMul + 0.5)
 			local left = monster.health / monster.maxHealth
@@ -1065,14 +1090,25 @@ local function kill(monster: Monster, player: Player)
 		position = at,
 		camp = monster.part.Name,
 	}
+	pcall(SuccesEnvois.monstre, fact, rare or (isBoss and not monster.body.boss), gameHour)
 	for _, winner in winners do
 		if monster.body.boss then
-			pcall(GameEvents.emit, winner.player, "bossKilled", {
+			local charge = {
 				target = monster.vfxId,
 				species = fact.species,
 				zone = fact.zone,
 				region = fact.region,
-			})
+			}
+			pcall(
+				SuccesEnvois.bossTue,
+				fights[monster],
+				monster.part,
+				winner.player,
+				player,
+				#winners,
+				charge
+			)
+			pcall(GameEvents.emit, winner.player, "bossKilled", charge)
 		else
 			pcall(GameEvents.emit, winner.player, "monsterKilled", table.clone(fact))
 		end
@@ -1085,8 +1121,10 @@ local function kill(monster: Monster, player: Player)
 		-- Annonce du boss de monde : une seule fois par mort.
 		pcall(GameEvents.emit, player, "kill", { target = monster.vfxId })
 		local reward = LootService.bossReward(monster.vfxId, monster.level)
+		pcall(SuccesEnvois.butinDe, reward, monster.vfxId)
 		LootService.sharedDrop(winners, "boss", reward)
 	elseif type(wildlife) == "string" then
+		pcall(SuccesEnvois.envoyer, player, "wildlifeSeen")
 		LootService.wildlifeDrop(player, wildlife, monster.level)
 	elseif isBoss then
 		local reward = LootService.monsterReward(
@@ -1126,7 +1164,7 @@ local function kill(monster: Monster, player: Player)
 	if gui then
 		gui.Enabled = false
 	end
-	local respawn = if rare
+	local respawn = if rare and not BossMondeCombat.pilote(monster)
 		then CreaturesRares.RESPAWN_SECONDS
 		else Reapparition.delai(
 			monster.vfxId,
@@ -1155,8 +1193,16 @@ local function damageMonster(monster: Monster, amount: number, player: Player)
 		return
 	end
 	local dealt = math.floor(amount + 0.5)
+	local pilote = BossMondeCombat.pilote(monster)
+	if pilote then
+		dealt = BossMondeCombat.encaisse(monster, dealt, player)
+		if dealt <= 0 then
+			return
+		end
+	end
 	if dealt > 0 and monster.part:GetAttribute("Boss") == true then
 		joinFight(monster, player, dealt)
+		pcall(SuccesEnvois.combat, fights[monster], monster.part, monster.vfxId, player)
 	end
 	monster.health -= dealt
 	refreshLabel(monster)
@@ -1175,7 +1221,7 @@ local function damageMonster(monster: Monster, amount: number, player: Player)
 		if state and not state.species.defends then
 			-- Un animal qui ne se défend pas s'enfuit quand on le frappe (Faune.decide), il ne riposte pas.
 			state.provokedUntil = os.clock() + Faune.config.provokedFlee
-		else
+		elseif not pilote then
 			MonsterService.provoke(monster, player)
 		end
 	end
@@ -1211,6 +1257,69 @@ local function makeIntro(folder: Instance, position: Vector3)
 	SlimeIntroModel.build(position).Parent = folder
 end
 
+-- Le gardien de la forge n'a ni camp ni modèle à lui : posé au repère de la quête c8_09 avec l'allure du golem à
+-- veines de braise, agrandi (les espèces de forge du bestiaire n'ont pas encore leur nouveau modèle).
+-- Le lieu : un replat sec de la terrasse de la cathédrale (altitude 2000), à plus de 250 studs de tout point
+-- d'histoire. Il ne frappe pas à plus de 90 studs de chez lui : aucune scène n'est à sa portée
+-- (tests/BossMondeCombat.spec.lua garde la distance). Sans sol à cet endroit (carte pas construite), rien.
+local GARDIEN = { x = 9760, z = -16720, modele = "golem_duo_noir_blanc", echelle = 2 }
+
+-- Sol au point (x, z). Le terrain du continent s'écrit autour des joueurs : s'il n'est pas encore là au démarrage,
+-- la hauteur est celle de la carte, qu'il suivra.
+local function solDuGardien(): Vector3?
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Include
+	params.FilterDescendantsInstances = { Workspace.Terrain }
+	local hit =
+		Workspace:Raycast(Vector3.new(GARDIEN.x, 3000, GARDIEN.z), Vector3.new(0, -3400, 0), params)
+	if hit ~= nil then
+		return hit.Position
+	end
+	if (ServerConfig.features :: any).terrainContinent ~= true then
+		return nil
+	end
+	local relief = CarteRelief.new((require :: any)(Shared.data.carte))
+	return Vector3.new(GARDIEN.x, relief.height(GARDIEN.x, GARDIEN.z), GARDIEN.z)
+end
+
+local function setupGardien(folder: Instance)
+	local fiche = BossMondeCombat.fiche("gardien_de_la_forge")
+	local modele = CreaturesRares.byKey[CreaturesRares.nameKey(GARDIEN.modele)]
+	if fiche == nil or modele == nil then
+		return
+	end
+	local sol = solDuGardien()
+	if sol == nil then
+		return
+	end
+	local species = {
+		id = GARDIEN.modele,
+		name = Strings.get(fiche.nameKey),
+		colors = { modele.color },
+		size = modele.size[1] * GARDIEN.echelle,
+		silhouette = modele.silhouette,
+		healthFactor = 1,
+		damageFactor = modele.damageFactor,
+		flying = false,
+		variantOf = GARDIEN.modele,
+	}
+	local monster = makeWild({ species = species, boss = true }, fiche.niveau, sol, 0)
+	monster.part:SetAttribute("VariantScale", GARDIEN.echelle)
+	-- Son butin, son fait « bossKilled » et sa fiche portent son nom, pas celui du modèle.
+	monster.vfxId = fiche.id
+	monster.health = math.floor(
+		ProgressionService.referenceDamage(fiche.niveau)
+				/ CombatConfig.attackCooldown
+				* fiche.healthSeconds
+			+ 0.5
+	)
+	monster.maxHealth = monster.health
+	BossMondeCombat.adopte(monster, fiche)
+	refreshLabel(monster)
+	monster.part.Parent = folder
+	table.insert(monsters, monster)
+end
+
 function WorldService.start(world: Instance)
 	local folder = Instance.new("Folder")
 	folder.Name = "Greybox"
@@ -1221,6 +1330,7 @@ function WorldService.start(world: Instance)
 	setupPlaces(world)
 	setupHarvest(world)
 	setupMonsters(world, folder)
+	setupGardien(folder)
 	folder.Parent = Workspace
 	MonsterService.start(monsters, world:GetAttribute("Continent") == true, healed)
 	local params = RaycastParams.new()
@@ -1275,6 +1385,7 @@ function WorldService.start(world: Instance)
 			end
 		end
 	end)
+	BossMondeCombat.demarre(healed)
 	CombatService.registerFoes(foes)
 	AuditLog.record("world_ready", { monsters = #monsters })
 end

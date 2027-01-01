@@ -11,8 +11,9 @@ Rien de tout cela n'a encore été vu dans Studio. Avance **un groupe à la fois
 **Si ça rate** (pour tous les groupes) : arrête Play, puis dis à Claude « retire le groupe N du profil tranche ».
 Envoie la capture et les lignes rouges de la fenêtre **Output** (`[RobloxForge] ...`).
 
-**Attention, accès aux API** (Game Settings, Security) : guildes, comptoirs, quêtes rares et monde commun écrivent
-alors dans les **vraies** données du jeu, même depuis Studio. La sauvegarde à part de `tranche` ne les couvre pas.
+**Accès aux API** (Game Settings, Security) : avec `tranche`, tout s'écrit à part du vrai jeu (sauvegarde, guildes,
+comptoirs, quêtes rares, monde commun, classements) : le nom de chaque magasin finit par `_tranche`.
+**Seulement avec `tranche`** : tout autre profil (`val_daube`...) écrit dans les vraies données.
 
 ## Groupe 0 : `tranche` telle quelle
 - Avant : rien de neuf. Voir : tu arrives au Val d'Aube, la ligne « profil « tranche » : ... 0 en erreur » dans Output.
@@ -49,14 +50,14 @@ Drapeaux : `contratsRegions` (a besoin de `guilde`), `guildeJoueurs`, `etageGuil
 - Avant : rien.
 - Voir : « Ma guilde » dans le menu : créer une guilde ; à la Tour, l'ascenseur de l'étage de guilde.
   Les contrats hors du Val ne se voient qu'avec un haut niveau.
-- Risque : ascenseur mal placé. Les guildes créées restent dans les vraies données ; sans accès aux API, erreurs.
+- Risque : ascenseur mal placé. Sans accès aux API, erreurs.
 
 ## Groupe 6 : commerce entre joueurs
 Drapeaux : `boutiquesLouees`, `contratsJoueurs`
 - Avant : rien. `coffres` (déjà dans tranche) n'est pas obligatoire.
 - Voir : près du coffre d'une ville, les comptoirs à louer et le tableau des commandes.
 - Risque : écus ou objets perdus. Essaie avec peu, à deux joueurs. En Studio, les commandes sont oubliées après
-  Stop ; les comptoirs, eux, écrivent dans les vraies données.
+  Stop ; les comptoirs, eux, sont gardés (à part du vrai jeu).
 
 ## Groupe 7 : histoire longue
 Drapeaux : `presenceRecit`, `chapitre4` (tous deux ont besoin de `story`, déjà là), `quetesRares`
@@ -86,7 +87,7 @@ Drapeaux : `worldState`, puis `chantiers` et `cityAttacks` (sans `worldState`, c
 - Avant : accès aux API activé (lis l'avertissement en haut de page).
 - Voir : un chantier avec une invite pour donner des matières. Une ville n'est attaquée qu'une fois par semaine,
   entre 15 h et 21 h UTC.
-- Risque : l'état du monde est commun à tous les serveurs : ce que tu donnes à un chantier reste dans le vrai jeu.
+- Risque : l'état du monde est commun à tous les serveurs d'essai : un don à un chantier y reste d'un essai à l'autre.
 
 ## Groupe 11 : justice (en dernier, à deux joueurs)
 Drapeaux : `pvp` (a besoin de `death`), `crime`, `prison`, `gardes`

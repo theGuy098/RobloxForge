@@ -3,6 +3,7 @@
 -- tout avant d'écrire. Un objet à 0 est brisé, jamais détruit : il se répare toujours.
 
 local AtelierData = require("../data/AtelierData")
+local DataSchema = require("./DataSchema")
 local Durability = require("./Durability")
 local ItemHistory = require("./ItemHistory")
 
@@ -101,6 +102,17 @@ function Repair.applyFor(
 ): (Quote?, any)
 	if owner == artisan then
 		return nil, "unknown_smith"
+	end
+	-- La part de l'artisan doit tenir dans sa bourse : sinon on refuse avant de faire payer.
+	local item = owner.items[itemId]
+	if item ~= nil then
+		local price = Repair.quote(item, { kind = "artisan", forgeLevel = artisan.forgeLevel })
+		if price ~= nil then
+			local due = math.floor(price.price * AtelierData.repair.artisanShare)
+			if due > 0 and artisan.ecus + due > DataSchema.LIMITS.counter then
+				return nil, "smith_wallet_full"
+			end
+		end
 	end
 	local quote, reason = Repair.apply(
 		owner,

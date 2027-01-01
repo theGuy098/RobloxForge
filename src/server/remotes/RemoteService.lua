@@ -41,9 +41,19 @@ local handlers: { [string]: Handler } = {}
 local guard: RemoteGuard.Guard? = nil
 local remotesFolder: Folder? = nil
 
+local observers: { [string]: { (player: Player, ...any) -> () } } = {}
+
 function RemoteService.on(name: string, handler: Handler)
 	assert(handlers[name] == nil, "handler already registered for " .. name)
 	handlers[name] = handler
+end
+
+-- Écoute, sans répondre, les appels valides d'un remote traité par un autre service (ex. : une attaque
+-- fait descendre de monture).
+function RemoteService.observe(name: string, observer: (player: Player, ...any) -> ())
+	local list = observers[name] or {}
+	table.insert(list, observer)
+	observers[name] = list
 end
 
 -- Envoie un événement serveur vers un client (remote déclaré avec le type "serverEvent").
@@ -106,6 +116,12 @@ local function process(
 	if handler == nil then
 		AuditLog.record("remote_unhandled", { userId = player.UserId, remote = name }, "warn")
 		return false, nil
+	end
+	local watching = observers[name]
+	if watching ~= nil then
+		for _, observer in watching do
+			pcall(observer, player, ...)
+		end
 	end
 	local success, result = pcall(handler, player, ...)
 	if not success then

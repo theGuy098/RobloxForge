@@ -29,6 +29,7 @@ local CombatService = require(script.Parent.CombatService)
 local ForgeFeux = require(script.Parent.ForgeFeux)
 local PlayerService = require(script.Parent.PlayerService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 export type Position = DeathFlow.Position
 
@@ -397,6 +398,7 @@ function DeathService.settle(player: Player, character: Model): DeathFlow.Report
 		showBag(player.UserId, lot, where)
 	end
 	changed(player)
+	pcall(SuccesEnvois.mort, player, report.cause)
 	RemoteService.push(player, "DeathState", {
 		cause = report.cause,
 		xpLost = report.xpLost,

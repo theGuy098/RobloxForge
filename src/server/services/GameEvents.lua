@@ -35,6 +35,7 @@ local QUEST_RECEIVERS = {
 	{ service = "GuildeService", flag = "guilde" },
 	{ service = "QueteRareService", flag = "quetesRares" },
 	{ service = "BossConnusService", flag = "pageBoss" },
+	{ service = "ProjetsGuildeService", flag = "projetsGuilde" },
 }
 
 -- Renvoie le service voisin si son drapeau de fonctionnalité est activé, qu'il existe, se charge sans
@@ -150,7 +151,9 @@ end
 -- voient pas la zone déduite ici.
 local function succesSignals(player: Player, eventName: string, payload: any): { any }
 	if SUCCES_PAR_ZONE[eventName] and (type(payload) ~= "table" or payload.zone == nil) then
-		local fields: { [string]: any } = if type(payload) == "table" then table.clone(payload) else {}
+		local fields: { [string]: any } = if type(payload) == "table"
+			then table.clone(payload)
+			else {}
 		fields.zone = GameEvents.zoneDe(player, payload)
 		payload = fields
 	end

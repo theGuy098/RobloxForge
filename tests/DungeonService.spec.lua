@@ -276,6 +276,11 @@ return function()
 				expect(m.compte("dungeonCleared", 1)).to.equal(1)
 				expect(m.butin(1, "donjon")).to.equal(1)
 				expect(m.choixPose).to.equal(true)
+				-- Le boss compte pour les succès, une fois, sans autre paiement que celui du donjon.
+				expect(m.compte("bossKilled", 1, function(c)
+					return c.target == "dormeur"
+				end)).to.equal(1)
+				expect(m.compte("bossKilled")).to.equal(1)
 				expect(m.data[1].storyFlags.dormeur).to.equal(nil)
 				m.appels.used(joueur, "choix", "nimporte")
 				expect(m.data[1].storyFlags.dormeur).to.equal(nil)

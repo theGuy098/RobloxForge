@@ -254,6 +254,32 @@ local function spec(): PageListeFiche.Spec
 				end)
 			end
 		end
+		-- Carton : rendre un meuble au coffre (il faut le faire avant de pouvoir dissoudre la guilde).
+		for id, count in state.box do
+			local title = nameOf(id)
+			add("rendre_" .. id, "poses", title, T("etage_carton", count), function()
+				local how: string? = nil
+				if not state.rights.buy then
+					how = T("etage_rang_dabord")
+				elseif not state.own then
+					how = T("etage_entre_dabord")
+				end
+				return {
+					title = title,
+					subtitle = T("etage_carton", count),
+					notes = { T("etage_rendre_note", byId[id].cost.ecus) },
+					action = {
+						caption = T("etage_rendre"),
+						blocked = how ~= nil,
+						how = how,
+						hold = true,
+						run = function()
+							send("EtageRendre", nil, id)
+						end,
+					},
+				}
+			end)
+		end
 		local layout = layoutOf()
 		local items: { HousePlan.Item } = if layout ~= nil then layout.items else {}
 		for _, item in items do

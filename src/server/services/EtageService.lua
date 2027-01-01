@@ -18,6 +18,7 @@ local DataService = require(script.Parent.Parent.persistence.DataService)
 local EtagePiece = require(script.Parent.EtagePiece)
 local PvpService = require(script.Parent.PvpService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local NomMagasin = require(script.Parent.Parent.persistence.NomMagasin)
 
 export type Store = {
 	get: (key: string) -> (boolean, any),
@@ -478,7 +479,8 @@ local function watchHurt(player: Player)
 end
 
 local function dataStore(): Store
-	local remote = game:GetService("DataStoreService"):GetDataStore(GuildeData.storeName)
+	local remote = game:GetService("DataStoreService")
+		:GetDataStore(NomMagasin(GuildeData.storeName))
 	return {
 		get = function(key: string): (boolean, any)
 			return pcall(function(): any
@@ -546,6 +548,9 @@ function EtageService.start(injected: Deps?)
 	end)
 	on("EtageRetirer", function(player: Player, id: string, x: number, z: number)
 		return change(player, { kind = "remove", id = id, x = x, z = z })
+	end)
+	on("EtageRendre", function(player: Player, id: string)
+		return change(player, { kind = "refund", id = id })
 	end)
 	on("EtageInviter", invite)
 	on("EtageExpulser", expel)

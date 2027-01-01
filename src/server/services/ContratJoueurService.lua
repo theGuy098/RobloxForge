@@ -36,6 +36,12 @@ local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 local ServicesVilleService = require(script.Parent.ServicesVilleService)
 local TradeGel = require(script.Parent.TradeGel)
+-- Drapeau `courrier` : les livraisons sont notées dans le document de la ville (lecture ailleurs).
+local Courrier = require(Shared.logic.Courrier)
+local NomMagasin = require(script.Parent.Parent.persistence.NomMagasin)
+local CourrierService = if (ServerConfig.features :: any).courrier == true
+	then require(script.Parent.CourrierService)
+	else nil
 
 local STORE_NAME = "ContratsJoueurs_v1"
 local TAG = "ContratVille"
@@ -113,6 +119,12 @@ end
 
 local function idOf(player: Player): string
 	return tostring(player.UserId)
+end
+
+local function mail(player: Player, town: string, doc: any)
+	if CourrierService ~= nil and doc ~= nil and doc.courrier ~= nil then
+		CourrierService.relever(player, "contrat:" .. town, doc.courrier[idOf(player)])
+	end
 end
 
 local function townOf(player: Player): string?
@@ -266,11 +278,21 @@ end
 -- Envoie une opération déjà sauvegardée. Sans réponse, elle reste dans le profil et repartira telle quelle.
 local function send(player: Player, data: any, op: ContratJoueur.Op): (boolean, string?, any)
 	local outcome: ContratJoueur.Outcome? = nil
-	local sent = update(op.town, function(raw: any): any
+	local transform = function(raw: any): any
 		local doc, result = ContratJoueur.apply(raw, op, os.time())
 		outcome = result
 		return doc
-	end)
+	end
+	if CourrierService ~= nil then
+		local me = idOf(player)
+		transform = Courrier.envelopper(transform, function(before: any, after: any)
+			return Courrier.commandesRemplies(before, after, me, op.town, os.time())
+		end, os.time)
+	end
+	local sent = update(op.town, transform)
+	if sent then
+		mail(player, op.town, views[op.town].doc)
+	end
 	local result = outcome
 	if not sent or result == nil or DataService.get(player) ~= data then
 		return false, "pending", nil
@@ -351,6 +373,9 @@ local function resume(player: Player)
 		local state = (data :: any).contratsJoueurs
 		if state == nil then
 			return true, nil
+		end
+		if ContratJoueur.collectEcus(data) then
+			refreshPages(player)
 		end
 		local towns = {}
 		for town in state.towns do
@@ -495,11 +520,21 @@ function ContratJoueurService.start()
 	if RunService:IsStudio() and not ServerConfig.useLiveStoreInStudio then
 		store = memoryStore()
 	else
-		store = DataStoreService:GetDataStore(STORE_NAME)
+		store = DataStoreService:GetDataStore(NomMagasin(STORE_NAME))
 	end
 	for cityId, ville in ServicesVilleData.villes do
 		local at = ville.coffre
 		ServicesVilleService.poser(TAG, cityId, at[1] + PROMPT_DX, at[2], at[3])
+	end
+	if CourrierService ~= nil then
+		CourrierService.inscrire(function(player: Player)
+			local data: any = DataService.get(player)
+			local state = data and data.contratsJoueurs
+			local towns: { [string]: any } = state and state.towns or {}
+			for town in table.clone(towns) do
+				mail(player, town, read(town))
+			end
+		end)
 	end
 	RemoteService.on("ContratsJoueursEtat", function(player: Player): any
 		resume(player)

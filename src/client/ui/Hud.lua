@@ -114,6 +114,12 @@ local OPTIONAL_PAGES: { [string]: () -> any } = {
 	quests = function()
 		return require(script.Parent.pages.QuestJournalPage)
 	end,
+	ecurie = function()
+		return require(script.Parent.pages.EcuriePage)
+	end,
+	courrier = function()
+		return require(script.Parent.pages.CourrierPage)
+	end,
 	achievements = function()
 		return require(script.Parent.pages.AchievementsPage)
 	end,
@@ -212,6 +218,13 @@ local PLACE_PAGES: { { flag: string, name: string, load: () -> any } } = {
 		name = "EtagePage",
 		load = function()
 			return require(script.Parent.pages.EtagePage)
+		end,
+	},
+	{
+		flag = "projetsGuilde",
+		name = "ProjetsGuildePage",
+		load = function()
+			return require(script.Parent.pages.ProjetsGuildePage)
 		end,
 	},
 	{
@@ -415,9 +428,13 @@ function Hud.start()
 						require(script.Parent.Parent.controllers.PvpController).state()
 					key = if attack then "crime_mode_paix" else "crime_mode_attaque"
 				end
+				local caption = wheelText(key)
+				if id == "courrier" and optionalPages.courrier then
+					caption = optionalPages.courrier.caption()
+				end
 				add({
 					id = id,
-					caption = wheelText(key),
+					caption = caption,
 					hint = if keyboard() and shortcut ~= UNKNOWN then `[{shortcut.Name}]` else nil,
 					shapes = Glyphs.get(id),
 					choose = function()

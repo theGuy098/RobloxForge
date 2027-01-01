@@ -32,6 +32,7 @@ local Ombre = require(script.Parent.Parent.factions.FactionsOmbre)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 local AuditLog = require(script.Parent.AuditLog)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 -- Réglages injectés par le démarrage.
 export type Options = {
@@ -166,6 +167,7 @@ function ReputationService.signal(
 	end
 	Amitie.witness(ReputationData, AmitieData, data, actId, city :: any, npcId, at)
 	if result.rankAfter ~= result.rankBefore then
+		pcall(SuccesEnvois.allies, player, data.reputation)
 		AuditLog.record(
 			"reputation_rank_changed",
 			{ userId = player.UserId, city = city, rank = result.rankAfter }

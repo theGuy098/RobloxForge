@@ -3,6 +3,7 @@
 -- Aucun écu n'est créé : la part « de la ville » est saisie sur le criminel, la part des victimes était déjà
 -- mise de côté. Logique pure ; `day` est le numéro du jour, `now` l'horloge du serveur.
 
+local DataSchema = require("./DataSchema")
 local Crime = require("./Crime")
 local Prison = require("./Prison")
 local CrimeData = (require :: any)(
@@ -172,10 +173,14 @@ function Bounty.claim(
 	elseif room <= 0 then
 		refusal = "daily_ecus"
 	end
-	local total, levy = 0, 0
+	local total, levy, cut = 0, 0, 0
 	if refusal == nil then
 		local seizable = math.min(theirs.bounty - theirs.deposit, math.floor(theirEcus))
 		total = math.min(theirs.deposit + seizable, room)
+		-- Prime = récompense sans « dû » : coupée à la place qui reste dans la bourse, et notée (`cut`).
+		local space = math.max(0, DataSchema.LIMITS.counter - math.ceil(myEcus))
+		cut = math.max(0, total - space)
+		total -= cut
 		levy = math.max(0, total - theirs.deposit)
 	end
 
@@ -191,7 +196,7 @@ function Bounty.claim(
 	end
 	mine.hunt = hunt
 	Crime.write(hunterData, mine)
-	return { paid = total, sentence = seconds or 0, refusal = refusal }, nil
+	return { paid = total, sentence = seconds or 0, refusal = refusal, cut = cut }, nil
 end
 
 return Bounty

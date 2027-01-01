@@ -38,6 +38,7 @@ local DataService = require(script.Parent.Parent.persistence.DataService)
 local GameEvents = require(script.Parent.GameEvents)
 local LoadoutService = require(script.Parent.LoadoutService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 local forge = Forge.new(EquipmentData)
 local catalog = Catalog.new(WeaponCatalog, MaterialData, RecipeData)
@@ -292,8 +293,15 @@ function ForgeService.addMaterial(player: Player, materialId: string, count: num
 	then
 		return false
 	end
-	data.materials[materialId] =
-		math.min(DataSchema.LIMITS.counter, (data.materials[materialId] or 0) + count)
+	local wanted = (data.materials[materialId] or 0) + count
+	data.materials[materialId] = math.min(DataSchema.LIMITS.counter, wanted)
+	if wanted > DataSchema.LIMITS.counter then
+		AuditLog.record("reward_cut", {
+			userId = player.UserId,
+			material = materialId,
+			count = wanted - DataSchema.LIMITS.counter,
+		}, "warn")
+	end
 	push(player, data)
 	return true
 end
@@ -331,6 +339,7 @@ function ForgeService.grantDrop(player: Player, drop: Loot.Drop): boolean
 		quality = if gestesSeuls() then random:NextInteger(20, 60) else nil,
 	}
 	push(player, data)
+	pcall(SuccesEnvois.objets, player, data, drop)
 	return true
 end
 
@@ -467,6 +476,7 @@ local function forgeFree(
 			itemLevel = itemLevel,
 		})
 		push(player, data)
+		pcall(SuccesEnvois.objets, player, data, data.items[armorId])
 		return {
 			ok = true,
 			itemId = armorId,
@@ -498,6 +508,7 @@ local function forgeFree(
 		itemLevel = itemLevel,
 	})
 	push(player, data)
+	pcall(SuccesEnvois.objets, player, data, data.items[itemId])
 	return {
 		ok = true,
 		itemId = itemId,
@@ -566,6 +577,7 @@ function ForgeService.start()
 			{ userId = player.UserId, weapon = weaponId, price = offer.price }
 		)
 		push(player, data)
+		pcall(SuccesEnvois.objets, player, data)
 		return { ok = true, state = snapshot(data) }
 	end)
 
@@ -646,6 +658,7 @@ function ForgeService.start()
 		end
 		if result.ok then
 			DestinyService.action(player, "forge")
+			pcall(SuccesEnvois.objets, player, data, if result.failed then nil else result.item)
 		end
 		AuditLog.record("craft", {
 			userId = player.UserId,

@@ -200,6 +200,10 @@ export type PlayerData = {
 	boutiques: any?, -- logic/BoutiqueLouee
 	guildOutbox: any?, -- logic/GuildeJoueurs
 	contratsJoueurs: any?, -- logic/ContratJoueur
+	-- Montures possédées et monture choisie (logic/Ecurie), facultatif comme les quatre précédents.
+	mounts: any?,
+	-- Éclats pris à la dernière ouverture de Fêlure : { id, pris } (logic/Rift). Jamais refusé : voir DataHealth.
+	felure: any?,
 }
 
 export type Schema = {
@@ -1177,6 +1181,28 @@ function DataSchema.pendingProblem(d: any): string?
 	return nil
 end
 
+-- Montures : { owned = { [id] = true }, chosen = id? }. Un identifiant inconnu d'un serveur plus ancien
+-- est gardé.
+function DataSchema.mountsValid(value: any): boolean
+	if type(value) ~= "table" or (value.chosen ~= nil and type(value.chosen) ~= "string") then
+		return false
+	end
+	if value.owned == nil then
+		return true
+	end
+	if type(value.owned) ~= "table" then
+		return false
+	end
+	local count = 0
+	for id, held in value.owned do
+		count += 1
+		if type(id) ~= "string" or #id > 64 or held ~= true or count > 64 then
+			return false
+		end
+	end
+	return true
+end
+
 -- Renvoie le nom du problème de l'arbre (version 12), ou nil.
 local function treeProblem(tree: any): string?
 	if
@@ -1793,6 +1819,9 @@ function DataSchema.new(defaults: Defaults): Schema
 		local pendingError = DataSchema.pendingProblem(d)
 		if pendingError ~= nil then
 			return false, pendingError
+		end
+		if d.mounts ~= nil and not DataSchema.mountsValid(d.mounts) then
+			return false, "invalid mounts"
 		end
 		return true, nil
 	end

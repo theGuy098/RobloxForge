@@ -15,6 +15,26 @@ local Market = Loader.load("logic", "Market")
 local MarketData = Loader.load("data", "MarketData")
 local MarketDepot = Loader.load("logic", "MarketDepot")
 
+local Transfer = Loader.load("logic", "InventoryTransfer")
+local Repair = Loader.load("logic", "Repair")
+local Crime = Loader.load("logic", "Crime")
+local Bounty = Loader.load("logic", "Bounty")
+local Melt = Loader.load("logic", "Melt")
+local Enchanting = Loader.load("logic", "Enchanting")
+local HouseFlow = Loader.load("logic", "HouseFlow")
+local HousePlan = Loader.load("logic", "HousePlan")
+local DialogueFlow = Loader.load("logic", "DialogueFlow")
+local RewardFlow = Loader.load("logic", "RewardFlow")
+local Crafting = Loader.load("logic", "Crafting")
+local crafting = Crafting.new(
+	Loader.load("data", "CraftingData"),
+	Loader.load("data", "MaterialData"),
+	Loader.load("data", "ConsumableData"),
+	Loader.load("data", "CraftRecipeData")
+)
+local CraftRecipeData = Loader.load("data", "CraftRecipeData")
+local EnchantData = Loader.load("data", "EnchantData")
+
 local schema = DataSchema.new(PlayerDefaults)
 local CAP = DataSchema.LIMITS.counter
 local NOW = 1830000000
@@ -394,6 +414,188 @@ return function()
 			-- Une pile déjà au dépôt ne l'allonge pas : l'achat reste permis.
 			book.claims.a.goods[iron] = 1
 			expect(market.buyNow(book, w, trader("a"), iron, 1, 10, NOW).ok).to.equal(true)
+		end)
+	end)
+
+	describe("Aucun autre ajout ne dépasse le plafond", function()
+		it("échange : refusé avant tout mouvement si une bourse dépasserait", function()
+			local a, b = profile(CAP - 10), profile(100)
+			local ok, why = Transfer.transfer(
+				a,
+				b,
+				{ items = {}, ecus = 0 },
+				{ items = {}, ecus = 11 }
+			)
+			expect(ok).to.equal(false)
+			expect(why).to.equal("too_much")
+			expect(a.ecus).to.equal(CAP - 10)
+			expect(b.ecus).to.equal(100)
+			expect(Transfer.transfer(a, b, { items = {}, ecus = 0 }, { items = {}, ecus = 10 })).to.equal(
+				true
+			)
+			expect(a.ecus).to.equal(CAP)
+		end)
+
+		it(
+			"réparation par un joueur : rien n'est payé si la bourse de l'artisan est pleine",
+			function()
+				local owner, artisan = profile(100000), profile(CAP)
+				owner.items.a = sword()
+				owner.items.a.itemLevel = 30
+				owner.items.a.durability = 10
+				artisan.forgeLevel = 40
+				local quote, why = Repair.applyFor(owner, artisan, "a", "Kaïn", 1)
+				expect(quote).to.equal(nil)
+				expect(why).to.equal("smith_wallet_full")
+				expect(owner.ecus).to.equal(100000)
+				expect(owner.items.a.durability).to.equal(10)
+			end
+		)
+
+		it("dédommagement : refusé si la victime ne peut pas encaisser", function()
+			local data = {
+				ecus = 1000,
+				crime = {
+					state = "criminel",
+					bounty = 600,
+					sentence = 0,
+					deposit = 0,
+					level = 60,
+					victims = { ["2"] = 1 },
+				},
+			}
+			local victim = { ecus = CAP }
+			local paid, why = Crime.repair(data, victim, 2, 100)
+			expect(paid).to.equal(nil)
+			expect(why).to.equal("victim_wallet_full")
+			expect(data.ecus).to.equal(1000)
+			expect(data.crime.bounty).to.equal(600)
+		end)
+
+		it(
+			"prime de chasse : coupée à la place restante, la coupe est rendue pour le journal",
+			function()
+				local mine = { ecus = CAP - 100 }
+				local theirs = {
+					ecus = 1000,
+					crime = {
+						state = "criminel",
+						bounty = 600,
+						sentence = 0,
+						deposit = 0,
+						level = 60,
+					},
+				}
+				local h, t = { userId = 1, level = 60 }, { userId = 2, level = 60 }
+				expect(Bounty.take(mine, h, theirs, t, 0, 1)).to.equal(true)
+				local claim = Bounty.claim(mine, h, theirs, t, 10, 1)
+				expect(claim.paid).to.equal(100)
+				expect(claim.cut).to.equal(500)
+				expect(mine.ecus).to.equal(CAP)
+				expect(theirs.ecus).to.equal(900)
+			end
+		)
+
+		it("artisanat : fabriquer, acheter, vendre sont refusés avant de consommer", function()
+			local recipe
+			for _, one in CraftRecipeData.recipes do
+				if one.id == "c_lingot_fer" then
+					recipe = one
+				end
+			end
+			local state = { ecus = 100000, materials = {}, consumables = {}, skills = {} }
+			for _, input in recipe.inputs do
+				state.materials[input.material] = input.count
+			end
+			local output = recipe.output
+			local bag = if output.kind == "material" then state.materials else state.consumables
+			bag[output.id] = CAP
+			local result = crafting.craft(state, "c_lingot_fer", 0)
+			expect(result.reason).to.equal("stack_full")
+			for _, input in recipe.inputs do
+				expect(state.materials[input.material]).to.equal(input.count)
+			end
+			state.consumables.potion_soin = CAP
+			local bought, why = crafting.buy(state, "potion_soin", 1)
+			expect(bought).to.equal(false)
+			expect(why).to.equal("stack_full")
+			expect(state.ecus).to.equal(100000)
+			state.ecus = CAP
+			state.materials.fer_brut = 10
+			local sold, reason = crafting.sellMaterial(state, "fer_brut", 10)
+			expect(sold).to.equal(false)
+			expect(reason).to.equal("wallet_full")
+			expect(state.materials.fer_brut).to.equal(10)
+		end)
+
+		it("fonte : l'objet n'est pas détruit si une pile de matériaux est pleine", function()
+			local data = profile(0)
+			data.forgeLevel = 40
+			data.items.a = sword()
+			for _, entry in Melt.quote(data.items.a, "weapon", 40) do
+				data.materials[entry.material] = CAP
+			end
+			local gained, why = Melt.apply(data, "a", "weapon", function()
+				return 0.5
+			end)
+			expect(gained).to.equal(nil)
+			expect(why).to.equal("stack_full")
+			expect(data.items.a).to.be.ok()
+		end)
+
+		it("gemme retirée : refusé si le remboursement ne tient pas", function()
+			local gem = EnchantData.gems[1]
+			local inventory = {}
+			for _, line in gem.cost do
+				inventory[line.id] = CAP
+			end
+			local item = sword()
+			item.sockets = { { id = gem.id, tier = gem.tier or 1 } }
+			local result = Enchanting.unsocket(item, 1, inventory)
+			expect(result.ok).to.equal(false)
+			expect(result.reason).to.equal("stack_full")
+		end)
+
+		it("coffre de maison : le retrait est refusé si la pile du sac déborderait", function()
+			local start = {
+				layout = HousePlan.empty(1),
+				ecus = 0,
+				materials = { fer_brut = CAP - 2 },
+				storage = { fer_brut = 5 },
+			}
+			local after = HouseFlow.withdraw(start, "fer_brut", 5)
+			expect(after).to.equal(nil)
+			expect(start.storage.fer_brut).to.equal(5)
+			expect(HouseFlow.withdraw(start, "fer_brut", 2).materials.fer_brut).to.equal(CAP)
+		end)
+
+		it("récompenses sans « dû » : coupées au plafond, la coupe est signalée", function()
+			local stock, _, cut = RewardFlow.creditConsumables(
+				{ potion_soin = CAP - 1 },
+				{ potion_soin = 5 },
+				{ potion_soin = true }
+			)
+			expect(stock.potion_soin).to.equal(CAP)
+			expect(cut.potion_soin).to.equal(4)
+			local data = profile(0)
+			data.materials.fer_brut = CAP - 1
+			local gift = { kind = "giveItem", item = "fer_brut", count = 5 }
+			local applied = DialogueFlow.applyEffects(
+				data,
+				{ id = "t", nodes = { n = { onEnter = { gift } } } },
+				{ gift },
+				{
+					isMaterial = function()
+						return true
+					end,
+					isConsumable = function()
+						return false
+					end,
+					now = NOW,
+				}
+			)
+			expect(data.materials.fer_brut).to.equal(CAP)
+			expect(applied.cut.fer_brut).to.equal(4)
 		end)
 	end)
 end

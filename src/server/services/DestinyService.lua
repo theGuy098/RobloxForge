@@ -16,6 +16,7 @@ local DataService = require(script.Parent.Parent.persistence.DataService)
 local LoadoutService = require(script.Parent.LoadoutService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 -- Un seul point d'entrée : `destiny` porte à la fois la progression des branches et le calcul de la
 -- spécialisation. ProgressionService garde sa propre instance (sans calcul de spécialisation).
@@ -74,6 +75,7 @@ function DestinyService.award(player: Player, trackId: string, amount: number)
 		store = {}
 		data.destiny = store
 	end
+	pcall(SuccesEnvois.cumuler, player, "destinyXp", amount)
 	if destiny.add(store :: any, trackId, amount) > 0 then
 		RemoteService.push(player, "DestinyChanged", snapshot(data))
 	end

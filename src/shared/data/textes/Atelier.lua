@@ -2,6 +2,8 @@
 -- Textes de l'atelier et de l'histoire des objets. {1}, {2} : arguments de la ligne (voir ItemHistory).
 return {
 	fr = {
+		atelier_refus_stack_full = "Une pile de matériaux est au maximum : utilise-en d'abord.",
+		atelier_refus_smith_wallet_full = "La bourse de cet artisan est pleine : rien n'a été payé.",
 		atelier_reparer = "Réparer",
 		atelier_fondre = "Fondre",
 		atelier_ameliorer = "Améliorer",
@@ -98,6 +100,8 @@ return {
 		atelier_refus_no_request = "Cette demande a expiré.",
 	},
 	en = {
+		atelier_refus_stack_full = "A material stack is full: use some first.",
+		atelier_refus_smith_wallet_full = "This smith's purse is full: nothing was paid.",
 		atelier_reparer = "Repair",
 		atelier_fondre = "Melt down",
 		atelier_ameliorer = "Upgrade",

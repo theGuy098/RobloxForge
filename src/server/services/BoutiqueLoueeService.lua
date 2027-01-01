@@ -30,6 +30,12 @@ local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 local ServicesVilleService = require(script.Parent.ServicesVilleService)
 local TradeGel = require(script.Parent.TradeGel)
+-- Drapeau `courrier` : les ventes faites à l'étal sont notées dans le document de la ville (lecture ailleurs).
+local Courrier = require(Shared.logic.Courrier)
+local NomMagasin = require(script.Parent.Parent.persistence.NomMagasin)
+local CourrierService = if (ServerConfig.features :: any).courrier == true
+	then require(script.Parent.CourrierService)
+	else nil
 
 -- Une ville lue il y a moins de ce délai (s) est montrée telle quelle.
 local VIEW_SECONDS = 10
@@ -49,7 +55,7 @@ local BoutiqueLoueeService = {}
 
 local function dataStore(): any
 	if store == nil then
-		store = DataStoreService:GetDataStore(BoutiquesData.store)
+		store = DataStoreService:GetDataStore(NomMagasin(BoutiquesData.store))
 	end
 	return store
 end
@@ -64,11 +70,20 @@ local function portOf(player: Player): BoutiqueLouee.Port
 			return DataService.flush(player)
 		end,
 		update = function(town, transform)
+			local me = tostring(player.UserId)
+			if CourrierService ~= nil then
+				transform = Courrier.envelopper(transform, function(before: any, after: any)
+					return Courrier.ventesEtal(before, after, me, town, os.time())
+				end, os.time)
+			end
 			local ok, result = pcall(function()
 				return (dataStore():UpdateAsync(town, transform))
 			end)
 			if ok then
 				cache[town] = { at = os.clock(), doc = result }
+				if CourrierService ~= nil and result ~= nil and result.courrier ~= nil then
+					CourrierService.relever(player, "etal:" .. town, result.courrier[me])
+				end
 			else
 				AuditLog.record(
 					"boutique_store_failed",
@@ -370,6 +385,23 @@ function BoutiqueLoueeService.start()
 	end
 	started = true
 	task.spawn(placeCounters)
+	if CourrierService ~= nil then
+		CourrierService.inscrire(function(player: Player)
+			local data: any = DataService.get(player)
+			local towns: { [string]: any } = data and data.boutiques and data.boutiques.towns or {}
+			for town in table.clone(towns) do
+				local doc = read(town)
+				local journal = doc and doc.courrier
+				if journal ~= nil then
+					CourrierService.relever(
+						player,
+						"etal:" .. town,
+						journal[tostring(player.UserId)]
+					)
+				end
+			end
+		end)
+	end
 
 	RemoteService.on("BoutiqueEtat", function(player: Player): any
 		local town = townOf(player)

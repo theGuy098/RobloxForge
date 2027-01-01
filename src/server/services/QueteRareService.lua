@@ -17,6 +17,7 @@ local ServerConfig = require(Shared.data.ServerConfig)
 local AuditLog = require(script.Parent.AuditLog)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 local Contenu = require(script.Parent.Parent.histoire.QuetesRares)
+local NomMagasin = require(script.Parent.Parent.persistence.NomMagasin)
 
 export type Store = {
 	get: (key: string) -> (boolean, any),
@@ -53,7 +54,7 @@ local function roll(): number
 end
 
 local function robloxStore(): Store
-	local store = game:GetService("DataStoreService"):GetDataStore(STORE_NAME)
+	local store = game:GetService("DataStoreService"):GetDataStore(NomMagasin(STORE_NAME))
 	return {
 		get = function(key)
 			return pcall(function()

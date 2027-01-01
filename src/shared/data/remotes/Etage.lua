@@ -26,6 +26,7 @@ return function(validators: any): { Definition }
 		action("EtageSortir", {}),
 		action("EtagePoser", { id, cell, cell, rotation }),
 		action("EtageRetirer", { id, cell, cell }),
+		action("EtageRendre", { id }),
 		action("EtageInviter", { userId }),
 		action("EtageExpulser", { userId }),
 		-- Invitation reçue ou renvoi (serveur vers client).

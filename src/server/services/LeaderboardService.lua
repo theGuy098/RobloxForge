@@ -21,6 +21,7 @@ local LeaderboardFlow = require(Shared.logic.LeaderboardFlow)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local NomMagasin = require(script.Parent.Parent.persistence.NomMagasin)
 
 local LeaderboardService = {}
 
@@ -47,7 +48,7 @@ local function storeFor(name: string): any?
 		return known
 	end
 	local ok, store = pcall(function()
-		return DataStoreService:GetOrderedDataStore(name)
+		return DataStoreService:GetOrderedDataStore(NomMagasin(name))
 	end)
 	if not ok then
 		AuditLog.record(

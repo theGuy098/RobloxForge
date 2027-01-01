@@ -135,8 +135,22 @@ function Rift.shardSpot(opening: Opening, shard: number): (number?, number?)
 	return x + math.cos(angle) * radius, z + math.sin(angle) * radius
 end
 
+function Rift.countValid(value: any): boolean
+	return type(value) == "number" and value % 1 == 0 and value >= 0 and value <= 1000
+end
+
+-- Éclats déjà pris par ce profil à cette ouverture, tous serveurs confondus.
+function Rift.shardsTaken(profile: any, openingId: string): number
+	local state = profile.felure
+	if type(state) ~= "table" or state.id ~= openingId then
+		return 0
+	end
+	return if Rift.countValid(state.pris) then state.pris else RiftData.PER_PLAYER
+end
+
 -- Récolte complète : distance vérifiée par l'appelant, place dans le sac avant de prendre, éclat rendu si le don
--- échoue.
+-- échoue. La limite est comptée dans le profil (`profile.felure`), écrit juste avant le don et sans attente entre
+-- les deux : la sauvegarde ne peut pas garder l'un sans l'autre.
 function Rift.harvest(
 	field: Field,
 	opening: Opening,
@@ -144,16 +158,24 @@ function Rift.harvest(
 	userId: string,
 	now: number,
 	hasRoom: () -> boolean,
-	grant: () -> boolean
+	grant: () -> boolean,
+	profile: any
 ): (boolean, string?)
 	if not hasRoom() then
 		return false, "bag"
+	end
+	local already = Rift.shardsTaken(profile, opening.id)
+	if already >= RiftData.PER_PLAYER then
+		return false, "enough"
 	end
 	local ok, reason = Rift.claim(field, opening, shard, userId, now)
 	if not ok then
 		return false, reason
 	end
+	local before = profile.felure
+	profile.felure = { id = opening.id, pris = already + 1 }
 	if not grant() then
+		profile.felure = before
 		field.taken[shard] = nil
 		field.count[userId] -= 1
 		return false, "bag"

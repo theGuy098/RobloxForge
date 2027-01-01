@@ -84,6 +84,9 @@ local function univers()
 		}
 		local rien = { pushInitial = function() end }
 		local doublures = {
+			["src/server/persistence/NomMagasin"] = function(nom)
+				return nom
+			end,
 			["src/server/services/AuditLog"] = { record = function() end },
 			["src/server/services/ProgressionService"] = rien,
 			["src/server/services/ForgeService"] = rien,

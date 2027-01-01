@@ -14,6 +14,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ServerAssignment = require(Shared.logic.ServerAssignment)
 local ServerConfig = require(Shared.data.ServerConfig)
 local AuditLog = require(script.Parent.AuditLog)
+local NomMagasin = require(script.Parent.Parent.persistence.NomMagasin)
 
 type PlayerData = {
 	level: number,
@@ -144,7 +145,7 @@ end
 
 function ServerCategoryService.start()
 	local ok, map = pcall(function()
-		return MemoryStoreService:GetSortedMap(config.mapName)
+		return MemoryStoreService:GetSortedMap(NomMagasin(config.mapName))
 	end)
 	if ok then
 		listingMap = map

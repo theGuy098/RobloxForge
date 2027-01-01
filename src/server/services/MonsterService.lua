@@ -915,6 +915,10 @@ local function simulate(
 	local part = monster.part
 	local body = monster.body
 	Attaques.purger(body.effects, now)
+	-- Boss joué par BossMondeCombat : ni poursuite ni attaque ordinaire.
+	if part:GetAttribute("BossPilote") == true then
+		return
+	end
 	local control = attaques.controle(body.effects, now)
 	part:SetAttribute("Frozen", control.gele)
 	part:SetAttribute(

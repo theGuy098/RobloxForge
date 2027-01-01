@@ -4,9 +4,12 @@
 
 export type Articulation = { nom: string, parent: string?, c0: { number } }
 export type Boite = { art: string, centre: { number }, taille: { number } }
+-- `harnais` : dessus de l'étrier et anneau du mors, côté droit ; absent des modèles plus anciens.
+export type Harnais = { etrier: { number }, mors: { number } }
 export type Rig = {
 	hauteur: number,
 	assise: { number },
+	harnais: Harnais?,
 	articulations: { Articulation },
 	boites: { Boite },
 }
@@ -115,6 +118,202 @@ Rigs.cerf_des_sylves = {
 	},
 }
 
+Rigs.chameau_des_dunes = {
+	hauteur = 6.95,
+	assise = { 0, 5.0735, 0.7639 },
+	articulations = {
+		{ nom = "Racine", parent = nil, c0 = { 0, 0, 0 } },
+		{ nom = "Bassin", parent = "Racine", c0 = { 0, 4.2665, 2.3713 } },
+		{ nom = "Colonne", parent = "Bassin", c0 = { 0, 0, -1.1442 } },
+		{ nom = "Queue1", parent = "Bassin", c0 = { 0, 0.104, 0.7073 } },
+		{ nom = "HancheArG", parent = "Bassin", c0 = { -0.5112, 0.0135, 0.0021 } },
+		{ nom = "HancheArD", parent = "Bassin", c0 = { 0.5112, 0.0135, 0.0021 } },
+		{ nom = "Poitrine", parent = "Colonne", c0 = { 0, -0.0521, -1.3001 } },
+		{ nom = "Queue2", parent = "Queue1", c0 = { 0, -0.7801, 0.3328 } },
+		{ nom = "GenouArG", parent = "HancheArG", c0 = { -0.0817, -1.1993, -0.439 } },
+		{ nom = "GenouArD", parent = "HancheArD", c0 = { 0.0817, -1.1993, -0.439 } },
+		{ nom = "Cou", parent = "Poitrine", c0 = { 0, -0.052, -0.6761 } },
+		{ nom = "EpauleAvG", parent = "Poitrine", c0 = { -0.4993, -0.4056, -0.4265 } },
+		{ nom = "PatteArG", parent = "GenouArG", c0 = { 0.0104, -1.1441, 0.7905 } },
+		{ nom = "EpauleAvD", parent = "Poitrine", c0 = { 0.4993, -0.4056, -0.4265 } },
+		{ nom = "PatteArD", parent = "GenouArD", c0 = { -0.0104, -1.1441, 0.7905 } },
+		{ nom = "Tete", parent = "Cou", c0 = { 0, 2.0803, -1.477 } },
+		{ nom = "CoudeAvG", parent = "EpauleAvG", c0 = { -0.0832, -1.9971, 0.2288 } },
+		{ nom = "CoudeAvD", parent = "EpauleAvD", c0 = { 0.0832, -1.9971, 0.2288 } },
+		{ nom = "Machoire", parent = "Tete", c0 = { 0, -0.2288, -0.2912 } },
+		{ nom = "PatteAvG", parent = "CoudeAvG", c0 = { 0, -1.3105, 0.052 } },
+		{ nom = "PatteAvD", parent = "CoudeAvD", c0 = { 0, -1.3105, 0.052 } },
+	},
+	boites = {
+		{ art = "Bassin", centre = { 0, 4.7401, 2.4595 }, taille = { 1.4978, 2.7501, 1.9061 } },
+		{ art = "Colonne", centre = { 0, 4.1036, 0.8788 }, taille = { 3.5733, 2.397, 3.3383 } },
+		{ art = "Cou", centre = { -0.0138, 4.5237, -1.4941 }, taille = { 0.8877, 3.2985, 2.3272 } },
+		{
+			art = "CoudeAvD",
+			centre = { 0.5825, 1.2917, -0.2973 },
+			taille = { 0.3158, 1.5394, 0.4252 },
+		},
+		{
+			art = "CoudeAvG",
+			centre = { -0.5825, 1.2917, -0.2973 },
+			taille = { 0.3158, 1.5394, 0.4252 },
+		},
+		{
+			art = "EpauleAvD",
+			centre = { 0.5113, 3.2956, -0.4402 },
+			taille = { 0.5512, 2.776, 1.0171 },
+		},
+		{
+			art = "EpauleAvG",
+			centre = { -0.5113, 3.2956, -0.4402 },
+			taille = { 0.5512, 2.776, 1.0171 },
+		},
+		{
+			art = "GenouArD",
+			centre = { 0.5929, 2.5845, 2.2896 },
+			taille = { 0.4497, 1.4086, 1.2809 },
+		},
+		{
+			art = "GenouArG",
+			centre = { -0.5929, 2.5845, 2.2896 },
+			taille = { 0.4497, 1.4086, 1.2809 },
+		},
+		{
+			art = "HancheArD",
+			centre = { 0.5794, 3.7933, 2.2985 },
+			taille = { 0.6146, 1.8808, 1.422 },
+		},
+		{
+			art = "HancheArG",
+			centre = { -0.5794, 3.7933, 2.2985 },
+			taille = { 0.6146, 1.8808, 1.422 },
+		},
+		{
+			art = "Machoire",
+			centre = { -0.0093, 5.9473, -2.828 },
+			taille = { 0.3559, 0.5382, 1.0567 },
+		},
+		{ art = "PatteArD", centre = { 0.5825, 1.12, 2.5129 }, taille = { 0.5787, 2.24, 0.8986 } },
+		{ art = "PatteArG", centre = { -0.5825, 1.12, 2.5129 }, taille = { 0.5787, 2.24, 0.8986 } },
+		{
+			art = "PatteAvD",
+			centre = { 0.5825, 0.3026, -0.3621 },
+			taille = { 0.5787, 0.6052, 0.7654 },
+		},
+		{
+			art = "PatteAvG",
+			centre = { -0.5825, 0.3026, -0.3621 },
+			taille = { 0.5787, 0.6052, 0.7654 },
+		},
+		{ art = "Poitrine", centre = { 0, 4.4588, -0.5893 }, taille = { 1.589, 3.0025, 1.5221 } },
+		{ art = "Queue1", centre = { -0.0109, 3.9595, 3.2 }, taille = { 0.207, 0.9465, 0.5082 } },
+		{ art = "Queue2", centre = { 0, 3.1621, 3.4322 }, taille = { 0.312, 1.0157, 0.2342 } },
+		{ art = "Tete", centre = { 0, 6.3417, -2.7005 }, taille = { 0.949, 1.2166, 1.6977 } },
+	},
+}
+
+Rigs.etalon_de_mareval = {
+	hauteur = 7.35,
+	assise = { 0, 4.9446, -0.3075 },
+	articulations = {
+		{ nom = "Racine", parent = nil, c0 = { 0, 0, 0 } },
+		{ nom = "Bassin", parent = "Racine", c0 = { 0, 4.0965, 1.5221 } },
+		{ nom = "Colonne", parent = "Bassin", c0 = { 0, 0, -1.205 } },
+		{ nom = "Queue1", parent = "Bassin", c0 = { 0, 0.3816, 0.7832 } },
+		{ nom = "HancheArG", parent = "Bassin", c0 = { -0.5759, 0.1094, 0.0888 } },
+		{ nom = "HancheArD", parent = "Bassin", c0 = { 0.5759, 0.1094, 0.0888 } },
+		{ nom = "Poitrine", parent = "Colonne", c0 = { 0, -0.0502, -1.3557 } },
+		{ nom = "Queue2", parent = "Queue1", c0 = { 0, -0.6327, 0.703 } },
+		{ nom = "GenouArG", parent = "HancheArG", c0 = { -0.1371, -1.3145, -0.4303 } },
+		{ nom = "GenouArD", parent = "HancheArD", c0 = { 0.1371, -1.3145, -0.4303 } },
+		{ nom = "Cou", parent = "Poitrine", c0 = { 0, 0.4016, -0.5021 } },
+		{ nom = "EpauleAvG", parent = "Poitrine", c0 = { -0.5322, -0.2913, -0.5322 } },
+		{ nom = "PatteArG", parent = "GenouArG", c0 = { 0.0302, -1.1447, 0.944 } },
+		{ nom = "EpauleAvD", parent = "Poitrine", c0 = { 0.5322, -0.2913, -0.5322 } },
+		{ nom = "PatteArD", parent = "GenouArD", c0 = { -0.0302, -1.1447, 0.944 } },
+		{ nom = "Tete", parent = "Cou", c0 = { 0, 2.0084, -1.1146 } },
+		{ nom = "CoudeAvG", parent = "EpauleAvG", c0 = { -0.1306, -2.0686, 0.2812 } },
+		{ nom = "CoudeAvD", parent = "EpauleAvD", c0 = { 0.1306, -2.0686, 0.2812 } },
+		{ nom = "Machoire", parent = "Tete", c0 = { 0, -0.5121, -0.2008 } },
+		{ nom = "PatteAvG", parent = "CoudeAvG", c0 = { 0, -1.0443, 0.0502 } },
+		{ nom = "PatteAvD", parent = "CoudeAvD", c0 = { 0, -1.0443, 0.0502 } },
+	},
+	boites = {
+		{ art = "Bassin", centre = { 0.001, 4.0275, 1.3891 }, taille = { 1.7293, 1.8507, 2.6674 } },
+		{ art = "Colonne", centre = { 0, 4.0334, 0.2017 }, taille = { 3.4497, 2.6337, 2.8141 } },
+		{ art = "Cou", centre = { 0, 5.2182, -1.3906 }, taille = { 1.1247, 3.3799, 3.1035 } },
+		{
+			art = "CoudeAvD",
+			centre = { 0.6628, 1.2948, -1.2896 },
+			taille = { 0.3711, 1.2653, 0.4161 },
+		},
+		{
+			art = "CoudeAvG",
+			centre = { -0.6628, 1.2948, -1.2896 },
+			taille = { 0.3711, 1.2653, 0.4161 },
+		},
+		{
+			art = "EpauleAvD",
+			centre = { 0.5543, 3.2352, -1.4871 },
+			taille = { 0.6459, 2.9155, 1.2245 },
+		},
+		{
+			art = "EpauleAvG",
+			centre = { -0.5543, 3.2352, -1.4871 },
+			taille = { 0.6459, 2.9155, 1.2245 },
+		},
+		{
+			art = "GenouArD",
+			centre = { 0.713, 2.3792, 1.6104 },
+			taille = { 0.5285, 1.4263, 1.5035 },
+		},
+		{
+			art = "GenouArG",
+			centre = { -0.713, 2.3792, 1.6104 },
+			taille = { 0.5285, 1.4263, 1.5035 },
+		},
+		{
+			art = "HancheArD",
+			centre = { 0.6652, 3.6647, 1.5722 },
+			taille = { 0.7374, 2.085, 1.6059 },
+		},
+		{
+			art = "HancheArG",
+			centre = { -0.6652, 3.6697, 1.5722 },
+			taille = { 0.7374, 2.095, 1.6059 },
+		},
+		{ art = "Machoire", centre = { 0, 5.6277, -3.0756 }, taille = { 0.4017, 0.9701, 1.0124 } },
+		{
+			art = "PatteArD",
+			centre = { 0.6951, 1.0264, 1.9755 },
+			taille = { 0.4704, 2.0527, 0.8446 },
+		},
+		{
+			art = "PatteArG",
+			centre = { -0.6951, 1.0264, 1.9755 },
+			taille = { 0.4704, 2.0527, 0.8446 },
+		},
+		{
+			art = "PatteAvD",
+			centre = { 0.675, 0.3837, -1.3383 },
+			taille = { 0.4704, 0.7674, 0.704 },
+		},
+		{
+			art = "PatteAvG",
+			centre = { -0.675, 0.3837, -1.3383 },
+			taille = { 0.4704, 0.7674, 0.704 },
+		},
+		{ art = "Poitrine", centre = { 0, 3.8253, -1.4126 }, taille = { 1.6979, 2.2204, 1.9329 } },
+		{
+			art = "Queue1",
+			centre = { -0.0144, 4.2323, 2.7392 },
+			taille = { 0.5536, 1.1474, 1.175 },
+		},
+		{ art = "Queue2", centre = { 0, 2.7741, 3.3374 }, taille = { 0.9718, 2.6774, 0.9777 } },
+		{ art = "Tete", centre = { 0, 6.2298, -3.0808 }, taille = { 0.8636, 2.2404, 1.4909 } },
+	},
+}
+
 Rigs.jument_des_plaines = {
 	hauteur = 6.55,
 	assise = { 0, 4.4788, 0.0576 },
@@ -142,8 +341,8 @@ Rigs.jument_des_plaines = {
 		{ nom = "PatteAvD", parent = "CoudeAvD", c0 = { 0, -0.9296, 0.0479 } },
 	},
 	boites = {
-		{ art = "Bassin", centre = { 0, 3.5994, 2.0839 }, taille = { 1.5717, 1.6672, 1.6803 } },
-		{ art = "Colonne", centre = { 0, 3.4408, 0.5311 }, taille = { 2.2117, 2.7738, 2.515 } },
+		{ art = "Bassin", centre = { 0, 3.5994, 1.9655 }, taille = { 1.5717, 1.6672, 1.9172 } },
+		{ art = "Colonne", centre = { 0, 3.6127, 0.5563 }, taille = { 3.2924, 2.43, 2.7062 } },
 		{ art = "Cou", centre = { -0.0335, 4.5615, -1.372 }, taille = { 1.0254, 2.8026, 2.2837 } },
 		{
 			art = "CoudeAvD",
@@ -206,7 +405,7 @@ Rigs.jument_des_plaines = {
 			centre = { -0.6052, 0.3472, -0.9591 },
 			taille = { 0.4208, 0.6943, 0.575 },
 		},
-		{ art = "Poitrine", centre = { 0, 3.4342, -1.0124 }, taille = { 1.4987, 2.0094, 1.7084 } },
+		{ art = "Poitrine", centre = { 0, 3.4342, -0.9584 }, taille = { 1.4987, 2.0094, 1.8163 } },
 		{
 			art = "Queue1",
 			centre = { -0.0133, 3.572, 2.8997 },
@@ -214,6 +413,109 @@ Rigs.jument_des_plaines = {
 		},
 		{ art = "Queue2", centre = { 0, 2.3684, 3.2111 }, taille = { 0.8206, 2.1981, 0.5777 } },
 		{ art = "Tete", centre = { 0, 5.5718, -2.7658 }, taille = { 0.7167, 1.9564, 1.4683 } },
+	},
+}
+
+Rigs.loup_des_futaies = {
+	hauteur = 5.85,
+	assise = { 0, 4.1949, -0.1335 },
+	harnais = { etrier = { 1.06, 2.1608, -0.5575 }, mors = { 0.2322, 4.5558, -2.7002 } },
+	articulations = {
+		{ nom = "Racine", parent = nil, c0 = { 0, 0, 0 } },
+		{ nom = "Bassin", parent = "Racine", c0 = { 0, 3.3263, 1.3855 } },
+		{ nom = "Colonne", parent = "Bassin", c0 = { 0, 0, -1.0599 } },
+		{ nom = "Queue1", parent = "Bassin", c0 = { 0, 0, 0.636 } },
+		{ nom = "HancheArG", parent = "Bassin", c0 = { -0.5017, -0.0323, -0.0282 } },
+		{ nom = "HancheArD", parent = "Bassin", c0 = { 0.5017, -0.0323, -0.0282 } },
+		{ nom = "Poitrine", parent = "Colonne", c0 = { 0, -0.0505, -1.06 } },
+		{ nom = "Queue2", parent = "Queue1", c0 = { 0, -0.5047, 0.747 } },
+		{ nom = "GenouArG", parent = "HancheArG", c0 = { -0.0838, -1.0781, -0.4058 } },
+		{ nom = "GenouArD", parent = "HancheArD", c0 = { 0.0838, -1.0781, -0.4058 } },
+		{ nom = "Cou", parent = "Poitrine", c0 = { 0, 0.2524, -0.434 } },
+		{ nom = "EpauleAvG", parent = "Poitrine", c0 = { -0.5249, -0.2523, -0.3735 } },
+		{ nom = "PatteArG", parent = "GenouArG", c0 = { 0.0202, -0.9489, 0.8075 } },
+		{ nom = "EpauleAvD", parent = "Poitrine", c0 = { 0.5249, -0.2523, -0.3735 } },
+		{ nom = "PatteArD", parent = "GenouArD", c0 = { -0.0202, -0.9489, 0.8075 } },
+		{ nom = "Tete", parent = "Cou", c0 = { 0, 1.1306, -0.8278 } },
+		{ nom = "CoudeAvG", parent = "EpauleAvG", c0 = { -0.0505, -1.7969, 0.2221 } },
+		{ nom = "CoudeAvD", parent = "EpauleAvD", c0 = { 0.0505, -1.7969, 0.2221 } },
+		{ nom = "Machoire", parent = "Tete", c0 = { 0, -0.2019, -0.4038 } },
+		{ nom = "PatteAvG", parent = "CoudeAvG", c0 = { 0, -0.8278, 0 } },
+		{ nom = "PatteAvD", parent = "CoudeAvD", c0 = { 0, -0.8278, 0 } },
+	},
+	boites = {
+		{ art = "Bassin", centre = { 0, 3.3481, 1.324 }, taille = { 1.3751, 1.5951, 2.025 } },
+		{ art = "Colonne", centre = { 0, 3.3708, -0.1607 }, taille = { 3.1651, 2.5425, 2.5865 } },
+		{ art = "Cou", centre = { 0, 3.7651, -1.3642 }, taille = { 1.7153, 2.1398, 2.0577 } },
+		{
+			art = "CoudeAvD",
+			centre = { 0.5754, 0.9439, -0.8858 },
+			taille = { 0.3331, 1.0499, 0.3735 },
+		},
+		{
+			art = "CoudeAvG",
+			centre = { -0.5754, 0.9439, -0.8858 },
+			taille = { 0.3331, 1.0499, 0.3735 },
+		},
+		{
+			art = "EpauleAvD",
+			centre = { 0.5273, 2.5391, -1.0578 },
+			taille = { 0.5476, 2.4428, 1.0484 },
+		},
+		{
+			art = "EpauleAvG",
+			centre = { -0.5273, 2.5391, -1.0578 },
+			taille = { 0.5476, 2.4428, 1.0484 },
+		},
+		{
+			art = "GenouArD",
+			centre = { 0.5855, 1.8061, 1.3154 },
+			taille = { 0.4744, 1.2234, 1.3103 },
+		},
+		{
+			art = "GenouArG",
+			centre = { -0.5855, 1.8061, 1.3154 },
+			taille = { 0.4744, 1.2234, 1.3103 },
+		},
+		{
+			art = "HancheArD",
+			centre = { 0.5741, 2.8366, 1.3049 },
+			taille = { 0.6453, 1.7023, 1.4404 },
+		},
+		{
+			art = "HancheArG",
+			centre = { -0.5741, 2.8366, 1.3049 },
+			taille = { 0.6453, 1.7023, 1.4404 },
+		},
+		{
+			art = "Machoire",
+			centre = { -0.012, 4.4169, -2.6843 },
+			taille = { 0.4606, 0.3872, 0.9295 },
+		},
+		{
+			art = "PatteArD",
+			centre = { 0.5743, 0.7833, 1.4057 },
+			taille = { 0.5037, 1.5666, 1.2033 },
+		},
+		{
+			art = "PatteArG",
+			centre = { -0.5743, 0.7833, 1.4057 },
+			taille = { 0.5037, 1.5666, 1.2033 },
+		},
+		{
+			art = "PatteAvD",
+			centre = { 0.5844, 0.2499, -1.2209 },
+			taille = { 0.5037, 0.4998, 0.9975 },
+		},
+		{
+			art = "PatteAvG",
+			centre = { -0.5844, 0.2499, -1.2209 },
+			taille = { 0.5037, 0.4998, 0.9975 },
+		},
+		{ art = "Poitrine", centre = { 0, 3.1043, -1.237 }, taille = { 1.6389, 2.0095, 1.3361 } },
+		{ art = "Queue1", centre = { 0, 2.9826, 2.5022 }, taille = { 0.9358, 0.9736, 1.1956 } },
+		{ art = "Queue2", centre = { 0, 2.2292, 2.9682 }, taille = { 0.986, 1.6417, 0.9821 } },
+		{ art = "Tete", centre = { 0, 5.0285, -2.5086 }, taille = { 1.4628, 1.6431, 1.9014 } },
 	},
 }
 
@@ -244,8 +546,8 @@ Rigs.mule_de_bat = {
 		{ nom = "PatteAvD", parent = "CoudeAvD", c0 = { 0, -0.8506, 0.0396 } },
 	},
 	boites = {
-		{ art = "Bassin", centre = { 0, 3.2898, 2.0938 }, taille = { 1.5035, 1.5986, 1.5813 } },
-		{ art = "Colonne", centre = { 0, 3.3816, 0.6737 }, taille = { 2.908, 2.8451, 2.453 } },
+		{ art = "Bassin", centre = { 0, 3.2573, 1.9721 }, taille = { 1.5035, 1.6636, 1.8247 } },
+		{ art = "Colonne", centre = { 0, 3.4553, 0.6598 }, taille = { 3.398, 2.6977, 2.6274 } },
 		{ art = "Cou", centre = { 0, 4.307, -1.0997 }, taille = { 0.91, 2.7549, 2.0755 } },
 		{
 			art = "CoudeAvD",
@@ -308,7 +610,7 @@ Rigs.mule_de_bat = {
 			centre = { -0.6029, 0.3274, -0.7556 },
 			taille = { 0.3615, 0.6548, 0.5086 },
 		},
-		{ art = "Poitrine", centre = { 0, 3.1674, -0.7949 }, taille = { 1.4752, 1.8583, 1.5698 } },
+		{ art = "Poitrine", centre = { 0, 3.1674, -0.7253 }, taille = { 1.4752, 1.8583, 1.7091 } },
 		{ art = "Queue1", centre = { 0, 3.1669, 2.6981 }, taille = { 0.2176, 1.0345, 0.5418 } },
 		{ art = "Queue2", centre = { 0, 2.0856, 2.9108 }, taille = { 0.4796, 1.378, 0.2863 } },
 		{ art = "Tete", centre = { 0, 5.2599, -2.3072 }, taille = { 1.0784, 2.5803, 1.4935 } },

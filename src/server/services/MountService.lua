@@ -14,8 +14,13 @@ local MountFlow = require(Shared.logic.MountFlow)
 local Mounts = require(Shared.logic.Mounts)
 local MountData = require(Shared.data.MountData)
 local Securite = require(Shared.logic.montures.Securite)
+local Ecurie = require(Shared.logic.Ecurie)
+local Crime = require(Shared.logic.Crime)
+local ServerConfig = require(Shared.data.ServerConfig)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local ProgressionService = require(script.Parent.ProgressionService)
+local AuditLog = require(script.Parent.AuditLog)
 
 -- Hauteur de repli du sol quand aucun sol n'est trouvé sous le personnage : le planeur tombe alors
 -- hors de la carte, ce qui ne donne aucun atterrissage valide.
@@ -36,6 +41,10 @@ local CEILING_RIDE = 7
 local CEILING_SECONDS = 0.6
 -- Intervalle de relecture de la possession (le profil peut arriver après le personnage).
 local SYNC_SECONDS = 5
+-- Intervalle de relevé des empêchements, pour le bouton à l'écran.
+local BLOCKED_SECONDS = 0.5
+-- Actions de combat qui font descendre (remote CombatIntent).
+local ATTACKS = { attack = true, skill1 = true, skill2 = true, ultimate = true }
 
 export type OwnershipReader = (player: Player, mountId: string) -> boolean
 
@@ -51,6 +60,9 @@ type Track = {
 	position: Vector3?,
 	underCeiling: number,
 	syncedAt: number,
+	-- Ce qui empêche de monter en ce moment (le bouton à l'écran se cache), et son dernier relevé.
+	blocked: string?,
+	checkedAt: number,
 }
 
 local tracked: { [Player]: Track } = {}
@@ -58,16 +70,13 @@ local tracked: { [Player]: Track } = {}
 local blockers: { (player: Player) -> string? } = {}
 local started = false
 
--- Possession lue dans le profil. Champ proposé : `mounts = { [mountId] = true }`, à ajouter au
--- schéma du profil (DataSchema / PlayerDefaults, hors de ce lot). Tant qu'il est absent, aucune
--- monture n'est débloquée : le service reste sûr sans ce champ.
+-- Possession lue dans le profil : champ facultatif `mounts` (logic/Ecurie). Absent : aucune monture.
 local ownershipReader: OwnershipReader = function(player: Player, mountId: string): boolean
 	local data = DataService.get(player)
 	if data == nil then
 		return false
 	end
-	local owned = (data :: any).mounts
-	return type(owned) == "table" and owned[mountId] == true
+	return Ecurie.possede(data :: any, mountId)
 end
 
 local MountService = {}
@@ -207,7 +216,10 @@ local function pushState(player: Player, track: Track, force: boolean)
 		end
 	end
 	local mounted = Mounts.find(flow.mounts.mounted)
+	local data: any = DataService.get(player)
 	RemoteService.push(player, "MountChanged", {
+		chosen = if data ~= nil then Ecurie.choisie(data) else nil,
+		blocked = track.blocked,
 		mounted = flow.mounts.mounted,
 		summoning = if flow.summon ~= nil then flow.summon.mountId else nil,
 		gliding = flow.glider ~= nil and flow.glider.gliding,
@@ -282,7 +294,9 @@ local function trackPlayer(player: Player)
 		hurtAt = -math.huge,
 		position = nil,
 		underCeiling = 0,
-		syncedAt = os.clock(),
+		syncedAt = -math.huge,
+		blocked = nil,
+		checkedAt = 0,
 	}
 	tracked[player] = track
 	-- Le réglage de boost n'existe pas encore : 1 signifie « aucun boost » pour l'anti-triche.
@@ -314,6 +328,10 @@ local function tick(dt: number)
 		-- Possession : le profil peut être chargé après le personnage, ou changer en cours de jeu.
 		if os.clock() - track.syncedAt >= SYNC_SECONDS then
 			track.syncedAt = os.clock()
+			local data: any = DataService.get(player)
+			if data ~= nil then
+				Ecurie.recompenses(data)
+			end
 			local synced = MountFlow.syncOwnership(flow, function(mountId: string)
 				return ownershipReader(player, mountId)
 			end)
@@ -348,6 +366,21 @@ local function tick(dt: number)
 				situationOf(player, track, humanoid, root, track.underCeiling >= CEILING_SECONDS)
 			if blockedBy(player) ~= nil or Securite.descente(situation) ~= nil then
 				flow = (MountFlow.dismount(flow, os.clock()))
+				track.flow = flow
+				pushState(player, track, true)
+			end
+		end
+
+		-- Empêchement courant, envoyé quand il change.
+		if next(flow.mounts.owned) ~= nil and os.clock() - track.checkedAt >= BLOCKED_SECONDS then
+			track.checkedAt = os.clock()
+			local blocked = refusalFor(player, track)
+			-- En l'air un instant : le bouton ne clignote pas à chaque saut.
+			if blocked == "airborne" then
+				blocked = track.blocked
+			end
+			if blocked ~= track.blocked then
+				track.blocked = blocked
 				track.flow = flow
 				pushState(player, track, true)
 			end
@@ -414,9 +447,96 @@ local function reply(ok: boolean, reason: string?): { ok: boolean, reason: strin
 	return { ok = ok, reason = reason }
 end
 
+-- Le joueur attaque : il met pied à terre et ne remonte pas tout de suite.
+function MountService.onCombat(player: Player)
+	local track = tracked[player]
+	if track == nil then
+		return
+	end
+	track.hurtAt = os.clock()
+	if track.flow.mounts.mounted ~= nil or track.flow.summon ~= nil then
+		commit(player, track, (MountFlow.dismount(track.flow, os.clock())), true)
+	end
+end
+
+-- Donjon et prison : aucune monture, quand ces fonctions sont allumées.
+local function addServiceBlockers()
+	if ServerConfig.features.dungeons == true then
+		local DungeonService = require(script.Parent.DungeonService) :: any
+		MountService.addBlocker(function(player: Player): string?
+			return if DungeonService.isInside(player) then "in_cave" else nil
+		end)
+	end
+	if ServerConfig.features.crime == true then
+		MountService.addBlocker(function(player: Player): string?
+			local data = DataService.get(player)
+			if data ~= nil and Crime.read(data).state == "prison" then
+				return "in_prison"
+			end
+			return nil
+		end)
+	end
+end
+
+local function nearSeller(player: Player): boolean
+	local _, _, root = partsOf(player)
+	return root ~= nil and Ecurie.presDuDresseur(root.Position.X, root.Position.Z)
+end
+
+local function stable(player: Player, action: ((data: any) -> (boolean, string?))?): any
+	local track = tracked[player]
+	local data: any = DataService.get(player)
+	if track == nil or data == nil then
+		return { ok = false, reason = "not_ready" }
+	end
+	Ecurie.recompenses(data)
+	local ok, reason = true, nil :: string?
+	if action ~= nil then
+		ok, reason = action(data)
+	end
+	commit(player, track, track.flow, true)
+	return {
+		ok = ok,
+		reason = reason,
+		view = Ecurie.vue(data, nearSeller(player)),
+		blocked = track.blocked,
+	}
+end
+
 function MountService.start()
 	assert(not started, "MountService already started")
 	started = true
+
+	addServiceBlockers()
+	RemoteService.observe("CombatIntent", function(player: Player, action: any)
+		if ATTACKS[action] then
+			MountService.onCombat(player)
+		end
+	end)
+	RemoteService.on("EcurieEtat", function(player: Player)
+		return stable(player, nil)
+	end)
+	RemoteService.on("EcurieChoisir", function(player: Player, mountId: string)
+		return stable(player, function(data: any)
+			local ok, reason = Ecurie.choisir(data, mountId)
+			local track = tracked[player]
+			-- Changer de monture en selle : on descend, le prochain appel amène la nouvelle.
+			if ok and track ~= nil and track.flow.mounts.mounted ~= nil then
+				track.flow = (MountFlow.dismount(track.flow, os.clock()))
+			end
+			return ok, reason
+		end)
+	end)
+	RemoteService.on("EcurieAchat", function(player: Player, mountId: string)
+		return stable(player, function(data: any)
+			local ok, reason = Ecurie.acheter(data, mountId, nearSeller(player))
+			if ok then
+				AuditLog.record("mount_buy", { userId = player.UserId, mount = mountId })
+				ProgressionService.pushInitial(player)
+			end
+			return ok, reason
+		end)
+	end)
 
 	RemoteService.on("MountSummon", function(player: Player, mountId: string)
 		local track = tracked[player]

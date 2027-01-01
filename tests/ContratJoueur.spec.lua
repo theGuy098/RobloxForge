@@ -670,6 +670,27 @@ return function()
 			expect(next(author.contratsJoueurs.ops)).to.equal(nil)
 		end)
 
+		it("reprise : les écus du dépôt rentrent jusqu'au plafond, le reste attend", function()
+			local cap = DataSchema.LIMITS.counter
+			local shared = magasin()
+			local a = serveur(shared)
+			local data = profile(cap - 50, 0)
+			data.contratsJoueurs = {
+				seq = 0,
+				ops = {},
+				towns = {},
+				depot = { [town.id] = { ecus = 300, goods = {}, details = {} } },
+			}
+			local p1 = joueur(a, 1, data)
+			expect(data.ecus).to.equal(cap)
+			expect(data.contratsJoueurs.depot[town.id].ecus).to.equal(250)
+			data.ecus = cap - 1000
+			a.appelle(p1, "ContratsJoueursEtat")
+			expect(data.ecus).to.equal(cap - 750)
+			local depot = data.contratsJoueurs.depot[town.id]
+			expect(depot == nil or depot.ecus == 0).to.equal(true)
+		end)
+
 		it("deux serveurs livrent la même commande : un seul paie", function()
 			local shared = magasin()
 			local a, b = serveur(shared), serveur(shared)

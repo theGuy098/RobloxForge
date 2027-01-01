@@ -201,26 +201,33 @@ export type Point = { number }
 -- Orientation d'un segment : ses axes droite, haut, arrière, dans le repère de la monture.
 export type Base = { droite: Point, haut: Point, arriere: Point }
 
--- Semelle des étriers (x du côté droit) et anneau du mors, relevés sur les modèles (repère du jeu).
-local HARNAIS: { [string]: { etrier: Point, mors: Point } } = {
-	jument_des_plaines = { etrier = { 0.692, 2.1, -0.44 }, mors = { 0.235, 5.206, -3.462 } },
-	mule_de_bat = { etrier = { 0.663, 1.95, -0.46 }, mors = { 0.265, 4.456, -2.993 } },
-	cerf_des_sylves = { etrier = { 0.653, 2.4, -0.412 }, mors = { 0.185, 5.934, -2.806 } },
+-- Relevés pour les modèles dont le rig.json n'a pas encore de bloc `harnais` (repère du jeu, côté droit).
+local RELEVES: { [string]: { etrier: Point, mors: Point } } = {
+	jument_des_plaines = { etrier = { 0.95, 2.1, -0.44 }, mors = { 0.235, 5.206, -3.462 } },
+	mule_de_bat = { etrier = { 0.95, 1.95, -0.46 }, mors = { 0.265, 4.456, -2.993 } },
+	cerf_des_sylves = { etrier = { 0.95, 2.4, -0.412 }, mors = { 0.185, 5.934, -2.806 } },
 }
--- La jambe d'un avatar fait un stud de large : le pied se pose un peu en dehors du fer.
-local PIED_ECART = 0.95
 
 -- Points du harnais d'une monture, repère du jeu, côté droit (x positif), à son échelle.
 -- `pied` : dessous de la botte ; `main` : prise des rênes ; `mors` : anneau du mors.
 function Allures.harnais(id: string): (Point, Point, Point)
 	local rig, e = Allures.rigDe(id)
-	local base = Rigs[id] ~= nil and id
-		or (Allures.REMPLACEMENTS[id] ~= nil and Allures.REMPLACEMENTS[id].rig)
-		or "jument_des_plaines"
-	local h = HARNAIS[base :: string]
-	local pied = { math.max(PIED_ECART, h.etrier[1] + 0.25) * e, h.etrier[2] * e, h.etrier[3] * e }
+	local remplacee = Allures.REMPLACEMENTS[id]
+	local modele = if Rigs[id] ~= nil
+		then id
+		elseif remplacee ~= nil then remplacee.rig
+		else "jument_des_plaines"
+	local h = rig.harnais or RELEVES[modele]
+	local pied: Point, mors: Point
+	if h ~= nil then
+		pied = { h.etrier[1] * e, h.etrier[2] * e, h.etrier[3] * e }
+		mors = { h.mors[1] * e, h.mors[2] * e, h.mors[3] * e }
+	else
+		-- Modèle sans relevé : jambes pendantes, rênes devant le garrot.
+		pied = { 0.95 * e, (rig.assise[2] - 2.3) * e, (rig.assise[3] - 0.5) * e }
+		mors = { 0.25 * e, (rig.assise[2] + 0.7) * e, (rig.assise[3] - 3.4) * e }
+	end
 	local main = { 0.65, rig.assise[2] * e + 0.55, rig.assise[3] * e - 1.2 }
-	local mors = { h.mors[1] * e, h.mors[2] * e, h.mors[3] * e }
 	return pied, main, mors
 end
 

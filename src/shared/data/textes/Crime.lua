@@ -2,6 +2,7 @@
 -- Textes du combat entre joueurs, du crime, des primes et de la prison.
 return {
 	fr = {
+		crime_refus_victim_wallet_full = "La bourse de cette personne est pleine : rien n'a été payé.",
 		crime_mode_attaque = "Mode attaque",
 		crime_mode_paix = "Mode paisible",
 		crime_zone_sure = "Lieu sûr",
@@ -68,6 +69,7 @@ return {
 		crime_en_combat = "En combat : partir laisse ton corps ici.",
 	},
 	en = {
+		crime_refus_victim_wallet_full = "That player's purse is full: nothing was paid.",
 		crime_mode_attaque = "Attack mode",
 		crime_mode_paix = "Peaceful mode",
 		crime_zone_sure = "Safe ground",

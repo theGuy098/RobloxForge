@@ -255,6 +255,8 @@ local list: { Element } = {
 		HudLayout.ARMOR_SIDE,
 		true
 	),
+	-- Monter et descendre (MountController, drapeau mounts) : à gauche, au-dessus du joystick.
+	el("mount", "permanent", "device", 0, 1, 12, 146, 58, 48, true),
 	el("status", "permanent", "device", 0.5, 1, 0, 8, STATUS_WIDTH, 52, false),
 	el("jump", "roblox", "device", 1, 1, 25, 20, JUMP_SIZE, JUMP_SIZE, true),
 	el("joystick", "roblox", "device", 0, 1, 30, 20, JOYSTICK_SIZE, JOYSTICK_SIZE, true),

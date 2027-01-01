@@ -21,6 +21,7 @@ local CielFenduService = require(script.Parent.CielFenduService)
 local ServerConfig = require(Shared.data.ServerConfig)
 local PlayerService = require(script.Parent.PlayerService)
 local SafeTeleport = require(script.Parent.SafeTeleport)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 local OuvertureService = {}
 
@@ -212,6 +213,7 @@ local function finish(player: Player, session: OuvertureSession.Session)
 	end
 	if not data.introSeen then
 		data.introSeen = true
+		pcall(SuccesEnvois.envoyer, player, "introSeen")
 		pcall(function()
 			(require(script.Parent.WorldStateService) :: any).add(
 				Data.serveur.domaine,
@@ -290,6 +292,7 @@ end
 local function onReady(player: Player, data: DataService.PlayerData)
 	if not data.introSeen and dejaJoue(data) then
 		data.introSeen = true
+		pcall(SuccesEnvois.envoyer, player, "introSeen")
 	end
 	CielFenduService.setSeen(player, data.introSeen)
 	if not data.introSeen then
