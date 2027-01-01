@@ -32,6 +32,7 @@ NightLightsData.ROOTS = {
 	{ path = { "Carte", "Croquevase" }, map = true },
 	{ path = { "Carte", "Cantelame" }, map = true },
 	{ path = { "Carte", "DernierFeu" }, map = true },
+	{ path = { "Carte", "Cruxmont" }, map = true },
 } :: { { path: { string }, map: boolean } }
 NightLightsData.LAMP_TAG = "PointCarte"
 NightLightsData.LAMP_NAMES = { lumiere = true } :: { [string]: boolean }
