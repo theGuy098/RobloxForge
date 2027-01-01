@@ -268,6 +268,11 @@ local function simulate(options)
 				end
 				handle(DungeonRun.usePuzzle(run, b.userId, key, now))
 				b.readyAt = now + 5
+			elseif now >= b.readyAt and state.puzzle.kind == "maintien" and options.players > 1 then
+				-- En groupe, chacun va tenir le sien.
+				local keys = state.puzzle.keys
+				handle(DungeonRun.usePuzzle(run, b.userId, keys[(b.userId - 101) % #keys + 1], now))
+				b.readyAt = now + 5
 			elseif now >= b.readyAt then
 				for _, key in state.puzzle.keys do
 					if not state.puzzle.done[key] then
@@ -528,6 +533,26 @@ return function()
 		}
 	end
 	local valeurs = { sylve = { "veille", "bois" }, phare = { "allumee", "noire" } }
+	-- Chapitres 3 à 5 : mêmes parties simulées, tant que leur fichier existe (côté serveur).
+	if game == nil then
+		for _, suite in
+			{
+				{ "MaraisDesNoyes", "marais", 48 },
+				{ "KourganeDuPremierKhan", "kourgane", 64 },
+				{ "ArchivesEnsablees", "archives", 82 },
+			}
+		do
+			local def = require("../src/server/donjons/" .. suite[1])
+			table.insert(cas, {
+				nom = suite[1],
+				court = suite[2],
+				def = def,
+				level = suite[3],
+				way = def.rooms[def.branches[2].room].way,
+			})
+			valeurs[suite[2]] = def.choix.values
+		end
+	end
 
 	for _, lieu in cas do
 		describe(lieu.nom, function()
