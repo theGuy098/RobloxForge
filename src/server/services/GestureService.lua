@@ -94,6 +94,19 @@ function GestureService.start()
 		for id in AnimVieData.gestes do
 			known["vie_" .. id] = true
 		end
+		-- Le corps tombé reste entier : chaque client joue la chute (GesteVieController).
+		local function entier(player: Player)
+			player.CharacterAdded:Connect(function(character: Model)
+				local humanoid = character:WaitForChild("Humanoid", 10)
+				if humanoid ~= nil and humanoid:IsA("Humanoid") then
+					humanoid.BreakJointsOnDeath = false
+				end
+			end)
+		end
+		Players.PlayerAdded:Connect(entier)
+		for _, player in Players:GetPlayers() do
+			entier(player)
+		end
 	end
 	RemoteService.on("PlayGesture", relay)
 	if (ServerConfig.features :: any).marqueAvantBras == true then

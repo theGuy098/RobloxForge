@@ -10,6 +10,12 @@ local TweenService = game:GetService("TweenService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ChestBuilder = require(Shared.logic.ChestBuilder)
 local RemoteClient = require(script.Parent.RemoteClient)
+local ServerConfig = require(Shared.data.ServerConfig)
+
+-- Drapeau `gestesVie` : la main soulève le couvercle. Éteint, rien n'est chargé et rien ne change.
+local Geste = if (ServerConfig.features :: any).gestesVie == true
+	then require(script.Parent.GesteVieController)
+	else nil
 
 local ChestController = {}
 
@@ -102,7 +108,13 @@ function ChestController.start()
 		opened[payload.id] = payload.readyAt
 		for _, model in CollectionService:GetTagged("Chest") do
 			if model:IsA("Model") and model:GetAttribute("ChestId") == payload.id then
-				apply(model, true)
+				local function ouvrir()
+					apply(model, true)
+				end
+				-- Le couvercle suit la main (au choc du geste) ; sans geste, il s'ouvre aussitôt.
+				if Geste == nil or not Geste.jouer("ouvrir_coffre", { surChoc = ouvrir }) then
+					ouvrir()
+				end
 			end
 		end
 	end))

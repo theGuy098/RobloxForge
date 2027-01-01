@@ -381,6 +381,66 @@ local function voisin(payload: any)
 	end
 end
 
+-- La mort : le corps s'effondre et ne se relève pas ; chez chaque joueur, pour chaque corps (le serveur garde les
+-- articulations entières, voir GestureService). La marque tire une fois : la lueur suit le même temps que la pose.
+local function tomber(character: Model)
+	local clip = AnimVie.clip("mort")
+	if clip == nil then
+		return
+	end
+	ranger(character)
+	if
+		not AnimPlayer.play(
+			character,
+			clip.complet,
+			{ tag = PREFIXE .. "mort", hold = true, fade = 0.1 }
+		)
+	then
+		return
+	end
+	local outils = {}
+	for _, nom in AnimVieData.gestes.mort.objets do
+		table.insert(outils, HeldObjects.create(AnimVieData.objets[nom], PREFIXE .. "mort"))
+	end
+	local t = 0
+	local suivi: RBXScriptConnection
+	suivi = RunService.PreRender:Connect(function(dt: number)
+		t += dt
+		if character.Parent == nil or t > clip.complet.duration then
+			suivi:Disconnect()
+			for _, outil in outils do
+				HeldObjects.destroy(outil)
+			end
+			return
+		end
+		for _, outil in outils do
+			HeldObjects.update(outil, character, t, 0)
+		end
+	end)
+end
+
+local function suivreCorps(player: Player)
+	local function corps(character: Model, retour: boolean)
+		local humanoid = character:WaitForChild("Humanoid", 10)
+		if humanoid == nil or not humanoid:IsA("Humanoid") then
+			return
+		end
+		humanoid.Died:Connect(function()
+			tomber(character)
+		end)
+		if retour and player == Players.LocalPlayer then
+			task.wait(0.5)
+			GesteVieController.jouer("revenir")
+		end
+	end
+	player.CharacterAdded:Connect(function(character: Model)
+		corps(character, true)
+	end)
+	if player.Character ~= nil then
+		task.spawn(corps, player.Character, false)
+	end
+end
+
 function GesteVieController.start()
 	if demarre then
 		return
@@ -394,6 +454,10 @@ function GesteVieController.start()
 	CombatPulse.onDeath(function()
 		GesteVieController.finir(nil, true)
 	end)
+	Players.PlayerAdded:Connect(suivreCorps)
+	for _, player in Players:GetPlayers() do
+		suivreCorps(player)
+	end
 	-- Après la physique : les mains sont à leur place de cette image.
 	RunService.PreRender:Connect(pas)
 	task.spawn(function()

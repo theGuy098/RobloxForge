@@ -10,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local CrimeData = require(Shared.data.CrimeData)
 local Textes = require(Shared.data.textes.Crime)
+local TextesGardes = require(Shared.data.textes.Gardes)
 local Strings = require(Shared.data.Strings)
 local RemoteClient = require(script.Parent.RemoteClient)
 local HudCurtain = require(script.Parent.Parent.ui.HudCurtain)
@@ -38,7 +39,10 @@ local function text(key: string, values: { [string]: any }?): string
 		local pack: { [string]: string } = if Strings.getLanguage() == "en"
 			then Textes.en
 			else Textes.fr
-		template = pack[key] or ""
+		local guards: { [string]: string } = if Strings.getLanguage() == "en"
+			then TextesGardes.en
+			else TextesGardes.fr
+		template = pack[key] or guards[key] or ""
 	end
 	local given: { [string]: any } = values or {}
 	for name, value in given do
@@ -242,7 +246,19 @@ local function onCrime(payload: any)
 	if typeof(crime.victims) ~= "table" then
 		crime.victims = {}
 	end
-	if payload.notice == "paie" then
+	local guards = payload.notice
+	if
+		guards == "sommation"
+		or guards == "poursuite"
+		or guards == "abandon"
+		or guards == "arrestation"
+	then
+		announce(text("gardes_" .. guards))
+		-- Le panneau s'ouvre : « Se rendre » et l'amende sont sous le pouce.
+		if guards == "sommation" then
+			CrimeController.open()
+		end
+	elseif payload.notice == "paie" then
 		announce(text("crime_paie", { amount = payload.amount or 0 }))
 	elseif payload.notice == "sans_paie" then
 		announce(text("crime_sans_paie"))

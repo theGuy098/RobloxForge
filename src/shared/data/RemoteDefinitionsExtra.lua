@@ -49,6 +49,12 @@ local builders: { Builder } = {
 	require("./remotes/Mentor") :: any,
 	require("./remotes/Arbre") :: any,
 	require("./remotes/Reglages") :: any,
+	require("./remotes/PresenceRecit") :: any,
+	require("./remotes/QueteRare") :: any,
+	require("./remotes/Boutiques") :: any,
+	require("./remotes/GuildeJoueurs") :: any,
+	require("./remotes/ContratsJoueurs") :: any,
+	require("./remotes/Boss") :: any,
 }
 
 return function(validators: any): { Definition }

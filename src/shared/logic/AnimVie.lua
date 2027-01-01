@@ -54,6 +54,10 @@ local function repos(): { [string]: AnimDef.JointPose }
 	return def.keyposes[1].joints
 end
 
+function AnimVie.estJambe(nom: string): boolean
+	return not HAUT[nom] and nom ~= "Root"
+end
+
 -- Garde le haut du corps seul : jouable assis sur un siège, ou en marchant (priorité Movement, voir AnimPlayer).
 function AnimVie.haut(def: Def): Def
 	local keyposes = {}

@@ -1,7 +1,7 @@
 --!strict
 -- Quêtes rares côté serveur (PD §12.1, §12.4). Ne fait rien tant que `start` n'est pas appelé (drapeau
--- « quetesRares »), ni tant que le profil n'a pas de champ `quetesRares` (voir la note de branchement) : sans
--- mémoire durable, une récompense pourrait être reprise, donc aucune quête n'est proposée.
+-- « quetesRares »), ni tant que le profil n'a pas de champ `quetesRares` (créé par `prepare` au premier
+-- chargement) : sans mémoire durable, une récompense pourrait être reprise, donc aucune quête n'est proposée.
 --
 -- Le budget de la semaine est commun à tous les serveurs : une clé de DataStore par semaine, écrite par
 -- UpdateAsync (atomique). Magasin indisponible : aucune attribution, jamais une de trop. Le tirage, les
@@ -66,6 +66,14 @@ local function robloxStore(): Store
 			end)
 		end,
 	}
+end
+
+-- Premier passage d'un profil chargé : lui donne sa mémoire des quêtes rares. N'écrase jamais rien.
+local function prepare(player: Player)
+	local data = deps.getData and deps.getData(player)
+	if data ~= nil and data.quetesRares == nil then
+		data.quetesRares = QueteRare.blank()
+	end
 end
 
 -- Profil et état des quêtes rares, ou nil si le profil n'est pas prêt ou n'a pas le champ.
@@ -165,7 +173,7 @@ local function pay(player: Player, data: any, quest: any)
 	finished(player, quest, "reussie", reward)
 end
 
-local apply: (Player, string, { [string]: any }, number) -> ()
+local apply: (Player, string, { [string]: any }, number, number?) -> ()
 
 -- Ce qu'un pas rend possible : remise au PNJ qui écoute, lieu où l'on est déjà.
 local function followUp(player: Player, eventName: string, payload: any, depth: number)
@@ -176,6 +184,11 @@ local function followUp(player: Player, eventName: string, payload: any, depth: 
 	local quest = Contenu.byId[state.active.id]
 	local objective = quest and QueteRare.objective(state, quest)
 	if objective == nil then
+		return
+	end
+	-- Une seule heure pour le retrait et la remise : sinon l'échéance peut tomber entre les deux.
+	local at = now()
+	if at >= state.active.fin then
 		return
 	end
 	local due = QuestFlow.deliveryDue(objective, state.active.count, {
@@ -190,18 +203,25 @@ local function followUp(player: Player, eventName: string, payload: any, depth: 
 				player,
 				"deliver",
 				{ target = objective.target, item = due.item, amount = due.amount },
-				depth + 1
+				depth + 1,
+				at
 			)
 		end
 		return
 	end
 	local name, standing = QuestFlow.standingEvent(objective, { places = placesOf(player) })
 	if name ~= nil then
-		apply(player, name, standing, depth + 1)
+		apply(player, name, standing, depth + 1, at)
 	end
 end
 
-function apply(player: Player, eventName: string, payload: { [string]: any }, depth: number)
+function apply(
+	player: Player,
+	eventName: string,
+	payload: { [string]: any },
+	depth: number,
+	at: number?
+)
 	local data, state = stateOf(player)
 	if data == nil or state.active == nil then
 		return
@@ -211,7 +231,7 @@ function apply(player: Player, eventName: string, payload: { [string]: any }, de
 		state.active = nil
 		return
 	end
-	local result = QueteRare.advance(state, quest, eventName, payload, data.level, now())
+	local result = QueteRare.advance(state, quest, eventName, payload, data.level, at or now())
 	if result == "reussie" then
 		pay(player, data, quest)
 	elseif result == "ratee" or result == "expiree" then
@@ -285,15 +305,15 @@ function QueteRareService.check(player: Player)
 	local week = QueteRare.week(at)
 	state.jours = QueteRare.noteDay(state.jours, QueteRare.day(at))
 	if state.semaine ~= week and QueteRare.isRegular(state.jours, QueteRare.day(at)) then
+		-- Marqué AVANT l'écriture : un départ ou une réponse perdue ferait compter le même actif deux fois
+		-- (budget gonflé). Une écriture ratée le compte en moins, jamais en trop.
+		state.semaine = week
 		busy[player] = true
-		local ok = (deps.store :: Store).update(`semaine_{week}`, QueteRare.register)
+		(deps.store :: Store).update(`semaine_{week}`, QueteRare.register)
 		busy[player] = nil
 		data, state = stateOf(player)
 		if data == nil then
 			return
-		end
-		if ok then
-			state.semaine = week
 		end
 	end
 	local open = state.active
@@ -326,6 +346,7 @@ function QueteRareService.check(player: Player)
 end
 
 local function current(player: Player): any
+	prepare(player)
 	local _, state = stateOf(player)
 	if state == nil then
 		return { ok = false }
@@ -370,6 +391,7 @@ function QueteRareService.start(injected: Deps?)
 				for _, player in Players:GetPlayers() do
 					task.spawn(function()
 						local ok, err = pcall(function(): any
+							prepare(player)
 							QueteRareService.check(player)
 							return nil
 						end)

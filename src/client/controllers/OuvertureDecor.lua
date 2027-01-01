@@ -12,6 +12,12 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ObjetsTenusData = require(Shared.data.ObjetsTenusData)
 local Data = require(Shared.data.OuvertureData)
 local HeldObjects = require(script.Parent.Parent.ui.HeldObjects)
+local ServerConfig = require(Shared.data.ServerConfig)
+
+-- Drapeau `gestesVie` : le corps attend l'éclat puis ferme la main. Éteint, rien n'est chargé et rien ne change.
+local Geste = if (ServerConfig.features :: any).gestesVie == true
+	then require(script.Parent.GesteVieController)
+	else nil
 
 -- Un objet déplacé d'un bloc : chaque pièce garde son écart à l'origine.
 type Bloc = {
@@ -620,6 +626,9 @@ function OuvertureDecor.nouveau(options: Options): Decor
 		end, true)
 	end
 	effets.eclat_vient = function(repere)
+		if Geste ~= nil then
+			Geste.jouer("eclat_attendre")
+		end
 		local de = joueur().Position + Vector3.new(0, 22, -30)
 		local part = piece(
 			dossier,
@@ -682,6 +691,9 @@ function OuvertureDecor.nouveau(options: Options): Decor
 	end
 	effets.marque = function()
 		eteindreEclat()
+		if Geste ~= nil then
+			Geste.jouer("eclat_fermer", { sansOutils = true })
+		end
 		local part = piece(
 			dossier,
 			Vector3.new(0.5, 0.1, 0.5),
@@ -835,6 +847,9 @@ function OuvertureDecor.nouveau(options: Options): Decor
 	end
 
 	function decor.detruire()
+		if Geste ~= nil and Geste.actuel() == "eclat_attendre" then
+			Geste.finir(nil, true)
+		end
 		table.clear(travaux)
 		for _, part in caches do
 			part.LocalTransparencyModifier = 0

@@ -100,6 +100,21 @@ local RISKY_FLAGS = {
 	"repairesCote",
 	"reglagesSauves",
 	"nomsAnglais",
+	"chapitre4",
+	"donjonsChapitres",
+	"donjonsFin",
+	"gardes",
+	"pnjVivants",
+	"presenceRecit",
+	"quetesRares",
+	"boutiquesLouees",
+	"guildeJoueurs",
+	"contratsJoueurs",
+	"ecranMort",
+	"pageCompetences",
+	"pageBoss",
+	"recolteRegions",
+	"pecheRegions",
 }
 
 -- Drapeaux déjà considérés comme sûrs : ils peuvent être actifs.
@@ -199,6 +214,21 @@ local EXPECTED_FLAGS = {
 	"repairesCote",
 	"reglagesSauves",
 	"nomsAnglais",
+	"chapitre4",
+	"donjonsChapitres",
+	"donjonsFin",
+	"gardes",
+	"pnjVivants",
+	"presenceRecit",
+	"quetesRares",
+	"boutiquesLouees",
+	"guildeJoueurs",
+	"contratsJoueurs",
+	"ecranMort",
+	"pageCompetences",
+	"pageBoss",
+	"recolteRegions",
+	"pecheRegions",
 }
 
 local function keysOf(map: { [string]: any }): { string }

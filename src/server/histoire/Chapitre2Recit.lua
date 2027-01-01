@@ -1,5 +1,5 @@
 --!strict
--- Le récit que joue le serveur, chapitres 2 et 3 compris. Ils restent côté serveur (secret d'auteur) : le client
+-- Le récit que joue le serveur, chapitres 2 et 3 compris, et 4 à 8 avec le drapeau `chapitre4`. Ils restent côté serveur (secret d'auteur) : le client
 -- n'a donc pas leurs textes. Ce module les lit ici et rend les scènes déjà traduites pour le joueur.
 
 local Recit: any
@@ -10,6 +10,7 @@ local Prologue: any
 local Chapitre1: any
 local Chapitre2: any
 local Chapitre3: any
+local Suivants: { any } = {} -- chapitres 4 à 8, dans l'ordre
 if game ~= nil then
 	local shared = (game :: any):GetService("ReplicatedStorage"):WaitForChild("Shared")
 	local here = (script :: any).Parent
@@ -22,6 +23,15 @@ if game ~= nil then
 	RecitComplet = (require :: any)(here.RecitComplet)
 	Chapitre2 = (require :: any)(here.Chapitre2)
 	Chapitre3 = (require :: any)(here.Chapitre3)
+	if (require :: any)(shared.data.ServerConfig).features.chapitre4 then
+		Suivants = {
+			(require :: any)(here.Chapitre4),
+			(require :: any)(here.Chapitre5),
+			(require :: any)(here.Chapitre6),
+			(require :: any)(here.Chapitre7),
+			(require :: any)(here.Chapitre8),
+		}
+	end
 else
 	Recit = (require :: any)("../../shared/data/histoire/Recit")
 	Lieux = (require :: any)("../../shared/data/histoire/Lieux")
@@ -31,6 +41,15 @@ else
 	RecitComplet = (require :: any)("./RecitComplet")
 	Chapitre2 = (require :: any)("./Chapitre2")
 	Chapitre3 = (require :: any)("./Chapitre3")
+	if (require :: any)("../../shared/data/ServerConfig").features.chapitre4 then
+		Suivants = {
+			(require :: any)("./Chapitre4"),
+			(require :: any)("./Chapitre5"),
+			(require :: any)("./Chapitre6"),
+			(require :: any)("./Chapitre7"),
+			(require :: any)("./Chapitre8"),
+		}
+	end
 end
 
 local function assemble(): any
@@ -38,15 +57,20 @@ local function assemble(): any
 	if Chapitre1 == nil then
 		return table.clone(RecitComplet)
 	end
-	for _, chapitre in { Chapitre2, Chapitre3 } do
+	local chapitres = { Prologue, Chapitre1, Chapitre2, Chapitre3 }
+	for _, chapitre in Suivants do
+		table.insert(chapitres, chapitre)
+	end
+	for index = 3, #chapitres do
+		local chapitre = chapitres[index]
 		for id, centre in chapitre.centres do
 			Lieux.centres[id] = centre
 		end
 	end
-	local story = RecitComplet.complete(Recit.build({ Prologue, Chapitre1, Chapitre2, Chapitre3 }))
+	local story = RecitComplet.complete(Recit.build(chapitres))
 	story.retours = {}
-	for _, chapitre in { Chapitre2, Chapitre3 } do
-		for scene, retours in chapitre.retours do
+	for index = 3, #chapitres do
+		for scene, retours in chapitres[index].retours or {} do
 			story.retours[scene] = retours
 		end
 	end

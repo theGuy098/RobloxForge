@@ -388,6 +388,25 @@ end
 -- raconter à ce joueur.
 local storyProvider: ((Player, string) -> any?)? = nil
 
+-- Présence propre à chaque joueur (PresenceRecitService) : nil = présent, false = absent, table = sa forge.
+local presenceRule: ((Player, string) -> any)? = nil
+local function presenceOf(player: Player, npcId: string): any
+	if presenceRule == nil then
+		return nil
+	end
+	return presenceRule(player, npcId)
+end
+
+local function presented(stand: any, result: any): any
+	if stand and result ~= nil then
+		result.name, result.job = stand.name, stand.job
+		result.text, result.textKey = stand.text, stand.textKey
+		result.choices, result.quests, result.tree = {}, {}, false
+		result.story, result.destinations = nil, nil
+	end
+	return result
+end
+
 local function view(
 	data: DataService.PlayerData,
 	npc: NpcData.Npc,
@@ -478,10 +497,14 @@ local function onTalk(player: Player, npcId: string, nodeId: string): any
 	if not isNear(player, npc) then
 		return { ok = false, reason = "too_far" }
 	end
+	local stand = presenceOf(player, npc.id)
+	if stand == false then
+		return { ok = false, reason = "too_far" }
+	end
 	-- Chaque réplique rappelle NpcTalk : seule l'ouverture de la conversation compte comme un fait de jeu.
-	local opening = talking[player] ~= npc.id
+	local opening = stand == nil and talking[player] ~= npc.id
 	attend(player, npc)
-	local result = view(data, npc, nodeId, player)
+	local result = presented(stand, view(data, npc, nodeId, player))
 	if result == nil then
 		return { ok = false, reason = "unknown_node" }
 	end
@@ -496,6 +519,9 @@ local function onQuest(player: Player, npcId: string, questId: string, action: s
 	local npc = NpcData.byId[npcId]
 	if data == nil or npc == nil then
 		return nil
+	end
+	if presenceOf(player, npc.id) ~= nil then
+		return { ok = false, reason = "too_far" }
 	end
 	if not isNear(player, npc) then
 		return { ok = false, reason = "too_far" }
@@ -934,6 +960,14 @@ local function spawnNpc(npc: NpcData.Npc, folder: Folder)
 		end
 		local data = DataService.get(player)
 		if data ~= nil and isNear(player, npc) then
+			local stand = presenceOf(player, npc.id)
+			if stand ~= nil then
+				if stand then
+					local shownView = view(data, npc, Dialogue.start, player)
+					RemoteService.push(player, "NpcOpen", presented(stand, shownView))
+				end
+				return
+			end
 			attend(player, npc)
 			-- Une scène d'histoire peut prendre la conversation ; sinon le panneau ordinaire.
 			local ok, taken = false, false
@@ -1147,7 +1181,7 @@ end
 -- Le joueur est-il assez près de ce PNJ pour lui parler (marchand : ouvrir sa boutique) ?
 function NpcService.isNearNpc(player: Player, npcId: string): boolean
 	local npc = NpcData.byId[npcId]
-	return npc ~= nil and isNear(player, npc)
+	return npc ~= nil and presenceOf(player, npcId) == nil and isNear(player, npc)
 end
 
 -- Remotes et suivi des quêtes de chasse.
@@ -1304,6 +1338,10 @@ function NpcService.setGuidedRule(rule: ((Player, string, Vector3) -> boolean)?)
 end
 
 -- Branche le récit de l'intrigue (appelé par QuestService au démarrage).
+function NpcService.setPresenceRule(rule: ((Player, string) -> any)?)
+	presenceRule = rule
+end
+
 function NpcService.setStoryProvider(provider: ((Player, string) -> any?)?)
 	storyProvider = provider
 end

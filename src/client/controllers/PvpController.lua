@@ -12,6 +12,12 @@ local Strings = require(Shared.data.Strings)
 local RemoteClient = require(script.Parent.RemoteClient)
 local HudCurtain = require(script.Parent.Parent.ui.HudCurtain)
 local Theme = require(script.Parent.Parent.ui.Theme)
+local ServerConfig = require(Shared.data.ServerConfig)
+
+-- Drapeau `gestesVie` : la marque se sent. Éteint, rien n'est chargé et rien ne change.
+local Geste = if (ServerConfig.features :: any).gestesVie == true
+	then require(script.Parent.GesteVieController)
+	else nil
 
 local PvpController = {}
 
@@ -100,6 +106,10 @@ local function onState(payload: any)
 	local switched = (payload.hostile == true) ~= attack
 	local began = payload.inCombat == true and not fighting
 	zone, attack, fighting = payload.zone, payload.hostile == true, payload.inCombat == true
+	-- La marque pique quand on passe en terre sauvage.
+	if entered and zone == "sauvage" and Geste ~= nil then
+		Geste.jouer("marque_pique")
+	end
 	if entered or switched then
 		table.insert(lines, zoneLine())
 	end

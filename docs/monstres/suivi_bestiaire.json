@@ -3210,5 +3210,55 @@
   },
   "date": "29/12",
   "note": ""
+ },
+ {
+  "id": "wyrm_faille",
+  "nom": "WYRM DE LA FAILLE",
+  "region": "Coulées de Brasillon",
+  "rang": "boss",
+  "morphotype": "Serpentiforme",
+  "hauteur": 10.8,
+  "triangles": 4526,
+  "pieces": 18,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "rampant",
+   "cone": {
+    "variante": "souffle",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "plongeon",
+    "effet": "repousse"
+   }
+  },
+  "date": "01/01",
+  "note": ""
+ },
+ {
+  "id": "meunier_moulin",
+  "nom": "MEUNIER FENDU",
+  "region": "Sillons de sel",
+  "rang": "boss",
+  "morphotype": "Massif",
+  "hauteur": 10.4,
+  "triangles": 3606,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "etourdit"
+   }
+  },
+  "date": "01/01",
+  "note": ""
  }
 ]

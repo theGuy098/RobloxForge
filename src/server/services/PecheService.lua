@@ -16,6 +16,7 @@ local MaterialData = require(Shared.data.MaterialData)
 local Peche = require(Shared.logic.Peche)
 local PecheData = require(Shared.data.PecheData)
 local Progression = require(Shared.logic.Progression)
+local Region = require(Shared.logic.Region)
 local ProgressionData = require(Shared.data.ProgressionData)
 local Weather = require(Shared.logic.Weather)
 local DataService = require(script.Parent.Parent.persistence.DataService)
@@ -32,7 +33,7 @@ local TICK = 0.1 -- secondes entre deux pas de simulation
 local PUSH_EVERY = 0.25 -- secondes entre deux envois d'état pendant le combat
 local FISH_LEVEL = 10 -- niveau de référence de la rivière pour l'écart de niveau de l'expérience
 
-local region = PecheData.get(REGION_ID) :: PecheData.Region
+local home = PecheData.get(REGION_ID) :: PecheData.Region
 local rules = PecheData.rules
 local progression = Progression.new(ProgressionData.xp)
 local random = Random.new()
@@ -40,6 +41,7 @@ local states: { [number]: Peche.State } = {}
 local pushedAt: { [number]: number } = {}
 local rods: { [number]: Model } = {}
 local castFrom: { [number]: Vector3 } = {}
+local waterLevel: { [number]: number } = {} -- niveau de l'eau du dernier lancer
 local started = false
 
 local function stateOf(player: Player): Peche.State
@@ -111,6 +113,9 @@ local function cast(player: Player, easy: boolean): { [string]: any }
 		return { ok = false, reason = "pas_d_eau" }
 	end
 	local now = os.clock()
+	-- Hors du Val, `regions` n'est rempli que drapeau allumé : sinon, les poissons du Val.
+	local here = Region.regionAt(x, z)
+	local region = if here ~= nil then PecheData.get(here) or home else home
 	local weather = Weather.at(region.weatherRegion, Workspace:GetServerTimeNow(), game.JobId)
 	local habitat = Peche.habitat(kind, depth)
 	local list = Peche.weights(region, GatherShared.hour(), weather.state, habitat)
@@ -128,6 +133,7 @@ local function cast(player: Player, easy: boolean): { [string]: any }
 		return { ok = false, reason = why }
 	end
 	castFrom[player.UserId] = root.Position
+	waterLevel[player.UserId] = (region :: any).level or FISH_LEVEL
 	holdRod(player)
 	push(player, { phase = "attente" })
 	return { ok = true }
@@ -175,7 +181,7 @@ local function reward(player: Player, caught: Peche.Catch)
 		ledger,
 		now,
 		data.level,
-		FISH_LEVEL,
+		waterLevel[player.UserId] or FISH_LEVEL,
 		rules.xpMinutesPerCatch
 	)
 	if xp > 0 then
@@ -268,6 +274,7 @@ function PecheService.start()
 		states[player.UserId] = nil
 		pushedAt[player.UserId] = nil
 		castFrom[player.UserId] = nil
+		waterLevel[player.UserId] = nil
 		GatherShared.forget(player)
 	end)
 	task.spawn(function()

@@ -5,6 +5,7 @@
 -- ligne ouvre son explication, un second la referme.
 -- Désactivée tant que le drapeau `characterSheet` vaut false (voir docs/fiche_integration.md).
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -69,6 +70,11 @@ local function descriptorOf(byUid: { [string]: any }, uid: string?, kind: string
 		itemLevel = item.itemLevel,
 		rarity = item.rarity,
 		damaged = item.damaged,
+		upgrade = item.upgrade,
+		quality = item.quality,
+		smithName = item.smithName,
+		durability = item.durability,
+		lame = item.lame,
 	}
 end
 
@@ -112,7 +118,6 @@ local function nameOf(descriptor: any?, fallback: string): string
 end
 
 -- Construit la fiche à partir de l'état client. Renvoie l'équipement (pour la carte d'équipement) et la vue.
--- La vie de référence n'est pas connue côté client : CharacterSheet la signale comme omise, sans l'inventer.
 local function sheetOf(
 	player: any,
 	forge: any,
@@ -127,6 +132,9 @@ local function sheetOf(
 		cooldown = cooldownOf(equipment.weapon),
 		criticalChance = CombatConfig.criticalChance,
 		criticalMultiplier = CombatConfig.criticalMultiplier,
+		branches = if destiny ~= nil then destiny.branches else nil,
+		referenceHp = CharacterSheet.healthPool(stats, player.level),
+		attributs = Players.LocalPlayer:GetAttributes(),
 	}
 	local profile = {
 		level = player.level,

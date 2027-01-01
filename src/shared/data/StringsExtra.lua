@@ -39,6 +39,19 @@ local packs: { [string]: Pack } = {
 	Forge = optional("Forge", "forgeGestes"),
 	Arbre = optional("Arbre", "arbreMarque"),
 	RetoursCombat = optional("RetoursCombat", "retoursCombat"),
+	DonjonsSuite = optional("DonjonsSuite", "donjonsChapitres"),
+	DonjonsFin = optional("DonjonsFin", "donjonsFin"),
+	QueteRare = optional("QueteRare", "quetesRares"),
+	Boutiques = optional("Boutiques", "boutiquesLouees"),
+	GuildeJoueurs = optional("GuildeJoueurs", "guildeJoueurs"),
+	ContratsJoueurs = optional("ContratsJoueurs", "contratsJoueurs"),
+	EcranMort = optional("EcranMort", "ecranMort"),
+	FenetreDonjon = optional("FenetreDonjon", "dungeons"),
+	PresenceRecit = optional("PresenceRecit", "presenceRecit"),
+	Succes = optional("Succes", "rewards"),
+	Chantier = require("./textes/Chantier"),
+	CompetencesBoss = require("./textes/CompetencesBoss"),
+	DangersFelure = require("./textes/DangersFelure"),
 }
 
 local fr: TextTable = {}

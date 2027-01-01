@@ -6,12 +6,14 @@ local Bestiary = Loader.load("data", "Bestiary")
 local Remplacements = Loader.load("data", "monstres/remplacements")
 
 -- Boss refaits à part : jamais remplacés par la fiche d'un autre monstre. `souvenir_du_premier_forgeron`,
--- `contremaitre_de_fer` et `statue_veilleuse` ont maintenant un modèle fait exprès ; il reste celui sans modèle.
-local BOSS_GARDES = { "wyrm_de_la_faille" }
+-- `contremaitre_de_fer`, `statue_veilleuse`, `wyrm_de_la_faille` et `meunier_fendu` ont maintenant un modèle fait exprès.
+local BOSS_GARDES = {}
 local BOSS_FAITS_EXPRES = {
 	souvenir_du_premier_forgeron = "forgeron_spectral",
 	contremaitre_de_fer = "contremaitre_pilon",
 	statue_veilleuse = "statue_lanciere",
+	wyrm_de_la_faille = "wyrm_faille",
+	meunier_fendu = "meunier_moulin",
 }
 
 local function especes()

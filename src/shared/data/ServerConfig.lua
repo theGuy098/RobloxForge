@@ -80,12 +80,12 @@ local ServerConfig: ServerConfig = {
 		atelier = false, -- réparer, fondre, améliorer, nommer (§15.6, AtelierPage) : à essayer en Studio
 		hazards = false, -- brume, chaleur, froid, vent, marée... par région : à valider en Studio
 		worldState = false, -- état commun à tous les serveurs (DataStore, MemoryStore)
-		chantiers = false, -- grands chantiers des joueurs : dépend de `worldState`, pas encore d'écran
-		cityAttacks = false, -- villes attaquées : dépend de `worldState`, sans monstres d'assaut pour l'instant
+		chantiers = false, -- grands chantiers des joueurs : dépend de `worldState`
+		cityAttacks = false, -- villes attaquées : dépend de `worldState`
 		story = false, -- histoire (prologue, chapitre 1) : demande aussi quests et dialogue
 		interfaceGestures = false, -- gestes du corps à l'ouverture des pages : à voir en Studio
 		emotes = false, -- roue des gestes et des phrases (touche O) : à voir en Studio
-		-- La Fêlure s'ouvre : RiftService attend la place des éclats et l'ajout au sac, pas encore branché.
+		-- La Fêlure s'ouvre : éclats à ramasser et monstres (RiftService) ; jamais vue dans Studio.
 		rifts = false,
 		trade = false, -- échanges (InventoryTransfer, EchangePage) : à valider en Studio à deux joueurs
 		keyBindings = false, -- remappage des touches (aucun contrôleur ne lit encore le registre)
@@ -156,6 +156,21 @@ local ServerConfig: ServerConfig = {
 		repairesSylve = false, -- monstres et bois autour de Hautépine
 		repairesCote = false, -- bêtes et gisements de la Côte des Brisants et des Basses-Fanges ; avec `monstresVal`, `recolte`
 		objets3D = false, -- vrais modèles en main et au prologue (ReplicatedStorage.ObjetsTenus, ObjetsHistoire) ; à voir en Studio
+		chapitre4 = false, -- histoire : chapitres 4 à 8, joués côté serveur (demande story) ; jamais vus dans Studio
+		donjonsChapitres = false, -- trois donjons des chapitres 3 à 5 (demande dungeons)
+		donjonsFin = false, -- cinq donjons des chapitres 6 à 8 (demande dungeons)
+		gardes = false, -- gardes des villes, geôle et tableaux ; demande crime et prison (`prison` jamais sans lui)
+		pnjVivants = false, -- habitants : gestes de métier complets au repos (NpcIdleController)
+		presenceRecit = false, -- personnages présents selon l'avancée de chaque joueur (demande story)
+		quetesRares = false, -- quêtes rares (QueteRareService) : attend le champ de profil du même nom
+		boutiquesLouees = false, -- étals loués par les joueurs (BoutiqueLoueeService) ; avec coffres
+		guildeJoueurs = false, -- guildes de joueurs (GuildeJoueursService)
+		contratsJoueurs = false, -- commandes entre joueurs (ContratJoueurService)
+		ecranMort = false, -- écran de mort côté joueur ; demande death
+		pageCompetences = false, -- page Compétences
+		pageBoss = false, -- page Boss (BossConnusService)
+		recolteRegions = false, -- gisements des six régions lointaines ; demande recolte
+		pecheRegions = false, -- poissons de chaque région ; demande peche
 		marqueAvantBras = false, -- marque sur l'avant-bras, caméra aux yeux, carte sortie du sac ; demande interfaceGestures et emotes
 	},
 	kickMessages = {

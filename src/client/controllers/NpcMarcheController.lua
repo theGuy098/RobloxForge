@@ -16,9 +16,17 @@ local NpcMarcheData = require(Shared.data.NpcMarcheData)
 local Gestures = require(Shared.logic.npc.Gestures)
 local Marche = require(Shared.logic.npc.Marche)
 local Reactions = require(Shared.logic.npc.Reactions)
+local ServerConfig = require(Shared.data.ServerConfig)
 local CombatController = require(script.Parent.combat.CombatController)
 local NpcBubbles = require(script.Parent.NpcBubbles)
 local QualityController = require(script.Parent.QualitySafe)
+
+-- Drapeau `pnjVivants` : gestes de métier complets, et rien de posé hors de l'écran ni au loin.
+-- Éteint, rien n'est chargé et rien ne change.
+local Vivant = if (ServerConfig.features :: any).pnjVivants == true
+	then require(Shared.logic.npc.Vivant)
+	else nil
+local Gestes = if Vivant ~= nil then require(script.Parent.NpcIdleController) else nil
 
 -- Au-delà de cet écart (studs), le PNJ est replacé d'un coup plutôt que rattrapé.
 local SNAP_DISTANCE = 3
@@ -289,7 +297,8 @@ function NpcMarcheController.pose(walker: Walker, now: number): Marche.Pose
 		rest.headYaw += walker.gaze * (1 - share)
 		rest.torsoYaw += walker.gaze * share
 		-- Geste du métier, d'autant plus faible que le PNJ marche.
-		Gestures.apply(walker.trade, now + walker.variation.offset, rest, 1 - walker.weight)
+		local trade = if Vivant ~= nil then Vivant.famille(walker.trade) else walker.trade
+		Gestures.apply(trade, now + walker.variation.offset, rest, 1 - walker.weight)
 		Reactions.applyGreeting(rest, walker.greetStrength * (1 - walker.weight), now)
 	end
 	if walker.weight <= 0 then
@@ -316,6 +325,9 @@ local walkers: { [Model]: Walker } = {}
 -- Modèles dont l'animation est active (les plus proches de la caméra).
 local animated: { [Model]: boolean } = {}
 local distances: { [Model]: number } = {}
+-- Drapeau `pnjVivants` : candidats du plus proche au plus lointain, et plafond.
+local candidates: { Model } = {}
+local budget = 0
 
 local function refresh()
 	local folder = Workspace:FindFirstChild("Npcs")
@@ -324,6 +336,9 @@ local function refresh()
 	for model in walkers do
 		if folder == nil or model.Parent ~= folder then
 			walkers[model], distances[model] = nil, nil
+			if Gestes ~= nil then
+				Gestes.oublier(model)
+			end
 		end
 	end
 	table.clear(animated)
@@ -366,8 +381,15 @@ local function refresh()
 	table.sort(near, function(a: Model, b: Model)
 		return (distances[a] or 0) < (distances[b] or 0)
 	end)
-	for i = 1, math.min(settings.maxAnimated, QualityController.maxNpcAnimated(), #near) do
-		animated[near[i]] = true
+	budget = math.min(settings.maxAnimated, QualityController.maxNpcAnimated())
+	if Vivant ~= nil then
+		-- Le choix suit la caméra à chaque image (voir `visibles`).
+		candidates = near
+		budget = math.min(budget, Vivant.reglages.maxAnimes)
+	else
+		for i = 1, math.min(budget, #near) do
+			animated[near[i]] = true
+		end
 	end
 	local character = Players.LocalPlayer.Character
 	NpcBubbles.update(
@@ -375,6 +397,20 @@ local function refresh()
 		if character then character:GetPivot().Position else nil,
 		os.clock()
 	)
+end
+
+local function visibles(): { [Model]: boolean }
+	local camera = Workspace.CurrentCamera
+	if Vivant == nil or camera == nil then
+		return animated
+	end
+	local size = camera.ViewportSize
+	return Vivant.choisir(candidates, function(model: Model)
+		return distances[model] or math.huge
+	end, function(model: Model)
+		local at = camera:WorldToViewportPoint(model:GetPivot().Position)
+		return Vivant.aLEcran(at.X, at.Y, at.Z, size.X, size.Y)
+	end, budget)
 end
 
 -- Lance la boucle : mouvement des PNJ proches (toutes les rondes dans moveRange), animation des
@@ -397,20 +433,39 @@ function NpcMarcheController.start()
 		end
 		local farStep = sinceFar >= settings.farInterval
 		local now = os.clock()
+		local shown = visibles()
+		local reduced = Gestes ~= nil and Gestes.reduit()
 		for model, walker in walkers do
 			local distance = distances[model]
 			if distance == nil then
 				continue
 			end
-			if animated[model] then
+			if shown[model] then
 				NpcMarcheController.update(walker, delta, true)
-				NpcMarcheController.apply(walker.joints, NpcMarcheController.pose(walker, now))
-				walker.animating = true
+				if reduced and walker.weight <= 0 then
+					-- Mouvements réduits : immobile à l'arrêt, la marche seule reste (sinon il glisserait).
+					if walker.animating then
+						walker.animating = false
+						NpcMarcheController.relax(walker)
+						if Gestes ~= nil then
+							Gestes.oublier(model)
+						end
+					end
+				else
+					NpcMarcheController.apply(walker.joints, NpcMarcheController.pose(walker, now))
+					walker.animating = true
+					if Gestes ~= nil and not reduced then
+						Gestes.animer(walker :: any, delta, now, distance)
+					end
+				end
 			else
 				if walker.animating then
 					-- Sorti de la zone d'animation : le corps se fige au repos.
 					walker.animating = false
 					NpcMarcheController.relax(walker)
+					if Gestes ~= nil then
+						Gestes.oublier(model)
+					end
 				end
 				if farStep and walker.route and distance <= settings.moveRange then
 					NpcMarcheController.update(walker, sinceFar)

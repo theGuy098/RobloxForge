@@ -10,6 +10,12 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
 local Hazard = require(Shared.logic.Hazard)
 local RemoteClient = require(script.Parent.RemoteClient)
+local ServerConfig = require(Shared.data.ServerConfig)
+
+-- Drapeau `gestesVie` : le corps ramasse. Éteint, rien n'est chargé et rien ne change.
+local Geste = if (ServerConfig.features :: any).gestesVie == true
+	then require(script.Parent.GesteVieController)
+	else nil
 
 local RiftController = {}
 
@@ -104,6 +110,13 @@ function RiftController.start()
 		return
 	end
 	started = true
+	if Geste ~= nil then
+		ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt)
+			if prompt.Name == "Ramasser" then
+				Geste.jouer("ramasser")
+			end
+		end)
+	end
 	ProximityPromptService.PromptShown:Connect(function(prompt: ProximityPrompt)
 		if
 			prompt.Name == "Ramasser"

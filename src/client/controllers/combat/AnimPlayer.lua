@@ -290,7 +290,9 @@ local function update(actor: Actor, dt: number)
 	local state = humanoid:GetState()
 	local set = actor.set
 	local action = actor.action
-	if BLOCKED[state] or humanoid.Health <= 0 then
+	-- Le geste de la mort (GesteVieController) est le seul à jouer sur un corps tombé.
+	local gisant = action ~= nil and action.tag == "vie_mort"
+	if (BLOCKED[state] or humanoid.Health <= 0) and not gisant then
 		finish(actor, true)
 		actor.weight = 0
 		table.clear(actor.shown)

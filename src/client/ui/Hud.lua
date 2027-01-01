@@ -135,6 +135,15 @@ local OPTIONAL_PAGES: { [string]: () -> any } = {
 	mentor = function()
 		return require(script.Parent.pages.MentorPage)
 	end,
+	guildeJoueurs = function()
+		return require(script.Parent.pages.GuildeJoueursPage)
+	end,
+	competences = function()
+		return require(script.Parent.pages.CompetencesPage)
+	end,
+	boss = function()
+		return require(script.Parent.pages.BossPage)
+	end,
 }
 
 -- Entrées qui n'ouvrent pas de page : le contrôleur (démarré par init.client) fait le travail.
@@ -189,6 +198,20 @@ local PLACE_PAGES: { { flag: string, name: string, load: () -> any } } = {
 		name = "CuisinePage",
 		load = function()
 			return require(script.Parent.pages.CuisinePage)
+		end,
+	},
+	{
+		flag = "contratsJoueurs",
+		name = "ContratsJoueursPage",
+		load = function()
+			return require(script.Parent.pages.ContratsJoueursPage)
+		end,
+	},
+	{
+		flag = "boutiquesLouees",
+		name = "BoutiqueLoueePage",
+		load = function()
+			return require(script.Parent.pages.BoutiqueLoueePage)
 		end,
 	},
 }

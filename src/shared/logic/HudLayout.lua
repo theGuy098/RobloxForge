@@ -283,8 +283,16 @@ HudLayout.elements = list
 -- début des boutons de combat. Les transitoires y partagent la même voie et masquent le guide.
 HudLayout.band = { left = GUIDE_X, width = GUIDE_WIDTH, top = MARGIN }
 -- Attributs du joueur posés par les bandeaux transitoires ; le guide s'efface tant que l'un est vrai.
-HudLayout.BANNER_ATTRIBUTES =
-	{ "AvisVisible", "BossBarVisible", "LootVisible", "WorldEventVisible", "TutorialHintVisible" }
+HudLayout.BANNER_ATTRIBUTES = {
+	"AvisVisible",
+	"BossBarVisible",
+	"AssautVisible",
+	"LootVisible",
+	"WorldEventVisible",
+	"TutorialHintVisible",
+	"HazardVisible",
+	"RiftVisible",
+}
 -- Butin : il partage la bande, sous la barre du boss. Hauteur de cette barre, et d'une ligne qui passe sur deux rangs.
 HudLayout.BOSS_BAR_HEIGHT = 44
 HudLayout.LOOT_LINE = 38

@@ -103,7 +103,8 @@ local function atBoard(player: Player): boolean
 	return dx * dx + dz * dz <= CrimeData.boardRadius ^ 2 or nearTag(here, CrimeService.BOARD_TAG)
 end
 
--- L'écran du joueur. `notice` : « paie » ou « sans_paie » après une capture.
+-- L'écran du joueur. `notice` : « paie » ou « sans_paie » après une capture ; « sommation », « poursuite »,
+-- « abandon » ou « arrestation » venant des gardes.
 function CrimeService.push(player: Player, notice: string?, amount: number?)
 	local data = dataOf(player)
 	if not started or data == nil then
@@ -147,6 +148,22 @@ function CrimeService.effects(player: Player): {
 	pricesRefused: boolean,
 }
 	return Crime.effects(if started then dataOf(player) else nil)
+end
+
+-- Appelé par GardesService : un garde a rattrapé un criminel. Faux sans prison pour compter la peine.
+function CrimeService.arrest(player: Player): boolean
+	local data = dataOf(player)
+	if not started or data == nil or not PrisonService.isStarted() then
+		return false
+	end
+	local seconds = Prison.jail(data, "capture")
+	if seconds == nil then
+		return false
+	end
+	AuditLog.record("crime_arrest", { userId = player.UserId, seconds = seconds })
+	PrisonService.place(player)
+	changed(player)
+	return true
 end
 
 -- Appelé par PvpService --------------------------------------------------------

@@ -167,6 +167,8 @@ function ContratJoueur.matches(want: Want, detail: any): boolean
 		and detail.damaged ~= true
 		and (detail.durability == nil or detail.durability >= 100)
 		and detail.storyItem ~= true
+		and not detail.bound
+		and not detail.paid
 		and (want.forged ~= true or detail.smithName ~= nil)
 end
 

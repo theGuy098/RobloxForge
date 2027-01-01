@@ -11,6 +11,12 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
 local RemoteClient = require(script.Parent.RemoteClient)
 local State = require(script.Parent.State)
+local ServerConfig = require(Shared.data.ServerConfig)
+
+-- Drapeau `gestesVie` : le corps répare. Éteint, rien n'est chargé et rien ne change.
+local Geste = if (ServerConfig.features :: any).gestesVie == true
+	then require(script.Parent.GesteVieController)
+	else nil
 
 export type Confirm = { action: string, itemId: string, target: number? }
 
@@ -175,6 +181,9 @@ function AtelierController.repair(kind: string)
 	local reply = send("AtelierRepair", itemId, kind)
 	if reply ~= nil then
 		message = T("atelier_repare_fait", reply.durability, reply.price)
+		if Geste ~= nil then
+			Geste.jouer("reparer", { tours = 1 })
+		end
 	end
 	AtelierController.refresh()
 end

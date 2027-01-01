@@ -110,7 +110,11 @@ end
 
 -- Le rendu proprement dit. Toute erreur est rattrapée par build().
 local function render(content: ScrollingFrame)
-	local definitions: { any } = AchievementData.achievements
+	local definitions: { any } = require(Shared.logic.Achievements).localize(
+		AchievementData.achievements,
+		Strings.get,
+		Strings.has
+	)
 	-- Progression exacte par succès. Un envoi vide ou absent donne une table vide, jamais une erreur.
 	local progress: { [string]: any } = RewardController.getAchievementProgress() or {}
 	local current: { [string]: number } = {}

@@ -11,6 +11,7 @@ local Chantier = require(Shared.logic.Chantier)
 local Region = require(Shared.logic.Region)
 local AuditLog = require(script.Parent.AuditLog)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local TradeGel = require(script.Parent.TradeGel)
 
 export type Deps = {
 	-- L'état du monde (WorldStateService ou un équivalent).
@@ -109,11 +110,20 @@ function ChantierService.give(
 		return { ok = false, reason = reason }
 	end
 	local injected = deps :: Deps
+	local inTrade = false
 	local gift, why = Chantier.donate(chantierId, needKey, itemId, amount, {
 		bag = function(source: string)
 			return injected.bag(player, source)
 		end,
 		take = function(source: string, ops: { any }): boolean
+			-- Ce qui est proposé à un échange ne part pas au chantier.
+			local kind = if source == "consumables" then "consumable" else "material"
+			local held = TradeGel.frozenQuantity(player, `{kind}:{itemId}`)
+			local bag = injected.bag(player, source)
+			if held > 0 and (bag == nil or (bag[itemId] or 0) - held < ops[1].amount) then
+				inTrade = true
+				return false
+			end
 			return injected.take(player, source, ops)
 		end,
 		read = function(key: string): number
@@ -121,7 +131,7 @@ function ChantierService.give(
 		end,
 	})
 	if gift == nil then
-		return { ok = false, reason = why }
+		return { ok = false, reason = if inTrade then "in_trade" else why }
 	end
 	record(player, chantierId, needKey, gift)
 	return { ok = true, accepted = gift.accepted }

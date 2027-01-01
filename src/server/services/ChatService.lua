@@ -10,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TextService = game:GetService("TextService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ServerConfig = require(Shared.data.ServerConfig)
 local Strings = require(Shared.data.Strings)
 local ChatChannels = require(Shared.logic.ChatChannels)
 local AuditLog = require(script.Parent.AuditLog)
@@ -42,6 +43,14 @@ local function rootOf(player: Player): BasePart?
 	return nil
 end
 
+-- Guilde de joueurs, seulement si son drapeau est allumé.
+local function guildOf(userId: number): any
+	if not ServerConfig.features.guildeJoueurs then
+		return nil
+	end
+	return (require(script.Parent.GuildeJoueursService) :: any).guildIdOf(userId)
+end
+
 -- Destinataires potentiels : tous les joueurs connectés, avec leur distance et leur groupe. Le
 -- routage de ChatChannels décide ensuite qui reçoit réellement le message.
 local function recipientsFor(sender: Player): { Recipient }
@@ -57,8 +66,7 @@ local function recipientsFor(sender: Player): { Recipient }
 			userId = other.UserId,
 			distance = distance,
 			groupId = PartyService.groupIdOf(other.UserId),
-			-- Pas de service de guilde dans cette version : aucun joueur n'a de guilde pour le chat.
-			guildId = nil,
+			guildId = guildOf(other.UserId),
 			blockList = nil,
 		})
 	end
@@ -110,7 +118,7 @@ local function onChatSend(player: Player, text: string)
 		text = text,
 		sentAt = instant,
 		groupId = PartyService.groupIdOf(userId),
-		guildId = nil,
+		guildId = guildOf(userId),
 	}
 	local delivered, reason, nextState = ChatChannels.route(message, state, recipientsFor(player))
 	senders[userId] = nextState

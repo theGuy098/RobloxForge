@@ -5,6 +5,8 @@
 -- Les chiffres d'expérience viennent de simulations/params.json (section « activites », ligne « recolte ») :
 -- tests/Recolte.spec.lua vérifie qu'ils restent d'accord.
 
+local ServerConfig = require("./ServerConfig")
+
 export type Gesture = {
 	-- Durée de la jauge, en secondes (le marqueur va d'un bout à l'autre).
 	duration: number,
@@ -440,6 +442,15 @@ regions.basses_fanges = {
 		),
 	},
 }
+-- Récolte des régions lointaines (drapeau `recolteRegions`).
+if ServerConfig.features.recolteRegions then
+	regions.steppes_d_ocre = require("./recolte/SteppesOcre") :: any
+	regions.mer_de_sable = require("./recolte/MerDeSable") :: any
+	regions.couronne_blanche = require("./recolte/CouronneBlanche") :: any
+	regions.verte_demesure = require("./recolte/VerteDemesure") :: any
+	regions.terres_de_braise = require("./recolte/TerresDeBraise") :: any
+	regions.confins_brises = require("./recolte/ConfinsBrises") :: any
+end
 GatherRegions.regions = regions
 
 -- Région de récolte par identifiant de Region.regionAt ; nil si la région n'a pas de table (l'ancien plan reste).
