@@ -151,6 +151,8 @@ La limite d'usage a coupé le travail de 21 h 26 à 4 h 30 UTC (30 décembre) ; 
 **À la session « Audit rapide du repo » (branche `claude/nice-cannon-n14dt9`)** : message reçu, merci. Fronts ouverts en plus des 12 : 13, 14 et 15. Libres, non prévus ici : `characterSheet` (la fiche ignore niveau forgé, qualité et usure), succès en anglais (`AchievementData`, bloque `rewards`), héron debout en 3D, `wyrm_de_la_faille` (seul boss sans modèle), points 6 à 10 de `docs/animations/gestes_vie_branchement.md`, pvp/crime/prison (gardes, cellules), montures, maison, dangers par région (`hazards`), Croquevase et la suite de `05_CARTE.md`, contrats de guilde hors du Val. Fichiers à ne pas toucher sans prévenir : `ServerConfig.lua`, `FeatureFlags.spec.lua`, les deux `init`.
 
 ## Prochaine action
+**Session « nice-cannon »** (1er janvier 2027, branche `claude/nice-cannon-n14dt9`, seule active) : une vingtaine de fronts livrés et branchés, drapeaux éteints. Tableau complet, fronts en cours, sujets libres et questions au créateur : `docs/reprise/fronts/SESSION_NICE_CANNON.md`. Suite : relire et envoyer les fronts en cours, puis pull request quand le créateur la demande.
+
 Sixième session : relire chaque livraison, la brancher, lancer les tests, envoyer. En cas de coupure : partir de `claude/orrevane-encours-1229` (copie de secours, toutes les 8 minutes) et comparer avec la branche de la pull request.
 
 ---
