@@ -1504,6 +1504,64 @@ local function checkHeld(entries: { Entry }, data: { [any]: any })
 	checkOverflow(entries, data)
 end
 
+-- Mémoire des quêtes rares : jamais remise à blanc (une quête déjà payée redeviendrait possible). Une entrée
+-- abîmée de `faites` reste « faite » ; une quête en cours illisible est fermée sans récompense.
+local function checkRareQuests(entries: { Entry }, data: { [any]: any })
+	local state = data.quetesRares
+	if type(state) ~= "table" then
+		return
+	end
+	checkIdList(
+		entries,
+		state,
+		"jours",
+		"quetesRares.jours",
+		DataSchema.LIMITS.rareDays,
+		function(day: any): boolean
+			return fitsRule(day, DAY)
+		end
+	)
+	checkNumber(entries, state, "semaine", "quetesRares.semaine", COUNTER)
+	checkNumber(entries, state, "derniere", "quetesRares.derniere", COUNTER)
+	local faites =
+		checkTable(entries, state, "faites", "quetesRares.faites", false) :: { [any]: any }
+	for id, done in faites do
+		if type(done) ~= "table" or not fitsRule(done.jour, DAY) or not isIdText(done.issue) then
+			faites[id] = { jour = 0, issue = "expiree" }
+			note(
+				entries,
+				"quetesRares.faites." .. show(id) .. " : illisible, gardée comme faite",
+				true
+			)
+		end
+	end
+	local active = state.active
+	if
+		active ~= nil
+		and not (
+			type(active) == "table"
+			and isIdText(active.id)
+			and isFinite(active.debut)
+			and isFinite(active.fin)
+			and fitsRule(active.index, { integer = true, min = 1 })
+			and fitsRule(active.count, COUNTER)
+		)
+	then
+		state.active = nil
+		note(entries, "quetesRares.active : illisible, fermée sans récompense", true)
+	end
+end
+
+-- Les autres champs neufs portent des biens en attente : rien n'est retiré ni corrigé, seulement signalé.
+local function checkPending(entries: { Entry }, data: { [any]: any })
+	checkRareQuests(entries, data)
+	for _, name in DataSchema.PENDING_FIELDS do
+		if data[name] ~= nil and DataSchema.pendingProblem({ [name] = data[name] }) ~= nil then
+			unrepairable(entries, name, data[name])
+		end
+	end
+end
+
 local function checkProfile(entries: { Entry }, data: { [any]: any })
 	checkNumber(entries, data, "level", "level", LEVEL)
 	checkNumber(entries, data, "xp", "xp", COUNT)
@@ -1567,6 +1625,7 @@ local function checkProfile(entries: { Entry }, data: { [any]: any })
 	end
 	checkWorld(entries, data)
 	checkHeld(entries, data)
+	checkPending(entries, data)
 end
 
 local function pointTotal(level: number, rules: PointRules): number

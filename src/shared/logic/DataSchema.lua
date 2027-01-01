@@ -194,6 +194,12 @@ export type PlayerData = {
 		items: { [string]: Item },
 		books: { [string]: { classId: string, state: string } },
 	}?,
+	-- Champs facultatifs sans changement de version, absents d'un profil neuf (formes : voir `pendingProblem`).
+	-- Les trois derniers portent des biens en attente : jamais effacés ni « réparés ».
+	quetesRares: any?, -- logic/QueteRare
+	boutiques: any?, -- logic/BoutiqueLouee
+	guildOutbox: any?, -- logic/GuildeJoueurs
+	contratsJoueurs: any?, -- logic/ContratJoueur
 }
 
 export type Schema = {
@@ -291,7 +297,19 @@ DataSchema.LIMITS = {
 	fallenLots = 64,
 	-- Au moins ArbreMarque.MAX_NOEUDS.
 	treeNodes = 3000,
+	-- Quêtes rares, boutiques, coffre de guilde et contrats : larges exprès (un profil refusé expulse le joueur).
+	rareDays = 64,
+	rareDone = 500,
+	pendingText = 256,
+	pendingOps = 64,
+	pendingTowns = 64,
+	pendingGoods = 5000,
+	pendingDepth = 8,
+	-- Taille JSON (majorée) des quatre champs ensemble. Limite d'un DataStore : 4 194 304.
+	pendingBytes = 2000000,
 }
+
+DataSchema.PENDING_FIELDS = { "quetesRares", "boutiques", "guildOutbox", "contratsJoueurs" }
 
 local GOOD_KINDS = { item = true, book = true, material = true, consumable = true }
 DataSchema.GOOD_KINDS = GOOD_KINDS
@@ -958,6 +976,214 @@ local function worldProblem(d: { [string]: any }): string?
 	return nil
 end
 
+-- ---- Quêtes rares, boutiques louées, coffre de guilde, contrats ----------------------------------
+
+-- Majorant de la taille JSON d'une valeur, ou nil si un DataStore ne peut pas l'écrire (ou trop profonde).
+local function jsonSize(value: any, depth: number): number?
+	local kind = type(value)
+	if kind == "string" then
+		local _, escaped = string.gsub(value, '[%c"\\]', "")
+		return #value + 5 * escaped + 2
+	elseif kind == "number" then
+		return if value == value and math.abs(value) ~= math.huge then 24 else nil
+	elseif kind == "boolean" then
+		return 5
+	elseif kind ~= "table" or depth >= DataSchema.LIMITS.pendingDepth then
+		return nil
+	end
+	local total = 2
+	for key, child in value :: { [any]: any } do
+		local a, b = jsonSize(key, depth + 1), jsonSize(child, depth + 1)
+		if a == nil or b == nil then
+			return nil
+		end
+		total += a + b + 2
+	end
+	return total
+end
+
+function DataSchema.jsonSize(value: any): number?
+	return jsonSize(value, 0)
+end
+
+-- Entier exact positif : les dates (os.time) et les numéros d'opération dépassent `LIMITS.counter`.
+local function isWhole(value: any): boolean
+	return isIntegerIn(value, 0, 2 ^ 53)
+end
+
+local function isShort(value: any): boolean
+	return isTextUpTo(value, DataSchema.LIMITS.pendingText)
+end
+
+local function optional(value: any, isValue: (any) -> boolean): boolean
+	return value == nil or isValue(value)
+end
+
+local function isTable(value: any): boolean
+	return type(value) == "table"
+end
+
+local function isShortMap(value: any, max: number, isValue: (any) -> boolean): boolean
+	if type(value) ~= "table" or countEntries(value) > max then
+		return false
+	end
+	for key, item in value :: { [any]: any } do
+		if not isShort(key) or not isValue(item) then
+			return false
+		end
+	end
+	return true
+end
+
+-- Écus et marchandises engagés ou en dépôt. La fiche d'un objet n'est pas rejugée ici (elle était valide en
+-- sortant du sac) : seule sa taille compte, dans le total des quatre champs.
+local function isBundle(value: any): boolean
+	local max = DataSchema.LIMITS.pendingGoods
+	return type(value) == "table"
+		and optional(value.ecus, isWhole)
+		and optional(value.goods, function(goods: any): boolean
+			return isShortMap(goods, max, isWhole)
+		end)
+		and optional(value.details, function(details: any): boolean
+			return isShortMap(details, max, isTable)
+		end)
+end
+
+local function isRareState(value: any): boolean
+	local L = DataSchema.LIMITS
+	if type(value) ~= "table" then
+		return false
+	end
+	local active = value.active
+	return isList(value.jours, L.rareDays, isDay)
+		and isCounter(value.semaine)
+		and isCounter(value.derniere)
+		and isMapOf(value.faites, L.rareDone, function(done: any): boolean
+			return type(done) == "table" and isDay(done.jour) and isId(done.issue)
+		end)
+		and (
+			active == nil
+			or (
+				type(active) == "table"
+				and isId(active.id)
+				and isWhole(active.debut)
+				and isWhole(active.fin)
+				and isIntegerIn(active.index, 1, L.counter)
+				and isCounter(active.count)
+			)
+		)
+end
+
+local function isShopOp(op: any): boolean
+	return type(op) == "table"
+		and isShort(op.id)
+		and isShort(op.player)
+		and isShort(op.kind)
+		and isShort(op.town)
+		and optional(op.stall, isShort)
+		and optional(op.listing, isShort)
+		and optional(op.itemKey, isShort)
+		and optional(op.name, isShort)
+		and optional(op.quantity, isWhole)
+		and optional(op.unitPrice, isWhole)
+		and optional(op.vip, isFlag)
+		and optional(op.classes, function(classes: any): boolean
+			-- Une entrée par livre possédé (au plus 1000, voir `validate`).
+			return isList(classes, 1000, isShort)
+		end)
+		and isBundle(op.escrow)
+		and isWhole(op.at)
+end
+
+local function isWant(want: any): boolean
+	return type(want) == "table"
+		and isShort(want.kind)
+		and isShort(want.id)
+		and optional(want.minRarity, isShort)
+		and optional(want.minLevel, isWhole)
+		and optional(want.forged, isFlag)
+end
+
+local function isContractOp(op: any): boolean
+	return type(op) == "table"
+		and isShort(op.id)
+		and isShort(op.player)
+		and isShort(op.kind)
+		and isShort(op.town)
+		and optional(op.contractId, isShort)
+		and optional(op.want, isWant)
+		and optional(op.quantity, isWhole)
+		and optional(op.unitPrice, isWhole)
+		and optional(op.duration, isWhole)
+		and optional(op.vip, isFlag)
+		and isBundle(op.escrow)
+		and isWhole(op.at)
+end
+
+local function isGuildOp(op: any): boolean
+	return type(op) == "table"
+		and isShort(op.id)
+		and isWhole(op.seq)
+		and isWhole(op.floor)
+		and isShort(op.kind)
+		and isShort(op.guild)
+		and optional(op.ecus, isWhole)
+		and optional(op.itemKey, isShort)
+		and optional(op.quantity, isWhole)
+		and optional(op.detail, isTable)
+end
+
+-- Boutiques et contrats : { seq, ops, towns, depot }. `opsRequired` : les contrats ne recréent pas `ops`.
+local function isHeldState(value: any, isOp: (any) -> boolean, opsRequired: boolean): boolean
+	local L = DataSchema.LIMITS
+	local function ops(map: any): boolean
+		return isShortMap(map, L.pendingOps, isOp)
+	end
+	return type(value) == "table"
+		and optional(value.seq, isWhole)
+		and (if opsRequired then ops(value.ops) else optional(value.ops, ops))
+		and optional(value.towns, function(towns: any): boolean
+			return isShortMap(towns, L.pendingTowns, isFlag)
+		end)
+		and optional(value.depot, function(depot: any): boolean
+			return isShortMap(depot, L.pendingTowns, isBundle)
+		end)
+end
+
+local PENDING_CHECKS: { [string]: (any) -> boolean } = {
+	quetesRares = isRareState,
+	boutiques = function(value: any): boolean
+		return isHeldState(value, isShopOp, false)
+	end,
+	guildOutbox = function(value: any): boolean
+		return type(value) == "table"
+			and isWhole(value.seq)
+			and isShortMap(value.ops, DataSchema.LIMITS.pendingOps, isGuildOp)
+	end,
+	contratsJoueurs = function(value: any): boolean
+		return isHeldState(value, isContractOp, true)
+	end,
+}
+
+-- Nom du premier des quatre champs qui est invalide, ou nil. Un champ absent est toujours accepté.
+function DataSchema.pendingProblem(d: any): string?
+	local total = 0
+	for _, name in DataSchema.PENDING_FIELDS do
+		local value = d[name]
+		if value ~= nil then
+			local bytes = jsonSize(value, 0)
+			if bytes == nil or not PENDING_CHECKS[name](value) then
+				return "invalid " .. name
+			end
+			total += bytes
+			if total > DataSchema.LIMITS.pendingBytes then
+				return "too large " .. name
+			end
+		end
+	end
+	return nil
+end
+
 -- Renvoie le nom du problème de l'arbre (version 12), ou nil.
 local function treeProblem(tree: any): string?
 	if
@@ -1570,6 +1796,10 @@ function DataSchema.new(defaults: Defaults): Schema
 		local worldError = worldProblem(d)
 		if worldError ~= nil then
 			return false, worldError
+		end
+		local pendingError = DataSchema.pendingProblem(d)
+		if pendingError ~= nil then
+			return false, pendingError
 		end
 		return true, nil
 	end
