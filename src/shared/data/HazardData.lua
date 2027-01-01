@@ -139,4 +139,23 @@ HazardData.shelterPlaces = {
 	sept_cloches = 250,
 } :: { [string]: number }
 
+-- Ce que le serveur regarde autour du joueur pour savoir si la parade est en place (Hazard.zoneFlags).
+HazardData.probe = {
+	-- Au-dessus de la tête : un toit, une voûte ou un feuillage à moins de tant de studs abrite et donne l'ombre.
+	coverHeight = 24,
+	-- Un feu à moins de tant de studs réchauffe.
+	fireRadius = 18,
+	-- Côte : les pieds sous cette hauteur (mer = 0) sont dans l'estran, que la marée recouvre.
+	tidalHeight = 7,
+	-- Matières du sol.
+	pathMaterials = { Cobblestone = true, Pavement = true, Brick = true } :: { [string]: boolean },
+	pontoonMaterials = { WoodPlanks = true, Wood = true } :: { [string]: boolean },
+	lavaMaterials = { CrackedLava = true } :: { [string]: boolean },
+	-- Lave à moins de tant de studs autour des pieds.
+	lavaRadius = 24,
+}
+
+-- Poches de fracture des Confins : au plus une par case, à une place tirée de la case (pareil partout).
+HazardData.fracture = { cell = 400, chance = 0.45, radius = 70 }
+
 return HazardData

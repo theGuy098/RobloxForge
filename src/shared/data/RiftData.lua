@@ -20,4 +20,14 @@ RiftData.REACH = 14
 -- Aucun éclat au Val d'Aube : la région du départ reste calme.
 RiftData.CALM_REGIONS = { val_d_aube = true } :: { [string]: boolean }
 
+-- Disposition des éclats autour du cœur de l'ouverture (studs).
+RiftData.SPREAD_MIN = 40
+RiftData.SPREAD_MAX = 260
+-- Les monstres déchaînés : nombre posé à l'ouverture, jamais plus de MAX_MONSTERS, niveaux en plus.
+RiftData.MONSTERS = 16
+RiftData.MAX_MONSTERS = 24
+RiftData.MONSTER_LEVEL_BONUS = 2
+-- Plafond de la matière dans le sac : au-delà l'éclat reste au sol.
+RiftData.BAG_LIMIT = 99
+
 return RiftData

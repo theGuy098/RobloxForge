@@ -7,6 +7,7 @@ local HazardData = (require :: any)(
 )
 local Tides = (require :: any)(if game ~= nil then script.Parent.Tides else "./Tides")
 local Wind = (require :: any)(if game ~= nil then script.Parent.Wind else "./Wind")
+local Seeded = (require :: any)(if game ~= nil then script.Parent.Seeded else "./Seeded")
 
 export type Context = {
 	-- Heure partagée (secondes depuis 1970).
@@ -148,6 +149,90 @@ local function drainRate(regionId: string?, ctx: Context): number
 	end
 	return if ctx.shelter == true then HazardData.SHELTER_DRAIN else HazardData.IDLE_DRAIN
 end
+
+-- Centre de la poche de fracture de la case qui contient (x, z), ou nil.
+function Hazard.fractureOfCell(cellX: number, cellZ: number): (number?, number?)
+	local config = HazardData.fracture
+	local random = Seeded.new(`fracture|{cellX}|{cellZ}`)
+	if random() >= config.chance then
+		return nil, nil
+	end
+	local room = config.cell - 2 * config.radius
+	local x = cellX * config.cell + config.radius + random() * room
+	local z = cellZ * config.cell + config.radius + random() * room
+	return x, z
+end
+
+function Hazard.inFracture(x: number, z: number): boolean
+	local size = HazardData.fracture.cell
+	local px, pz = number(x, 0), number(z, 0)
+	local cx, cz = Hazard.fractureOfCell(math.floor(px / size), math.floor(pz / size))
+	if cx == nil or cz == nil then
+		return false
+	end
+	return (px - cx) ^ 2 + (pz - cz) ^ 2 <= HazardData.fracture.radius ^ 2
+end
+
+-- Ce que le serveur a relevé autour du joueur.
+export type Probe = {
+	x: number,
+	z: number,
+	-- Hauteur des pieds au-dessus de la mer.
+	height: number,
+	ground: string?, -- nom de la matière sous les pieds
+	onRoad: boolean?,
+	covered: boolean?, -- quelque chose au-dessus de la tête
+	inWater: boolean?,
+	fire: boolean?,
+	lava: boolean?,
+	othersAtFire: number?,
+	aloft: boolean?, -- en l'air ou en train de grimper
+}
+
+-- Traduit un relevé en drapeaux de contexte : chaque région a ainsi une parade qui marche dans le monde.
+-- brume : un chemin ; marées : monter ; vase : ponton ou chaussée ; vent : un toit (ou tourner le dos) ;
+-- chaleur : l'ombre ou l'eau ; froid : un feu ou un toit ; hauteur : à couvert ; air brûlant : sous la
+-- pierre, loin de la lave ; fractures : sortir de la poche.
+function Hazard.zoneFlags(regionId: string?, probe: Probe): { [string]: any }
+	local rule = if regionId ~= nil then HazardData.rules[regionId] else nil
+	if rule == nil then
+		return {}
+	end
+	local config = HazardData.probe
+	local ground = probe.ground or ""
+	local onPontoon = config.pontoonMaterials[ground] == true or probe.onRoad == true
+	local flags: { [string]: any } = {
+		onPath = probe.onRoad == true or config.pathMaterials[ground] == true,
+		onPontoon = onPontoon,
+		inTidalZone = number(probe.height, 0) < config.tidalHeight,
+		nearFire = probe.fire == true,
+		othersAtFire = number(probe.othersAtFire, 0),
+		nearLava = probe.lava == true or config.lavaMaterials[ground] == true,
+		aloft = probe.aloft == true,
+		inFracture = rule.kind == "fractures" and Hazard.inFracture(probe.x, probe.z),
+	}
+	if rule.kind == "vent" or rule.kind == "froid" or rule.kind == "hauteur" then
+		if probe.covered == true then
+			flags.shelter = true
+		end
+	elseif rule.kind == "chaleur" then
+		if probe.covered == true or probe.inWater == true then
+			flags.shelter = true
+		end
+	elseif rule.kind == "air_brulant" then
+		if probe.covered == true and flags.nearLava ~= true then
+			flags.shelter = true
+		end
+	end
+	return flags
+end
+
+-- Places à l'écran (repère de l'interface, sous la barre Roblox) : la jauge tient entre le nom de zone et le
+-- joystick, la phrase d'alerte dans la bande des bandeaux (voir HudLayout). Vérifiées à 640 x 360.
+Hazard.layout = {
+	gauge = { x = 12, y = 143, w = 178, h = 18 },
+	message = { x = 199, y = 8, w = 200, h = 62 },
+}
 
 function Hazard.newState(): State
 	return { gauge = 0, stage = "calme" }

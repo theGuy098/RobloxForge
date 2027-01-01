@@ -9,6 +9,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local HazardData = require(Shared.data.HazardData)
 local Hazard = require(Shared.logic.Hazard)
+local Pvp = require(Shared.logic.Pvp)
+local Weather = require(Shared.logic.Weather)
 local Region = require(Shared.logic.Region)
 local Wind = require(Shared.logic.Wind)
 local DayNight = require(Shared.logic.DayNight)
@@ -55,6 +57,98 @@ local function isShelter(x: number, z: number): boolean
 	return false
 end
 
+local onRoad: ((x: number, z: number) -> boolean)? = nil
+
+local function roads(): (x: number, z: number) -> boolean
+	local found = onRoad
+	if found == nil then
+		-- Tous les tracés comptent comme un chemin, pas seulement les routes principales (règle du PvP).
+		local all = {}
+		for _, route in require(Shared.data.carte.Routes) :: any do
+			table.insert(all, { type = "principale", points = route.points })
+		end
+		local built = Pvp.roadFinder(all)
+		onRoad = built
+		return built
+	end
+	return found :: (x: number, z: number) -> boolean
+end
+
+local function hasFire(position: Vector3, character: Model): boolean
+	local params = OverlapParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { character }
+	params.MaxParts = 80
+	for _, part in workspace:GetPartBoundsInRadius(position, HazardData.probe.fireRadius, params) do
+		if part:GetAttribute("Feu") == true or part:FindFirstChildOfClass("Fire") ~= nil then
+			return true
+		end
+	end
+	return false
+end
+
+-- Relève par défaut : rayons sous et au-dessus du personnage, feux proches, chemins de la carte.
+local function probeAt(player: Player, root: BasePart, regionId: string?): { [string]: any }
+	local character = player.Character :: Model
+	local position = root.Position
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { character }
+	local below = workspace:Raycast(position, Vector3.new(0, -12, 0), params)
+	local above =
+		workspace:Raycast(position, Vector3.new(0, HazardData.probe.coverHeight, 0), params)
+	local lava = false
+	local reach = HazardData.probe.lavaRadius
+	for _, offset in
+		{
+			Vector3.new(reach, 0, 0),
+			Vector3.new(-reach, 0, 0),
+			Vector3.new(0, 0, reach),
+			Vector3.new(0, 0, -reach),
+		}
+	do
+		local hit = workspace:Raycast(position + offset, Vector3.new(0, -24, 0), params)
+		if hit ~= nil and HazardData.probe.lavaMaterials[hit.Material.Name] then
+			lava = true
+			break
+		end
+	end
+	local state = if humanoid ~= nil then humanoid:GetState() else nil
+	local others = 0
+	for _, other in Players:GetPlayers() do
+		local otherRoot = other.Character
+			and other.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+		if
+			other ~= player
+			and otherRoot ~= nil
+			and (otherRoot.Position - position).Magnitude <= HazardData.probe.fireRadius
+		then
+			others += 1
+		end
+	end
+	return Hazard.zoneFlags(regionId, {
+		x = position.X,
+		z = position.Z,
+		height = position.Y - 3,
+		ground = if below ~= nil then below.Material.Name else nil,
+		onRoad = roads()(position.X, position.Z),
+		covered = above ~= nil and above.Instance.CanCollide,
+		inWater = state == Enum.HumanoidStateType.Swimming,
+		fire = hasFire(position, character),
+		lava = lava,
+		othersAtFire = others,
+		aloft = state == Enum.HumanoidStateType.Climbing
+			or state == Enum.HumanoidStateType.Freefall,
+	})
+end
+
+-- Le même temps que celui que le joueur voit : tables de météo rangées sous les anciens noms de région.
+local function weatherAt(regionId: string, now: number): string
+	local region = Region.get(regionId)
+	return Weather.at(region and region.oldId or regionId, now, game.JobId).state
+end
+
 local function update(player: Player, dt: number, now: number)
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
@@ -71,12 +165,17 @@ local function update(player: Player, dt: number, now: number)
 		moveX = velocity.X,
 		moveZ = velocity.Z,
 		shelter = isShelter(position.X, position.Z),
-		weather = if deps.weatherOf ~= nil and regionId ~= nil
-			then deps.weatherOf(regionId)
-			else nil,
+		weather = if regionId == nil
+			then nil
+			elseif deps.weatherOf ~= nil then deps.weatherOf(regionId)
+			else weatherAt(regionId, now),
 	}
-	if deps.zoneAt ~= nil then
-		for key, value in deps.zoneAt(position) do
+	local zone: { [string]: any } = if deps.zoneAt ~= nil
+		then deps.zoneAt(position)
+		else probeAt(player, root :: BasePart, regionId)
+	for key, value in zone do
+		-- Un abri déjà reconnu (ville, halte) ne se perd pas.
+		if key ~= "shelter" or value == true then
 			ctx[key] = value
 		end
 	end
@@ -92,6 +191,10 @@ local function update(player: Player, dt: number, now: number)
 		if on then
 			table.insert(flags, name)
 		end
+	end
+	if ctx.shelter == true and result.kind ~= nil then
+		table.insert(flags, "sheltered")
+		result.flags.sheltered = true
 	end
 	table.sort(flags)
 	local ratio = math.floor(result.ratio / RATIO_STEP + 0.5) * RATIO_STEP

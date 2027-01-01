@@ -71,6 +71,9 @@ function MaterialInfo.source(code: string, nameOf: (string) -> string): string
 	elseif kind == "silhouette" then
 		return "Monstres " .. (SILHOUETTES[target :: string] or (target :: string))
 	end
+	if code == "felure" then
+		return "Ouverture de la Fêlure"
+	end
 	return PLAIN[code] or code
 end
 

@@ -1,12 +1,16 @@
 --!strict
--- Affichage discret de la règle de région (PD §20.5) : rien à l'écran tant que la jauge est vide. Une barre
--- fine avec le nom du danger, et la phrase d'alerte quelques secondes. Aucune décision ici.
+-- Affichage discret de la règle de région (PD §20.5) : rien à l'écran tant que la jauge est vide. Une petite jauge
+-- sous la minicarte avec le nom du danger (et « à l'abri »), la phrase d'alerte quelques secondes en haut, et la
+-- poussière qui monte au-dessus des poches de fracture. Aucune décision ici.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
+local HazardData = require(Shared.data.HazardData)
+local Hazard = require(Shared.logic.Hazard)
+local Region = require(Shared.logic.Region)
 local RemoteClient = require(script.Parent.RemoteClient)
 
 local HazardController = {}
@@ -26,21 +30,33 @@ local fill: Frame
 local title: TextLabel
 local message: TextLabel
 local messageToken = 0
+local dust: { [string]: BasePart } = {}
 
-local function label(name: string, parent: Instance, y: number, height: number): TextLabel
+local function label(name: string, parent: Instance, height: number): TextLabel
 	local text = Instance.new("TextLabel")
 	text.Name = name
 	text.BackgroundTransparency = 1
-	text.Position = UDim2.fromOffset(0, y)
 	text.Size = UDim2.new(1, 0, 0, height)
 	text.Font = Enum.Font.Gotham
-	text.TextSize = 14
+	text.TextSize = 13
 	text.TextColor3 = IVORY
 	text.TextStrokeTransparency = 0.5
 	text.TextWrapped = true
 	text.Text = ""
 	text.Parent = parent
 	return text
+end
+
+local function place(frame: GuiObject, box: any)
+	frame.Position = UDim2.fromOffset(box.x, box.y)
+	frame.Size = UDim2.fromOffset(box.w, box.h)
+end
+
+local function show(text: string)
+	message.Text = text
+	message.Visible = text ~= ""
+	-- Le guide s'efface sous le bandeau (HudLayout.BANNER_ATTRIBUTES).
+	Players.LocalPlayer:SetAttribute("HazardVisible", text ~= "")
 end
 
 local function build(): ScreenGui
@@ -50,23 +66,24 @@ local function build(): ScreenGui
 	screen.Enabled = false
 	holder = Instance.new("Frame")
 	holder.BackgroundTransparency = 1
-	holder.AnchorPoint = Vector2.new(0.5, 0)
-	holder.Position = UDim2.new(0.5, 0, 0, 56)
-	holder.Size = UDim2.new(0.4, 0, 0, 64)
+	place(holder, Hazard.layout.gauge)
 	holder.Parent = screen
-	title = label("Title", holder, 0, 18)
+	title = label("Title", holder, 13)
+	title.TextXAlignment = Enum.TextXAlignment.Left
 	local back = Instance.new("Frame")
 	back.BackgroundColor3 = DARK
 	back.BackgroundTransparency = 0.35
 	back.BorderSizePixel = 0
-	back.Position = UDim2.fromOffset(0, 20)
-	back.Size = UDim2.new(1, 0, 0, 6)
+	back.Position = UDim2.fromOffset(0, 14)
+	back.Size = UDim2.new(1, 0, 0, 4)
 	back.Parent = holder
 	fill = Instance.new("Frame")
 	fill.BorderSizePixel = 0
 	fill.Size = UDim2.fromScale(0, 1)
 	fill.Parent = back
-	message = label("Message", holder, 30, 34)
+	message = label("Message", screen, 0)
+	place(message, Hazard.layout.message)
+	message.Visible = false
 	screen.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 	return screen
 end
@@ -85,17 +102,83 @@ local function apply(payload: any)
 	fill.Size = UDim2.fromScale(ratio, 1)
 	fill.BackgroundColor3 = (COLORS :: any)[payload.stage] or IVORY
 	if typeof(payload.kind) == "string" then
-		title.Text = Strings.get(`monde_{payload.kind}_nom`)
+		local name = Strings.get(`monde_{payload.kind}_nom`)
+		local sheltered = typeof(payload.flags) == "table" and payload.flags.sheltered == true
+		title.Text = if sheltered then `{name} · {Strings.get("felure_abri")}` else name
 	end
-	if typeof(payload.message) == "string" then
-		message.Text = Strings.get(payload.message)
+	if ratio <= 0 then
+		show("")
+	elseif typeof(payload.message) == "string" then
+		show(Strings.get(payload.message))
 		messageToken += 1
 		local token = messageToken
 		task.delay(MESSAGE_SECONDS, function()
 			if token == messageToken then
-				message.Text = ""
+				show("")
 			end
 		end)
+	end
+end
+
+local function dustAt(x: number, y: number, z: number): BasePart
+	local part = Instance.new("Part")
+	part.Name = "PoussiereDeFracture"
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanQuery = false
+	part.Transparency = 1
+	local side = HazardData.fracture.radius * 1.4
+	part.Size = Vector3.new(side, 1, side)
+	part.CFrame = CFrame.new(x, y, z)
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Color = ColorSequence.new(Color3.fromRGB(214, 190, 150))
+	emitter.Size = NumberSequence.new(1.6)
+	emitter.Transparency = NumberSequence.new(0.5, 1)
+	emitter.Lifetime = NumberRange.new(3, 4)
+	emitter.Speed = NumberRange.new(3, 6)
+	emitter.Rate = 14
+	emitter.Parent = part
+	part.Parent = workspace
+	return part
+end
+
+-- La poussière monte là où le monde penche : mêmes poches que celles que le serveur connaît (Hazard.inFracture).
+local function refreshDust()
+	local character = Players.LocalPlayer.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local wanted: { [string]: { number } } = {}
+	if root ~= nil and Region.regionAt(root.Position.X, root.Position.Z) == "confins_brises" then
+		local size = HazardData.fracture.cell
+		local cx, cz = math.floor(root.Position.X / size), math.floor(root.Position.Z / size)
+		for i = -1, 1 do
+			for j = -1, 1 do
+				local x, z = Hazard.fractureOfCell(cx + i, cz + j)
+				if x ~= nil and z ~= nil then
+					wanted[`{cx + i}|{cz + j}`] = { x, z }
+				end
+			end
+		end
+	end
+	for key, part in dust do
+		if wanted[key] == nil then
+			part:Destroy()
+			dust[key] = nil
+		end
+	end
+	for key, at in wanted do
+		if (dust[key] :: BasePart?) == nil and root ~= nil then
+			local params = RaycastParams.new()
+			params.FilterType = Enum.RaycastFilterType.Include
+			params.FilterDescendantsInstances = { workspace.Terrain }
+			local hit = workspace:Raycast(
+				Vector3.new(at[1], root.Position.Y + 300, at[2]),
+				Vector3.new(0, -900, 0),
+				params
+			)
+			if hit ~= nil then
+				dust[key] = dustAt(at[1], hit.Position.Y + 1, at[2])
+			end
+		end
 	end
 end
 
@@ -111,6 +194,15 @@ function HazardController.start()
 				warn("[RobloxForge] HazardController : " .. tostring(err))
 			end
 		end)
+	end)
+	task.spawn(function()
+		while true do
+			task.wait(2)
+			local ok, err = pcall(refreshDust :: any)
+			if not ok then
+				warn("[RobloxForge] HazardController : " .. tostring(err))
+			end
+		end
 	end)
 end
 

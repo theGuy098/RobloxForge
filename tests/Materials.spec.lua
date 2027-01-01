@@ -202,6 +202,9 @@ return function()
 						ok = m.source == "monstre" and m.family == "essence"
 					elseif code == "coffre" then
 						ok = not m.boss and m.level <= chestLevel
+					elseif code == "felure" then
+						-- Ramassé pendant une ouverture de la Fêlure (RiftData.MATERIAL).
+						ok = m.id == "eclat_de_felure"
 					elseif code == "boutique" then
 						ok = m.source ~= "creature"
 					elseif code == "atelier" then

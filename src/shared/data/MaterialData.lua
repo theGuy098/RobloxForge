@@ -18,6 +18,8 @@ local MaterialData: any = {
 		{ id = "farine_cendre", family = "cereale", level = 1 },
 		{ id = "tissu_lin", family = "tissu", level = 2 },
 		{ id = "cuir_tanne", family = "cuir", level = 2 },
+		-- Tombé du ciel pendant une ouverture de la Fêlure, et nulle part ailleurs (fiche plus bas).
+		{ id = "eclat_de_felure", family = "gemme", level = 5 },
 	},
 }
 
@@ -90,5 +92,17 @@ for _, material in MaterialData.materials do
 		end
 	end
 end
+
+-- La fiche de l'éclat de Fêlure est écrite ici : MaterialStats est généré.
+local shard = MaterialData.byId.eclat_de_felure
+shard.name = "Éclat de Fêlure"
+MaterialData.names[shard.id] = shard.name
+shard.rarity = "epique"
+shard.element = "lumiere"
+shard.stats = { durete = 70, tranchant = 60, souplesse = 20, conduction = 85, vitalite = 40 }
+shard.weight = 0.4
+shard.value = 220
+shard.usages = { "forge", "enchantement" }
+shard.provenance = { "felure" }
 
 return MaterialData

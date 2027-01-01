@@ -11,4 +11,7 @@ for _, part in parts do
 	end
 end
 
+out.eclat_de_felure =
+	"Un morceau tombé du ciel pendant que la Fêlure s'ouvre. Il se forge tant qu'il est chaud."
+
 return out
