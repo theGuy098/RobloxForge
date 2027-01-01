@@ -125,7 +125,8 @@ function TutorialPlan.new(data: Data, savedState: SavedState?, clock: () -> numb
 			local savedDone = saved.done :: { [string]: boolean }
 			for id, value in savedDone do
 				-- Une étape retirée des données ne doit pas bloquer la fin du tutoriel.
-				if value == true and known[id] then
+				-- `vu_` : phrases des premiers pas déjà dites, gardées ici (aucun champ de profil en plus).
+				if value == true and (known[id] or string.sub(id, 1, 3) == "vu_") then
 					done[id] = true
 				end
 			end
@@ -245,6 +246,25 @@ function TutorialPlan.new(data: Data, savedState: SavedState?, clock: () -> numb
 		done[step.id] = true
 		stepStartedAt = clock()
 		return true, nil
+	end
+
+	-- Premiers pas : note une phrase déjà dite. Renvoie false si elle l'était.
+	function plan:mark(id: string): boolean
+		if string.sub(id, 1, 3) ~= "vu_" or done[id] then
+			return false
+		end
+		done[id] = true
+		return true
+	end
+
+	function plan:marks(): { string }
+		local list: { string } = {}
+		for id in done do
+			if string.sub(id, 1, 3) == "vu_" then
+				table.insert(list, id)
+			end
+		end
+		return list
 	end
 
 	-- Saut permanent du tutoriel entier : aucun événement ne le relance.

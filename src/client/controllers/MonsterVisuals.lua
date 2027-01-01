@@ -26,6 +26,7 @@ local ChoixGabarit = require(Shared.logic.monstres.ChoixGabarit)
 local Gestes = require(Shared.logic.monstres.Gestes)
 local GestesAnimaux = require(Shared.data.monstres.gestes_animaux)
 local MonsterModelLoader = require(Shared.logic.MonsterModelLoader)
+local AnnoncesBoss = require(script.Parent.monstres.AnnoncesBoss)
 local Lecteur = require(script.Parent.monstres.Lecteur)
 local MonsterBuilder = require(script.Parent.monstres.MonsterBuilder)
 local ModelAnimator = require(script.Parent.ModelAnimator)
@@ -244,6 +245,7 @@ local function create(anchor: BasePart)
 	if rig.mesures then
 		(lecteur.params :: any).mesures = rig.mesures -- poses vivantes seulement (animMonstres) ; nil sinon
 	end
+	(lecteur.params :: any).espece = species -- gestes d'attaque propres à l'espèce (animAttaques)
 	-- Coup reçu : le serveur passe le Part en blanc (0,08 s), invisible ici ; on le reporte sur le modèle.
 	local highlight = Instance.new("Highlight")
 	highlight.FillColor = WHITE
@@ -428,6 +430,7 @@ local function animer(
 		return
 	end
 	v.repos = false
+	AnnoncesBoss.suivre(v.lecteur, anchor)
 	local pose, echelle = Lecteur.mettreAJour(v.lecteur, anchor, dt, v.vitesse, alive)
 	if v.statique then
 		local l = v.lecteur

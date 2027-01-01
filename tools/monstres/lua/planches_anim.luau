@@ -16,6 +16,9 @@ local AU_SOL =
 	{ repos = true, marche = true, reaction = true, etourdi = true, mort = true, m1 = true }
 local EN_L_AIR = { Volant = true, Flottant = true }
 
+local CHARGES = { ruee = true, bond = true, roulade = true, plongeon = true }
+local GESTE_PREP = 0.9
+
 local geo = { hauteur = H, pivots = rig.pivots, parents = rig.parents, pieds = rig.pieds }
 local ordre = {}
 do
@@ -170,6 +173,23 @@ local function jouer(vivant, anim, duree)
 				then { genre = "m1", depuis = t, preparation = prep, duree = attaque, numero = 1 }
 				else nil,
 		})
+		if string.sub(anim, 1, 2) == "g:" then
+			-- Geste d'attaque (poses/Attaque) : « g:<nom> » ; charges : 0,35 s de trajet.
+			local nom = string.sub(anim, 3)
+			local trajet = if CHARGES[nom] then 0.35 else nil
+			local fin = GESTE_PREP + (if trajet then trajet + 0.6 else 0.7)
+			if t < fin then
+				choix = {
+					anim = "geste",
+					t = t,
+					cle = "geste",
+					bref = true,
+					geste = nom,
+					instants = { prep = GESTE_PREP, duree = fin, trajet = trajet, numero = 1 },
+				}
+			end
+		end
+		params.geste, params.instants = choix.geste, choix.instants
 		params.duree, params.prep, params.coups = choix.duree, choix.prep, choix.coups
 		params.intervalle, params.traine = choix.intervalle, choix.traine
 		if choix.cle ~= cle then

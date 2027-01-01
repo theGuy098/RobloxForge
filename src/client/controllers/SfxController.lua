@@ -434,6 +434,13 @@ local function watchBeast(object: Instance)
 	)
 end
 
+-- Sons laissés à un geste, qui les joue au moment du choc (GestesMetiers, drapeau animMetiers) ; nil : aucun.
+local confie: ((name: string) -> boolean)? = nil
+
+function SfxController.confier(filtre: (name: string) -> boolean)
+	confie = filtre
+end
+
 local function watchActions()
 	local memory = {}
 	table.insert(connections, Workspace.DescendantAdded:Connect(watchBeast))
@@ -447,7 +454,7 @@ local function watchActions()
 		task.spawn(function()
 			local connection = RemoteClient.listen(remote, function(payload: any)
 				local name = AudioEvents.reaction(remote, payload, memory)
-				if name then
+				if name and not (confie ~= nil and confie(name)) then
 					local at = if type(payload) == "table"
 							and remote == "PlayFinisher"
 							and typeof(payload.position) == "Vector3"
@@ -480,7 +487,9 @@ local function watchActions()
 			function(prompt: ProximityPrompt, player: Player)
 				if player == localPlayer then
 					local name = AudioEvents.prompt(prompt:GetAttribute("GatherKind"))
-					SfxController.action(name, nil, true)
+					if not (confie ~= nil and confie(name)) then
+						SfxController.action(name, nil, true)
+					end
 				end
 			end
 		)

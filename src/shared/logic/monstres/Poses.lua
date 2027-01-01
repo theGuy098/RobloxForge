@@ -3,10 +3,12 @@
 -- pour que le moteur les traite tous pareil. Sans API Roblox.
 
 local Equilibrage = require("../../data/monstres/equilibrage")
+local GestesAttaques = require("../../data/monstres/gestes_attaques")
 local Performance = require("../../data/monstres/performance")
 local Types = require("../../data/monstres/types")
 local Amorphe = require("./poses/Amorphe")
 local Arthropode = require("./poses/Arthropode")
+local Attaque = require("./poses/Attaque")
 local Bipede = require("./poses/Bipede")
 local Flottant = require("./poses/Flottant")
 local Generique = require("./poses/Generique")
@@ -40,6 +42,13 @@ export type Entree = {
 		numero: number,
 		variante: string?,
 	}?,
+	-- Gestes propres à chaque attaque (drapeau animAttaques, seulement avec `vivant`).
+	gestes: boolean?,
+	espece: string?,
+	style: string?,
+	hauteur: number?,
+	-- Compétence annoncée d'un boss (BossTelegraph) : geste, secondes depuis l'annonce, instants des impacts.
+	speciale: { geste: string, depuis: number, impacts: { number }, numero: number }?,
 }
 
 -- Animation à jouer. `cle` change à chaque nouvelle prise, `bref` demande un fondu court.
@@ -54,6 +63,8 @@ export type Choix = {
 	coups: number?,
 	intervalle: number?,
 	traine: number?,
+	geste: string?, -- animation « geste » : nom dans poses/attaques
+	instants: Attaque.Instants?,
 }
 
 local Poses = {}
@@ -159,6 +170,15 @@ function Poses.compute(
 	params: PoseParams
 ): (Pose, Echelle?)
 	local module = Poses.pour(morphotype)
+	if anim == "geste" then
+		local p = params :: any
+		if p.geste and p.instants then
+			local pose, echelle = Attaque.sample(morphotype, p.geste, math.max(0, t), p.instants, p)
+			if pose then
+				return pose, echelle
+			end
+		end
+	end
 	if not ANIMATIONS[anim] then
 		anim = "repos"
 	end
@@ -230,12 +250,96 @@ function Poses.instantM1(prep: number, coup: number, depuis: number): number
 	return depuis + (vitesse - 1) * prepSure
 end
 
+-- Vitesse et récupération d'une charge : la fin du trajet se déduit de la durée donnée par le serveur.
+local function trajetDe(duree: number, preparation: number, hauteur: number): number
+	local bornes, recup = Equilibrage.tailles, Equilibrage.charge.recuperation
+	local part = math.clamp((hauteur - bornes.petite) / (bornes.grande - bornes.petite), 0, 1)
+	local recuperation = recup[1] + (recup[2] - recup[1]) * part
+	return math.clamp(duree - preparation - recuperation, 0.1, 0.8)
+end
+
+-- Geste propre à l'attaque (drapeau animAttaques), ou nil : la pose commune reste.
+local function choixGeste(morphotype: string, e: Entree): Choix?
+	local a = e.attaque
+	if a == nil or not (e.gestes and e.vivant) then
+		return nil
+	end
+	if a.genre == "m1" and not Attaque.refaitM1(morphotype) then
+		return nil -- déjà refait par Vivant, ou propre à la famille
+	end
+	local geste = GestesAttaques.pour(a.genre, a.variante, e.style, e.espece)
+	if geste == nil or not Attaque.connait(morphotype, geste) then
+		return nil
+	end
+	local instants: Attaque.Instants = { prep = a.preparation, duree = a.duree, numero = a.numero }
+	if a.genre == "charge" then
+		instants.trajet = trajetDe(a.duree, a.preparation, e.hauteur or 3)
+	elseif a.genre == "m1" then
+		local m1 = Equilibrage.m1
+		instants.coups = math.clamp(
+			1 + math.round((a.duree - a.preparation - m1.recuperation) / m1.intervalle),
+			1,
+			3
+		)
+		instants.intervalle = m1.intervalle
+	end
+	return {
+		anim = "geste" :: any,
+		t = a.depuis,
+		cle = "geste" .. tostring(a.numero),
+		bref = true,
+		geste = geste,
+		instants = instants,
+	}
+end
+
+-- Compétence d'un boss : un geste par vague. Deux impacts rapprochés (cercle puis anneau) ne font qu'un coup.
+local VAGUE_ECART = 0.8 -- s
+local RETOUR_SPECIALE = 0.6 -- s : du dernier impact à la fin du geste
+local function choixSpeciale(morphotype: string, e: Entree): Choix?
+	local s = e.speciale
+	if s == nil or not (e.gestes and e.vivant) or not Attaque.connait(morphotype, s.geste) then
+		return nil
+	end
+	local debut, rang, dernier = 0, 0, -math.huge
+	for _, impact in s.impacts do
+		if impact - dernier < VAGUE_ECART then
+			continue
+		end
+		dernier = impact
+		rang += 1
+		if s.depuis < impact + RETOUR_SPECIALE then
+			if s.depuis < debut then
+				return nil
+			end
+			return {
+				anim = "geste" :: any,
+				t = s.depuis - debut,
+				cle = "geste_s" .. tostring(s.numero) .. "_" .. tostring(rang),
+				bref = true,
+				geste = s.geste,
+				instants = {
+					prep = impact - debut,
+					duree = impact - debut + RETOUR_SPECIALE,
+					numero = rang,
+				},
+			}
+		end
+		debut = impact + RETOUR_SPECIALE
+	end
+	return nil
+end
+
 -- Animation d'une attaque en cours, ou nil si le geste est fini (le monstre retombe alors
 -- sur son état continu).
 local function choixAttaque(morphotype: string, e: Entree): Choix?
 	local a = e.attaque
 	if a == nil then
 		return nil
+	end
+	local geste = choixGeste(morphotype, e)
+	if geste then
+		return geste
 	end
 	local numero = tostring(a.numero)
 	local prep = a.preparation
@@ -315,6 +419,9 @@ function Poses.choisir(morphotype: string, e: Entree): Choix
 	if e.vivant and e.attaque and e.attaque.depuis < e.attaque.duree then
 		reaction = nil
 	end
+	if e.gestes and e.speciale then
+		reaction = nil -- un boss qui annonce une zone ne tressaille pas
+	end
 	if reaction and reaction.depuis < Performance.reaction then
 		return {
 			anim = "reaction",
@@ -334,6 +441,11 @@ function Poses.choisir(morphotype: string, e: Entree): Choix
 		if choix then
 			return choix
 		end
+	end
+	-- L'attaque qui blesse passe avant l'annonce d'une zone : son geste doit se voir.
+	local speciale = choixSpeciale(morphotype, e)
+	if speciale then
+		return speciale
 	end
 	local deplacement = Poses.animDeplacement(e.etat, e.vitesse)
 	if deplacement then

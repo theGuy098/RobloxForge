@@ -107,6 +107,7 @@ function Secondaires.avancer(etat: Suiveurs, pose: Pose, dt: number): Pose
 	local vie = pose.Vie
 	local souffle = 1 - (if vie then vie.x or 0 else 0)
 	local sortie: Pose = table.clone(pose)
+	local tourne = pose.Tourne ~= nil -- poses/Attaque
 	for _, s in etat.liste do
 		if pose[s.nom] ~= nil then
 			continue -- la pose s'en occupe
@@ -115,6 +116,9 @@ function Secondaires.avancer(etat: Suiveurs, pose: Pose, dt: number): Pose
 		local v = { 0, 0, 0, 0, 0, 0 }
 		for _, os in s.lignee do
 			local t: Transform? = sortie[os]
+			if t and tourne and (os == "Racine" or os == "Corps") then
+				continue -- un tour complet n'est pas un petit écart : les pièces suivent le corps sans traîner
+			end
 			if t then
 				local p = etat.pivots[os]
 				local dy, dz = (s.pivot[2] - p[2]) / H, (s.pivot[3] - p[3]) / H

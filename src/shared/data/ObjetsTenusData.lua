@@ -139,6 +139,7 @@ ObjetsTenusData.tenus = {
 	plat_garni = un("plat_garni"),
 	cuillere = un("cuillere"),
 	gobelet = un("gobelet"),
+	bol = un("bol"),
 	chope = un("chope"),
 	marteau_fin = un("marteau_fin"),
 	epee_brisee = un("epee_brisee"),

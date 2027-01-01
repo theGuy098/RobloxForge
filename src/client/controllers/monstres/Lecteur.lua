@@ -17,6 +17,8 @@ local Types = require(Shared.data.monstres.types)
 
 -- Poses vivantes (drapeau animMonstres, éteint) : voir logic/monstres/poses/Vivant.
 local VIVANT = (ServerConfig.features :: any).animMonstres == true
+-- Un geste propre à chaque attaque (drapeau animAttaques, éteint) : logic/monstres/poses/Attaque. Sans effet sans animMonstres.
+local GESTES = VIVANT and (ServerConfig.features :: any).animAttaques == true
 
 type Pose = Types.Pose
 type Transform = Types.Transform
@@ -55,6 +57,8 @@ export type Lecteur = {
 	coups: number,
 	coupHorloge: number?,
 	mortHorloge: number?,
+	-- Compétence de boss annoncée (AnnoncesBoss), en secondes du serveur.
+	speciale: { geste: string, debut: number, impacts: { number }, fin: number, numero: number }?,
 }
 
 local Lecteur = {}
@@ -162,6 +166,7 @@ end
 
 -- Repart de zéro (le monstre revient à la vie) : plus d'attaque ni de coup en cours.
 function Lecteur.reinitialiser(l: Lecteur)
+	l.speciale = nil
 	l.mortHorloge = nil
 	l.attaque = nil
 	l.coupHorloge = nil
@@ -283,7 +288,29 @@ function Lecteur.mettreAJour(
 		coup = nil
 	end
 
+	local speciale = l.speciale
+	local depuisAnnonce = 0
+	if speciale then
+		depuisAnnonce = Workspace:GetServerTimeNow() - speciale.debut
+		if depuisAnnonce > speciale.fin or l.mortHorloge then
+			l.speciale = nil
+			speciale = nil
+		end
+	end
+
 	local choix = Poses.choisir(l.morphotype, {
+		gestes = GESTES,
+		espece = (l.params :: any).espece,
+		style = l.params.style,
+		hauteur = l.hauteur,
+		speciale = if speciale
+			then {
+				geste = speciale.geste,
+				depuis = math.max(0, depuisAnnonce),
+				impacts = speciale.impacts,
+				numero = speciale.numero,
+			}
+			else nil,
 		etat = l.etat,
 		depuisEtat = l.horloge - l.etatDepuis,
 		horloge = l.horloge,
@@ -308,6 +335,7 @@ function Lecteur.mettreAJour(
 		local params = l.params :: any
 		params.prep, params.coups = choix.prep, choix.coups
 		params.intervalle, params.traine = choix.intervalle, choix.traine
+		params.geste, params.instants = choix.geste, choix.instants
 	end
 	local fondu = if choix.bref then Performance.fonduBref else Performance.fondu
 	return Lecteur.jouer(l, choix.anim, choix.t, choix.duree, choix.cle, fondu, dt)

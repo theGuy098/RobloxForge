@@ -86,7 +86,10 @@ local function updatePanelText()
 		then Strings.get(titleKey)
 		elseif typeof(guide.title) == "string" then Noms.dire(guide.title)
 		else ""
-	parts.objective.Text = Noms.dire(label)
+	local labelKey = guide.labelKey
+	parts.objective.Text = if typeof(labelKey) == "string" and Strings.has(labelKey)
+		then Strings.get(labelKey)
+		else Noms.dire(label)
 	local level = guide.level
 	if typeof(level) == "table" then
 		if level.kind == "above" then

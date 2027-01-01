@@ -35,6 +35,16 @@ local Theme = require(script.Parent.Parent.ui.Theme)
 local Geste = if (ServerConfig.features :: any).gestesVie == true
 	then require(script.Parent.GesteVieController)
 	else nil
+-- Drapeau `animMetiers` : chaque coup s'entend quand l'outil touche, et la ligne qui casse déséquilibre le pêcheur.
+local Metiers = if Geste ~= nil and (ServerConfig.features :: any).animMetiers == true
+	then require(script.Parent.GestesMetiers)
+	else nil
+local AudioEvents = require(Shared.logic.AudioEvents)
+local SONS_PECHE = {
+	attente = "recolte.lancer_ligne",
+	prise = "recolte.prise",
+	casse = "recolte.casse",
+}
 
 local RecolteController = {}
 
@@ -148,15 +158,18 @@ local function gather(nodeId: string, source: ProximityPrompt)
 	local duration: number = answer.duration
 	if Geste ~= nil then
 		local lieu = source.Parent
+		local genre = source:GetAttribute("GatherKind") :: string?
+		local geste = AnimVie.pourGisement(genre, answer.tool) or "cueillir"
 		-- Le geste remplit la jauge en tours entiers, puis finit seul : l'appui n'arrête jamais l'outil en l'air.
-		Geste.jouer(
-			AnimVie.pourGisement(source:GetAttribute("GatherKind") :: string?, answer.tool)
-				or "cueillir",
-			{
-				duree = duration,
-				face = if lieu ~= nil and lieu:IsA("BasePart") then lieu.Position else nil,
-			}
-		)
+		local reglage = {
+			duree = duration,
+			face = if lieu ~= nil and lieu:IsA("BasePart") then lieu.Position else nil,
+		}
+		if Metiers ~= nil then
+			Metiers.sonner(geste, AudioEvents.prompt(genre or ""), reglage)
+		else
+			Geste.jouer(geste, reglage)
+		end
 	end
 	local panel = openPanel(if easy then 130 else 150)
 	message(panel, t(if easy then "recolte_geste_simple" else "recolte_geste_consigne"))
@@ -389,7 +402,9 @@ local function fishGesture(phase: string)
 		return
 	end
 	local id = AnimVieData.parPeche[phase]
-	if id == nil then
+	if Metiers ~= nil and SONS_PECHE[phase] ~= nil then
+		Metiers.sonner(id or "pecher_casse", SONS_PECHE[phase])
+	elseif id == nil then
 		Geste.finir()
 	elseif phase ~= "touche" or Geste.actuel() == nil then
 		-- À la touche, un pêcheur déjà en place ne bouge pas : c'est le joueur qui ferre.

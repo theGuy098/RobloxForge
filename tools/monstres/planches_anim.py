@@ -142,7 +142,7 @@ rig = {
     # Au Val d'Aube chaque attaque s'annonce 0,5 s au moins (MonsterService).
     "prep": 0.7 if hauteur >= 7 else 0.5 if lot else 0.45 if hauteur >= 3.5 else 0.3,
     "coups": int(option("--coups", catalogue.get("coups", 1))),
-    "animations": {a: {"marche": 3.0, "course": 2.0, "m1": 1.5, "mort": 2.0, "repos": 3.0}[a] for a in ANIMS},
+    "animations": {a: {"marche": 3.0, "course": 2.0, "m1": 1.5, "mort": 2.0, "repos": 3.0}.get(a, 2.2) for a in ANIMS},
 }
 if style:
     rig["style"] = style
@@ -258,6 +258,10 @@ def instants(v, anim):
         return [(1.0 + k / 6 * cycle, f"{k}/6 de foulee") for k in range(6)]
     if anim == "m1":
         return [(prep * 0.4, "elan"), (prep - 0.12, "tendu"), (prep - 0.04, "detente"), (prep, "IMPACT"), (prep + 0.22, "+0,22 s"), (prep + 0.4, "+0,40 s")]
+    if anim.startswith("g:"):  # geste d'attaque (poses/Attaque), impact a 0,9 s
+        if anim[2:] in ("ruee", "bond", "roulade", "plongeon"):
+            return [(0.3, "elan"), (0.75, "tendu"), (1.0, "charge"), (1.13, "charge"), (1.4, "ARRIVEE"), (1.65, "retour")]
+        return [(0.3, "elan"), (0.72, "tendu"), (0.85, "detente"), (0.9, "IMPACT"), (1.08, "+0,18 s"), (1.35, "+0,45 s")]
     if anim == "repos":
         return [(0.3 + 0.45 * k, f"{0.3+0.45*k:.1f} s") for k in range(6)]
     return [(x, f"{x:.2f} s") for x in (0.2, 0.42, 0.65, 0.85, 1.1, 1.8)]
@@ -273,7 +277,7 @@ for anim in ANIMS:
                 o.data.vertices.foreach_set("co", jeu(place(im, o.name, repos[o.name])).astype(np.float32).reshape(-1))
                 o.data.update()
                 o.hide_render = bool(o["lueur"]) and im["vie"] > 0.6
-            f = TMP / f"{anim}_{v}_{j}.png"
+            f = TMP / f"{anim.replace(':', '_')}_{v}_{j}.png"
             sc.render.filepath = str(f)
             bpy.ops.render.render(write_still=True)
             tuiles.append([str(f), f"{'AVANT' if v == 'avant' else 'APRES'}  {anim}  {titre}"])

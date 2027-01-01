@@ -33,6 +33,7 @@ local MainQuest = require(Shared.logic.MainQuest)
 local NpcService = require(script.Parent.NpcService)
 local LocalZones = require(Shared.logic.LocalZones)
 local QuestGuide = require(Shared.logic.QuestGuide)
+local PremiersPas = require(Shared.logic.PremiersPas)
 local SideQuests = require(Shared.logic.SideQuests)
 local SideQuestData = require(Shared.data.SideQuestData)
 local Strings = require(Shared.data.Strings)
@@ -469,6 +470,15 @@ local function guideOf(
 	if linked == nil then
 		-- Histoire arrivée au bout de ce qui est écrit : le dire, sans rien pointer.
 		local view = if storyOn and story ~= nil then story.quest(player, data) else nil
+		-- Premiers pas : il y a toujours une ligne de but.
+		if view == nil and (ServerConfig.features :: any).premiersPas == true then
+			return {
+				source = "main",
+				titleKey = "premiers_but_titre",
+				labelKey = "premiers_but_libre",
+				places = {},
+			}
+		end
 		return if view ~= nil
 			then {
 				questId = view.questId,
@@ -510,6 +520,25 @@ local function guidedRide(player: Player, placeId: string, position: Vector3): b
 	)
 end
 
+-- Premiers pas (drapeau `premiersPas`) : ce qui a déjà été dit, le niveau, et si le joueur revient (décidé au
+-- premier envoi de la session).
+local returning: { [Player]: boolean } = setmetatable({}, { __mode = "k" }) :: any
+
+local function premiersPasOf(player: Player, data: DataService.PlayerData): any?
+	if (ServerConfig.features :: any).premiersPas ~= true then
+		return nil
+	end
+	local level = (data :: any).level
+	if returning[player] == nil then
+		returning[player] = level > 1 or next((data :: any).mainQuest.done) ~= nil
+	end
+	return {
+		vu = TutorialService.planOf(player, data):marks(),
+		retour = returning[player],
+		niveau = level,
+	}
+end
+
 -- Envoie la vue compacte au client, avec les messages à afficher.
 local function pushState(player: Player, data: DataService.PlayerData, messages: { string })
 	local progress = progressOf(player, data)
@@ -530,6 +559,7 @@ local function pushState(player: Player, data: DataService.PlayerData, messages:
 		trackedId = compact.trackedId,
 		messages = messages,
 		guide = guideOf(player, data, progress, linked),
+		premiersPas = premiersPasOf(player, data),
 	}
 	RemoteService.push(player, "QuestState", payload)
 	lastStage[player] = view.tutorial.stage
@@ -667,6 +697,21 @@ local CLIENT_GESTURES: { [string]: boolean } = {
 	mapOpened = true,
 }
 local function onTutorialSignal(player: Player, eventName: string)
+	-- Premiers pas : la phrase lue est notée, sans récompense ni évènement de quête.
+	if
+		(ServerConfig.features :: any).premiersPas == true
+		and table.find(PremiersPas.IDS, eventName) ~= nil
+		and not PremiersPas.SESSION_ONLY[eventName]
+	then
+		local data = DataService.get(player)
+		if data ~= nil then
+			local plan = TutorialService.planOf(player, data)
+			if plan:mark(eventName) then
+				TutorialService.commit(data, plan)
+			end
+		end
+		return
+	end
 	if CLIENT_GESTURES[eventName] ~= true then
 		AuditLog.record(
 			"tutorial_signal_refused",
@@ -792,6 +837,9 @@ local function watchPlayer(player: Player)
 		if gained then
 			-- `receive` : un objectif « atteindre » ouvert par ce niveau est rempli si le joueur est déjà sur place.
 			QuestService.receive(player, "level", { level = level })
+			if (ServerConfig.features :: any).premiersPas == true then
+				QuestService.refresh(player)
+			end
 		end
 	end
 

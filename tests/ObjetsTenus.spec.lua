@@ -32,6 +32,7 @@ return function()
 	-- Restent en pièces, exprès.
 	local LUMIERE, GRAIN, TOILE = "lumière", "grains de sel", "toile qui se tend"
 	local HABITANT = "habitants, jamais le joueur"
+	local A_MODELER = "petit, une seconde en main : pièces simples en attendant un modèle"
 	local EN_PIECES = {
 		mark = LUMIERE,
 		palm = LUMIERE,
@@ -49,6 +50,9 @@ return function()
 		etoffe = HABITANT,
 		plateau = HABITANT,
 		hampe = HABITANT,
+		fiole = A_MODELER,
+		fiole_melange = A_MODELER,
+		pain = A_MODELER,
 	}
 
 	-- Mots de tous les jours, qui ne disent rien du récit dans un nom d'outil.

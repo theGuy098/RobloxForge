@@ -39,7 +39,26 @@ return function(validators: any): { Definition }
 		{
 			name = "TutorialSignal",
 			kind = "event",
-			args = { validators.oneOf({ "cameraMoved", "inventoryOpened", "mapOpened" }) },
+			args = {
+				-- `vu_...` : une phrase des premiers pas a été lue (drapeau `premiersPas`, logic/PremiersPas).
+				validators.oneOf({
+					"cameraMoved",
+					"inventoryOpened",
+					"mapOpened",
+					"vu_mort",
+					"vu_sac",
+					"vu_marque",
+					"vu_competences",
+					"vu_recolte",
+					"vu_forge",
+					"vu_metiers",
+					"vu_cuisine",
+					"vu_peche",
+					"vu_guilde",
+					"vu_monture",
+					"vu_courrier",
+				}),
+			},
 			rate = { capacity = 3, refill = 0.2 },
 		},
 		-- Suivre une quête du journal (identifiant), ou ne plus rien suivre (chaîne vide).

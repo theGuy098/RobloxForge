@@ -43,6 +43,26 @@ local function canne(): { any }
 	}
 end
 
+-- Fiole ventrue, liquide rouge ; à l'ouverture le bouchon saute et disparaît.
+local function fiole(): { any }
+	return pieces(
+		{ size = { 0.56, 0.56, 0.56 }, shape = "ball", color = "foam", clear = 0.5 },
+		{ size = { 0.46, 0.46, 0.46 }, shape = "ball", color = "wax", pivot = { 0, -0.03, 0 } },
+		debout(0, 0.38, 0, 0.2, 0.32, "foam"),
+		debout(0, 0.3, 0, 0.27, 0.07, "brass"),
+		debout(0, 0.54, 0, 0.27, 0.06, "foam"),
+		{
+			size = { 0.2, 0.17, 0.17 },
+			rot = TOUR,
+			pivot = { 0, 0.64, 0 },
+			shape = "cylinder",
+			color = "leather",
+			openSize = { 0.02, 0.02, 0.02 },
+			openClear = 1,
+		}
+	)
+end
+
 Objets.objets = {
 	pioche = {
 		modele = "pioche",
@@ -335,6 +355,69 @@ Objets.objets = {
 			debout(0, -0.2, 0, 0.46, 0.07, "brass"),
 			debout(0, 0.26, 0, 0.36, 0.06, "beer")
 		),
+	},
+
+	-- Gestes de Metiers : fiole au goulot du côté du pouce, son bouchon part quand l'autre main le touche.
+	fiole = {
+		appear = 0.12,
+		gone = 1.3,
+		open = { 0.28, 0.34 },
+		stations = { { t = 0, on = "R", at = { -0.3, -0.18, 0 }, rot = { -90, 0, 0 } } },
+		parts = fiole(),
+	},
+	fiole_melange = {
+		appear = 0.12,
+		gone = 1.85,
+		open = FERME,
+		stations = { { t = 0, on = "R", at = { -0.3, -0.18, 0 }, rot = { -90, 0, 0 } } },
+		parts = fiole(),
+	},
+	pain = {
+		appear = 0.12,
+		gone = 1.75,
+		open = FERME,
+		stations = { { t = 0, on = "R", at = { -0.22, -0.16, 0 }, rot = { -90, 0, 0 } } },
+		parts = pieces(
+			{ size = { 0.36, 0.62, 0.34 }, color = "cloth", pivot = { 0, 0.1, 0 } },
+			{ size = { 0.3, 0.72, 0.28 }, color = "leather", pivot = { 0, 0.1, 0 } },
+			{ size = { 0.38, 0.06, 0.2 }, color = "parchment", pivot = { 0, 0.24, 0 } },
+			{ size = { 0.38, 0.06, 0.2 }, color = "parchment", pivot = { 0, 0.02, 0 } }
+		),
+	},
+	-- Sur la paume gauche.
+	bol_main = {
+		modele = "bol",
+		appear = 0.12,
+		gone = 2.15,
+		open = FERME,
+		stations = { { t = 0, on = "L", at = { 0.3, 0, 0 }, rot = { 0, 0, -90 } } },
+		parts = pieces(
+			debout(0, 0, 0, 0.68, 0.3, "woodDark"),
+			debout(0, 0.15, 0, 0.56, 0.04, "beer"),
+			debout(0, -0.14, 0, 0.4, 0.08, "wood"),
+			debout(0.1, 0.17, 0.08, 0.14, 0.05, "cloth")
+		),
+	},
+	couvert_debout = {
+		modele = "cuillere",
+		appear = 0.12,
+		gone = 2.15,
+		open = FERME,
+		stations = { { t = 0, on = "R", at = { 0, -0.14, 0 } } },
+		parts = pieces(
+			{ size = { 0.07, 0.07, 0.6 }, color = "wood", pivot = { 0, 0, -0.15 } },
+			{ size = { 0.18, 0.08, 0.22 }, color = "wood", pivot = { 0, 0, -0.52 } },
+			{ size = { 0.13, 0.06, 0.15 }, color = "beer", pivot = { 0, 0.04, -0.52 } },
+			{ size = { 0.09, 0.09, 0.12 }, color = "woodDark", pivot = { 0, 0, 0.18 } }
+		),
+	},
+	canne_lachee = {
+		modele = "canne_a_peche",
+		appear = 0,
+		gone = 1.65,
+		open = FERME,
+		stations = { { t = 0, on = "mid" } },
+		parts = canne(),
 	},
 
 	marteau_fin = {

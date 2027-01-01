@@ -7,6 +7,7 @@ local Base = require("./gestes/Base")
 local Habitants = require("./gestes/Habitants")
 local Maison = require("./gestes/Maison")
 local Marque = require("./gestes/Marque")
+local Metiers = require("./gestes/Metiers")
 local Objets = require("./gestes/Objets")
 local Recolte = require("./gestes/Recolte")
 
@@ -18,6 +19,7 @@ AnimVieData.familles = {
 	recolte = Recolte,
 	maison = Maison,
 	marque = Marque,
+	metiers = Metiers, -- drapeau animMetiers, joués par controllers/GestesMetiers
 	habitants = Habitants,
 } :: { [string]: { [string]: Geste } }
 
