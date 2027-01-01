@@ -37,8 +37,8 @@ local hooked = false
 -- Onglet choisi par le joueur ; nil : celui de la quête suivie.
 local chosenTab: string? = nil
 -- Page unique : quête choisie.
-local view = PageListeFiche.newView()
-view.filter = ""
+local pageView = PageListeFiche.newView()
+pageView.filter = ""
 
 local function heading(parent: Instance, order: number, text: string)
 	local label = Theme.label(parent, text, 18, Theme.colors.text)
@@ -233,13 +233,13 @@ local function renderUnique(content: ScrollingFrame)
 	local menu = QuestViewModel.menu(entries, QuestController.getTrackedId(), Strings.get)
 	local current = chosenTab or menu.trackedSource
 	-- Le ruban a changé d'onglet depuis le dernier dessin.
-	if view.filter ~= "" and view.filter ~= current then
-		if view.filter == "main" or view.filter == "side" then
-			current = view.filter
+	if pageView.filter ~= "" and pageView.filter ~= current then
+		if pageView.filter == "main" or pageView.filter == "side" then
+			current = pageView.filter
 			chosenTab = current
 		end
 	end
-	view.filter = current
+	pageView.filter = current
 
 	local rows: { PageListeFiche.Row } = {}
 	local fiches: { [string]: () -> PageListeFiche.Fiche } = {}
@@ -312,7 +312,7 @@ local function renderUnique(content: ScrollingFrame)
 		extra = if current == "main"
 			then { caption = Strings.get("quests_replay_intro"), run = replayIntro }
 			else nil,
-	}, view)
+	}, pageView)
 end
 
 local function render(content: ScrollingFrame)

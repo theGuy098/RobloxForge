@@ -34,6 +34,7 @@ local packs: { [string]: Pack } = {
 	Mentor = optional("Mentor", "mentor"),
 	Recolte = optional("Recolte", "recolte"),
 	PageUnique = require("./textes/PageUnique"),
+	Pages = require("./textes/Pages"),
 	EchangeGel = optional("EchangeGel", "trade"),
 	Cuisine = optional("Cuisine", "cuisine"),
 	Forge = optional("Forge", "forgeGestes"),
