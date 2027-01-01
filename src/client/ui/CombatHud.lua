@@ -10,10 +10,13 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Noms = require(Shared.data.noms.Noms)
 local Categories = require(Shared.data.combat.Categories)
 local Profiles = require(Shared.logic.combat.Profiles)
 local CombatController = require(script.Parent.Parent.controllers.combat.CombatController)
 local HudLayout = require(Shared.logic.HudLayout)
+local ServerConfig = require(Shared.data.ServerConfig)
+local CombatPulse = require(script.Parent.CombatPulse)
 local HudCurtain = require(script.Parent.HudCurtain)
 local HudFade = require(script.Parent.HudFade)
 local PageManager = require(script.Parent.PageManager)
@@ -124,7 +127,7 @@ local function createSlot(parent: Instance, action: string, size: number, touch:
 	timer.Text = ""
 	timer.ZIndex = 3
 
-	local key = label(button, 11, Theme.night.warn)
+	local key = label(button, 12, Theme.night.warn)
 	key.Size = UDim2.new(1, 0, 0, 13)
 	key.Position = UDim2.fromOffset(0, 3)
 	key.ZIndex = 4
@@ -157,6 +160,7 @@ end
 function CombatHud.start()
 	local player = Players.LocalPlayer
 	local touch = TouchMode.isTouch()
+	local retours = (ServerConfig.features :: any).retoursCombat == true
 
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "CombatHud"
@@ -227,12 +231,14 @@ function CombatHud.start()
 		end
 	end
 
-	local combo = label(gui, 30, Theme.night.warn, true)
-	-- Tactile : le compteur s'aligne à droite juste avant les capacités (264 px du bord), à mi-hauteur de
-	-- la rangée du milieu ; à gauche il recouvrait le panneau de guidage.
+	-- Tactile : compteur et annonce vivent dans la bande de la barre Roblox (boutons de Roblox à gauche seulement) ;
+	-- plus bas, ils recouvraient le guide, la barre du boss et le butin.
+	local combo = label(gui, if touch then 22 else 30, Theme.night.warn, true)
 	combo.AnchorPoint = Vector2.new(1, 0.5)
-	combo.Position = if touch then UDim2.new(1, -264, 0.36, 0) else UDim2.new(1, -40, 0.42, 0)
-	combo.Size = UDim2.fromOffset(if touch then 200 else 220, 40)
+	combo.Position = if touch
+		then UDim2.new(1, -8, 0, HudLayout.TOP_BAR / 2)
+		else UDim2.new(1, -40, 0.5, 0)
+	combo.Size = if touch then UDim2.fromOffset(110, 30) else UDim2.fromOffset(220, 40)
 	combo.TextXAlignment = Enum.TextXAlignment.Right
 	combo.Text = ""
 
@@ -241,6 +247,15 @@ function CombatHud.start()
 	banner.Position = UDim2.fromScale(0.5, 0.22)
 	banner.Size = UDim2.fromOffset(640, 46)
 	banner.Text = ""
+	if touch then
+		banner.Position = UDim2.new(0.5, 0, 0, HudLayout.TOP_BAR / 2)
+		banner.Size = UDim2.fromOffset(260, 40)
+		banner.TextScaled = true
+		local limit = Instance.new("UITextSizeConstraint")
+		limit.MinTextSize = 12
+		limit.MaxTextSize = 24
+		limit.Parent = banner
+	end
 
 	local comboUntil, bannerUntil = 0, 0
 
@@ -271,8 +286,8 @@ function CombatHud.start()
 				)
 				else Texte.get("interfaces_combat_garde"),
 			dodge = Texte.get("interfaces_combat_esquive"),
-			skill1 = data.skills[1] and data.skills[1].name or "",
-			skill2 = data.skills[2] and data.skills[2].name or "",
+			skill1 = data.skills[1] and Noms.dire(data.skills[1].name) or "",
+			skill2 = data.skills[2] and Noms.dire(data.skills[2].name) or "",
 			ultimate = Texte.get("interfaces_combat_ultime"),
 		}
 		for action, slot in slots do
@@ -332,6 +347,10 @@ function CombatHud.start()
 			if remaining > 0 and duration > 0 then
 				slot.wasCooling = true
 				slot.caption.Visible = false
+				if retours then
+					CombatPulse.darken(slot.button, true)
+					slot.timer.TextColor3 = Theme.night.bad
+				end
 				slot.shade.Size = UDim2.fromScale(1, remaining / duration)
 				slot.timer.Text = if remaining >= 1
 					then tostring(math.ceil(remaining))
@@ -342,6 +361,10 @@ function CombatHud.start()
 				slot.shade.Size = UDim2.fromScale(1, 0)
 				slot.timer.Text = ""
 				pulse(slot.button, 1.18)
+				if retours then
+					CombatPulse.darken(slot.button, false)
+					CombatPulse.flashReady(slot.button)
+				end
 			end
 		end
 		local now = os.clock()

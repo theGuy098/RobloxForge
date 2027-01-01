@@ -36,6 +36,7 @@ PecheData.rules = {
 	castStep = 2,
 	castCone = 35, -- degrés de part et d'autre du regard
 	castReach = 4, -- tolérance de distance entre le point d'eau annoncé et le joueur, studs
+	moveMax = 8, -- studs : s'éloigner davantage de l'endroit du lancer fait lâcher la ligne
 	minGap = 1.2, -- secondes entre deux lancers
 	maxPerMinute = 24,
 	-- Attente de la touche, secondes ; un endroit déjà pêché récemment mord moins vite.

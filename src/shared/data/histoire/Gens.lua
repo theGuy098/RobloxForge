@@ -89,7 +89,7 @@ Gens.gens = {
 
 -- Personnages de la carte (NpcData) que le récit fait parler : où les trouver tant que leur ville n'est pas posée.
 Gens.postes = {
-	brechemoulin_habitant = { x = -2884, z = 5004, nom = "jorna" },
+	brechemoulin_habitant = { x = -2880, z = 5019, nom = "jorna" },
 	brechemoulin_donneur = { x = -2912, z = 5062, nom = "ulric" },
 	brechemoulin_passeur = { x = -2962, z = 5018, nom = "nell" },
 } :: { [string]: { x: number, z: number, nom: string } }

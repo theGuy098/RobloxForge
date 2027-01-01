@@ -1,0 +1,17 @@
+{
+ "id": "forgeron_spectral",
+ "morphotype": "Flottant",
+ "taille": 13,
+ "rang": "boss",
+ "style": {
+  "m1": "ecrasement",
+  "allure": "glissant",
+  "cone": {
+   "variante": "rayon",
+   "effet": "brulure"
+  },
+  "charge": {
+   "variante": "ruee"
+  }
+ }
+}

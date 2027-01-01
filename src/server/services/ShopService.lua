@@ -11,6 +11,7 @@ local Bestiary = require(Shared.data.Bestiary)
 local ConsumableData = require(Shared.data.ConsumableData)
 local ContinentData = require(Shared.data.ContinentData)
 local CraftingData = require(Shared.data.CraftingData)
+local DataSchema = require(Shared.logic.DataSchema)
 local EquipmentData = require(Shared.data.EquipmentData)
 local MaterialData = require(Shared.data.MaterialData)
 local NpcData = require(Shared.data.NpcData)
@@ -26,6 +27,7 @@ local GameEvents = require(script.Parent.GameEvents)
 local NpcService = require(script.Parent.NpcService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local TradeGel = require(script.Parent.TradeGel)
 
 local ShopService = {}
 
@@ -146,9 +148,13 @@ local function buy(player: Player, npcId: string, offerId: string, count: number
 	if data.ecus < total then
 		return reply(player, npc, false, "not_enough_ecus")
 	end
+	if data.ecus - TradeGel.frozenEcus(player) < total then
+		return reply(player, npc, false, "in_trade")
+	end
 	-- Livraison d'abord (le sac peut être plein), paiement ensuite.
 	if offer.kind == "consumable" then
-		data.consumables[offer.ref] = (data.consumables[offer.ref] or 0) + count
+		data.consumables[offer.ref] =
+			math.min(DataSchema.LIMITS.counter, (data.consumables[offer.ref] or 0) + count)
 	elseif offer.kind == "material" then
 		if not ForgeService.addMaterial(player, offer.ref, count) then
 			return reply(player, npc, false, "unknown_item")

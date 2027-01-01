@@ -17,6 +17,7 @@ local CombatConfig = require(Shared.data.CombatConfig) :: any
 local ServerConfig = require(Shared.data.ServerConfig) :: any
 local Strings = require(Shared.data.Strings)
 local Reglages = require(Shared.data.donjons.Reglages) :: any
+local Retires = require(Shared.data.monstres.retires)
 local BalanceTuningApply = require(Shared.logic.BalanceTuningApply) :: any
 local DungeonEntrees = require(script.Parent.Parent.donjons.DungeonEntrees)
 local AntiCheatService = require(script.Parent.AntiCheatService)
@@ -737,8 +738,13 @@ function host.foes(id: string, event: any)
 	if space == nil or room == nil then
 		return
 	end
-	for i, foe in event.foes do
-		local angle = i / #event.foes * math.pi * 2
+	local gardes, refuses = Retires.trier(event.foes, ServerConfig.profile)
+	for _, key in refuses do
+		-- Espèce retirée : rien n'apparaît, et la salle avance comme si la place était vide.
+		task.defer(space.callbacks.foeDown, key, {})
+	end
+	for i, foe in gardes do
+		local angle = i / #gardes * math.pi * 2
 		local x = room.x + math.cos(angle) * room.w * 0.28
 		local z = room.z + room.d * 0.6 + math.sin(angle) * room.d * 0.22
 		local boost = if foe.elite then ELITE else { health = 1, damage = 1 }
@@ -790,6 +796,10 @@ local function spawnBoss(space: Space): BasePart
 	part:SetAttribute("EchelleBoss", def.scale)
 	part:SetAttribute("DisplayName", Strings.get(def.nameKey))
 	part:SetAttribute("Dort", true)
+	-- Sans modèle installé, une masse ronde couchée plutôt qu'un bloc. Cachée avec la pièce quand le modèle arrive.
+	local round = Instance.new("SpecialMesh")
+	round.MeshType = Enum.MeshType.Sphere
+	round.Parent = part
 	part.Parent = visibleFolder()
 	space.boss = part
 	space.bossEffects = {}
@@ -811,6 +821,10 @@ function host.boss(id: string, what: string, detail: any)
 	local part = space.boss
 	if part == nil then
 		return
+	end
+	if what == "phase" or what == "calme" or what == "chancelle" or what == "retire" then
+		-- Les zones annoncées ne frapperont plus : le joueur ne doit plus les voir.
+		DungeonLocalHost.send(space, "BossPhaseChanged", { boss = space.def.boss.id })
 	end
 	if what == "retire" then
 		part:Destroy()
@@ -841,9 +855,19 @@ function host.boss(id: string, what: string, detail: any)
 	end
 end
 
+-- Aux joueurs de cette partie seulement.
+function DungeonLocalHost.send(space: Space, name: string, payload: any)
+	local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+	for _, player in Players:GetPlayers() do
+		local root = rootOf(player)
+		if root ~= nil and (root.Position - space.origin).Magnitude < SLOT_SPACING then
+			RemoteService.push(player, name, payload)
+		end
+	end
+end
+
 -- Même message que les autres boss (BossPhaseService) : BossTelegraphController dessine les zones.
 function DungeonLocalHost.telegraph(space: Space, event: any)
-	local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 	local zones: { any } = {}
 	for _, zone in event.zones do
 		local shape: any = table.clone(zone.shape)
@@ -858,20 +882,15 @@ function DungeonLocalHost.telegraph(space: Space, event: any)
 			color = zone.color,
 		})
 	end
-	for _, player in Players:GetPlayers() do
-		local root = rootOf(player)
-		if root ~= nil and (root.Position - space.origin).Magnitude < SLOT_SPACING then
-			RemoteService.push(player, "BossTelegraph", {
-				boss = space.def.boss.id,
-				skill = event.skill,
-				name = Strings.get(event.name),
-				danger = event.danger,
-				startedAt = event.startedAt,
-				endsAt = event.endsAt,
-				zones = zones,
-			})
-		end
-	end
+	DungeonLocalHost.send(space, "BossTelegraph", {
+		boss = space.def.boss.id,
+		skill = event.skill,
+		name = Strings.get(event.name),
+		danger = event.danger,
+		startedAt = event.startedAt,
+		endsAt = event.endsAt,
+		zones = zones,
+	})
 end
 
 -- Repères du choix final : un par issue, au même niveau, sans dire laquelle est la bonne.
@@ -1103,7 +1122,10 @@ function DungeonLocalHost.deps(): any
 		changed = function(player: Player)
 			ProgressionService.pushInitial(player)
 		end,
-		now = os.clock,
+		-- L'horloge partagée avec les clients : les zones annoncées sont datées avec elle.
+		now = function(): number
+			return Workspace:GetServerTimeNow()
+		end,
 		wall = os.time,
 	}
 end

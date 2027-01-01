@@ -103,6 +103,10 @@ function CuisineSession.begin(
 	if now - session.lastBegin < CuisineData.cookCooldown then
 		return false, "already_cooking", nil
 	end
+	-- Trois plats attendent déjà : on n'en cuit pas un quatrième, aucun ne disparaît.
+	if #session.ready >= CuisineData.readyMax then
+		return false, "ready_full", nil
+	end
 	if not Cuisine.isComplete(selection) then
 		return false, "invalid", nil
 	end
@@ -134,13 +138,15 @@ function CuisineSession.begin(
 end
 
 -- Finit le plat : débite, donne l'expérience, garde le plat prêt. `xpPerMinute` : expérience par minute de combat au
--- niveau du joueur ; `params` : CraftingData.
+-- niveau du joueur ; `params` : CraftingData. `frozen` : quantité d'un matériau proposée à un échange ; elle n'est pas
+-- cuite (« in_trade »), le plat reste au feu.
 function CuisineSession.finish(
 	session: Session,
 	profile: Profile,
 	now: number,
 	params: any,
-	xpPerMinute: number
+	xpPerMinute: number,
+	frozen: ((materialKey: string) -> number)?
 ): (boolean, string?, Finished?)
 	expire(session, now)
 	local cooking = session.cooking
@@ -155,6 +161,15 @@ function CuisineSession.finish(
 	if #Cuisine.missing(paid, profile.materials) > 0 then
 		session.cooking = nil
 		return false, "missing_ingredients", nil
+	end
+	if frozen ~= nil then
+		local after = table.clone(profile.materials)
+		Cuisine.take(paid, after)
+		for key, count in after do
+			if count < (profile.materials[key] or 0) and count < frozen(key) then
+				return false, "in_trade", nil
+			end
+		end
 	end
 	Cuisine.take(paid, profile.materials)
 	session.cooking = nil
@@ -191,9 +206,6 @@ function CuisineSession.finish(
 		expiresAt = now + CuisineData.readySeconds,
 	}
 	table.insert(session.ready, entry)
-	while #session.ready > CuisineData.readyMax do
-		table.remove(session.ready, 1)
-	end
 	return true,
 		nil,
 		{ ready = entry, new = isNew, xp = xp, skillXp = gain.skillXp, levels = gain.levels }

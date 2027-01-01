@@ -6,6 +6,12 @@ local Cuisine = Loader.load("logic", "Cuisine")
 local CuisineSession = Loader.load("logic", "CuisineSession")
 local Repas = Loader.load("logic", "Repas")
 local Progression = Loader.load("logic", "Progression")
+local CarteRelief = Loader.load("logic", "CarteRelief")
+local GatherSpots = Loader.load("logic", "GatherSpots")
+local Region = Loader.load("logic", "Region")
+local Carte = Loader.load("data", "carte")
+local GatherRegions = Loader.load("data", "GatherRegions")
+local ConsumableCatalog = Loader.load("data", "ConsumableCatalog")
 local Crafting = Loader.load("logic", "Crafting")
 local CuisineData = Loader.load("data", "CuisineData")
 local CraftingData = Loader.load("data", "CraftingData")
@@ -87,6 +93,141 @@ local function mealWith(players, dishes, village)
 end
 
 return function()
+	describe("le premier plat du Val d'Aube", function()
+		local region = GatherRegions.get("val_d_aube")
+
+		it("la proposition de départ se cuisine avec la récolte seule, au niveau 1", function()
+			local selection = CuisineData.defaults
+			local reader = CarteRelief.new(Carte)
+			local bag = {}
+			for _, need in Cuisine.inputs(selection) do
+				-- Un gisement du Val donne la matière dès le niveau 1 et à toute heure...
+				local kinds = {}
+				for kind, cfg in region.kinds do
+					for _, item in cfg.pool do
+						if item.id == need.id and item.minLevel == nil and item.hours == nil then
+							kinds[kind] = true
+						end
+					end
+				end
+				expect(next(kinds) ~= nil).to.equal(true)
+				-- ... et il y en a à moins de 600 studs de la place.
+				local ctx =
+					{ reader = reader, region = region, regionAt = Region.regionAt, seed = "val" }
+				local found = false
+				local cx0 = math.floor(region.center[1] / region.cell)
+				local cz0 = math.floor(region.center[2] / region.cell)
+				for cx = cx0 - 4, cx0 + 4 do
+					for cz = cz0 - 4, cz0 + 4 do
+						for _, node in GatherSpots.cell(ctx, cx, cz) do
+							found = found or kinds[node.kind] == true
+						end
+					end
+				end
+				expect(found).to.equal(true)
+				bag[need.id] = need.count
+			end
+			local profile = newProfile(bag)
+			local session = CuisineSession.new()
+			local ok, reason, seconds =
+				CuisineSession.begin(session, profile, selection, false, false, 0)
+			expect(reason).to.equal(nil)
+			expect(ok).to.equal(true)
+			local done = CuisineSession.finish(session, profile, seconds, CraftingData, 10)
+			expect(done).to.equal(true)
+		end)
+	end)
+
+	describe("trois plats qui attendent", function()
+		it(
+			"refuse d'en cuire un quatrième : aucun plat ne disparaît, rien n'est débité",
+			function()
+				local session = CuisineSession.new()
+				local profile = newProfile({})
+				local function fill()
+					for id, count in stock(soup()) do
+						profile.materials[id] = count
+					end
+				end
+				for n = 1, CuisineData.readyMax do
+					fill()
+					expect((CuisineSession.begin(session, profile, soup(), false, false, n * 30))).to.equal(
+						true
+					)
+					expect((CuisineSession.finish(session, profile, n * 30 + 20, CraftingData, 10))).to.equal(
+						true
+					)
+				end
+				fill()
+				local ok, reason = CuisineSession.begin(session, profile, soup(), false, false, 200)
+				expect(ok).to.equal(false)
+				expect(reason).to.equal("ready_full")
+				local ready = CuisineSession.readyList(session, 200)
+				expect(#ready).to.equal(CuisineData.readyMax)
+				expect(ready[1].n).to.equal(1)
+				expect(Textes.fr.cuisine_refus_prets_pleins ~= nil).to.equal(true)
+				expect(Textes.en.cuisine_refus_prets_pleins ~= nil).to.equal(true)
+			end
+		)
+	end)
+
+	describe("ce que la page annonce", function()
+		it("chaque effet possible a son texte et un attribut lu par le jeu", function()
+			local known = {}
+			for _, stat in CuisineData.effects do
+				known[stat] = true
+				expect(Textes.fr["cuisine_effet_" .. stat] ~= nil).to.equal(true)
+				expect(Textes.en["cuisine_effet_" .. stat] ~= nil).to.equal(true)
+			end
+			for _, selection in allSelections() do
+				local result = Cuisine.result(selection, CuisineData.qualityMax)
+				for _, entry in result.stats do
+					expect(known[entry.stat]).to.equal(true)
+				end
+				for _, entry in Cuisine.effects(result.stats) do
+					expect(entry.amount <= CuisineData.statMax).to.equal(true)
+				end
+			end
+		end)
+
+		it("les 30 grillades s'accordent avec leur poisson", function()
+			local count = 0
+			for _, row in ConsumableCatalog do
+				if string.sub(row[1], 1, 12) == "plat_grille_" then
+					count += 1
+					local name = row[2]
+					local feminine = false
+					for _, start in
+						{
+							"Carpe",
+							"Truite",
+							"Perche",
+							"Anguille",
+							"Sardine",
+							"Morue",
+							"Dorade",
+							"Sole",
+							"Raie",
+							"Tanche",
+							"Lamproie",
+							"Crevette",
+							"Moule",
+							"Huître",
+							"Méduse",
+							"Algue",
+							"Perle",
+						}
+					do
+						feminine = feminine or string.sub(name, 1, #start) == start
+					end
+					local ending = if feminine then " grillée" else " grillé"
+					expect(string.sub(name, -#ending)).to.equal(ending)
+				end
+			end
+			expect(count).to.equal(30)
+		end)
+	end)
+
 	describe("CuisineData : les seize plats", function()
 		it(
 			"a seize plats, tous différents, avec nom et phrase en français et en anglais",

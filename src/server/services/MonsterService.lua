@@ -15,6 +15,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local MonsterAIData = require(Shared.data.MonsterAIData)
 local Catalogue = require(Shared.data.monstres.catalogue)
+local Retires = require(Shared.data.monstres.retires)
 local Equilibrage = require(Shared.data.monstres.equilibrage)
 local MonsterAI = require(Shared.logic.MonsterAI)
 local Comportements = require(Shared.logic.MonsterAIComportements)
@@ -24,6 +25,7 @@ local ReperesData = require(Shared.data.ReperesMonstresData)
 local GameClock = require(Shared.logic.GameClock)
 local ServerConfig = require(Shared.data.ServerConfig)
 local Attaques = require(Shared.logic.monstres.Attaques)
+local CombatsVal = require(Shared.logic.combat.CombatsVal)
 local Styles = require(Shared.logic.monstres.Styles)
 local Skills = require(Shared.logic.Skills)
 local VfxRules = require(Shared.logic.VfxRules)
@@ -60,6 +62,8 @@ local MARKER_SLICE = math.rad(15) -- tranche d'un marqueur en cône
 
 local ai = MonsterAI.new(MonsterAIData)
 local attaques = Attaques.new(Equilibrage)
+-- Places d'attaque des bêtes des repaires (drapeau `combatsVal`).
+local meute = CombatsVal.nouvelleMeute()
 
 export type Body = {
 	brain: MonsterAI.Brain,
@@ -88,6 +92,8 @@ export type Body = {
 	etatComp: Comportements.Etat?,
 	-- Instants jusqu'auxquels la bande l'a alerté, et jusqu'où il fuit.
 	alerteJusqu: number,
+	-- Sens dans lequel il tourne en attendant sa place (1 ou -1).
+	sens: number,
 }
 
 export type Monster = {
@@ -212,6 +218,7 @@ function MonsterService.newBody(part: Part, boss: boolean, damageFactor: number)
 		heures = nil,
 		etatComp = nil,
 		alerteJusqu = 0,
+		sens = if random:NextNumber() < 0.5 then 1 else -1,
 	}
 	local fiche = if type(species) == "string" then ReperesData.especes[species] else nil
 	if fiche then
@@ -232,9 +239,16 @@ function MonsterService.newBody(part: Part, boss: boolean, damageFactor: number)
 	part:SetAttribute("Frozen", false)
 	part:SetAttribute("SpeedFactor", 1)
 	bodies[part] = body
+	-- Dernier verrou, pour tout appelant : la pièce d'une espèce retirée disparaît dès qu'il l'a posée.
+	if type(species) == "string" and Retires.refuse(species, "MonsterService") then
+		task.defer(function()
+			part:Destroy()
+		end)
+	end
 	part.Destroying:Connect(function()
 		bodies[part] = nil
 		fighting[body] = nil
+		CombatsVal.rendre(meute, body)
 	end)
 	return body
 end
@@ -345,6 +359,7 @@ end
 function MonsterService.reset(monster: Monster)
 	local body = monster.body
 	cancelAttack(body)
+	CombatsVal.rendre(meute, body)
 	body.etat = attaques.nouvelEtat()
 	body.brain = ai.newBrain()
 	body.engaged = false
@@ -981,11 +996,41 @@ local function simulate(
 		part:SetAttribute("AnimState", "idle")
 		return
 	end
+	-- Meute retenue : les places prises, la bête tourne autour du joueur au lieu d'avancer sur lui.
+	local targetId = body.brain.targetId
+	local enMeute = (ServerConfig.features :: any).combatsVal == true
+		and part:GetAttribute("Repaire") ~= nil
+	local attend = false
+	if enMeute and body.brain.mode ~= "chase" then
+		CombatsVal.rendre(meute, body)
+	elseif enMeute and targetId and body.etat.attaque == nil then
+		local reglage = Equilibrage.combatsVal
+		local item = findSeen(seen, targetId)
+		if item and CombatsVal.complete(meute, targetId, body, now, reglage.attaquants) then
+			attend = true
+			local x, z = CombatsVal.tourner(
+				position.X,
+				position.Z,
+				item.position.X,
+				item.position.Z,
+				body.profil.m1.rayon + reglage.ecart,
+				(body.runSpeed or MonsterAIData.normal.chaseSpeed)
+					* reglage.allure
+					* CombatService.skills.speedMultiplier(body.effects, now),
+				dt,
+				body.sens
+			)
+			if isSafe(x, z) then
+				x, z = position.X, position.Z
+			end
+			decision = { x = x, z = z, faceX = item.position.X, faceZ = item.position.Z }
+		end
+	end
 	move(monster, decision)
 	-- Animation : publiée sur le Part, lue par le client (MonsterVisuals). Rien n'est décidé ici.
 	local state = "idle"
 	if flatten(part.Position - position).Magnitude > 0.05 then
-		state = if body.brain.mode == "chase" then "run" else "walk"
+		state = if body.brain.mode == "chase" and not attend then "run" else "walk"
 	end
 	part:SetAttribute("AnimState", state)
 
@@ -998,6 +1043,9 @@ local function simulate(
 		body.engaged = true
 		attaques.engager(body.etat, now)
 	end
+	if attend then
+		return
+	end
 	local item = findSeen(seen, body.brain.targetId)
 	if item == nil or item.safe or not atHeight(part, item.position) then
 		return
@@ -1008,7 +1056,20 @@ local function simulate(
 	end
 	local distance = flatten(item.position - part.Position).Magnitude
 	local genre: Attaques.Genre? = attaques.choisir(body.etat, body.profil, control, distance, now)
-	if genre then
+	if
+		genre
+		and (
+			not enMeute
+			or CombatsVal.demander(
+				meute,
+				item.player.UserId,
+				body,
+				now,
+				Equilibrage.combatsVal.attaquants,
+				Equilibrage.combatsVal.garde
+			)
+		)
+	then
 		launch(monster, genre, item, now, attaques.facteur(control))
 	end
 end
@@ -1100,12 +1161,43 @@ end
 
 local heartbeat: RBXScriptConnection? = nil
 
+-- Retire de ReplicatedStorage.MonsterVisuals les gabarits de première génération restés dans la place : le client
+-- ne les charge plus. Rien n'est détruit ni enregistré, le serveur les range seulement hors de vue.
+local function rangerAnciens()
+	local gabarits = ReplicatedStorage:FindFirstChild("MonsterVisuals")
+	if gabarits == nil then
+		return
+	end
+	local rangement: Instance? = nil
+	for _, gabarit in gabarits:GetChildren() do
+		local ancien = Retires.gabaritAncien(gabarit.Name, function(nom: string): any
+			return gabarit:GetAttribute(nom)
+		end, ServerConfig.profile)
+		if ancien then
+			if rangement == nil then
+				local dossier = Instance.new("Folder")
+				dossier.Name = "MonstresPremiereGeneration"
+				dossier.Parent = game:GetService("ServerStorage")
+				rangement = dossier
+			end
+			gabarit.Parent = rangement
+		end
+	end
+end
+
 local function launch_loops()
 	if started then
 		return
 	end
 	started = true
 	running = true
+	local range, erreur = pcall(function(): any
+		rangerAnciens()
+		return nil
+	end)
+	if not range then
+		warn(`[MonsterService] anciens gabarits : {tostring(erreur)}`)
+	end
 	CombatService.onFoeHit(onFoeHit)
 	heartbeat = RunService.Heartbeat:Connect(function()
 		local now = os.clock()

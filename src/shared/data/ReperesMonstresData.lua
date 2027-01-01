@@ -59,6 +59,10 @@ export type Region = {
 	reserves: { Cercle },
 	separation: number, -- distance minimale entre deux repaires
 	especes: { string },
+	-- Fiches propres à la région (ReperesMonstresRoutes) ; sans elles, celles de `especes` plus bas.
+	fiches: { [string]: Espece }?,
+	-- Rectangles sans repaire (emprise d'une grande ville).
+	rectangles: { { x0: number, x1: number, z0: number, z1: number } }?,
 }
 
 local HUGE = math.huge

@@ -34,6 +34,9 @@
     "affinite_classe": {"specialite": 1.0, "hybride": 0.7, "metier_en_combat": 0.6, "hors_domaine": 0.4},
     "points_par_niveau": 3,
     "points_depart_par_stat": 10,
+    "points_auto_par_niveau": 1.5,
+    "points_competence_par_niveau": 1,
+    "points_stat_par_competence": 1.5,
     "base_stat": 10.0,
     "croissance_base_par_niveau": 0.05,
     "gain_relatif_par_point": 0.0035

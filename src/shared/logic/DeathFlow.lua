@@ -20,6 +20,8 @@ export type Rules = {
 	xpRequired: (level: number) -> number,
 	stats: Progression.StatRules,
 	config: DeathPenalty.Config?,
+	-- Part de l'usure que cet objet subit (1 : normale). La souplesse d'une lame forgée à la main l'abaisse.
+	usure: ((item: any) -> number)?,
 }
 
 export type Context = {
@@ -229,7 +231,8 @@ function DeathFlow.apply(data: any, context: Context, rules: Rules): (Report?, s
 	end
 	if penalty.durabilityLoss > 0 then
 		for _, item in data.items do
-			local lost = Durability.wearItem(item, penalty.durabilityLoss)
+			local part = if rules.usure then rules.usure(item) else 1
+			local lost = Durability.wearItem(item, math.floor(penalty.durabilityLoss * part + 0.5))
 			if lost > 0 then
 				report.damagedItems += 1
 				if item.durability == 0 then

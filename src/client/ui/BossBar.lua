@@ -9,7 +9,9 @@ local Workspace = game:GetService("Workspace")
 local Strings = require(ReplicatedStorage:WaitForChild("Shared").data.Strings)
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Noms = require(Shared.data.noms.Noms)
 local HudLayout = require(Shared.logic.HudLayout)
+local ServerConfig = require(Shared.data.ServerConfig)
 local HudCurtain = require(script.Parent.HudCurtain)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
@@ -17,14 +19,18 @@ local TouchMode = require(script.Parent.TouchMode)
 local BossBar = {}
 
 local SHOW_RANGE = 70
+-- Avec les barres vivantes, le rappel suit la portée des arcs.
+local REMINDER_RANGE = 150
+-- Le choix du boss relit tous les monstres : quatre fois par seconde suffisent, pas à chaque image.
+local SEARCH_SECONDS = 0.25
 
-local function findBoss(root: BasePart): BasePart?
+local function findBoss(root: BasePart, range: number): BasePart?
 	local greybox = Workspace:FindFirstChild("Greybox")
 	if greybox == nil then
 		return nil
 	end
 	local best: BasePart? = nil
-	local bestDistance = SHOW_RANGE
+	local bestDistance = range
 	for _, item in greybox:GetChildren() do
 		if item:IsA("BasePart") and item:GetAttribute("Boss") == true then
 			local health = item:GetAttribute("Health")
@@ -90,11 +96,59 @@ function BossBar.start()
 	back.Position = UDim2.new(0, 10, 1, -20)
 	back.Size = UDim2.new(1, -20, 0, 14)
 
+	-- Barres vivantes : les arcs sont à côté du boss. Il ne reste qu'un petit rappel quand il sort de l'écran.
+	local discreet = (ServerConfig.features :: any).barresVivantes == true
+	if discreet then
+		holder.BackgroundTransparency = 1
+		local outline = holder:FindFirstChildOfClass("UIStroke")
+		if outline then
+			outline.Enabled = false
+		end
+		title.TextTransparency = 0.15
+		back.Position = UDim2.new(0.25, 0, 1, -14)
+		back.Size = UDim2.new(0.5, 0, 0, 6)
+	end
+
+	local function onScreen(part: BasePart): boolean
+		local camera = Workspace.CurrentCamera
+		if camera == nil then
+			return false
+		end
+		local _, visible = camera:WorldToViewportPoint(part.Position)
+		return visible
+	end
+
 	local player = Players.LocalPlayer
+	local found: BasePart? = nil
+	local nextSearch = 0
+	-- Dernier titre écrit : il n'est recomposé que si le nom, le niveau ou la langue change.
+	local shownName: any, shownLevel: any, shownLanguage: string? = nil, nil, nil
 	RunService.Heartbeat:Connect(function()
 		local character = Players.LocalPlayer.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart")
-		local boss = if root and root:IsA("BasePart") then findBoss(root) else nil
+		local now = os.clock()
+		if not (root and root:IsA("BasePart")) then
+			found, nextSearch = nil, 0
+		elseif now >= nextSearch then
+			found = findBoss(root, if discreet then REMINDER_RANGE else SHOW_RANGE)
+			nextSearch = now + SEARCH_SECONDS
+		end
+		-- Entre deux recherches, un boss mort ou retiré disparaît tout de suite.
+		local boss = found
+		if boss then
+			local health = boss:GetAttribute("Health")
+			if
+				boss.Parent == nil
+				or boss.Transparency >= 0.5
+				or type(health) ~= "number"
+				or health <= 0
+			then
+				boss, found = nil, nil
+			end
+		end
+		if boss and discreet and onScreen(boss) then
+			boss = nil
+		end
 		holder.Visible = boss ~= nil
 		if player:GetAttribute("BossBarVisible") ~= (boss ~= nil) then
 			player:SetAttribute("BossBarVisible", boss ~= nil)
@@ -104,11 +158,15 @@ function BossBar.start()
 			local maximum = boss:GetAttribute("MaxHealth") :: number
 			local level = boss:GetAttribute("Level")
 			local name = boss:GetAttribute("DisplayName")
-			title.Text = Strings.get(
-				"interfaces_boss_titre",
-				name or Strings.get("interfaces_boss_nom"),
-				tostring(level or "?")
-			)
+			local language = Strings.getLanguage()
+			if name ~= shownName or level ~= shownLevel or language ~= shownLanguage then
+				shownName, shownLevel, shownLanguage = name, level, language
+				title.Text = Strings.get(
+					"interfaces_boss_titre",
+					if name then Noms.dire(name :: string) else Strings.get("interfaces_boss_nom"),
+					tostring(level or "?")
+				)
+			end
 			setRatio(math.clamp(health / math.max(1, maximum), 0, 1))
 		end
 	end)

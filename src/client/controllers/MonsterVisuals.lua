@@ -30,9 +30,12 @@ local Lecteur = require(script.Parent.monstres.Lecteur)
 local MonsterBuilder = require(script.Parent.monstres.MonsterBuilder)
 local ModelAnimator = require(script.Parent.ModelAnimator)
 local QualitySafe = require(script.Parent.QualitySafe)
--- Dossier des modèles importés (peut manquer tant que rien n'est importé dans Studio).
-local Templates: Instance = ReplicatedStorage:FindFirstChild("MonsterVisuals")
-	or Instance.new("Folder")
+-- Dossier des modèles importés : peut manquer au chargement, on le recherche à chaque demande.
+local Templates = {}
+function Templates.FindFirstChild(_: any, id: string): Instance?
+	local dossier = ReplicatedStorage:FindFirstChild("MonsterVisuals")
+	return if dossier then dossier:FindFirstChild(id) else nil
+end
 
 -- Espèces du bestiaire par identifiant (pour construire un modèle en Parts à défaut d'import).
 local Species: { [string]: MonsterBuilder.Spec } = {}
@@ -232,8 +235,15 @@ local function create(anchor: BasePart)
 		animParams.allure = "fuite" -- course = galop de fuite, tête haute (poses/Quadrupede)
 	end
 	local phase = random:NextNumber()
-	local lecteur =
-		Lecteur.nouveau(if def then def.morphotype else "Generique", animParams, rig.hauteur, phase)
+	-- Un modèle du nouveau bestiaire dit lui-même son morphotype : il peut différer de l'ancienne espèce.
+	local morphotype = model:GetAttribute("Morphotype")
+	if type(morphotype) ~= "string" then
+		morphotype = if def then def.morphotype else "Generique"
+	end
+	local lecteur = Lecteur.nouveau(morphotype :: string, animParams, rig.hauteur, phase)
+	if rig.mesures then
+		(lecteur.params :: any).mesures = rig.mesures -- poses vivantes seulement (animMonstres) ; nil sinon
+	end
 	-- Coup reçu : le serveur passe le Part en blanc (0,08 s), invisible ici ; on le reporte sur le modèle.
 	local highlight = Instance.new("Highlight")
 	highlight.FillColor = WHITE
@@ -517,6 +527,9 @@ local function step()
 		lastScan = now
 		scan()
 		qualite = currentQualite()
+	end
+	if next(visuals) == nil then
+		return -- aucun monstre : ni caméra à lire ni lot à envoyer
 	end
 	local camera = Workspace.CurrentCamera
 	local eye: Vector3? = nil

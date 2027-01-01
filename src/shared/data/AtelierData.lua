@@ -20,6 +20,9 @@ AtelierData.repair = {
 	-- objets portés de 10 points, soit 40 points pour dix minutes.
 	pointsPerHour = 240,
 	rarity = { commun = 1, rare = 1.3, epique = 1.7, legendaire = 2.5 },
+	-- Plafond d'une réparation, en heures de revenu : 5 minutes. Les monstres ne donnent que 55 % du revenu en
+	-- écus : même en ne faisant que chasser, une réparation ne coûte jamais dix minutes de jeu.
+	maxHours = 1 / 12,
 	-- Un marchand rend tout à un objet commun, pas plus de 70 à un objet rare ou mieux.
 	npcCap = { commun = 100, rare = 70, epique = 70, legendaire = 70 },
 	-- Chez un artisan joueur on ne paie que les fournitures.

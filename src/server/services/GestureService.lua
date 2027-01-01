@@ -6,15 +6,22 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AnimVieData = require(Shared.data.AnimVieData)
 local EmoteData = require(Shared.data.EmoteData)
 local GestureData = require(Shared.data.GestureData)
 local GestureTimeline = require(Shared.logic.GestureTimeline)
+local MarqueDessin = require(Shared.logic.MarqueDessin)
+local ServerConfig = require(Shared.data.ServerConfig)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
 local GestureService = {}
 
 -- Au-delà, un geste ne se voit pas : inutile de l'envoyer.
 local RANGE = 120
+
+-- Drapeau `marqueAvantBras` : chacun voit la marque des autres grandir. Le niveau change rarement : un relevé suffit.
+local PALIER_ATTRIBUTE = "PalierMarque"
+local PALIER_PERIOD = 5
 
 local started = false
 local known: { [string]: any } = {}
@@ -52,6 +59,23 @@ local function relay(player: Player, id: string)
 	GestureService.show(player, id)
 end
 
+-- Pose sur chaque joueur le dessin de sa marque (1 à 6), et rien d'autre de son profil.
+local function watchMarks()
+	local DataService = require(script.Parent.Parent.persistence.DataService)
+	while true do
+		for _, player in Players:GetPlayers() do
+			local data = DataService.get(player)
+			if data ~= nil then
+				local palier = MarqueDessin.palier(data.level)
+				if player:GetAttribute(PALIER_ATTRIBUTE) ~= palier then
+					player:SetAttribute(PALIER_ATTRIBUTE, palier)
+				end
+			end
+		end
+		task.wait(PALIER_PERIOD)
+	end
+end
+
 function GestureService.start()
 	if started then
 		return
@@ -66,7 +90,15 @@ function GestureService.start()
 	for _, phrase in EmoteData.phrases do
 		known[phrase.id] = true
 	end
+	if (ServerConfig.features :: any).gestesVie == true then
+		for id in AnimVieData.gestes do
+			known["vie_" .. id] = true
+		end
+	end
 	RemoteService.on("PlayGesture", relay)
+	if (ServerConfig.features :: any).marqueAvantBras == true then
+		task.spawn(watchMarks)
+	end
 	Players.PlayerRemoving:Connect(function(player: Player)
 		last[player] = nil
 	end)

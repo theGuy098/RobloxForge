@@ -400,6 +400,9 @@ function Faux.monde(options)
 			weaponFactor = function()
 				return 1
 			end,
+			weaponEffects = function()
+				return { critique = 0, recul = 1, eblouir = 1 }
+			end,
 			snapshotOf = function()
 				return { values = {} }
 			end,
@@ -464,6 +467,7 @@ function Faux.monde(options)
 	end
 	env = setmetatable({
 		game = game,
+		workspace = workspace,
 		task = task,
 		os = {
 			clock = function()

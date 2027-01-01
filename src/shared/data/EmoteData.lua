@@ -657,6 +657,7 @@ EmoteData.order = {
 local objects: { [string]: GestureData.Object } = {
 	-- Chope de bois cerclée de laiton, mousse débordante. Tenue par l'anse, droite dans le poing.
 	mug = {
+		modele = "chope",
 		appear = 0.1,
 		gone = 2.75,
 		open = { 0.5, 0.7 },

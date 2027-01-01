@@ -2,8 +2,8 @@
 -- Maison personnelle (données pures) : niveaux de la maison, catalogue des meubles, catégories et
 -- limites. La logique de pose est dans shared/logic/HousePlan.lua, le coffre dans shared/logic/Storage.lua.
 -- Coûts : écus (`ecus`) et matériaux RÉELS de shared/data/MaterialData.lua (`materials`, `id` et `count`).
--- L'ORDRE de `items` fait partie du format de sauvegarde (un meuble est encodé par sa position) :
--- on n'insère jamais au milieu, on ajoute seulement en fin de liste.
+-- L'IDENTIFIANT d'un meuble fait partie du format de sauvegarde : on ne le renomme ni ne le retire jamais.
+-- L'ordre de `items` est libre (les anciennes sauvegardes ont leur propre table dans HousePlan).
 
 local HouseData = {}
 

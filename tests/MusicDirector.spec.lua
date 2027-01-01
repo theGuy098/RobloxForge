@@ -371,6 +371,59 @@ return function()
 		end)
 	end)
 
+	describe("nouvelle carte", function()
+		local RegionMap = Loader.load("data", "RegionMap")
+		local AudioMix = Loader.load("logic", "AudioMix")
+
+		it("reconnaît les quatre lieux habités et la route entre eux", function()
+			local found = 0
+			for _, town in RegionMap.towns do
+				if MusicData.lieux[town.id] then
+					found += 1
+					expect(MusicDirector.lieuAt(town.x, town.z)).to.equal(town.id)
+				end
+			end
+			expect(found).to.equal(4)
+			expect(MusicDirector.lieuAt(-1800, 6000)).to.equal("route")
+		end)
+
+		it("donne à chaque lieu le morceau du jour, et la nuit le sien", function()
+			for lieu, key in MusicData.lieux do
+				expect(MusicDirector.trackFor("exploration", lieu)).to.equal(key)
+				expect(MusicData.tracks[key].file).to.equal("musique_jour")
+			end
+			local decision = MusicDirector.decide(
+				calm({ night = true, region = "val_daube" }),
+				MusicDirector.initial(1000)
+			)
+			expect(decision.trackKey).to.equal("musique_nuit")
+		end)
+
+		it("reconnaît la Cave, bâtie loin de la carte", function()
+			expect(MusicDirector.inCave(-70000, -69900)).to.equal(true)
+			expect(MusicDirector.inCave(-2950, 5050)).to.equal(false)
+		end)
+
+		it("ne demande que des fichiers composés ici", function()
+			local known: { [string]: boolean } = {}
+			for _, file in MusicData.files do
+				known[file] = true
+			end
+			for _, track in MusicData.tracks do
+				if track.file then
+					expect(known[track.file]).to.equal(true)
+				end
+			end
+		end)
+
+		it("suit le réglage du joueur, sans le compter deux fois", function()
+			expect(AudioMix.musicFactor(nil, nil)).to.equal(1)
+			expect(AudioMix.musicFactor(0, 1)).to.equal(0)
+			expect(AudioMix.musicFactor(0.5, 0.5)).to.equal(0.5)
+			expect(AudioMix.musicFactor(1, nil)).to.equal(2)
+		end)
+	end)
+
 	describe("regionPoint (monde local de la place)", function()
 		local Spawning = Loader.load("logic", "Spawning")
 		local Bestiary = Loader.load("data", "Bestiary")

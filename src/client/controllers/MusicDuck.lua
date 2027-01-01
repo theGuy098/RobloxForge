@@ -1,11 +1,9 @@
 --!strict
--- Atténuation de la musique pendant les dialogues et les cinématiques (côté client).
+-- Atténuation de la musique quand on parle (côté client).
 --
--- Le contrôle de dialogue ou de cinématique pose l'attribut « MusicDuck » du joueur local (0 à 1). Ce
--- contrôleur lit la cible, la lisse avec DuckLogic et expose le gain à appliquer à la musique. Sans
--- attribut, la cible vaut 0 et le gain vaut 1 : le module reste sans effet tant que personne ne le
--- demande. MusicController ne lit pas encore ce gain : l'abonnement est décrit dans
--- docs/rapports_agents/W13_T1_audio.md.
+-- La musique baisse tant que la fenêtre de dialogue est ouverte (ScreenGui « Dialogue » de DialoguePanel), ou quand
+-- une scène pose l'attribut « MusicDuck » du joueur local (0 à 1). La cible est lissée avec DuckLogic ;
+-- MusicController multiplie son volume par `gain()`.
 --
 -- Pas de dépendance dure : aucune erreur de ce module ne doit toucher la musique ou le reste du jeu.
 
@@ -25,6 +23,25 @@ local TICK = 0.1
 
 local localPlayer = Players.LocalPlayer
 local target = 0
+
+-- La fenêtre de dialogue est le seul cadre de ce ScreenGui qui porte un bouton (sa croix) ; l'avis passager n'en a pas.
+local function talking(): boolean
+	local playerGui = localPlayer:FindFirstChild("PlayerGui")
+	local gui = if playerGui then playerGui:FindFirstChild("Dialogue") else nil
+	if gui == nil then
+		return false
+	end
+	for _, child in gui:GetChildren() do
+		if
+			child:IsA("GuiObject")
+			and child.Visible
+			and child:FindFirstChildWhichIsA("GuiButton") ~= nil
+		then
+			return true
+		end
+	end
+	return false
+end
 local level = 0
 local started = false
 
@@ -63,7 +80,7 @@ function MusicDuck.start()
 		while true do
 			-- task.wait rend le temps réellement écoulé : le lissage suit le temps réel, même si le tick dérive.
 			local dt = task.wait(TICK)
-			level = DuckLogic.step(level, target, dt)
+			level = DuckLogic.step(level, if talking() then 1 else target, dt)
 		end
 	end)
 end

@@ -1,5 +1,5 @@
 --!strict
--- Chapitre 1 : « Ce que la brume garde » (Auréval, Route de la Sylve, Hautépine, niveaux 20 à 30).
+-- Chapitre 1 : « Ce que la brume garde » (Auréval, Route de la Sylve, Hautépine, niveaux 19 à 27 ; réglés par tests/ParcoursTranche : jamais plus de 5 min de chasse)..
 -- La question : protéger quelqu'un, est-ce le cacher ?
 -- Ce que le joueur ne doit pas encore savoir : ce qu'on fait aux marqués là-haut. Personne ici ne le sait
 -- non plus, et Morvane est sincère. Aucun texte ne la rend inquiétante.
@@ -19,7 +19,8 @@ local quests: { Ecriture.Quest } = {
 	{
 		id = "c1_01",
 		title = { "Une carte de bois", "A Wooden Card" },
-		level = 20,
+		level = 18,
+		chasse = "chasse_loin",
 		objectives = {
 			{
 				type = "talk",
@@ -37,6 +38,13 @@ local quests: { Ecriture.Quest } = {
 				type = "kill",
 				target = "*",
 				count = 8,
+				-- Aucun repaire près d'Auréval (StoryFlow.readiness).
+				lien = "chasse_aureval",
+				standIn = {
+					type = "interact",
+					target = "contrat_1",
+					path = { "contrat_1", "contrat_2", "contrat_3" },
+				},
 				label = { "Honorer ton premier contrat", "Fulfil your first contract" },
 			},
 			{
@@ -46,12 +54,13 @@ local quests: { Ecriture.Quest } = {
 				label = { "Revenir le dire à Brune", "Come back and tell Brune" },
 			},
 		},
-		reward = { xp = 570, ecus = 150 },
+		reward = { xp = 1300, ecus = 150 },
 	},
 	{
 		id = "c1_02",
 		title = { "Les cloches à brume", "The Fog Bells" },
-		level = 21,
+		level = 19,
+		chasse = "chasse_loin",
 		objectives = {
 			{
 				type = "interact",
@@ -77,12 +86,13 @@ local quests: { Ecriture.Quest } = {
 				label = { "Gagner Hautépine", "Reach Hautépine" },
 			},
 		},
-		reward = { xp = 610, ecus = 120 },
+		reward = { xp = 2500, ecus = 120 },
 	},
 	{
 		id = "c1_03",
 		title = { "Dix lits vides", "Ten Empty Beds" },
-		level = 22,
+		level = 21,
+		chasse = "chasse_loin",
 		objectives = {
 			{
 				type = "talk",
@@ -109,12 +119,13 @@ local quests: { Ecriture.Quest } = {
 				label = { "Suivre les traces en forêt", "Follow the tracks into the woods" },
 			},
 		},
-		reward = { xp = 640, ecus = 120 },
+		reward = { xp = 1200, ecus = 120 },
 	},
 	{
 		id = "c1_04",
 		title = { "Le feu de sève", "The Sap Fire" },
-		level = 23,
+		level = 22,
+		chasse = "chasse_loin",
 		objectives = {
 			{
 				type = "talk",
@@ -133,6 +144,12 @@ local quests: { Ecriture.Quest } = {
 				target = "bois_cendre",
 				kind = "arbre",
 				count = 6,
+				lien = "bois_loin",
+				standIn = {
+					type = "interact",
+					target = "branche_1",
+					path = { "branche_1", "branche_2", "branche_3" },
+				},
 				label = { "Rapporter six pièces de bois", "Bring back six pieces of wood" },
 			},
 			{
@@ -147,7 +164,8 @@ local quests: { Ecriture.Quest } = {
 	{
 		id = "c1_05",
 		title = { "Le cerf qu'on ne chasse pas", "The Stag You Don't Hunt" },
-		level = 25,
+		level = 23,
+		chasse = "chasse_loin",
 		objectives = {
 			{
 				type = "talk",
@@ -173,12 +191,13 @@ local quests: { Ecriture.Quest } = {
 				label = { "Entrer dans la clairière", "Step into the clearing" },
 			},
 		},
-		reward = { xp = 760, ecus = 150 },
+		reward = { xp = 1500, ecus = 150 },
 	},
 	{
 		id = "c1_06",
 		title = { "Les Souterrains de la Sylve", "Beneath the Greywood" },
-		level = 26,
+		level = 24,
+		chasse = "chasse_loin",
 		objectives = {
 			{
 				type = "reach",
@@ -188,7 +207,17 @@ local quests: { Ecriture.Quest } = {
 			{
 				type = "dungeon",
 				target = "souterrains_de_la_sylve",
-				standIn = { type = "kill", target = "*", count = 12 },
+				standIn = {
+					type = "kill",
+					target = "*",
+					count = 12,
+					lien = "chasse_loin",
+					standIn = {
+						type = "interact",
+						target = "racine_1",
+						path = { "racine_1", "racine_2", "racine_3" },
+					},
+				},
 				label = { "Traverser les Souterrains", "Make your way through" },
 			},
 			{
@@ -198,12 +227,13 @@ local quests: { Ecriture.Quest } = {
 				label = { "Voir ce que garde le cerf", "See what the stag is guarding" },
 			},
 		},
-		reward = { xp = 800, ecus = 180 },
+		reward = { xp = 1800, ecus = 180 },
 	},
 	{
 		id = "c1_07",
 		title = { "La dame en blanc", "The Lady in White" },
-		level = 27,
+		level = 25,
+		chasse = "chasse_loin",
 		objectives = {
 			{
 				type = "choose",
@@ -219,12 +249,13 @@ local quests: { Ecriture.Quest } = {
 				label = { "Retourner voir Maëlis", "Go back to Maëlis" },
 			},
 		},
-		reward = { xp = 840, ecus = 200 },
+		reward = { xp = 2200, ecus = 200 },
 	},
 	{
 		id = "c1_08",
 		title = { "La souche", "The Stump" },
-		level = 28,
+		level = 26,
+		chasse = "chasse_loin",
 		objectives = {
 			{
 				type = "interact",
@@ -821,7 +852,7 @@ Chapitre1.gens = {
 } :: { Gens.Person }
 
 Chapitre1.postes = {
-	hautepine_habitant = { x = -964, z = -10696, nom = "maelis" },
+	hautepine_habitant = { x = -966, z = -10692, nom = "maelis" },
 	hautepine_donneur = { x = -1030, z = -10780, nom = "redan" },
 } :: { [string]: { x: number, z: number, nom: string } }
 
@@ -831,6 +862,16 @@ end
 
 Chapitre1.points = {
 	-- Route de la Sylve et Hautépine
+	-- Remplaçants (drapeau histoireSecours) : rien à chasser ni à couper si loin du Val d'Aube.
+	contrat_1 = at(-968, -1082, "chasser", "Bête du contrat", "Contract beast"),
+	contrat_2 = at(-912, -1100, "chasser", "Bête du contrat", "Contract beast"),
+	contrat_3 = at(-874, -1064, "chasser", "Bête du contrat", "Contract beast"),
+	branche_1 = at(-920, -10648, "ramasser", "Bois tombé", "Fallen wood"),
+	branche_2 = at(-884, -10632, "ramasser", "Bois tombé", "Fallen wood"),
+	branche_3 = at(-852, -10660, "ramasser", "Bois tombé", "Fallen wood"),
+	racine_1 = at(-262, -11240, "chasser", "Bête des racines", "Root beast"),
+	racine_2 = at(-226, -11258, "chasser", "Bête des racines", "Root beast"),
+	racine_3 = at(-204, -11282, "chasser", "Bête des racines", "Root beast"),
 	borne_de_la_sylve = at(-420, -4740, "regarder", "Borne de la Sylve", "Greywood waystone"),
 	cloche_1 = at(-290, -5400, "ecouter", "Cloche à brume", "Fog bell"),
 	cloche_2 = at(-230, -6350, "ecouter", "Cloche à brume", "Fog bell"),
@@ -838,9 +879,9 @@ Chapitre1.points = {
 	cloche_muette = at(-500, -7540, "ecouter", "Cloche muette", "Silent bell"),
 	dix_lits = at(-1058, -10716, "regarder", "Le dortoir", "The dormitory"),
 	trace_1 = at(-790, -10840, "suivre", "Traces de pas", "Footprints"),
-	trace_2 = at(-670, -10910, "suivre", "Traces de pas", "Footprints"),
+	trace_2 = at(-673, -10904, "suivre", "Traces de pas", "Footprints"),
 	trace_3 = at(-530, -10960, "suivre", "Lisière de brume", "Edge of the mist"),
-	vieux_chene = at(-910, -10670, "main", "Le vieux chêne", "The old oak"),
+	vieux_chene = at(-972, -10748, "main", "Le vieux chêne", "The old oak"),
 	etabli_de_maelis = at(-960, -10692, "travailler", "Établi de Maëlis", "Maëlis's bench"),
 	affut = at(-560, -10950, "attendre", "L'affût de Rédan", "Rédan's hide"),
 	cerf_1 = at(-480, -11010, "suivre", "La bête blanche", "The white beast"),

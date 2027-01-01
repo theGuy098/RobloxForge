@@ -30,6 +30,7 @@ local ServerConfig = require(Shared.data.ServerConfig)
 local ServicesVilleData = require(Shared.data.ServicesVilleData)
 local Textes = require(Shared.data.textes.Marche)
 local Stats = require(Shared.logic.Stats)
+local StatsAuto = require(Shared.logic.StatsAuto)
 local Transport = require(Shared.logic.Transport)
 local AuditLog = require(script.Parent.AuditLog)
 local ClassService = require(script.Parent.ClassService)
@@ -39,6 +40,7 @@ local ForgeService = require(script.Parent.ForgeService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 local ServicesVilleService = require(script.Parent.ServicesVilleService)
+local TradeGel = require(script.Parent.TradeGel)
 
 local EXPIRY_PERIOD = 60
 
@@ -142,7 +144,7 @@ end
 
 local function carryStatus(data: DataService.PlayerData): (Transport.Status, number)
 	local bonus = Transport.statBonus(
-		data.stats.Force,
+		StatsAuto.stats(data).Force,
 		stats.maxPointsPerStat(data.level),
 		MarketData.transport.maxStatBonus
 	)
@@ -419,10 +421,18 @@ local function trade(
 			else market.sellNow
 		local wallet = MarketLedger.wallet(data, itemKey)
 		local before = wallet.ecus
+		-- Ce qui est proposé dans un échange n'est ni vendable ni dépensable (zéro hors échange).
+		local heldEcus, heldGoods = MarketLedger.hold(
+			wallet,
+			itemKey,
+			TradeGel.frozenEcus(player),
+			TradeGel.frozenQuantity(player, itemKey)
+		)
 		local result = operation(book, wallet, trader, itemKey, quantity, unitPrice, now)
 		if not result.ok then
 			return false, result.reason, nil
 		end
+		MarketLedger.release(wallet, itemKey, heldEcus, heldGoods)
 		MarketLedger.apply(data, wallet, itemKey)
 
 		local affected = { [playerId] = true }
@@ -525,8 +535,8 @@ local function claimGoods(player: Player, itemKey: string, quantity: number): an
 	end)
 end
 
--- Départ du joueur : à appeler AVANT la libération de son profil. Ses ordres sont retirés et leur
--- contenu reste dans son profil.
+-- Départ du joueur, AVANT la libération de son profil : ses ordres sont retirés et leur contenu reste dans son
+-- profil. Appelé par init.server.lua (PlayerService.onLeaving, `launcher.each("forget")`).
 function MarketService.forget(player: Player)
 	local playerId = idOf(player)
 	if sessions[playerId] ~= player then

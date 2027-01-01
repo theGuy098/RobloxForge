@@ -9,6 +9,7 @@ local TextService = game:GetService("TextService")
 local UserInputService = game:GetService("UserInputService")
 
 local Strings = require(ReplicatedStorage:WaitForChild("Shared").data.Strings)
+local Noms = require(ReplicatedStorage:WaitForChild("Shared").data.noms.Noms)
 local DialogueController = require(script.Parent.Parent.controllers.DialogueController)
 local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local LootToast = require(script.Parent.LootToast)
@@ -94,7 +95,7 @@ local function questTitle(quest: any): string
 	if type(quest.titleKey) == "string" and Strings.has(quest.titleKey) then
 		return Strings.get(quest.titleKey)
 	end
-	return quest.title
+	return Noms.dire(quest.title)
 end
 
 function DialoguePanel.close()
@@ -140,7 +141,7 @@ local function request(remote: string, ...: any)
 	end
 	if result.view then
 		current = result.view
-		message = result.message or ""
+		message = Noms.dire(result.message or "")
 		page = 1
 		render()
 	end
@@ -234,20 +235,20 @@ render = function()
 	if view == nil then
 		return
 	end
-	setSpeaker(Strings.get("npc_title", view.name, view.place))
+	setSpeaker(Strings.get("npc_title", Noms.dire(view.name), view.place))
 	Theme.clear(pageText)
 	Theme.clear(pageReplies)
 
 	-- Page 1 : ce que dit le PNJ, et ses quêtes en bref.
 	if view.job then
-		line(pageText, view.job, 14, MUTED)
+		line(pageText, Noms.dire(view.job), 14, MUTED)
 	end
 	-- Réplique dans la langue du joueur quand le serveur envoie la clé et qu'elle existe ; sinon le texte brut.
 	local speech: string = view.text
 	if type(view.textKey) == "string" and Strings.has(view.textKey) then
 		speech = Strings.get(view.textKey)
 	end
-	line(pageText, speech, 19)
+	line(pageText, Noms.dire(speech), 19)
 	-- Récit de la quête principale quand ce PNJ en est le donneur : titre et répliques, dans la langue du joueur.
 	local story = view.story
 	if type(story) == "table" and type(story.lines) == "table" then
@@ -268,7 +269,7 @@ render = function()
 	end
 	for _, quest in view.quests do
 		line(pageText, questTitle(quest), 17, LEATHER)
-		line(pageText, quest.objective, 14, MUTED)
+		line(pageText, Noms.dire(quest.objective), 14, MUTED)
 		if quest.status ~= "available" and quest.status ~= "ready" and quest.status ~= "active" then
 			line(pageText, Strings.get("quest_locked", quest.level), 14, RED)
 		end
@@ -378,7 +379,7 @@ render = function()
 
 	for _, choice in view.choices do
 		table.insert(specs, {
-			caption = choice.label,
+			caption = Noms.dire(choice.label),
 			color = DEEP_LEATHER,
 			action = function()
 				if choice.next then
@@ -556,7 +557,7 @@ function DialoguePanel.start()
 		ShopPage.open(npcId)
 	end)
 	RemoteClient.listen("NpcNotice", function(payload: any)
-		DialoguePanel.notify(payload.text)
+		DialoguePanel.notify(Noms.dire(payload.text))
 	end)
 	PageManager.onChange(function(id: string?)
 		if id ~= nil then

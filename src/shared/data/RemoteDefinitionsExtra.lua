@@ -47,6 +47,8 @@ local builders: { Builder } = {
 	require("./remotes/Guilde") :: any,
 	require("./remotes/Reputation") :: any,
 	require("./remotes/Mentor") :: any,
+	require("./remotes/Arbre") :: any,
+	require("./remotes/Reglages") :: any,
 }
 
 return function(validators: any): { Definition }

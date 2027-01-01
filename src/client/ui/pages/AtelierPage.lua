@@ -8,7 +8,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ArmorData = require(Shared.data.ArmorData)
+local AtelierData = require(Shared.data.AtelierData)
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.noms.Noms)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local ItemHistory = require(Shared.logic.ItemHistory)
 local ItemStats = require(Shared.logic.ItemStats)
@@ -34,10 +36,12 @@ end
 
 local hooked = false
 local listPage = 1
+-- Objet et message déjà montrés : un nouveau remonte la page, sinon la réponse reste hors de l'écran.
+local shown = ""
 
 local function itemName(item: any): string
 	local piece = ArmorData.byId[item.defId]
-	local base = if piece then piece.name else weaponNames[item.defId] or item.defId
+	local base = Noms.dire(if piece then piece.name else weaponNames[item.defId] or item.defId)
 	return if item.givenName then `{item.givenName} ({base})` else base
 end
 
@@ -70,7 +74,7 @@ local function condition(item: any): string
 end
 
 local function materialName(id: string): string
-	return Strings.get("material_" .. id)
+	return Noms.dire(Strings.get("material_" .. id))
 end
 
 local function owned(id: string): number
@@ -148,7 +152,7 @@ local function list(write: any)
 		if worn(item) then
 			caption ..= ` - {T("atelier_porte")}`
 		end
-		if item.damaged or item.durability == 0 then
+		if item.damaged or (item.durability or 100) < 100 then
 			caption ..= ` - {condition(item)}`
 		end
 		write.button(caption, Theme.colors.panelAlt, function()
@@ -179,6 +183,18 @@ local function historyLines(item: any): { string }
 	return lines
 end
 
+-- Trop cher : bouton grisé, ce qui manque et comment l'obtenir.
+local function payButton(write: any, caption: string, price: number, run: () -> ())
+	local missing = price - State.forge.ecus
+	if missing <= 0 then
+		write.button(caption, nil, run)
+		return
+	end
+	write.text(T("atelier_manque_ecus", missing), Theme.colors.bad)
+	local button = write.button(caption, Theme.colors.muted, run)
+	PageManager.setInactive(button, true)
+end
+
 local function repairBlock(write: any, item: any, quote: any)
 	write.heading(T("atelier_reparer"))
 	local npc, mine, other = quote.repairNpc, quote.repairSelf, quote.repairArtisan
@@ -186,18 +202,24 @@ local function repairBlock(write: any, item: any, quote: any)
 		write.text(T("atelier_refus_nothing_to_repair"), Theme.colors.muted)
 		return
 	end
+	if npc == nil and mine == nil then
+		local cap = AtelierData.repair.npcCap[item.rarity]
+		if cap ~= nil and cap < 100 and (item.durability or 100) >= cap then
+			write.text(T("atelier_marchand_plafond", cap), Theme.colors.muted)
+		end
+	end
 	if npc ~= nil then
 		write.text(T("atelier_marchand", npc.from, npc.to, npc.price))
 		if item.damaged then
 			write.text(T("atelier_marchand_felure"), Theme.colors.warn)
 		end
-		write.button(T("atelier_bouton_marchand", npc.price), nil, function()
+		payButton(write, T("atelier_bouton_marchand", npc.price), npc.price, function()
 			AtelierController.repair("npc")
 		end)
 	end
 	if mine ~= nil then
 		write.text(T("atelier_soi", mine.from, mine.to, mine.price))
-		write.button(T("atelier_bouton_soi", mine.price), nil, function()
+		payButton(write, T("atelier_bouton_soi", mine.price), mine.price, function()
 			AtelierController.repair("artisan")
 		end)
 	elseif other ~= nil then
@@ -223,6 +245,9 @@ end
 local function costLines(write: any, upgrade: any): boolean
 	local enough = State.forge.ecus >= upgrade.price
 	write.text(T("atelier_prix", upgrade.price), if enough then nil else Theme.colors.bad)
+	if not enough then
+		write.text(T("atelier_manque_ecus", upgrade.price - State.forge.ecus), Theme.colors.bad)
+	end
 	local names = {}
 	for material in upgrade.materials do
 		table.insert(names, material)
@@ -235,6 +260,10 @@ local function costLines(write: any, upgrade: any): boolean
 			T("atelier_materiau", materialName(material), need, have),
 			if have >= need then nil else Theme.colors.bad
 		)
+		local how = "atelier_moyen_" .. material
+		if have < need and Strings.has(how) then
+			write.text(T(how), Theme.colors.muted)
+		end
 	end
 	return enough
 end
@@ -341,6 +370,11 @@ end
 function AtelierPage.build(content: ScrollingFrame)
 	local write = writer(content)
 	local note = AtelierController.message()
+	local now = `{AtelierController.selected() or ""}|{note}`
+	if now ~= shown then
+		shown = now
+		content.CanvasPosition = Vector2.zero
+	end
 	if note ~= "" then
 		write.text(note, Theme.colors.warn)
 	end

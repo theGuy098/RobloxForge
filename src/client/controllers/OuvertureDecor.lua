@@ -9,7 +9,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ObjetsTenusData = require(Shared.data.ObjetsTenusData)
 local Data = require(Shared.data.OuvertureData)
+local HeldObjects = require(script.Parent.Parent.ui.HeldObjects)
 
 -- Un objet déplacé d'un bloc : chaque pièce garde son écart à l'origine.
 type Bloc = {
@@ -51,7 +53,10 @@ local COULEURS = {
 	poussiere = Color3.fromRGB(170, 155, 130),
 }
 local FIGURANTS_COPIES = 4
+-- Habitants que la scène joue elle-même : les vrais sont cachés chez ce joueur, le temps de la scène.
+local DOUBLURES = { val_daube_forgeron = true, val_daube_nils = true }
 local CENT = 100
+local VRAI = "Vrai"
 
 local OuvertureDecor = {}
 
@@ -80,6 +85,29 @@ function OuvertureDecor.nouveau(options: Options): Decor
 	local eclatVenu: BasePart? = nil
 	local gris: ColorCorrectionEffect? = nil
 	local caches: { BasePart } = {}
+	local etiquettes: { BillboardGui } = {}
+
+	local function cacherDoublures()
+		local habitants = Workspace:FindFirstChild("Npcs")
+		if habitants == nil then
+			return
+		end
+		for id in DOUBLURES do
+			local vrai = habitants:FindFirstChild(id)
+			if vrai == nil then
+				continue
+			end
+			for _, part in vrai:GetDescendants() do
+				if part:IsA("BasePart") and part.LocalTransparencyModifier ~= 1 then
+					part.LocalTransparencyModifier = 1
+					table.insert(caches, part)
+				elseif part:IsA("BillboardGui") and part.Enabled then
+					part.Enabled = false
+					table.insert(etiquettes, part)
+				end
+			end
+		end
+	end
 	local fige, pluie, reste = false, false, 0
 	local reposGeant = CFrame.new()
 	local arretGeant = CFrame.new()
@@ -170,7 +198,11 @@ function OuvertureDecor.nouveau(options: Options): Decor
 		local dossierPnj = Workspace:FindFirstChild("Npcs")
 		if dossierPnj ~= nil then
 			for _, child in dossierPnj:GetChildren() do
-				if child:IsA("Model") and #list < FIGURANTS_COPIES then
+				if
+					child:IsA("Model")
+					and not DOUBLURES[child.Name]
+					and #list < FIGURANTS_COPIES
+				then
 					table.insert(list, child)
 				end
 			end
@@ -211,6 +243,7 @@ function OuvertureDecor.nouveau(options: Options): Decor
 	end
 
 	local function personnages()
+		cacherDoublures()
 		if nils == nil then
 			nils = figure(lieu("maitre") + Vector3.new(5, 0, 2), COULEURS.nils, 0.75)
 		end
@@ -283,16 +316,31 @@ function OuvertureDecor.nouveau(options: Options): Decor
 		emitter:Emit(nombre)
 	end
 
+	-- Vrai modèle posé en ce point (drapeau objets3D), ou nil.
+	local function vraiModele(nom: string, position: Vector3): Model?
+		local model = HeldObjects.modele(ObjetsTenusData.dossiers.histoire, nom)
+		if model ~= nil then
+			model:PivotTo(CFrame.new(position))
+		end
+		return model
+	end
+
 	local function eclat(vers: Vector3)
 		local de = vers + Vector3.new(0, Data.eclats.hauteur, -Data.eclats.hauteur / 4)
-		local model = Instance.new("Model")
-		piece(
-			model,
-			Vector3.new(1.2, 3.5, 1.2),
-			CFrame.new(de),
-			rgb(Data.eclats.couleur),
-			Enum.Material.Neon
-		)
+		-- Chacun son tour, sans `hasard` : le tirage du reste de la scène ne change pas.
+		local chute = ObjetsTenusData.ouverture.chute
+		local model = vraiModele(chute[#eclats % #chute + 1], de)
+		if model == nil then
+			local simple = Instance.new("Model")
+			piece(
+				simple,
+				Vector3.new(1.2, 3.5, 1.2),
+				CFrame.new(de),
+				rgb(Data.eclats.couleur),
+				Enum.Material.Neon
+			)
+			model = simple
+		end
 		local marque = piece(
 			dossier,
 			Vector3.new(Data.eclats.touche, 0.2, Data.eclats.touche),
@@ -302,7 +350,7 @@ function OuvertureDecor.nouveau(options: Options): Decor
 		)
 		marque.Transparency = 0.6
 		table.insert(eclats, {
-			bloc = bloc(model, CFrame.new(de)),
+			bloc = bloc(model :: Model, CFrame.new(de)),
 			marque = marque :: BasePart,
 			age = 0,
 			de = de,
@@ -580,6 +628,21 @@ function OuvertureDecor.nouveau(options: Options): Decor
 			rgb(Data.eclats.couleur),
 			Enum.Material.Neon
 		)
+		-- Le vrai éclat voyage avec la pièce, devenue invisible, et sa copie avec lui.
+		local vrai = vraiModele(ObjetsTenusData.ouverture.main, de)
+		if vrai ~= nil then
+			part.Transparency = 1
+			vrai.Name = VRAI
+			vrai.Parent = part
+		end
+		local function placer(porteur: BasePart, cf: CFrame)
+			porteur.CFrame = cf
+			local model = porteur:FindFirstChild(VRAI)
+			if model ~= nil then
+				-- L'origine du modèle est sa pointe basse.
+				(model :: Model):PivotTo(cf * CFrame.new(0, -porteur.Size.Y / 2, 0))
+			end
+		end
 		eclatVenu = part
 		-- La copie dessinée par-dessus l'image garde son or pendant que tout est gris.
 		local vue = options.vueOr
@@ -593,9 +656,9 @@ function OuvertureDecor.nouveau(options: Options): Decor
 		end
 		travail(repere.sur, function(alpha)
 			local cf = CFrame.new(de:Lerp(main(), alpha)) * CFrame.Angles(alpha * 4, alpha * 6, 0)
-			part.CFrame = cf
+			placer(part, cf)
 			if double ~= nil then
-				(double :: BasePart).CFrame = cf
+				placer(double :: BasePart, cf)
 			end
 		end, true)
 	end
@@ -777,6 +840,10 @@ function OuvertureDecor.nouveau(options: Options): Decor
 			part.LocalTransparencyModifier = 0
 		end
 		table.clear(caches)
+		for _, etiquette in etiquettes do
+			etiquette.Enabled = true
+		end
+		table.clear(etiquettes)
 		if gris ~= nil then
 			(gris :: ColorCorrectionEffect):Destroy()
 			gris = nil

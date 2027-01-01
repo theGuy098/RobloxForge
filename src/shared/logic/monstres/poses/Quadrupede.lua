@@ -240,9 +240,16 @@ local function galop(c: Corps, cycle: number)
 	avancer(c, cycle, GALOP)
 end
 
+-- Vrai si la course de cette espèce est un galop (grands prédateurs, proies en fuite), faux si c'est un trot.
+function Quadrupede.galope(espece: { amplitude: number, posture: number, allure: string? }): boolean
+	return espece.amplitude >= GALOP_AMPLITUDE
+		or espece.posture <= GALOP_POSTURE
+		or espece.allure == "fuite"
+end
+
 local function course(c: Corps)
 	local cycle = (c.t + c.phase) % 1
-	if c.amplitude >= GALOP_AMPLITUDE or c.posture <= GALOP_POSTURE or c.allure == "fuite" then
+	if Quadrupede.galope(c :: any) then
 		galop(c, cycle)
 	else
 		trot(c, cycle)
@@ -395,6 +402,12 @@ local ALLURES: { [string]: Allure } = {
 		boiteux = 0,
 	},
 }
+
+-- Levée des pattes d'une allure (1 : ordinaire), pour poses/VivantQuadrupede.
+function Quadrupede.leveeAllure(allure: string?): number
+	local m = ALLURES[allure or ""]
+	return if m then m.lev else 1
+end
 
 -- Pose d'une allure par-dessus la marche ou la course de base. `cycle` : position dans le cycle.
 local function appliqueAllure(c: Corps, cycle: number)

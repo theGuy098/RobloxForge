@@ -41,6 +41,7 @@ local RISKY_FLAGS = {
 	"statuts",
 	"postesValDAube",
 	"monstresVal",
+	"combatsVal",
 	"footsteps",
 	"preload",
 	"characterSheet",
@@ -70,6 +71,7 @@ local RISKY_FLAGS = {
 	"bossEchelle",
 	"guilde",
 	"reputation",
+	"amisPremieresHeures",
 	"ouverture",
 	"pvp",
 	"crime",
@@ -77,6 +79,28 @@ local RISKY_FLAGS = {
 	"mentor",
 	"habitantsVal",
 	"gestesVie",
+	"sonsActions",
+	"barresVivantes",
+	"histoireSecours",
+	"retoursCombat",
+	"gestesArmes",
+	"recolte",
+	"peche",
+	"cuisine",
+	"fauneAmbiance",
+	"pageUnique",
+	"marqueAvantBras",
+	"forgeGestes",
+	"arbreMarque",
+	"butinEnAttente",
+	"mobilierServices",
+	"animMonstres",
+	"objets3D",
+	"repairesRoute",
+	"repairesSylve",
+	"repairesCote",
+	"reglagesSauves",
+	"nomsAnglais",
 }
 
 -- Drapeaux déjà considérés comme sûrs : ils peuvent être actifs.
@@ -115,6 +139,7 @@ local EXPECTED_FLAGS = {
 	"statuts",
 	"postesValDAube",
 	"monstresVal",
+	"combatsVal",
 	"footsteps",
 	"preload",
 	"characterSheet",
@@ -146,6 +171,7 @@ local EXPECTED_FLAGS = {
 	"bossEchelle",
 	"guilde",
 	"reputation",
+	"amisPremieresHeures",
 	"ouverture",
 	"pvp",
 	"crime",
@@ -153,6 +179,28 @@ local EXPECTED_FLAGS = {
 	"mentor",
 	"habitantsVal",
 	"gestesVie",
+	"sonsActions",
+	"barresVivantes",
+	"histoireSecours",
+	"retoursCombat",
+	"gestesArmes",
+	"recolte",
+	"peche",
+	"cuisine",
+	"fauneAmbiance",
+	"pageUnique",
+	"marqueAvantBras",
+	"forgeGestes",
+	"arbreMarque",
+	"butinEnAttente",
+	"mobilierServices",
+	"animMonstres",
+	"objets3D",
+	"repairesRoute",
+	"repairesSylve",
+	"repairesCote",
+	"reglagesSauves",
+	"nomsAnglais",
 }
 
 local function keysOf(map: { [string]: any }): { string }
@@ -302,6 +350,15 @@ return function()
 		it("val_daube allume ce que l'histoire exige", function()
 			local flags = setOf(ServerConfig.profiles.val_daube.features)
 			expect(flags.story and flags.quests and flags.dialogue).to.equal(true)
+		end)
+
+		it("tranche allume tout val_daube, et écrit dans une sauvegarde à part", function()
+			local flags = setOf(ServerConfig.profiles.tranche.features)
+			for _, name in ServerConfig.profiles.val_daube.features do
+				expect(flags[name]).to.equal(true)
+			end
+			expect(ServerConfig.profiles.tranche.storeName).to.be.ok()
+			expect(ServerConfig.profiles.tranche.storeName).to.never.equal(ServerConfig.storeName)
 		end)
 	end)
 end

@@ -241,6 +241,10 @@ function CombatService.hitPlayer(
 	end
 	fraction *= multiplier * (1 - ProgressionService.destinyBonus(player, "defense"))
 	fraction *= 1 - CombatService.armorOf(player)
+	fraction *= 1 - (tonumber(player:GetAttribute("RepasEndurance")) or 0)
+	-- Arbre de la marque : Endurance des nœuds, et défaut de certaines clefs (ArbreEffets).
+	fraction *= 1 - (tonumber(player:GetAttribute("ArbreEndurance")) or 0)
+	fraction *= 1 + (tonumber(player:GetAttribute("ArbreSubis")) or 0)
 	local effects = CombatService.effectsOf(player)
 	local now = os.clock()
 	local pool = CombatService.healthPool(player)

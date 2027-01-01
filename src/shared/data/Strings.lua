@@ -799,15 +799,15 @@ local Strings: { [string]: string } = {
 	ui_tuto_etape_attaque = "Approche-toi d'une créature, puis frappe-la.",
 	ui_tuto_etape_esquive = "Esquive pendant que la créature lève son coup : le moment juste est court.",
 	ui_tuto_etape_competence = "Les compétences se lancent avec R et F sur PC.",
-	ui_tuto_etape_recolte = "Reste près de la ressource et maintiens l'action environ une seconde.",
+	ui_tuto_etape_recolte = "Touche l'invite, puis touche encore quand le trait est dans la zone claire.",
 	ui_tuto_etape_butin = "Le butin se trouve dans les coffres et après les boss ; approche-toi pour le prendre.",
 	ui_tuto_etape_inventaire = "Sur PC, la touche I ouvre l'inventaire ; sur mobile, utilise le menu de l'écran.",
 	ui_tuto_etape_equiper = "Un objet équipé améliore tes statistiques : ouvre-le puis choisis Équiper.",
-	ui_tuto_etape_pnj = "Le forgeron Dagur se tient près du poste de forge, au bord du port.",
+	ui_tuto_etape_pnj = "Haldren se tient à sa forge, à l'est de la place du village.",
 	ui_tuto_etape_artisanat = "Deux morceaux de fer brut donnent un lingot ; la Forge se trouve chez le forgeron.",
 	ui_tuto_etape_potion = "Les potions se trouvent dans l'inventaire ; une potion de soin rend des points de vie.",
 	ui_tuto_etape_carte = "La carte montre les villes et les relais ; elle se trouve dans l'interface.",
-	ui_tuto_etape_ville = "Suis la route qui part du port vers le nord ; la cité apparaît au bout du chemin.",
+	ui_tuto_etape_ville = "La Route du Festival mène à Brèchemoulin, à l'ouest ; l'histoire t'y conduira.",
 	-- Évènements mondiaux : arguments dans l'ordre indiqué par docs/evenements_integration.md.
 	ui_evenement_prealerte = "Boss mondial dans %d min : %s",
 	ui_evenement_alerte = "Boss mondial dans moins d'une minute : %s",
@@ -1053,9 +1053,8 @@ function Localizer.get(key: string, ...: any): string
 	if currentLanguage == "en" then
 		local englishText = englishTemplate(key)
 		if englishText ~= nil then
-			-- En anglais, des arguments incompatibles ne doivent pas faire planter l'affichage : on renvoie
-			-- le gabarit brut, lisible, comme le fait Locale.get. Le chemin français ci-dessous n'a pas
-			-- cette protection, pour rester identique à son comportement d'origine.
+			-- Des arguments incompatibles ne doivent pas faire planter l'affichage : on renvoie le gabarit
+			-- brut, lisible, comme le fait Locale.get (même règle en français ci-dessous).
 			if select("#", ...) == 0 then
 				return englishText
 			end
@@ -1074,7 +1073,8 @@ function Localizer.get(key: string, ...: any): string
 	if select("#", ...) == 0 then
 		return template
 	end
-	return string.format(template, ...)
+	local ok, result = pcall(string.format, template, ...)
+	return if ok then result :: string else template
 end
 
 function Localizer.has(key: string): boolean

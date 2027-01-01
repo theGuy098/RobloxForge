@@ -10,14 +10,18 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ServerConfig = require(Shared.data.ServerConfig)
 local HudLayout = require(Shared.logic.HudLayout)
 local RadialMenu = require(Shared.logic.RadialMenu)
 local TouchLayout = require(Shared.logic.TouchLayout)
+local State = require(script.Parent.Parent.controllers.State)
 local Fissure = require(script.Parent.Fissure)
 local LivingGold = require(script.Parent.LivingGold)
+local LootToast = require(script.Parent.LootToast)
 local PageManager = require(script.Parent.PageManager)
 local RadialMenuView = require(script.Parent.RadialMenuView)
 local Texte = require(script.Parent.Texte)
+local Strings = require(Shared.data.Strings)
 local Theme = require(script.Parent.Theme)
 local TouchMode = require(script.Parent.TouchMode)
 
@@ -41,6 +45,10 @@ local UNKNOWN: Enum.KeyCode = (Enum.KeyCode :: any).Unknown
 local PRIORITY = 3000 -- au-dessus de la caméra et des déplacements
 -- L'aide « votre marque [H] » disparaît une fois le menu ouvert ce nombre de fois.
 local HINT_OPENINGS = 3
+-- La marque est sur l'avant-bras : la roue en sort, un peu plus tard. Un appui fait avant elle est gardé.
+local AVANT_BRAS = (ServerConfig.features :: any).marqueAvantBras == true
+-- Un appui dans les premiers instants de la roue visait encore l'animation : à côté, il ne ferme rien (s).
+local TROP_TOT = 0.08
 
 local wheels: { [string]: Wheel } = {}
 local state = RadialMenu.closed()
@@ -59,6 +67,9 @@ local awake = false
 -- Un doigt a franchement glissé depuis la marque.
 local dragged = false
 local token = 0
+-- Gardés pendant que le bras se lève : un appui sur l'écran, ou un glissement déjà relâché.
+local garde: { x: number, y: number, relache: boolean }? = nil
+local dessinee = 0
 
 -- Au doigt, la minimap, le guide et les indices s'effacent pendant que la roue est ouverte (voir HudLayout).
 local function announce(open: boolean)
@@ -101,7 +112,12 @@ end
 
 local function blocked(): boolean
 	-- Une conversation réserve l'écran sous ce nom (DialoguePanel) ; le nom suffit, sans charger la boutique avec elle.
-	if PageManager.current() == DIALOGUE or UserInputService:GetFocusedTextBox() ~= nil then
+	-- `locked` : une scène tient l'écran, la roue reste fermée.
+	if
+		PageManager.current() == DIALOGUE
+		or PageManager.locked()
+		or UserInputService:GetFocusedTextBox() ~= nil
+	then
 		return true
 	end
 	local playerGui = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
@@ -120,6 +136,7 @@ local function setSelected(index: number?)
 end
 
 local apply: (result: RadialMenu.Result) -> ()
+local jouerGarde: () -> ()
 
 local function hide()
 	token += 1
@@ -144,8 +161,8 @@ local function dismiss()
 	hide()
 end
 
--- Dessine la roue `id` autour du point (x, y).
-local function draw(id: string, x: number, y: number)
+-- Dessine la roue `id` autour du point (x, y) ; `depart` : d'où elle sort.
+local function draw(id: string, x: number, y: number, depart: { x: number, y: number }?)
 	entries = wheels[id].entries()
 	if view ~= nil then
 		view.destroy()
@@ -159,8 +176,10 @@ local function draw(id: string, x: number, y: number)
 		RadialMenu.layout(#entries, room, x, y),
 		entries,
 		Texte.get("interfaces_menu_centre"),
-		reducedMotion()
+		reducedMotion(),
+		depart
 	)
+	dessinee = os.clock()
 	setSelected(nil)
 end
 
@@ -196,6 +215,7 @@ local function show(id: string)
 	token += 1
 	local mine = token
 	awake, dragged = false, false
+	garde = nil
 	PageManager.capture(CAPTURE, dismiss)
 	if catcher ~= nil then
 		catcher.Visible = true
@@ -226,7 +246,12 @@ local function show(id: string)
 		local size = (gui :: ScreenGui).AbsoluteSize
 		local x = if origin then origin.x + origin.w / 2 else size.X / 2
 		local y = if origin then origin.y + origin.h / 2 else size.Y / 2
-		draw(active :: string, x, y)
+		if AVANT_BRAS then
+			draw(active :: string, x, y, if origin then { x = x, y = y } else nil)
+			jouerGarde()
+		else
+			draw(active :: string, x, y)
+		end
 	end)
 end
 
@@ -271,7 +296,20 @@ function MarkMenu.press(id: string, x: number, y: number)
 	end
 end
 
-function MarkMenu.release()
+-- `doigt` : relâchement du doigt posé sur la marque, où un simple glissement choisit déjà.
+function MarkMenu.release(doigt: boolean?)
+	local pressedAt = state.pressedAt
+	if AVANT_BRAS and state.open and view == nil and pressedAt ~= nil then
+		local dx, dy = pointer.x - start.x, pointer.y - start.y
+		local glisse = dx * dx + dy * dy >= RadialMenu.WAKE * RadialMenu.WAKE
+		if glisse and (doigt or os.clock() - pressedAt >= RadialMenu.HOLD) then
+			garde = { x = pointer.x, y = pointer.y, relache = true }
+		else
+			-- Appui sans direction : la roue s'ouvrira et restera ouverte.
+			state = { open = true, pressedAt = nil, selected = nil }
+		end
+		return
+	end
 	-- Le menu n'est pas encore dessiné (la main monte) : l'appui bref le laisse s'ouvrir.
 	apply(RadialMenu.release(state, os.clock(), dragged))
 end
@@ -308,6 +346,9 @@ end
 local function tap(x: number, y: number)
 	local current = view
 	if current == nil then
+		if AVANT_BRAS and state.open and garde == nil then
+			garde = { x = x, y = y, relache = false }
+		end
 		return
 	end
 	if state.pressedAt ~= nil then
@@ -321,7 +362,32 @@ local function tap(x: number, y: number)
 	if index == nil and not RadialMenu.isOutside(current.layout, x, y) then
 		index = RadialMenu.pick(current.layout, x, y)
 	end
+	if AVANT_BRAS and index == nil and os.clock() - dessinee < TROP_TOT then
+		return
+	end
 	apply(RadialMenu.confirm(state, index))
+end
+
+-- La roue vient d'apparaître : exécute ce que le joueur a fait pendant que le bras se levait.
+jouerGarde = function()
+	local gardee, current = garde, view
+	garde = nil
+	if gardee == nil or current == nil then
+		return
+	end
+	if not gardee.relache then
+		local index = RadialMenu.touchAt(current.layout, gardee.x, gardee.y)
+		if index ~= nil then
+			apply(RadialMenu.confirm(state, index))
+		end
+		return
+	end
+	local index = RadialMenu.aim(current.layout, start.x, start.y, gardee.x, gardee.y, true)
+	if index ~= nil then
+		apply(RadialMenu.confirm(state, index))
+	else
+		state = { open = true, pressedAt = nil, selected = nil }
+	end
 end
 
 -- La marque sur téléphone : un disque de nuit fêlé d'or, dans le coin opposé au pouce qui attaque.
@@ -390,7 +456,7 @@ local function buildMark(parent: ScreenGui)
 	UserInputService.InputEnded:Connect(function(input: InputObject)
 		if input == finger then
 			finger = nil
-			MarkMenu.release()
+			MarkMenu.release(true)
 		end
 	end)
 	-- Cachée avec le menu titre, un dialogue ou une page ; pas quand la roue est ouverte : elle sert à la refermer.
@@ -429,6 +495,75 @@ local function buildHint(parent: ScreenGui)
 			task.wait(0.25)
 		end
 	end)
+end
+
+-- Points de compétence à placer, d'après le serveur (0 sans arbre).
+local function pointsArbre(): number
+	local player = State.player
+	return if player and type(player.pointsArbre) == "number" then player.pointsArbre else 0
+end
+
+-- Arbre de la marque : trois lignes à la montée de niveau (sans fenêtre ni bouton, le jeu continue), et la marque
+-- qui pulse avec le nombre de points jusqu'à la dépense.
+local function buildPoints(parent: ScreenGui)
+	local button = parent:FindFirstChild("Mark") :: TextButton?
+	local badge: TextLabel? = nil
+	if button then
+		local disc = Theme.label(button, "", 15, Theme.gold.ink)
+		disc.Name = "Points"
+		disc.AutomaticSize = Enum.AutomaticSize.None
+		disc.AnchorPoint = Vector2.new(0.5, 0.5)
+		disc.Position = UDim2.fromScale(0.85, 0.15)
+		disc.Size = UDim2.fromOffset(24, 24)
+		disc.BackgroundColor3 = Theme.gold.core
+		disc.BackgroundTransparency = 0
+		disc.TextXAlignment = Enum.TextXAlignment.Center
+		disc.TextYAlignment = Enum.TextYAlignment.Center
+		disc.ZIndex = 3
+		disc.Visible = false
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(0.5, 0)
+		corner.Parent = disc
+		badge = disc
+	end
+
+	local level: number? = nil
+	local function check()
+		local player = State.player
+		if player == nil then
+			return
+		end
+		local points = pointsArbre()
+		if badge then
+			badge.Text = tostring(points)
+			badge.Visible = points > 0
+		end
+		if level ~= nil and player.level > level and player.converti == true then
+			-- Dans la file du butin : aucune fenêtre, aucun bouton, et elle attend qu'une page soit fermée.
+			LootToast.announce(Strings.get("arbre_niveau", player.level))
+			LootToast.announce(Strings.get("arbre_niveau_stats"))
+			LootToast.announce(Strings.get("arbre_niveau_point", points))
+		end
+		level = player.level
+	end
+	State.onChange(check)
+	check()
+
+	if button then
+		local scale = Instance.new("UIScale")
+		scale.Parent = button
+		task.spawn(function()
+			while button.Parent ~= nil do
+				-- Mouvement réduit : la pastille suffit.
+				if pointsArbre() > 0 and not reducedMotion() then
+					scale.Scale = 1 + 0.08 * (0.5 + 0.5 * math.sin(os.clock() * 4))
+				else
+					scale.Scale = 1
+				end
+				task.wait(0.05)
+			end
+		end)
+	end
 end
 
 function MarkMenu.start()
@@ -518,6 +653,9 @@ function MarkMenu.start()
 		buildMark(full)
 	else
 		buildHint(full)
+	end
+	if (ServerConfig.features :: any).arbreMarque == true then
+		buildPoints(full)
 	end
 end
 

@@ -152,7 +152,17 @@ function Manifeste.demandes(chemin, texte)
 		end
 	end
 	-- Chargeurs par nom : load("data", "X") (deux dossiers au-dessus) et load("X") (module voisin).
-	if string.find(s, "Parent.Parent[group][name]", 1, true) then
+	-- La même chose en WaitForChild (donjons) : shared("logic", "X"), et sibling("X") pour src/shared/logic.
+	local parGroupe = string.find(s, ":WaitForChild%(group%)%s*:WaitForChild%(name%)") ~= nil
+	if string.find(s, ':WaitForChild%("logic"%)%s*:WaitForChild%(name%)') then
+		for nom in string.gmatch(s, 'sibling%(%s*"([%w_]+)"%s*%)') do
+			local trouve = fichier("src/shared/logic/" .. nom)
+			if trouve then
+				vus[trouve] = true
+			end
+		end
+	end
+	if parGroupe or string.find(s, "Parent.Parent[group][name]", 1, true) then
 		for groupe, nom in string.gmatch(s, '%(%s*"(%w+)"%s*,%s*"([%w_]+)"%s*%)') do
 			local trouve = fichier("src/shared/" .. groupe .. "/" .. nom)
 			if trouve then

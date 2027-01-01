@@ -7,16 +7,21 @@
 local ContentProvider = game:GetService("ContentProvider")
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AudioAssets = require(Shared.data.AudioAssets)
+local AudioEventsData = require(Shared.data.AudioEventsData)
 local Bestiary = require(Shared.data.Bestiary)
+local ServerConfig = require(Shared.data.ServerConfig)
 local SfxData = require(Shared.data.SfxData)
 local SfxCustom = require(Shared.data.SfxCustom)
 local SkillData = require(Shared.data.SkillData)
+local AudioEvents = require(Shared.logic.AudioEvents)
 local WorldPlaces = require(Shared.logic.WorldPlaces)
 local RemoteClient = require(script.Parent.RemoteClient)
 local State = require(script.Parent.State)
@@ -60,6 +65,10 @@ local function audioPlayer(soundKey: string): AudioPlayer
 	return audio
 end
 
+local function actionsOn(): boolean
+	return (ServerConfig.features :: any).sonsActions == true
+end
+
 local function localRoot(): BasePart?
 	local character = localPlayer.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
@@ -67,7 +76,13 @@ local function localRoot(): BasePart?
 end
 
 -- `position` nil : son à plat (joueur local, interface, ambiance).
-local function playNow(part: SfxData.Part, position: Vector3?, own: boolean, scale: number)
+local function playNow(
+	part: SfxData.Part,
+	position: Vector3?,
+	own: boolean,
+	scale: number,
+	ambient: boolean?
+)
 	local volume = part.volume * scale * setting("VolumeEffets")
 	if volume <= 0.001 then
 		return
@@ -76,17 +91,31 @@ local function playNow(part: SfxData.Part, position: Vector3?, own: boolean, sca
 	local distance = if position and camera
 		then (camera.CFrame.Position - position).Magnitude
 		else 0
-	if not SfxData.canPlay(mobile, distance, active, own) then
+	if not SfxData.canPlay(mobile, distance, active, own, ambient and actionsOn()) then
 		return
 	end
 	local now = os.clock()
-	if now - (lastPlayed[part.sound] or 0) < SfxData.limits.minInterval then
+	-- sonsActions : le son d'un autre ne fait pas taire le même son du joueur.
+	local key = if own and actionsOn() then `{part.sound}!` else part.sound
+	if now - (lastPlayed[key] or 0) < SfxData.limits.minInterval then
 		return
 	end
-	lastPlayed[part.sound] = now
+	lastPlayed[key] = now
 	active += 1
 
-	local audio = audioPlayer(part.sound)
+	-- `asset` : fichier envoyé (AudioAssets), hors de la table des sons.
+	local extra = part :: any
+	local audio: AudioPlayer
+	if extra.asset then
+		audio = Instance.new("AudioPlayer")
+		audio.Name = part.sound
+		audio.Asset = extra.asset
+		if extra.region then
+			audio.PlaybackRegion = NumberRange.new(extra.region.from, extra.region.to)
+		end
+	else
+		audio = audioPlayer(part.sound)
+	end
 	audio.Volume = volume
 	audio.PlaybackSpeed = SfxData.pitch(part.pitch or 1, SfxData.pitchSpread, math.random())
 	local holder: Instance = audio
@@ -139,6 +168,54 @@ local function play(cue: SfxData.Cue?, position: Vector3?, own: boolean)
 	end
 end
 
+local lastAction: { [string]: number } = {}
+
+-- Son d'une action nommée (data/AudioEventsData), drapeau sonsActions. Fichier envoyé, sinon repli, sinon
+-- silence. `position` nil : son à plat. `species` : voix d'une bête (AudioEventsData.betes).
+function SfxController.action(
+	name: string,
+	position: Vector3?,
+	own: boolean,
+	species: string?
+): boolean
+	if not folder or not actionsOn() then
+		return false
+	end
+	local resolved = AudioEvents.resolve(name, math.random())
+	local bete = AudioEvents.bete(species)
+	-- Deux bêtes différentes ne se font pas taire l'une l'autre.
+	local key = if bete then `{name}:{species}` else name
+	local now = os.clock()
+	if now - (lastAction[key] or -math.huge) < resolved.cooldown then
+		return false
+	end
+	local part: any = nil
+	if resolved.kind == "file" and resolved.file then
+		local region = AudioAssets.region(resolved.file)
+		part = {
+			sound = resolved.file,
+			asset = AudioAssets.asset(resolved.file),
+			region = region,
+			length = if region then region.to - region.from + 0.2 else nil,
+			volume = resolved.volume,
+		}
+	elseif resolved.kind == "fallback" then
+		part = { sound = resolved.sound, volume = resolved.volume, pitch = resolved.pitch }
+	else
+		return false
+	end
+	if bete then
+		if resolved.kind == "fallback" and bete.repli then
+			part.sound = bete.repli
+		end
+		part.pitch = (part.pitch or 1) * bete.pitch
+		part.volume *= bete.volume
+	end
+	lastAction[key] = now
+	playNow(part, position, own, 1)
+	return true
+end
+
 -- Son synthétisé propre à un coup (data/SfxCustom.lua) ; sans envoi Roblox il n'existe pas et rien ne
 -- joue : le son historique de la phase reste alors en place. `volume` : 0 à 1.
 function SfxController.custom(
@@ -148,6 +225,10 @@ function SfxController.custom(
 	volume: number?
 ): boolean
 	if not folder or not SfxCustom.sounds[name] then
+		-- Les noms d'action (forge.marteau...) passent par la table des événements.
+		if actionsOn() and AudioEventsData.events[name] then
+			return SfxController.action(name, position, own)
+		end
 		return false
 	end
 	play({ { sound = name, volume = volume or 0.8, pitch = 1 } }, position, own)
@@ -195,6 +276,15 @@ local function onEvent(event: any)
 		cue = SfxData.armorCue(event.key)
 	end
 	local position: Vector3? = if mine then nil else event.casterPosition
+	if cue and event.source == "monster" and actionsOn() then
+		local kind, species = string.match(event.key, "^(%a+)_(.+)$")
+		local voiced = AudioEvents.bete(species) ~= nil
+		if voiced and (kind == "attack" or kind == "death") then
+			cue = AudioEvents.withoutSound(cue, if kind == "attack" then "splat" else "groan")
+			local name = if kind == "attack" then "monstre.attaque" else "monstre.mort"
+			SfxController.action(name, position, atMe, species)
+		end
+	end
 	play(cue, position, mine or atMe)
 end
 
@@ -259,6 +349,150 @@ local function watchProgress()
 	end
 	State.onChange(check)
 	check()
+end
+
+---------------------------------------------------------------------------------------------------
+-- Actions muettes jusqu'ici (drapeau sonsActions). Rien n'est envoyé au serveur.
+
+local REMOTES = {
+	"DeathState",
+	"LootReceived",
+	"AchievementUnlocked",
+	"ChestOpened",
+	"PlayFinisher",
+	"PecheEtat",
+	"CuisineSon",
+	"ForgeChanged",
+	"CraftingChanged",
+	"DungeonNotice",
+	"DialogueNode",
+}
+
+-- La roue du menu s'ouvre sans bouton : son voile « Catcher » dit quand.
+local function watchWheel(object: Instance)
+	if
+		object.Name ~= "Catcher"
+		or not object:IsA("GuiObject")
+		or object.Parent == nil
+		or object.Parent.Name ~= "MarkMenu"
+	then
+		return
+	end
+	table.insert(
+		connections,
+		object:GetPropertyChangedSignal("Visible"):Connect(function()
+			SfxController.action(if object.Visible then "marque.ouvrir" else "ui.fermer", nil, true)
+		end)
+	)
+end
+
+-- Une bête ou un corps détruit coupe ses écoutes : elles sortent de la liste de temps en temps, sinon elle grossit
+-- pendant toute la partie.
+local nextPrune = 200
+local function prune()
+	if #connections < nextPrune then
+		return
+	end
+	for index = #connections, 1, -1 do
+		if not connections[index].Connected then
+			table.remove(connections, index)
+		end
+	end
+	nextPrune = #connections + 200
+end
+
+local function watchSheath(character: Model)
+	prune()
+	table.insert(
+		connections,
+		character:GetAttributeChangedSignal("Sheathed"):Connect(function()
+			local away = character:GetAttribute("Sheathed") == true
+			SfxController.action(if away then "combat.rengainer" else "combat.degainer", nil, true)
+		end)
+	)
+end
+
+-- Approche : le serveur pose « Annonce » sur le monstre qui prévient.
+local function watchBeast(object: Instance)
+	local parent = object.Parent
+	if not object:IsA("BasePart") or parent == nil or parent.Name ~= "Greybox" then
+		return
+	end
+	prune()
+	table.insert(
+		connections,
+		object:GetAttributeChangedSignal("Annonce"):Connect(function()
+			local sign = object:GetAttribute("Annonce")
+			local species = object:GetAttribute("Species")
+			if type(sign) == "string" and sign ~= "" and AudioEvents.bete(species) then
+				SfxController.action("monstre.alerte", object.Position, false, species :: string)
+			end
+		end)
+	)
+end
+
+local function watchActions()
+	local memory = {}
+	table.insert(connections, Workspace.DescendantAdded:Connect(watchBeast))
+	task.spawn(function()
+		local greybox = Workspace:FindFirstChild("Greybox")
+		for _, object in if greybox then greybox:GetChildren() else {} do
+			watchBeast(object)
+		end
+	end)
+	for _, remote in REMOTES do
+		task.spawn(function()
+			local connection = RemoteClient.listen(remote, function(payload: any)
+				local name = AudioEvents.reaction(remote, payload, memory)
+				if name then
+					local at = if type(payload) == "table"
+							and remote == "PlayFinisher"
+							and typeof(payload.position) == "Vector3"
+						then payload.position
+						else nil
+					SfxController.action(name, at, true)
+				end
+			end)
+			if connection ~= nil then
+				table.insert(connections, connection)
+			end
+		end)
+	end
+	-- L'état de départ du sac, pour que la première action sonne aussi.
+	local getters: { [string]: string } = {
+		ForgeChanged = "GetForgeState",
+		CraftingChanged = "GetCraftingState",
+	}
+	for remote, getter in getters do
+		task.spawn(function()
+			local ok, state = RemoteClient.invoke(getter)
+			if ok then
+				AudioEvents.reaction(remote, state, memory)
+			end
+		end)
+	end
+	table.insert(
+		connections,
+		ProximityPromptService.PromptTriggered:Connect(
+			function(prompt: ProximityPrompt, player: Player)
+				if player == localPlayer then
+					local name = AudioEvents.prompt(prompt:GetAttribute("GatherKind"))
+					SfxController.action(name, nil, true)
+				end
+			end
+		)
+	)
+	table.insert(connections, localPlayer.CharacterAdded:Connect(watchSheath))
+	if localPlayer.Character then
+		watchSheath(localPlayer.Character)
+	end
+	task.spawn(function()
+		local playerGui = localPlayer:WaitForChild("PlayerGui")
+		table.insert(connections, playerGui.DescendantAdded:Connect(watchWheel))
+		for _, object in playerGui:GetDescendants() do
+			watchWheel(object)
+		end
+	end)
 end
 
 ---------------------------------------------------------------------------------------------------
@@ -417,7 +651,9 @@ local function runAmbience(playerGui: Instance)
 		-- Le réglage 0.5 par défaut correspond au volume prévu dans SfxData.
 		local musicVolume = setting("VolumeMusique") / SfxData.defaults.VolumeMusique
 		for name, entry in music do
-			updateTrack(entry, if name == current then 1 else 0, musicVolume)
+			local dirigee = name == "exploration"
+				and localPlayer:GetAttribute("MusiqueDirigee") == true
+			updateTrack(entry, if name == current and not dirigee then 1 else 0, musicVolume)
 		end
 
 		local now = os.clock()
@@ -426,7 +662,8 @@ local function runAmbience(playerGui: Instance)
 			if level > 0.05 and now >= (nextScatter[name] or 0) then
 				nextScatter[name] = now + layer.min + math.random() * (layer.max - layer.min)
 				local part = layer.parts[math.random(#layer.parts)]
-				playNow(part, if name == "feu" then firePosition else nil, false, level)
+				local at = if name == "feu" then firePosition else nil
+				playNow(part, at, false, level, true)
 			end
 		end
 		task.wait(TICK)
@@ -489,6 +726,9 @@ function SfxController.start()
 		end
 	end)
 	watchProgress()
+	if actionsOn() then
+		watchActions()
+	end
 
 	local function addFire(object: Instance)
 		if object:IsA("Fire") then

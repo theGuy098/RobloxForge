@@ -26,6 +26,8 @@ local function charger()
 			end,
 			pushInitial = function() end,
 		},
+		["src/server/services/ProgressionService"] = { pushInitial = function() end },
+		["src/server/services/CraftingService"] = { pushInitial = function() end },
 		["src/server/persistence/DataService"] = {
 			get = function(joueur)
 				return monde.data[joueur.UserId]
@@ -213,7 +215,7 @@ return function()
 
 		it("l'artisan ne fait pas payer plus que le prix annoncé, ni deux fois", function()
 			local monde = charger()
-			local client, data = monde.arrive(1, { a = objet({ durability = 80 }) })
+			local client, data = monde.arrive(1, { a = objet({ durability = 95 }) })
 			local artisan = monde.arrive(2)
 			local devis = monde.remotes.AtelierQuote(client, "a")
 			local annonce = monde.remotes.AtelierAsk(client, 2, "a")

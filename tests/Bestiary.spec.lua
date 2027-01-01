@@ -35,7 +35,10 @@ local function everyCreature(callback)
 end
 
 return function()
-	local spawning = Spawning.new(Bestiary, ContinentData)
+	-- Les données entières : la règle des monstres retirés a ses propres essais (MonstresRetires).
+	local spawning = Spawning.new(Bestiary, ContinentData, function()
+		return false
+	end)
 
 	describe("zones", function()
 		it("chaque région du continent a exactement une zone", function()

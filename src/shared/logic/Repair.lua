@@ -56,11 +56,12 @@ function Repair.quote(item: any, smith: Smith): (Quote?, string?)
 	to = math.max(from, to)
 	-- Une fêlure seule coûte autant que dix points d'usure.
 	local points = math.max(to - from, if clearsCrack then 10 else 0)
-	local price = points
-		* Repair.hourlyIncome(item.itemLevel)
+	local income = Repair.hourlyIncome(item.itemLevel)
+	local full = points
+		* income
 		/ cfg.pointsPerHour
 		* (cfg.rarity[item.rarity] or cfg.rarity.legendaire)
-		* ratio
+	local price = math.min(full, income * cfg.maxHours) * ratio
 	return { from = from, to = to, price = math.max(1, math.ceil(price)), clearsCrack = clearsCrack },
 		nil
 end

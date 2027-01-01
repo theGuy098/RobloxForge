@@ -34,6 +34,24 @@ local FILES: { [string]: boolean } = {
 	amb_goutte_4 = false,
 }
 
+-- Bruitages d'actions (tools/sfx/actions.py) : art/export/audio/act_*.ogg, envoyés un par un.
+for _, name in
+	{
+		"act_refus",
+		"act_boire",
+		"act_soufflet",
+		"act_polissage",
+		"act_grille",
+		"act_manger",
+		"act_trinquer",
+		"act_bete_alerte",
+		"act_bete_attaque",
+		"act_bete_mort",
+	}
+do
+	FILES[name] = false
+end
+
 local STEP_FAMILIES = { "herbe", "terre", "pierre", "bois", "eau" }
 
 local AudioAssets = {}

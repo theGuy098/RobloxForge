@@ -65,7 +65,8 @@ local function emit(name: string, value: any)
 	end
 end
 
--- Pour l'interface : "cooldown", "combo" (nombre de coups portés), "refused".
+-- Pour l'interface : "cooldown", "combo" (nombre de coups portés), "refused", et avec le drapeau
+-- `retoursCombat` "hit" (chaque coup porté par le joueur, tel que le serveur le confirme).
 function CombatController.onChange(listener: (name: string, value: any) -> ())
 	table.insert(listeners, listener)
 end
@@ -680,6 +681,14 @@ local function onHits(event: any)
 			if root then
 				VfxPlayer.shake(root.Position, 0.4, 0.2)
 			end
+		end
+		if own and (ServerConfig.features :: any).retoursCombat == true then
+			emit("hit", {
+				position = hit.position,
+				amount = hit.amount,
+				critical = hit.critical == true,
+				finisher = event.finisher == true,
+			})
 		end
 	end
 	if character and not predicted and melee then

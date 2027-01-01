@@ -1,0 +1,254 @@
+{
+ "bol": {
+  "pieces": 2,
+  "triangles": 780,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "bourse": {
+  "pieces": 3,
+  "triangles": 826,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "broche": {
+  "pieces": 4,
+  "triangles": 760,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "canne_a_peche": {
+  "pieces": 4,
+  "triangles": 1478,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "carnet_droit": {
+  "pieces": 3,
+  "triangles": 436,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "carnet_gauche": {
+  "pieces": 3,
+  "triangles": 476,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "carnet_page": {
+  "pieces": 1,
+  "triangles": 36,
+  "envers": 0.0015,
+  "erreurs": []
+ },
+ "carte_baton": {
+  "pieces": 3,
+  "triangles": 708,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "carte_feuille": {
+  "pieces": 1,
+  "triangles": 876,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "champignon": {
+  "pieces": 1,
+  "triangles": 468,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "chope": {
+  "pieces": 3,
+  "triangles": 840,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "contrat": {
+  "pieces": 3,
+  "triangles": 570,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "couteau_cuisine": {
+  "pieces": 3,
+  "triangles": 400,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "cuillere": {
+  "pieces": 2,
+  "triangles": 256,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "epee_brisee": {
+  "pieces": 4,
+  "triangles": 468,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "epee_neuve": {
+  "pieces": 4,
+  "triangles": 616,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "faucille": {
+  "pieces": 3,
+  "triangles": 592,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "gerbe": {
+  "pieces": 1,
+  "triangles": 1216,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "gobelet": {
+  "pieces": 3,
+  "triangles": 556,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "grimoire_droit": {
+  "pieces": 3,
+  "triangles": 532,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "grimoire_gauche": {
+  "pieces": 4,
+  "triangles": 504,
+  "envers": 0.0001,
+  "erreurs": []
+ },
+ "grimoire_page": {
+  "pieces": 1,
+  "triangles": 36,
+  "envers": 0.0014,
+  "erreurs": []
+ },
+ "hache": {
+  "pieces": 4,
+  "triangles": 792,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lame_ebauche": {
+  "pieces": 1,
+  "triangles": 92,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "lanterne_main": {
+  "pieces": 5,
+  "triangles": 658,
+  "envers": 0.001,
+  "erreurs": []
+ },
+ "lingot": {
+  "pieces": 1,
+  "triangles": 40,
+  "envers": 0.0006,
+  "erreurs": []
+ },
+ "louche": {
+  "pieces": 4,
+  "triangles": 872,
+  "envers": 0.0002,
+  "erreurs": []
+ },
+ "marteau_fin": {
+  "pieces": 4,
+  "triangles": 560,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "marteau_forge": {
+  "pieces": 4,
+  "triangles": 748,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "panier": {
+  "pieces": 3,
+  "triangles": 1148,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "panier_garni": {
+  "pieces": 4,
+  "triangles": 1486,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pierre_a_polir": {
+  "pieces": 3,
+  "triangles": 180,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pince_forge": {
+  "pieces": 2,
+  "triangles": 376,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pioche": {
+  "pieces": 4,
+  "triangles": 852,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "plat_garni": {
+  "pieces": 3,
+  "triangles": 1426,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "poisson": {
+  "pieces": 1,
+  "triangles": 476,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "pomme": {
+  "pieces": 2,
+  "triangles": 218,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "sac_contenu": {
+  "pieces": 5,
+  "triangles": 476,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "sac_corps": {
+  "pieces": 4,
+  "triangles": 1982,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "sac_rabat": {
+  "pieces": 2,
+  "triangles": 472,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "seau": {
+  "pieces": 4,
+  "triangles": 918,
+  "envers": 0.0,
+  "erreurs": []
+ },
+ "trousse_outils": {
+  "pieces": 4,
+  "triangles": 1050,
+  "envers": 0.0,
+  "erreurs": []
+ }
+}

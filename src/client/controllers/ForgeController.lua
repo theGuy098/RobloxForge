@@ -189,6 +189,7 @@ local ERREURS: { [string]: boolean } = {
 	trop_loin = true,
 	trop_tot = true,
 	sac_plein = true,
+	in_trade = true,
 	nom_invalide = true,
 	nom_refuse = true,
 	nom_trop_tot = true,
@@ -321,6 +322,14 @@ local function valider()
 	end
 	if reponse.ok then
 		occupe = true
+		if reponse.juste ~= nil then
+			ForgeAtelier.dire(
+				ForgeAtelier.texte(
+					if reponse.juste then "forge5_juste" else "forge5_non_" .. reponse.geste
+				),
+				not reponse.juste
+			)
+		end
 		if jouer(reponse.geste, reponse.duree, reponse.vue.decisions) then
 			occupe = false
 			installer(reponse.vue)
@@ -364,6 +373,25 @@ local function nommer(sorte: string, texte: string)
 		pcall(SfxController.custom, ForgeGestesData.sons.terminee, nil, true)
 	end
 	ForgeAtelier.resultat(reponse)
+end
+
+-- Tout reposer et rechoisir : rien n'a été pris.
+local function recommencer()
+	if occupe or vueCourante == nil then
+		return
+	end
+	if demander("Forge5Ouvrir", "abandonner") == nil then
+		return
+	end
+	local reponse = demander("Forge5Ouvrir", "ouvrir")
+	if reponse == nil then
+		return
+	end
+	if not reponse.ok then
+		ForgeAtelier.dire(erreur(reponse.raison), true)
+		return
+	end
+	installer(reponse.vue)
 end
 
 local function equiper()
@@ -446,6 +474,7 @@ function ForgeController.ouvrir()
 			coup = true
 		end,
 		quitter = ForgeController.fermer,
+		recommencer = recommencer,
 		equiper = equiper,
 	})
 	brancherTouches()

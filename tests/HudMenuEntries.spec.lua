@@ -130,6 +130,15 @@ return function()
 			end
 		)
 
+		it("ouvre l'arbre de la marque par son seul drapeau, sans touche", function()
+			local entrees = MenuEntries.optional({ arbreMarque = true })
+			expect(#entrees).to.equal(1)
+			expect(entrees[1].id).to.equal("arbre")
+			expect(entrees[1].key).to.equal("arbre_titre")
+			expect(entrees[1].shortcut).to.equal("Unknown")
+			expect(#MenuEntries.optional({ arbreMarque = 1 })).to.equal(0)
+		end)
+
 		it("indique le drapeau de chaque entrée", function()
 			local entrees = MenuEntries.optional({ quests = true, rewards = true })
 			expect(entrees[1].feature).to.equal("quests")
@@ -239,6 +248,7 @@ return function()
 			pvp = true,
 			crime = true,
 			settingsScreen = true,
+			arbreMarque = true,
 		}
 
 		it("donne au combat, à la justice et aux serments une entrée sans touche", function()
@@ -273,7 +283,7 @@ return function()
 					"groupe echange liens guilde mentor pvp crime"
 				)
 				expect(table.concat(main, " ")).to.equal(
-					"inventory character destiny classes characterSheet quests map social achievements emotes settings arsenal test"
+					"inventory character arbre destiny classes characterSheet quests map social achievements emotes settings arsenal test"
 				)
 				expect(#main + #autres - 1).to.equal(#ids)
 			end

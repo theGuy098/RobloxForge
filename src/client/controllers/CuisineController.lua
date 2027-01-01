@@ -1,16 +1,24 @@
 --!strict
 -- Cuisine et repas partagé côté client : reçoit l'état du serveur, envoie des intentions, pose une invite sur les
 -- tables et les foyers étiquetés. Aucune règle ici : le serveur décide (portée, sac, places, bonus).
--- Démarrage : CuisineController.start() quand le drapeau « cuisine » est allumé (voir .claude/branchement/cuisine.md).
+-- Démarrage : CuisineController.start() quand le drapeau « cuisine » est allumé (voir docs/reprise/branchement/recolte.md).
 
 local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AnimVieData = require(Shared.data.AnimVieData)
 local CuisineData = require(Shared.data.CuisineData)
+local ServerConfig = require(Shared.data.ServerConfig)
 local Strings = require(Shared.data.Strings)
 local Textes = require(Shared.data.textes.Cuisine)
 local RemoteClient = require(script.Parent.RemoteClient)
+
+-- Drapeau `gestesVie` : le corps cuisine, pose le plat, mange. Éteint, rien n'est chargé et rien ne change.
+local Geste = if (ServerConfig.features :: any).gestesVie == true
+	then require(script.Parent.GesteVieController)
+	else nil
 
 export type Listener = () -> ()
 
@@ -131,15 +139,73 @@ local function say(reply: any)
 	end
 end
 
+-- Le serveur assoit le corps : on lui laisse ce temps avant le geste à table (secondes).
+local SEAT_DELAY = 0.4
+
+-- Table ou foyer étiqueté le plus proche : le corps s'y tourne.
+local function nearestSpot(tag: string): Vector3?
+	local character = Players.LocalPlayer.Character
+	local root = character and character.PrimaryPart
+	local best, reach = nil :: Vector3?, PROMPT_DISTANCE * 1.5
+	if root == nil then
+		return nil
+	end
+	for _, part in CollectionService:GetTagged(tag) do
+		if part:IsA("BasePart") then
+			local distance = (part.Position - root.Position).Magnitude
+			if distance < reach then
+				best, reach = part.Position, distance
+			end
+		end
+	end
+	return best
+end
+
+-- Le corps suit la cuisine et le repas. `seconds` : durée de la cuisson, remplie en tours entiers.
+local function bodyGesture(id: string, seconds: number?)
+	if Geste == nil then
+		return
+	end
+	local geste = AnimVieData.parCuisine[id] or id
+	local data = AnimVieData.gestes[geste]
+	if data == nil then
+		return
+	end
+	if data.assise ~= true then
+		local tag = if seconds ~= nil then CuisineData.fireTag else CuisineData.tableTag
+		Geste.jouer(geste, { duree = seconds, face = nearestSpot(tag) })
+		return
+	end
+	task.delay(SEAT_DELAY, function()
+		local character = Players.LocalPlayer.Character
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		if humanoid ~= nil and humanoid.Sit then
+			Geste.jouer(geste)
+		end
+	end)
+end
+
+local finish: (retry: boolean) -> ()
+-- Délai minimal avant de redemander un plat dont la fin n'est pas passée (secondes).
+local RESUME_DELAY = 5
+
 function CuisineController.refresh()
 	local ok, reply = RemoteClient.invoke("CuisineEtat")
 	if ok and type(reply) == "table" and reply.ok then
 		state = reply
+		-- Un plat resté au feu (fin perdue) est repris : sinon la cuisine resterait bloquée.
+		if reply.cooking ~= nil and cookingUntil <= os.clock() then
+			local wait = math.max(reply.cooking.left or 0, RESUME_DELAY)
+			cookingUntil = os.clock() + wait
+			task.delay(wait, function()
+				finish(true)
+			end)
+		end
 		changed()
 	end
 end
 
-local function finish(retry: boolean)
+function finish(retry: boolean)
 	local ok, reply = RemoteClient.invoke("CuisineFinir")
 	cookingUntil = 0
 	if ok and type(reply) == "table" and reply.ok then
@@ -184,6 +250,7 @@ function CuisineController.cook()
 		for _, callback in gestureListeners do
 			callback(reply.gesture)
 		end
+		bodyGesture(reply.gesture, reply.seconds or 10)
 	end
 	changed()
 	task.delay(reply.seconds or 10, function()
@@ -237,6 +304,10 @@ local function addPrompt(part: Instance, kind: string)
 	prompt.MaxActivationDistance = PROMPT_DISTANCE
 	prompt.RequiresLineOfSight = false
 	prompt.HoldDuration = 0
+	-- Les points de l'histoire sont aux mêmes endroits : cette invite a sa touche et sa place à elle.
+	prompt.KeyboardKeyCode = Enum.KeyCode.U
+	prompt.Exclusivity = Enum.ProximityPromptExclusivity.AlwaysShow
+	prompt.UIOffset = Vector2.new(0, 80)
 	prompt.Triggered:Connect(function()
 		CuisineController.open()
 	end)
@@ -291,6 +362,14 @@ function CuisineController.start()
 		if type(payload.gesture) == "string" then
 			for _, callback in gestureListeners do
 				callback(payload.gesture)
+			end
+			-- Le geste de cuisson part déjà avec la réponse, qui connaît sa durée.
+			local cooking = false
+			for _, id in CuisineData.cookGesture do
+				cooking = cooking or id == payload.gesture
+			end
+			if not cooking then
+				bodyGesture(payload.gesture)
 			end
 		end
 	end)

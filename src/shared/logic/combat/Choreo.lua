@@ -36,6 +36,8 @@ export type Options = {
 	weaponLength: number,
 	-- Dernière pose de l'animation précédente : la nouvelle en repart sans saut.
 	previous: { joints: { [string]: any }, edge: vector }?,
+	-- Appelé en cours de route quand des trajets sont subdivisés : étale le calcul sur plusieurs images.
+	pause: (() -> ())?,
 }
 
 export type Report = { handError: number, offError: number, footError: number, edge: vector }
@@ -76,6 +78,113 @@ for name, joint in Rig.joints do
 	A0[name] = v3(joint.a0)
 end
 
+local function lerp(a: number, b: number, w: number): number
+	return a + (b - a) * w
+end
+
+-- Direction et longueur passent de l'une à l'autre en arc : la main contourne le corps.
+local function swingBetween(a: { number }, b: { number }, w: number): { number }
+	local va, vb = v3(a), v3(b)
+	local la, lb = vector.magnitude(va), vector.magnitude(vb)
+	local ua, ub = Vec.unit(va), Vec.unit(vb)
+	local angle = math.acos(math.clamp(vector.dot(ua, ub), -1, 1))
+	local v
+	if angle < 0.01 or angle > 3.1 then
+		v = va * (1 - w) + vb * w
+	else
+		local s = math.sin(angle)
+		v = (ua * (math.sin((1 - w) * angle) / s) + ub * (math.sin(w * angle) / s))
+			* lerp(la, lb, w)
+	end
+	return { v.x, v.y, v.z }
+end
+
+local function fieldsBetween(a: any, b: any, w: number): any
+	local mixed = {}
+	for name, value in b do
+		mixed[name] = lerp((a or {})[name] or 0, value, w)
+	end
+	return mixed
+end
+
+local function footBetween(a: { number }?, b: { number }?, w: number): { number }?
+	if not a or not b then
+		return b
+	end
+	local mixed = {}
+	for i = 1, 4 do
+		mixed[i] = lerp(a[i] or 0, b[i] or 0, w)
+	end
+	return mixed
+end
+
+-- Pose située à la fraction `w` entre deux états complets.
+local function stateBetween(a: any, b: any, w: number): any
+	local mixed: any = table.clone(b)
+	mixed.hips = fieldsBetween(a.hips, b.hips or {}, w)
+	mixed.chest = fieldsBetween(a.chest, b.chest or {}, w)
+	mixed.air = lerp(a.air or 0, b.air or 0, w)
+	if a.hand and b.hand then
+		mixed.hand = swingBetween(a.hand, b.hand, w)
+	end
+	if a.blade and b.blade then
+		mixed.blade = swingBetween(a.blade, b.blade, w)
+	end
+	if a.edge and b.edge then
+		mixed.edge = swingBetween(a.edge, b.edge, w)
+	end
+	local from: any, to: any = a.off, b.off
+	if type(from) == "table" and type(to) == "table" then
+		if from.grip and to.grip then
+			mixed.off = { grip = lerp(from.grip, to.grip, w) }
+		elseif not from.grip and not to.grip then
+			mixed.off = swingBetween(from, to, w)
+		end
+	end
+	if a.feet and b.feet then
+		mixed.feet =
+			{ L = footBetween(a.feet.L, b.feet.L, w), R = footBetween(a.feet.R, b.feet.R, w) }
+	end
+	return mixed
+end
+
+-- `pas = n` sur une pose clé : le trajet qui y mène est résolu en n étapes. Interpoler seulement les angles
+-- entre deux poses éloignées fait passer la lame n'importe où et décolle la seconde main de la hampe.
+local function subdivide(keys: { any }, states: { any }): ({ any }, { any })
+	local outKeys, outStates = {}, {}
+	for i, key in keys do
+		local count = if i > 1 then key.pas or 1 else 1
+		if count > 1 and (states[i].space or "world") == (states[i - 1].space or "world") then
+			local before = keys[i - 1].t
+			local ease = key.ease or { "Sine", "InOut" }
+			for step = 1, count do
+				local a = step / count
+				local last = step == count
+				table.insert(outKeys, {
+					t = if last then key.t else lerp(before, key.t, a),
+					pose = if last then key.pose else nil,
+					raw = if last then key.raw else nil,
+					ease = { "Linear", "InOut" },
+				})
+				table.insert(
+					outStates,
+					if last
+						then states[i]
+						else stateBetween(
+							states[i - 1],
+							states[i],
+							AnimDef.ease(ease[1], ease[2], a)
+						)
+				)
+			end
+		else
+			table.insert(outKeys, key)
+			table.insert(outStates, states[i])
+		end
+	end
+	return outKeys, outStates
+end
+
 function Choreo.compile(spec: any, options: Options): (AnimDef.AnimDef, Report)
 	local side = if options.weaponSide == "Left" then -1 else 1
 	local weapon = if side > 0 then "Right" else "Left"
@@ -85,7 +194,8 @@ function Choreo.compile(spec: any, options: Options): (AnimDef.AnimDef, Report)
 	local states: { any } = {}
 	local current: any = {}
 	merge(current, options.base)
-	for i, key in spec.keys do
+	local keys = spec.keys
+	for i, key in keys do
 		if key.pose then
 			local named = options.vocabulary[key.pose]
 			assert(named, "pose inconnue : " .. tostring(key.pose) .. " (" .. spec.id .. ")")
@@ -94,6 +204,7 @@ function Choreo.compile(spec: any, options: Options): (AnimDef.AnimDef, Report)
 		merge(current, key)
 		states[i] = table.clone(current)
 	end
+	keys, states = subdivide(keys, states)
 
 	-- 2) Cibles dans le repère du personnage, pour en déduire le fil de la lame.
 	local frames: { any } = {}
@@ -183,10 +294,18 @@ function Choreo.compile(spec: any, options: Options): (AnimDef.AnimDef, Report)
 
 	for i, frame in frames do
 		local state = states[i]
-		local key = spec.keys[i]
+		local key = keys[i]
 		local hips, chest = frame.hips, frame.chest
 		local joints: { [string]: AnimDef.JointPose } = {}
 		local ease = key.ease or { "Sine", "InOut" }
+		if key.tenir and i > 1 then
+			-- Pose tenue : exactement la précédente, sans nouvelle résolution.
+			for name, joint in keyposes[i - 1].joints do
+				joints[name] = { rot = joint.rot, pos = joint.pos, ease = ease[1], dir = ease[2] }
+			end
+			keyposes[i] = { t = key.t, joints = joints }
+			continue
+		end
 		local function put(name: string, rot: { number }, pos: { number }?)
 			joints[name] = { rot = rot, pos = pos, ease = ease[1], dir = ease[2] }
 		end
@@ -323,6 +442,9 @@ function Choreo.compile(spec: any, options: Options): (AnimDef.AnimDef, Report)
 		end
 
 		keyposes[i] = { t = key.t, joints = joints }
+		if options.pause and #keys > #spec.keys and i % 3 == 0 then
+			options.pause()
+		end
 	end
 	report.edge = frames[#frames].edge
 

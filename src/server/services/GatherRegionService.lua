@@ -3,7 +3,7 @@
 -- (GatherSpots), garde le stock et la repousse de chacun, et ne donne rien sans les contrôles de GatherRules
 -- (distance, délai, cadence, plafonds). Le client lance le geste et le termine ; la qualité, les unités, le matériau
 -- et l'expérience sont décidés ici. Éteint par défaut : drapeau ServerConfig.features.recolte.
--- Branchement : .claude/branchement/recolte.md.
+-- Branchement : docs/reprise/branchement/recolte.md.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -36,6 +36,7 @@ local MAX_NODES = 220 -- gisements vivants sur le serveur
 local WORLD_SEED = "orrevane" -- graine du monde : la même partout
 
 type NodeState = {
+	region: GatherRegions.Region,
 	node: GatherSpots.Node,
 	model: Model,
 	stock: number,
@@ -45,7 +46,8 @@ type NodeState = {
 
 local progression = Progression.new(ProgressionData.xp)
 local random = Random.new()
-local context: GatherSpots.Context? = nil
+-- Une région par entrée : le Val d'Aube, puis celles dont le drapeau est allumé.
+local contexts: { GatherSpots.Context } = {}
 local folder: Folder? = nil
 local nodes: { [string]: NodeState } = {}
 local failedUntil: { [string]: number } = {}
@@ -54,7 +56,6 @@ local sessionNode: { [number]: string } = {}
 local started = false
 
 local rules = GatherRegions.rules
-local region = GatherRegions.get(REGION_ID) :: GatherRegions.Region
 
 local gameHour = GatherShared.hour
 
@@ -119,10 +120,11 @@ local function releaseSession(player: Player)
 end
 
 -- Hauteur du sol réel sous le gisement : la carte donne la hauteur prévue, le terrain posé fait foi (±15 studs).
+-- Seul le terrain compte : un toit ou un feuillage ne soulève pas le gisement.
 local function groundY(node: GatherSpots.Node): number
 	local params = RaycastParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { folder :: Folder }
+	params.FilterType = Enum.RaycastFilterType.Include
+	params.FilterDescendantsInstances = { (Workspace :: any).Terrain }
 	local hit =
 		Workspace:Raycast(Vector3.new(node.x, node.y + 40, node.z), Vector3.new(0, -80, 0), params)
 	if
@@ -135,7 +137,28 @@ local function groundY(node: GatherSpots.Node): number
 	return node.y
 end
 
-local function spawnNode(node: GatherSpots.Node, hour: number)
+-- Hors du Val d'Aube, les villes ne sont pas écartées en bloc : un gisement pris dans une pièce solide ne se pose pas.
+local function bati(node: GatherSpots.Node): boolean
+	local ok, found = pcall(function(): boolean
+		local params = OverlapParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		params.FilterDescendantsInstances = { (Workspace :: any).Terrain, folder :: any }
+		local at = Vector3.new(node.x, groundY(node) + 3, node.z)
+		for _, part in Workspace:GetPartBoundsInRadius(at, 3, params) do
+			if part.CanCollide and part.Size.Magnitude > 1.2 then
+				return true
+			end
+		end
+		return false
+	end)
+	return ok and found
+end
+
+local function spawnNode(region: GatherRegions.Region, node: GatherSpots.Node, hour: number)
+	if region.region ~= REGION_ID and bati(node) then
+		failedUntil[node.id] = os.clock() + 60
+		return
+	end
 	local cfg = region.kinds[node.kind]
 	local model = GatherBuilder.build(node.kind, node.seed, Color3.fromRGB(110, 150, 84))
 	model:PivotTo(CFrame.new(node.x, groundY(node), node.z) * CFrame.Angles(0, node.yaw, 0))
@@ -152,6 +175,7 @@ local function spawnNode(node: GatherSpots.Node, hour: number)
 	prompt.Parent = model.PrimaryPart
 	model.Parent = folder
 	nodes[node.id] = {
+		region = region,
 		node = node,
 		model = model,
 		stock = GatherSpots.stock(cfg, hour),
@@ -181,8 +205,7 @@ local function nearAny(positions: { Vector3 }, x: number, z: number, radius: num
 end
 
 local function stream()
-	local ctx = context
-	if ctx == nil or folder == nil then
+	if #contexts == 0 or folder == nil then
 		return
 	end
 	local positions = playerPositions()
@@ -195,20 +218,34 @@ local function stream()
 	for _ in nodes do
 		count += 1
 	end
-	for _, p in positions do
-		if Region.regionAt(p.X, p.Z) ~= REGION_ID then
-			continue
-		end
-		for _, c in GatherSpots.cellsAround(region, p.X, p.Z, LOAD_RADIUS) do
-			for _, node in GatherSpots.cell(ctx, c[1], c[2]) do
-				if
-					nodes[node.id] == nil
-					and (failedUntil[node.id] or 0) <= now
-					and count < MAX_NODES
-					and (node.x - p.X) ^ 2 + (node.z - p.Z) ^ 2 <= LOAD_RADIUS ^ 2
-				then
-					spawnNode(node, hour)
+	for _, ctx in contexts do
+		local region = ctx.region
+		-- Les identifiants du Val ne changent pas ; les autres régions portent leur nom.
+		local prefix = if region.region == REGION_ID then "" else region.region .. "/"
+		local function place(node: GatherSpots.Node, p: Vector3)
+			node.id = prefix .. node.id
+			if
+				nodes[node.id] == nil
+				and (failedUntil[node.id] or 0) <= now
+				and count < MAX_NODES
+				and (node.x - p.X) ^ 2 + (node.z - p.Z) ^ 2 <= LOAD_RADIUS ^ 2
+			then
+				spawnNode(region, node, hour)
+				if nodes[node.id] ~= nil then
 					count += 1
+				end
+			end
+		end
+		for _, p in positions do
+			if Region.regionAt(p.X, p.Z) ~= region.region then
+				continue
+			end
+			for _, node in GatherSpots.fixed(ctx) do
+				place(node, p)
+			end
+			for _, c in GatherSpots.cellsAround(region, p.X, p.Z, LOAD_RADIUS) do
+				for _, node in GatherSpots.cell(ctx, c[1], c[2]) do
+					place(node, p)
 				end
 			end
 		end
@@ -223,7 +260,7 @@ local function stream()
 		elseif state.stock <= 0 and state.readyAt <= now then
 			-- Repousse « loin des yeux » : jamais sous le nez d'un joueur.
 			if not nearAny(positions, base.Position.X, base.Position.Z, rules.hideRadius) then
-				state.stock = GatherSpots.stock(region.kinds[state.node.kind], hour)
+				state.stock = GatherSpots.stock(state.region.kinds[state.node.kind], hour)
 				state.readyAt = 0
 				setActive(state.model, true)
 			end
@@ -251,7 +288,7 @@ local function begin(player: Player, nodeId: string, easy: boolean): { [string]:
 	end
 	releaseSession(player)
 	local kind = state.node.kind
-	local cfg = region.kinds[kind]
+	local cfg = state.region.kinds[kind]
 	local session, why = GatherRules.begin(rules, ledgerOf(player), {
 		now = os.clock(),
 		alive = isAlive(player),
@@ -311,7 +348,7 @@ local function finish(player: Player, token: number): { [string]: any }
 	if state.stock <= 0 then
 		return { ok = true, empty = true, units = 0 }
 	end
-	local cfg = region.kinds[state.node.kind]
+	local cfg = state.region.kinds[state.node.kind]
 	local others = 0
 	for userId in state.open do
 		if userId ~= player.UserId then
@@ -388,13 +425,27 @@ function GatherRegionService.start()
 	if started or (ServerConfig :: any).features.recolte ~= true then
 		return
 	end
+	-- L'ancienne récolte (GatherService) et celle-ci ne tournent jamais ensemble : deux sources sans plafond commun.
+	local config = ServerConfig :: any
+	if table.find(config.profiles[config.profile].services, "GatherService") ~= nil then
+		warn(
+			"[GatherRegionService] GatherService est dans ce profil : récolte par région non démarrée"
+		)
+		return
+	end
 	started = true
-	context = {
-		reader = GatherShared.reader(),
-		region = region,
-		regionAt = Region.regionAt,
-		seed = WORLD_SEED,
-	}
+	contexts = {}
+	for id, region in GatherRegions.regions do
+		if region.drapeau == nil or (ServerConfig :: any).features[region.drapeau] == true then
+			local ctx: GatherSpots.Context = {
+				reader = GatherShared.reader(),
+				region = region,
+				regionAt = Region.regionAt,
+				seed = WORLD_SEED,
+			}
+			table.insert(contexts, if id == REGION_ID then 1 else #contexts + 1, ctx)
+		end
+	end
 	local made = Instance.new("Folder")
 	made.Name = "GatheringRegion"
 	made.Parent = Workspace

@@ -1,12 +1,12 @@
-# Profil joueur, schéma version 11
+# Profil joueur, schéma version 12
 
 Ce document décrit le profil sauvegardé d'un joueur tel que le définit `src/shared/logic/DataSchema.lua`
-(version courante : **11**). Il sert de référence pour brancher les systèmes qui persistent leur état.
+(version courante : **12**). Il sert de référence pour brancher les systèmes qui persistent leur état.
 
 ## Principes
 
 - Le profil est chargé par `src/server/persistence/DataService.lua`, dans cet ordre :
-  1. `DataSchema.migrate` applique les migrations de la version du profil jusqu'à la version 11 ;
+  1. `DataSchema.migrate` applique les migrations de la version du profil jusqu'à la version 12 ;
   2. `DataHealth.repair` répare les valeurs impossibles, sur une copie ;
   3. `DataSchema.validate` refuse le profil s'il reste incohérent (le joueur est alors expulsé sans écriture).
 - Un champ n'est jamais un objet Roblox ni une fonction : nombres, chaînes, booléens et tables de ces types.
@@ -30,6 +30,7 @@ Ce document décrit le profil sauvegardé d'un joueur tel que le définit `src/s
 | 8 -> 9 | Récompenses de dialogue déjà accordées (`dialogueRewarded`), voir « Champs de la version 9 » |
 | 9 -> 10 | Spécialisation du panneau du destin (`specialization`, `""` = aucune) |
 | 10 -> 11 | Champs du PD §24.2 ; l'ancien coffre `storage` passe au coffre du Val d'Aube ; `house` gardé |
+| 11 -> 12 | Ajoute `arbre` (non converti), sans autre effet |
 
 La migration 7 n'ajoute que les champs **absents** (`upgraded[key] == nil`) : un champ déjà présent n'est
 jamais réécrit. Migrer un profil déjà à jour ne produit aucune étape. Un profil écrit par une version
@@ -135,12 +136,36 @@ soient absents (`data.crime or défaut`).
 | `history` | 12 lignes codées de 64 octets au plus (`ItemHistory`) | vide |
 | `upgrade` | entier 0 à 10 | 0 |
 | `storyItem` | booléen : ne tombe pas, ne se vend pas | faux |
+| `quality` | entier 0 à 100, qualité de fabrication (forge) | inconnue |
 
 Un objet n'est qu'à un endroit : `items` et les coffres de ville ne partagent aucun identifiant, et leur
 total ne dépasse pas 2000. Le profil le plus lourd possible reste sous 4 Mo (test `ProfilV11`).
 
 Réparation : un coffre, un drapeau d'histoire, une page ou un matériau de collection illisible n'est jamais
 effacé. Une durabilité illisible vaut 0, un nom illisible est retiré, une copie d'objet est retirée.
+
+## Version 12 : arbre, plafonds, objets hors du sac
+
+| Champ | Forme | Défaut | Bornes |
+|---|---|---|---|
+| `arbre` | `{ converti, noeuds, anciennesStats?, anciensNoeuds? }` | `{ false, {} }` | 3000 nœuds |
+| `attente` | `{ items, books }`, facultatif | absent | 100 objets mis en attente par le butin |
+| `crime.fallen` | `{ [lot] = { id, killer, at, goods } }` (`DeathDrops`) | absent | 64 lots |
+
+- **Non converti** : `unspentPoints` + stats = 3 x niveau + 60, plafond de 60 %, comme avant.
+- **Converti** (`StatsAuto.convertir`, drapeau `arbreMarque`, une seule fois) : chaque stat reste à 10,
+  `unspentPoints` à 0, et `ArbreMarque.valider` contrôle les nœuds. Les vraies stats viennent de
+  `StatsAuto.stats`. Les anciennes restent dans `anciennesStats`. Un niveau perdu laisse une dette, aucun nœud
+  n'est retiré.
+- **Plafonds** : `ecus`, `materials`, `consumables` au plus 1 000 000 000.
+- **Objets** : sac et coffres de ville au plus 2000 ; lots tombés et attente au plus 2000 de plus. Un identifiant
+  n'est qu'à un endroit. Un lot ne rentre pas dans un sac plein.
+- **Réparation** : valeur trop haute ramenée au plafond ; objet au-delà du sac déplacé dans `attente` ; second livre
+  d'une même classe mis dans `attente` ; arbre refusé vidé dans `anciensNoeuds` (points rendus). Seuls les copies et
+  les biens illisibles ou refusés par le schéma (hors du sac) sont retirés, avec une ligne dans la liste des
+  réparations. Une qualité illisible vaut 0.
+- **Niveau illisible d'un profil converti** : repris de `anciennesStats.level`.
+- Un serveur à l'ancien code refuse un profil version 12 : ne pas revenir en arrière après publication.
 
 ## Réparation (`DataHealth`)
 

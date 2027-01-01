@@ -94,6 +94,17 @@ return function()
 			end
 		end)
 
+		it("ne posent rien dans les rues de Brèchemoulin ni d'Auréval", function()
+			for _, ville in { { -2950, 5050, 600 }, { -1000, -1000, 4000 } } do
+				local ecartee = false
+				for _, zone in region.keepOut do
+					ecartee = ecartee
+						or (zone[1] == ville[1] and zone[2] == ville[2] and zone[3] >= ville[3])
+				end
+				expect(ecartee).to.equal(true)
+			end
+		end)
+
 		it("sont les mêmes pour la même graine et différents pour une autre", function()
 			local a, b, c = nodesOfSeed(7), nodesOfSeed(7), nodesOfSeed(8)
 			expect(#a).to.equal(#b)

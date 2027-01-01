@@ -2,6 +2,9 @@
 -- Apparition des monstres : zone d'une position, tirage d'une espèce et d'un niveau, stats.
 -- Logique pure et déterministe (même graine, même résultat) : les données sont injectées
 -- (shared/data/Bestiary.lua et shared/data/ContinentData.lua).
+-- Une espèce retirée (data/monstres/retires) n'est jamais tirée ; ses fiches restent lisibles (`species`, `statsFor`).
+
+local Retires = require("../data/monstres/retires")
 
 export type Curve = { base: number, linear: number, square: number }
 
@@ -91,7 +94,13 @@ local function evaluate(curve: Curve, level: number, factor: number): number
 	return math.max(1, math.floor(value + 0.5))
 end
 
-function Spawning.new(bestiary: Bestiary, continent: Continent): Spawning
+-- `retiree` : règle des espèces écartées (par défaut la vraie). Les essais des données en passent une vide.
+function Spawning.new(
+	bestiary: Bestiary,
+	continent: Continent,
+	retiree: ((string) -> boolean)?
+): Spawning
+	local ecartee: (string) -> boolean = retiree or Retires.retiree
 	local zonesById: { [string]: Zone } = {}
 	local zonesByRegion: { [string]: Zone } = {}
 	local speciesById: { [string]: Species } = {}
@@ -154,13 +163,21 @@ function Spawning.new(bestiary: Bestiary, continent: Continent): Spawning
 		if zone == nil then
 			return nil
 		end
+		local pool: { Species } = {}
 		local total = 0
 		for _, species in zone.species do
-			total += species.weight or 1
+			if not ecartee(species.id) then
+				table.insert(pool, species)
+				total += species.weight or 1
+			end
+		end
+		if #pool == 0 then
+			Retires.avertir(zoneId, `aucune espèce à faire apparaître dans {zoneId}`)
+			return nil
 		end
 		local pick = hash(seed, 1) * total
-		local chosen = zone.species[#zone.species]
-		for _, species in zone.species do
+		local chosen = pool[#pool]
+		for _, species in pool do
 			pick -= species.weight or 1
 			if pick < 0 then
 				chosen = species
@@ -177,7 +194,14 @@ function Spawning.new(bestiary: Bestiary, continent: Continent): Spawning
 		local zone = zonesById[zoneId]
 		if zone ~= nil then
 			for _, species in zone.bosses do
-				table.insert(list, spawnOf(species, bossLevel(zone), true))
+				if ecartee(species.id) then
+					Retires.avertir(
+						species.id,
+						`boss retiré « {species.id} » : rien n'apparaît`
+					)
+				else
+					table.insert(list, spawnOf(species, bossLevel(zone), true))
+				end
 			end
 		end
 		return list

@@ -12,6 +12,14 @@ local Workspace = game:GetService("Workspace")
 local Types = require(ReplicatedStorage:WaitForChild("Shared").data.monstres.types)
 local Performance = require(ReplicatedStorage:WaitForChild("Shared").data.monstres.performance)
 local Pivots = require(ReplicatedStorage:WaitForChild("Shared").logic.monstres.Pivots)
+local ServerConfig = require(ReplicatedStorage:WaitForChild("Shared").data.ServerConfig)
+local Appuis = require(ReplicatedStorage:WaitForChild("Shared").logic.monstres.poses.Appuis)
+local Outils = require(ReplicatedStorage:WaitForChild("Shared").logic.monstres.poses.Outils)
+local Secondaires =
+	require(ReplicatedStorage:WaitForChild("Shared").logic.monstres.poses.Secondaires)
+
+-- Poses vivantes (drapeau animMonstres, éteint) : pieds posés par calcul, pièces qui traînent, lueurs qui meurent.
+local VIVANT = (ServerConfig.features :: any).animMonstres == true
 
 -- axes : les trois axes de la pièce dans le repère du modèle (pour l'échelle).
 type Piece = { part: BasePart, rel: CFrame, taille: Vector3, axes: { Vector3 } }
@@ -33,6 +41,22 @@ type Liaison = {
 	axes1: { Vector3 },
 }
 
+-- Ce que les poses vivantes savent du modèle (nil : drapeau éteint ou modèle d'un bloc).
+type Vivant = {
+	geometrie: Appuis.Geometrie,
+	appuis: Appuis.Appuis?,
+	suiveurs: Secondaires.Suiveurs?,
+	tronc: { BasePart }, -- seul à relever le corps quand les pieds sont posés par calcul
+	buste: { BasePart }, -- tronc sans la tête : porte le corps couché
+	tete: { BasePart },
+	corps: { BasePart }, -- mesuré à la mort : sans chapeau, cape ni arme
+	lueurs: { { part: BasePart, transparence: number } },
+	porte: boolean, -- la dernière pose posait les pieds
+	couche: number, -- mort : 0 debout, 1 couché (le tronc porte)
+	eteint: number, -- 0 : vivant, 1 : lueurs éteintes
+	horloge: number, -- dernier passage, pour le retard des suiveurs
+}
+
 export type Rig = {
 	hauteur: number,
 	racine: BasePart?, -- nil : modèle d'un bloc
@@ -46,6 +70,8 @@ export type Rig = {
 	echelle: Vector3,
 	bas: { BasePart }, -- pièces visibles proches du sol au repos : elles servent à poser le monstre (colle)
 	correction: number, -- décalage vertical (studs) appliqué par colle pour que le point le plus bas touche le sol
+	vivant: Vivant?,
+	mesures: Outils.Mesures?, -- à donner à Lecteur.params.mesures : longueur des pas, façon de tomber
 	suivies: { BasePart }?, -- les pièces les plus basses dans la pose du moment : la mesure légère de colle ne lit que celles-là
 }
 
@@ -220,6 +246,146 @@ local function relier(
 	return reliees
 end
 
+-- Ancre des serpents (poses/VivantAutres) : anneau qui reste au sol.
+local ANNEAU_ANCRE = "S5"
+-- Un pas à dt démesuré (monstre revenu dans le champ) ne doit pas lancer les suiveurs.
+local DT_MAX = 0.1
+
+-- Os d'une patte ou d'une jambe : la capture est le nom de l'appui (« Sol » + capture dans la pose).
+local OS_DE_PATTE = {
+	"^Epaule(Av[GD])$",
+	"^Coude(Av[GD])$",
+	"^Patte(A[vr][GD])$",
+	"^Hanche(.-[GD])$",
+	"^Genou(.-[GD])$",
+	"^Pied([GD])$",
+}
+
+-- Mesures du modèle au repos pour les poses vivantes : pivots, boîtes des pieds et du tronc, lueurs.
+local function mesurer(rig: Rig, repere: CFrame, racine: BasePart)
+	local porteurs: { [BasePart]: string } = { [racine] = "Racine" }
+	local pivots: { [string]: { number } } = { Racine = { 0, 0, 0 } }
+	local parents: { [string]: string } = {}
+	local exclure: { [string]: boolean } = {}
+	local reduits: { [string]: number } = {}
+	for nom, art in rig.articulations do
+		local a, b = art.moteur.Part0 :: BasePart, art.moteur.Part1 :: BasePart
+		local p = repere:PointToObjectSpace((a.CFrame * art.moteur.C0).Position)
+		pivots[nom] = { p.X, p.Y, p.Z }
+		parents[nom] = if art.parent then art.parent.moteur.Name else "Racine"
+		porteurs[b] = nom
+		if art.reduit then
+			-- Pivot loin de son maillage : l'angle est réduit, ce pied n'irait pas où il faut.
+			reduits[nom] = art.reduit
+			for _, os in OS_DE_PATTE do
+				local sol = string.match(nom, os)
+				if sol then
+					exclure[sol] = true
+				end
+			end
+		end
+	end
+	-- Pièces soudées, de proche en proche.
+	local reste = true
+	while reste do
+		reste = false
+		for _, lien in rig.liaisons do
+			local a, b = lien.joint.Part0 :: BasePart, lien.joint.Part1 :: BasePart
+			if not lien.joint:IsA("Motor6D") then
+				if porteurs[a] and not porteurs[b] then
+					porteurs[b] = porteurs[a]
+					reste = true
+				elseif porteurs[b] and not porteurs[a] then
+					porteurs[a] = porteurs[b]
+					reste = true
+				end
+			end
+		end
+	end
+
+	local H = rig.hauteur
+	local mins: { [string]: Vector3 }, maxs: { [string]: Vector3 } = {}, {}
+	local tronc: { BasePart }, corps: { BasePart } = {}, {}
+	local buste: { BasePart }, tete: { BasePart } = {}, {}
+	local lueurs: { { part: BasePart, transparence: number } } = {}
+	for part, nom in porteurs do
+		if part.Transparency >= 1 then
+			continue
+		end
+		local axes, centre = axesDe(repere, part), repere:PointToObjectSpace(part.Position)
+		local demi = (
+			axes[1]:Abs() * part.Size.X
+			+ axes[2]:Abs() * part.Size.Y
+			+ axes[3]:Abs() * part.Size.Z
+		) / 2
+		mins[nom] = (mins[nom] or Vector3.one * math.huge):Min(centre - demi)
+		maxs[nom] = (maxs[nom] or -Vector3.one * math.huge):Max(centre + demi)
+		if Appuis.estTronc(nom) then
+			table.insert(tronc, part)
+			table.insert(if Appuis.estTete(nom) then tete else buste, part)
+		end
+		if Appuis.compteMort(nom) then
+			table.insert(corps, part)
+		end
+		if string.find(part.Name, "__lueur") or part.Material == Enum.Material.Neon then
+			table.insert(lueurs, { part = part, transparence = part.Transparency })
+		end
+	end
+
+	local pieds: { [string]: Appuis.Pied } = {}
+	local centres: { [string]: { number } } = {}
+	local gauche, droite, ventre = math.huge, -math.huge, math.huge
+	for nom, mini in mins do
+		local maxi = maxs[nom]
+		local milieu = (mini + maxi) / 2
+		centres[nom] = { milieu.X, milieu.Y, milieu.Z }
+		gauche, droite = math.min(gauche, mini.X), math.max(droite, maxi.X)
+		if string.find(nom, "^Patte") or string.find(nom, "^Pied") then
+			local p = pivots[nom]
+			pieds[nom] = { avant = mini.Z - p[3], arriere = maxi.Z - p[3], bas = mini.Y - p[2] }
+		elseif nom == "Bassin" or nom == "Colonne" or nom == "Poitrine" or nom == "Corps" then
+			ventre = math.min(ventre, mini.Y)
+		end
+	end
+	local crane = mins.Tete
+	local torse = mins.Corps
+	local long = if torse then maxs.Corps - torse else nil
+	local defaut = Outils.MESURES_DEFAUT
+	local geometrie: Appuis.Geometrie =
+		{ hauteur = H, pivots = pivots, parents = parents, pieds = pieds, reduits = reduits }
+	local appuis = Appuis.preparer(geometrie, exclure)
+	local patte, plie = nil, false
+	if appuis then
+		patte, plie = Appuis.portee(appuis)
+	end
+	local bout = maxs.Queue2 or maxs.Queue1
+	rig.mesures = {
+		jambe = Appuis.jambe(geometrie) or defaut.jambe,
+		garde = if ventre < math.huge then math.max(0, ventre / H) else defaut.garde,
+		envergure = if droite > gauche then (droite - gauche) / H else defaut.envergure,
+		couche = long ~= nil and long.Z > long.Y,
+		tete = if crane then (maxs.Tete.X - crane.X) / H else 0,
+		patte = patte,
+		plie = plie,
+		aile = pivots.AileG ~= nil,
+		queue = if bout and pivots.Queue1 then (bout.Z - pivots.Queue1[3]) / H else 0,
+	}
+	rig.vivant = {
+		geometrie = geometrie,
+		appuis = appuis,
+		suiveurs = Secondaires.preparer(H, pivots, parents, centres),
+		tronc = tronc,
+		buste = buste,
+		tete = tete,
+		corps = corps,
+		lueurs = lueurs,
+		porte = false,
+		couche = 0,
+		eteint = 0,
+		horloge = os.clock(),
+	}
+end
+
 -- Prend le modèle dans sa pose de repos, debout, l'avant vers -Z.
 function ModelAnimator.new(model: Model): Rig
 	local parts: { BasePart } = {}
@@ -283,6 +449,9 @@ function ModelAnimator.new(model: Model): Rig
 	local reliees: { [BasePart]: true } = {}
 	if racine then
 		reliees = relier(rig, model, repere, racine)
+		if VIVANT then
+			mesurer(rig, repere, racine)
+		end
 	else
 		for _, item in model:GetDescendants() do
 			if item:IsA("JointInstance") or item:IsA("WeldConstraint") then
@@ -348,11 +517,55 @@ local function ancrage(art: Articulation): CFrame
 	return joint.C0:Inverse() * parent:Inverse() * chaine(art, true) * joint.C1
 end
 
+-- Point le plus bas de la boîte d'une pièce.
+local function basDe(part: BasePart): number
+	local cf, taille = part.CFrame, part.Size
+	return cf.Position.Y
+		- (
+				math.abs(cf.RightVector.Y) * taille.X
+				+ math.abs(cf.UpVector.Y) * taille.Y
+				+ math.abs(cf.LookVector.Y) * taille.Z
+			)
+			/ 2
+end
+
+local function plusBasDe(parts: { BasePart }): number
+	local bas = math.huge
+	for _, part in parts do
+		bas = math.min(bas, basDe(part))
+	end
+	return bas
+end
+
 -- Pose le monstre sur le sol d'après la dernière image : le point le plus bas de ses pièces basses doit toucher
 -- `solY`. Toujours relevé s'il s'enfonce ; abaissé seulement si `descendre` (repos, marche, coups, mort : pas
 -- les bonds, les charges ni les vols, qui quittent le sol exprès). À appeler avant `apply`, une fois par image.
 -- Pas de GetDescendants : la liste des pièces est faite à la construction.
 function ModelAnimator.colle(rig: Rig, solY: number, descendre: boolean, complete: boolean?)
+	local vivant = rig.vivant
+	if vivant and vivant.porte then
+		-- Pieds posés par calcul : le corps n'est relevé que si le tronc touche le sol, sinon il revient à zéro.
+		local tronc = plusBasDe(vivant.tronc)
+		local voulue =
+			math.clamp(rig.correction - (tronc - solY), 0, rig.hauteur * CORRECTION_MAX_COMPLETE)
+		rig.correction += (voulue - rig.correction) * CORRECTION_VITESSE
+		return
+	end
+	if vivant and vivant.eteint > 0 and #vivant.corps > 0 then
+		-- Mort : le corps repose sur ses membres, puis sur son tronc une fois couché.
+		local membres = plusBasDe(vivant.corps)
+		local tronc =
+			Appuis.porteCouche(plusBasDe(vivant.buste), plusBasDe(vivant.tete), rig.hauteur)
+		if tronc < math.huge then
+			membres += (tronc - membres) * vivant.couche
+		end
+		local ecart = membres - solY
+		if ecart < 0 or descendre then
+			local borne = rig.hauteur * CORRECTION_MAX_COMPLETE
+			rig.correction = math.clamp(rig.correction - ecart * CORRECTION_VITESSE, -borne, borne)
+		end
+		return
+	end
 	local suivies = rig.suivies
 	local liste: { BasePart } = rig.bas
 	if not complete and suivies ~= nil then
@@ -418,6 +631,35 @@ function ModelAnimator.envoyer(lot: Lot)
 	end
 end
 
+-- Étapes propres aux poses vivantes : pieds posés, serpent ancré, pièces qui traînent, lueurs qui s'éteignent.
+local function animerVivant(v: Vivant, pose: Types.Pose): Types.Pose
+	local now = os.clock()
+	local dt = math.clamp(now - v.horloge, 0, DT_MAX)
+	v.horloge = now
+	local vie = pose.Vie
+	local eteint = if vie then vie.x or 0 else 0
+	v.couche = if vie then vie.y or 0 else 0
+	if eteint ~= v.eteint then
+		v.eteint = eteint
+		for _, lueur in v.lueurs do
+			lueur.part.Transparency = lueur.transparence + (1 - lueur.transparence) * eteint
+		end
+	end
+	if next(pose) == nil then
+		v.porte = false
+		return pose -- trop loin : modèle au repos
+	end
+	if v.appuis then
+		v.porte = Appuis.portent(v.appuis, pose)
+		pose = Appuis.resoudre(v.appuis, pose)
+	end
+	pose = Appuis.ancrer(v.geometrie, pose, ANNEAU_ANCRE)
+	if v.suiveurs then
+		pose = Secondaires.avancer(v.suiveurs, pose, dt)
+	end
+	return pose
+end
+
 -- sol : point au sol sous le monstre, orienté comme lui.
 -- `lot` : s'il est donné, les pièces libres y sont ajoutées au lieu d'être déplacées tout de suite (voir envoyer).
 function ModelAnimator.apply(
@@ -432,6 +674,9 @@ function ModelAnimator.apply(
 		redimensionner(rig, s)
 	end
 	local racine = rig.racine
+	if rig.vivant then
+		pose = animerVivant(rig.vivant, pose)
+	end
 	local base = sol
 	if rig.correction ~= 0 then
 		sol = sol * CFrame.new(0, rig.correction, 0)

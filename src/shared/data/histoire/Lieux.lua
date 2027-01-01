@@ -175,6 +175,12 @@ Lieux.points = {
 	grand_portrait = at(-697, 2186, "regarder", "Le grand portrait", "The great portrait"),
 } :: { [string]: Point }
 
+-- Retour offert à la fin d'une scène (drapeau `histoireSecours`) : la souche est au bord du chemin du retour, et
+-- Hautépine est à 17 minutes de marche du Val d'Aube, sans rien à y faire.
+Lieux.retours = {
+	c1_souche = { x = -250, z = 7150, y = 73 },
+} :: { [string]: { x: number, z: number, y: number } }
+
 -- Repères dont l'arrivée est signalée, en plus des villes et relais (NpcService.watchPlaces).
 Lieux.reperes = {
 	cave_qui_respire = { entree = "cave_qui_respire", x = 0, z = 0, radius = 40 },

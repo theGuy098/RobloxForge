@@ -28,8 +28,11 @@ local launcher = Demarrage.new({
 	end,
 })
 
+-- Un même service peut servir plusieurs drapeaux (ServicesVilleService) : le premier allumé le lance.
+local shared: { [string]: boolean } = {}
 local function startFeature(flag: string, name: string, loader: () -> any)
-	if ServerConfig.features[flag] then
+	if ServerConfig.features[flag] and not shared[name] then
+		shared[name] = true
 		launcher.run(name, loader)
 	end
 end
@@ -215,6 +218,9 @@ end)
 startFeature("guilde", "ServicesVilleService", function()
 	return require(script.services.ServicesVilleService)
 end)
+startFeature("mobilierServices", "MobilierServicesService", function()
+	return require(script.services.MobilierServicesService)
+end)
 startFeature("prison", "PrisonService", function()
 	return require(script.services.PrisonService)
 end)
@@ -279,12 +285,23 @@ end
 service("ProgressionService", function()
 	return require(script.services.ProgressionService)
 end)
+if wanted.ProgressionService then
+	startFeature("arbreMarque", "ArbreService", function()
+		return require(script.services.ArbreService)
+	end)
+end
 service("ClassService", function()
 	return require(script.services.ClassService)
 end)
 service("ForgeService", function()
 	return require(script.services.ForgeService)
 end)
+-- Seule façon de créer une arme quand elle tourne : ForgeService refuse alors les anciens chemins.
+if wanted.ForgeService then
+	startFeature("forgeGestes", "ForgeGestesService", function()
+		return require(script.services.ForgeGestesService)
+	end)
+end
 service("CraftingService", function()
 	return require(script.services.CraftingService)
 end)
@@ -349,6 +366,15 @@ end)
 service("NpcService", function()
 	return require(script.services.NpcService)
 end)
+startFeature("recolte", "GatherRegionService", function()
+	return require(script.services.GatherRegionService)
+end)
+startFeature("peche", "PecheService", function()
+	return require(script.services.PecheService)
+end)
+startFeature("cuisine", "RepasService", function()
+	return require(script.services.RepasService)
+end)
 -- Attend le village posé dans Workspace.Carte ; sans NpcService, personne ne pourrait leur parler.
 if wanted.NpcService then
 	startFeature("habitantsVal", "NpcValDAubeService", function()
@@ -375,6 +401,12 @@ end)
 if wanted.ProgressionService then
 	startFeature("ouverture", "OuvertureService", function()
 		return require(script.services.OuvertureService)
+	end)
+end
+
+if wanted.ProgressionService then
+	startFeature("reglagesSauves", "ReglagesService", function()
+		return require(script.services.ReglagesService)
 	end)
 end
 

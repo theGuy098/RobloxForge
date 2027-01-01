@@ -47,6 +47,7 @@ function ServicesVille.reperes(data: any, drapeaux: { [string]: boolean }): { Re
 	end
 	ajouter("tableau", data.tour.tableau)
 	ajouter("guichet", data.tour.guichet)
+	ajouter("guichet", data.tour.relais)
 	for _, nom in trie(data.cellules) do
 		ajouter("cellule", data.cellules[nom], nil, nom)
 	end

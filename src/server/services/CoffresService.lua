@@ -12,6 +12,7 @@ local ProgressionData = require(Shared.data.ProgressionData)
 local Coffres = require(Shared.logic.Coffres)
 local MarketLedger = require(Shared.logic.MarketLedger)
 local Stats = require(Shared.logic.Stats)
+local StatsAuto = require(Shared.logic.StatsAuto)
 local Transport = require(Shared.logic.Transport)
 local AuditLog = require(script.Parent.AuditLog)
 local ClassService = require(script.Parent.ClassService)
@@ -20,6 +21,7 @@ local DataService = require(script.Parent.Parent.persistence.DataService)
 local ForgeService = require(script.Parent.ForgeService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local TradeGel = require(script.Parent.TradeGel)
 
 local transport = Transport.new(MarketData)
 local stats =
@@ -41,7 +43,7 @@ end
 
 local function bonusOf(data: any): number
 	return Transport.statBonus(
-		data.stats.Force,
+		StatsAuto.stats(data).Force,
 		stats.maxPointsPerStat(data.level),
 		MarketData.transport.maxStatBonus
 	)
@@ -81,6 +83,12 @@ local function refreshPages(player: Player)
 	ClassService.pushInitial(player)
 end
 
+-- Vrai si le dépôt prendrait dans ce que le joueur propose à un échange.
+local function frozenForTrade(player: Player, data: any, itemKey: string, quantity: number): boolean
+	local frozen = TradeGel.frozenQuantity(player, itemKey)
+	return frozen > 0 and MarketLedger.count(data, itemKey) - frozen < quantity
+end
+
 local function move(
 	player: Player,
 	action: string,
@@ -93,8 +101,10 @@ local function move(
 		return nil
 	end
 	local here = townOf(player)
-	local ok, reason
-	if action == "deposit" then
+	local ok: boolean, reason: string?
+	if action == "deposit" and frozenForTrade(player, data, itemKey, quantity) then
+		ok, reason = false, "in_trade"
+	elseif action == "deposit" then
 		ok, reason = Coffres.deposit(data, town, here, itemKey, quantity, CoffresData)
 	else
 		local bonus = bonusOf(data)

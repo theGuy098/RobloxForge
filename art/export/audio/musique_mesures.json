@@ -1,0 +1,38 @@
+{
+ "musique_cave": {
+  "duree_s": 50.0,
+  "echantillons_en_trop": 0,
+  "ko": 171,
+  "pic_dbfs": -11.8,
+  "rms_dbfs": -22.0,
+  "saut_boucle": 0.505,
+  "silence_debut_ms": 0.0
+ },
+ "musique_combat": {
+  "duree_s": 57.6,
+  "echantillons_en_trop": 0,
+  "ko": 292,
+  "pic_dbfs": -7.7,
+  "rms_dbfs": -22.0,
+  "saut_boucle": 0.392,
+  "silence_debut_ms": 0.0
+ },
+ "musique_jour": {
+  "duree_s": 53.333,
+  "echantillons_en_trop": 0,
+  "ko": 190,
+  "pic_dbfs": -9.4,
+  "rms_dbfs": -22.0,
+  "saut_boucle": 0.009,
+  "silence_debut_ms": 0.0
+ },
+ "musique_nuit": {
+  "duree_s": 48.0,
+  "echantillons_en_trop": 0,
+  "ko": 141,
+  "pic_dbfs": -9.5,
+  "rms_dbfs": -22.0,
+  "saut_boucle": 0.862,
+  "silence_debut_ms": 0.0
+ }
+}

@@ -11,6 +11,8 @@ local ArmorData = require(Shared.data.ArmorData)
 local Market = require(Shared.logic.Market)
 local MarketData = require(Shared.data.MarketData)
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.noms.Noms)
+local InviteTextes = require(Shared.data.textes.Marche)
 local Texts = require(Shared.data.MarketStrings)
 local TextsEn = require(Shared.data.MarketStringsEn)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
@@ -148,15 +150,17 @@ local function nameOf(itemKey: string, detail: any): string
 	if kind == "material" then
 		return ItemIcon.materialName(id :: string)
 	elseif kind == "consumable" then
-		return Strings.get("consumable_" .. (id :: string))
+		return Noms.dire(Strings.get("consumable_" .. (id :: string)))
 	elseif kind == "book" and detail ~= nil then
 		return texte("book_name", Strings.get("class_" .. detail.classId))
 	elseif kind == "item" and detail ~= nil then
 		local text = texte(
 			"item_name",
-			if ArmorData.byId[detail.defId]
-				then ArmorData.byId[detail.defId].name
-				else Strings.get("weapon_" .. detail.defId),
+			Noms.dire(
+				if ArmorData.byId[detail.defId]
+					then ArmorData.byId[detail.defId].name
+					else Strings.get("weapon_" .. detail.defId)
+			),
 			Strings.get("item_rarity_" .. detail.rarity),
 			detail.itemLevel
 		)
@@ -529,7 +533,7 @@ local function sellListings(content: Instance, state: any)
 		local listing = row.entry
 		local unique = kindOf(listing.itemKey) == "item" or kindOf(listing.itemKey) == "book"
 		local key = "L" .. listing.id
-		local text = row.name
+		local text = Noms.dire(row.name)
 			.. "\n"
 			.. Strings.get("interfaces_marche_ligne_vente", listing.remaining, listing.unitPrice)
 		if listing.owner then
@@ -616,7 +620,7 @@ local function buyListings(content: Instance, state: any)
 		local listing = row.entry
 		local unique = kindOf(listing.itemKey) == "item" or kindOf(listing.itemKey) == "book"
 		local key = "B" .. listing.id
-		local text = row.name
+		local text = Noms.dire(row.name)
 			.. "\n"
 			.. Strings.get("interfaces_marche_ligne_demande", listing.remaining, listing.unitPrice)
 		if listing.owner then
@@ -698,7 +702,9 @@ local function inventoryTab(content: Instance, state: any)
 		local owned = row.entry
 		local unique = kindOf(owned.itemKey) == "item" or kindOf(owned.itemKey) == "book"
 		local key = "I" .. owned.itemKey
-		local text = row.name .. "\n" .. Strings.get("interfaces_marche_possede", owned.count)
+		local text = Noms.dire(row.name)
+			.. "\n"
+			.. Strings.get("interfaces_marche_possede", owned.count)
 		if owned.buyQuantity > 0 then
 			text ..= Strings.get("interfaces_marche_demande_prix", owned.bestBuy)
 		end
@@ -914,6 +920,16 @@ function MarketPage.start()
 	ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt)
 		if prompt.Name == "MarcheOuvrir" then
 			PageManager.open("market")
+		end
+	end)
+	-- L'invite est créée en français par le serveur : chaque joueur la lit dans sa langue.
+	ProximityPromptService.PromptShown:Connect(function(prompt: ProximityPrompt)
+		if prompt.Name == "MarcheOuvrir" then
+			local textes = if Strings.getLanguage() == "en"
+				then InviteTextes.en
+				else InviteTextes.fr
+			prompt.ActionText = textes.marche_ouvrir
+			prompt.ObjectText = textes.marche_objet
 		end
 	end)
 	PageManager.onChange(function(id: string?)

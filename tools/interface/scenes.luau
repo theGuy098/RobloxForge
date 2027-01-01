@@ -423,7 +423,7 @@ function Scenes.ouvre(ecran, langue)
 	w.character:SetAttribute("WeaponId", "arme1")
 	w.character:SetAttribute(
 		"WeaponCategory",
-		w.module("src/shared/data/WeaponCatalog.lua").categories[1].id
+		w.module("src/shared/data/WeaponCatalog.lua").weapons[1].category
 	)
 	w.character:SetAttribute("Sheathed", true)
 	w.pages = w.module("src/client/ui/PageManager.lua")

@@ -6,14 +6,19 @@
 -- de lui-même ; DialoguePanel s'abonne par `onNode` et affiche ce qu'il garde.
 -- Il montre aussi l'objet que l'histoire demande de toucher (remote StoryState), par une invite locale.
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local DialogueTrees = require(Shared.data.DialogueTrees)
+local Lieux = require(Shared.data.histoire.Lieux)
+local ObjetsTenusData = require(Shared.data.ObjetsTenusData)
 local ServerConfig = require(Shared.data.ServerConfig)
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.noms.Noms)
 local DialogueTree = require(Shared.logic.DialogueTree)
+local HeldObjects = require(script.Parent.Parent.ui.HeldObjects)
 local RemoteClient = require(script.Parent.RemoteClient)
 
 export type Option = { index: number, text: string, exit: boolean }
@@ -118,14 +123,14 @@ local function onNode(payload: any)
 			text = if option.index == 0
 				then Strings.get(if keyed then "hist_partir" else "npc_bye")
 				elseif keyed then Strings.get(option.text)
-				else option.text,
+				else Noms.dire(option.text),
 			exit = option.exit,
 		})
 	end
 	current = {
 		npcId = payload.npcId,
-		speaker = if keyed then Strings.get(payload.speaker) else payload.speaker,
-		text = if keyed then Strings.get(payload.text) else payload.text,
+		speaker = if keyed then Strings.get(payload.speaker) else Noms.dire(payload.speaker),
+		text = if keyed then Strings.get(payload.text) else Noms.dire(payload.text),
 		options = list,
 		position = if typeof(payload.position) == "Vector3" then payload.position else nil,
 	}
@@ -135,8 +140,75 @@ end
 -- Invite du point de l'histoire : une ancre invisible et une lueur douce, pour ce joueur seulement.
 local storyAnchor: Part? = nil
 local GLOW_COLOR = Color3.fromRGB(255, 205, 120)
+-- Le serveur place l'invite à deux studs au-dessus du sol.
+local HAUTEUR_INVITE = 2
+-- Recherche du sol sous un objet posé à côté du point.
+local SOL_DEPUIS, SOL_LONG = 6, 20
+
+-- Drapeau `objets3D` : vrais objets au point de l'histoire, chez ce joueur seulement (l'invite et les règles ne
+-- changent pas). `passager` part avec le point ; un décor `reste` est posé une fois.
+local passager: Folder? = nil
+local poses: { [string]: Folder } = {}
+
+local function solSous(position: Vector3): number
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	local ignores: { Instance } = {}
+	for _, player in Players:GetPlayers() do
+		if player.Character ~= nil then
+			table.insert(ignores, player.Character)
+		end
+	end
+	for _, dossier in poses do
+		table.insert(ignores, dossier)
+	end
+	params.FilterDescendantsInstances = ignores
+	local hit = Workspace:Raycast(
+		position + Vector3.new(0, SOL_DEPUIS, 0),
+		Vector3.new(0, -SOL_LONG, 0),
+		params
+	)
+	return if hit ~= nil then hit.Position.Y else position.Y
+end
+
+local function poserObjets(id: string, sol: Vector3)
+	local decor = ObjetsTenusData.histoire[id]
+	if decor == nil or poses[id] then
+		return
+	end
+	local point: any = Lieux.points[id]
+	local batiment = if point ~= nil and point.dans ~= nil then Lieux.batiments[point.dans] else nil
+	local repere = CFrame.new(sol)
+		* CFrame.Angles(0, math.rad(if batiment ~= nil then batiment.lacet else 0), 0)
+	local dossier = Instance.new("Folder")
+	dossier.Name = "StoryObjets"
+	for _, pose in decor.objets do
+		local model = HeldObjects.modele(ObjetsTenusData.dossiers.histoire, pose.modele)
+		if model == nil then
+			dossier:Destroy() -- pas encore importé : l'invite et sa lueur suffisent, comme avant
+			return
+		end
+		local at = repere * CFrame.new(pose.at[1], 0, pose.at[2])
+		-- Au point même, le serveur a déjà trouvé le sol.
+		local y = if pose.at[1] == 0 and pose.at[2] == 0 then sol.Y else solSous(at.Position)
+		model:PivotTo(
+			at * CFrame.new(0, y - sol.Y, 0) * CFrame.Angles(0, math.rad(pose.lacet or 0), 0)
+		)
+		model.Parent = dossier
+	end
+	dossier.Parent = Workspace
+	if decor.reste then
+		poses[id] = dossier
+	else
+		passager = dossier
+	end
+end
 
 local function onStoryState(payload: any)
+	if passager ~= nil then
+		passager:Destroy()
+		passager = nil
+	end
 	if storyAnchor ~= nil then
 		storyAnchor:Destroy()
 		storyAnchor = nil
@@ -179,6 +251,7 @@ local function onStoryState(payload: any)
 	prompt.Parent = anchor
 	anchor.Parent = Workspace
 	storyAnchor = anchor
+	poserObjets(id, payload.position - Vector3.new(0, HAUTEUR_INVITE, 0))
 end
 
 -- Écoute les nœuds envoyés par le serveur. Sans effet si déjà démarré.

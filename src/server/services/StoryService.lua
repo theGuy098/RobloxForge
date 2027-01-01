@@ -14,11 +14,13 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ContinentData = require(Shared.data.ContinentData)
+local DungeonEntrees = require(script.Parent.Parent.donjons.DungeonEntrees)
 local Lieux = require(Shared.data.histoire.Lieux)
 local NpcData = require(Shared.data.NpcData)
 local NpcLines = require(Shared.data.NpcLines)
 local Recit = require(script.Parent.Parent.histoire.Chapitre2Recit) :: any
 local ServerConfig = require(Shared.data.ServerConfig)
+local DialogueTree = require(Shared.logic.DialogueTree)
 local Locale = require(Shared.logic.Locale)
 local Strings = require(Shared.data.Strings)
 local NpcRoster = require(Shared.logic.NpcRoster)
@@ -32,6 +34,7 @@ local ForgeService = require(script.Parent.ForgeService)
 local GameEvents = require(script.Parent.GameEvents)
 local NpcService = require(script.Parent.NpcService)
 local QuestService = require(script.Parent.QuestService)
+local SafeTeleport = require(script.Parent.SafeTeleport)
 
 local StoryService = {}
 
@@ -46,6 +49,12 @@ local TOLERANCE = 4
 -- Recherche du sol sous un point : départ au-dessus du joueur, longueur du rayon.
 local RAY_UP = 12
 local RAY_LENGTH = 90
+-- Distance à laquelle une ville du récit est « atteinte » (studs), quand la carte ne la signale pas.
+local CITY_REACH = 150
+-- Attente du village posé dans Workspace.Carte (s), et du terrain d'une entrée de donjon.
+local MAP_WAIT_SECONDS = 60
+local ENTRANCE_TRIES = 6
+local ENTRANCE_RETRY = 5
 -- Un progrès peut en ouvrir un autre aussitôt (arrivée déjà faite) : borne de sécurité.
 local MAX_CHAIN = 8
 
@@ -73,13 +82,26 @@ local function langueDe(player: Player): string
 	return Locale.resolve(player:GetAttribute("Language") :: any, Locale.SUPPORTED, player.LocaleId)
 end
 
+-- Drapeau `histoireSecours` : l'histoire sait ce qui tourne (StoryFlow.readiness), place les habitants de ses villes
+-- et ouvre ceux du Val d'Aube. Éteint : comportement d'avant.
+local function secours(): boolean
+	return (ServerConfig.features :: any).histoireSecours == true
+end
+
+local function readyNow(): { [string]: boolean }?
+	if not secours() then
+		return nil
+	end
+	return StoryFlow.readiness(ServerConfig.features, ServerConfig.profiles[ServerConfig.profile])
+end
+
 local function extraOf(player: Player): { [string]: string }
 	return { secret = tostring(StoryFlow.variant(player.UserId, Recit.secrets)) }
 end
 
 local function currentOf(player: Player, data: any): (any, any, any)
 	local state = StoryFlow.load(story, data.mainQuest)
-	local context = StoryFlow.contextOf(state, data, extraOf(player))
+	local context = StoryFlow.contextOf(state, data, extraOf(player), readyNow())
 	return StoryFlow.current(story, state, context), state, context
 end
 
@@ -120,6 +142,11 @@ local function gesturePoint(_player: Player, now: any): (string?, any, number?, 
 	end
 	local objective = now.objective
 	local id: string? = nil
+	local ready = readyNow()
+	-- La cuisine tourne : c'est elle qui valide, toucher le chaudron ne suffit pas.
+	if objective.lien == "cuisine" and ready ~= nil and ready.cuisine then
+		return nil, nil, nil, nil
+	end
 	if objective.type == "escort" then
 		return nil, nil, nil, nil
 	elseif objective.path ~= nil then
@@ -208,7 +235,7 @@ progress = function(player: Player, event: any, depth: number): boolean
 	if data == nil then
 		return false
 	end
-	local changes, moved = StoryFlow.apply(story, data, event, extraOf(player))
+	local changes, moved = StoryFlow.apply(story, data, event, extraOf(player), readyNow())
 	if not moved then
 		return false
 	end
@@ -228,6 +255,33 @@ progress = function(player: Player, event: any, depth: number): boolean
 	return true
 end
 
+-- Retour offert à la fin d'une scène (Lieux.retours) : le joueur est ramené, et on le lui dit. Sol pas prêt ou
+-- personnage absent : rien ne bouge, il rentre à pied.
+local function bringBack(player: Player, sceneId: string)
+	local retour = if secours() then Lieux.retours[sceneId] else nil
+	-- Retours des chapitres gardés au serveur : une liste, la première destination dont les conditions passent.
+	local data = DataService.get(player)
+	if retour == nil and secours() and data ~= nil and Recit.retours ~= nil then
+		local _, _, context = currentOf(player, data)
+		for _, choice in Recit.retours[sceneId] or {} do
+			if DialogueTree.meets(choice.when, context) then
+				retour = choice
+				break
+			end
+		end
+	end
+	if retour == nil then
+		return
+	end
+	local moved = SafeTeleport.move(player, retour.x, retour.z, {
+		continent = Workspace:FindFirstChild("World") == nil,
+		hintY = retour.y,
+	})
+	if moved then
+		QuestService.refresh(player, { Strings.get("hist_retour") })
+	end
+end
+
 -- Joue la scène d'un objectif. À la fin, l'objectif est rempli ; remise à plus tard, rien ne change.
 local function playScene(player: Player, scene: any, at: () -> Vector3?): boolean
 	return DialogueService.play(player, {
@@ -235,7 +289,9 @@ local function playScene(player: Player, scene: any, at: () -> Vector3?): boolea
 		at = at,
 		onEnd = function(completed: boolean)
 			if completed then
-				progress(player, { type = "scene", target = scene.id }, 0)
+				if progress(player, { type = "scene", target = scene.id }, 0) then
+					bringBack(player, scene.id)
+				end
 			end
 		end,
 	})
@@ -329,6 +385,11 @@ local function onInteract(player: Player, pointId: string)
 	end
 end
 
+local function placeAt(spot: any): (number?, number?)
+	local x, z = Lieux.position(spot)
+	return x, z
+end
+
 -- Suivi d'un joueur : étape de trajet franchie, niveau devenu suffisant, point à montrer.
 local function watch(player: Player)
 	local data = DataService.get(player)
@@ -347,6 +408,20 @@ local function watch(player: Player)
 		local x, z = Lieux.position(story.points[step])
 		if x ~= nil and z ~= nil and flatDistance(root.Position, x, z) <= Lieux.escortReach then
 			GameEvents.emit(player, "escortStep", { target = objective.target, value = step })
+			return
+		end
+	end
+	-- Lieu du récit que la carte ne signale pas (ville) ou signale ailleurs (entrée provisoire d'un donjon).
+	if secours() and objective ~= nil and objective.type == "reach" and root ~= nil then
+		local repere = story.reperes[objective.target]
+		local spot = repere or Lieux.centres[objective.target]
+		local x, z = nil, nil
+		if spot ~= nil then
+			x, z = placeAt(spot)
+		end
+		local radius = if repere ~= nil then repere.radius else CITY_REACH
+		if x ~= nil and z ~= nil and flatDistance(root.Position, x, z) <= radius then
+			progress(player, { type = "reach", target = objective.target }, 0)
 			return
 		end
 	end
@@ -386,10 +461,66 @@ local function questView(player: Player, data: any): any
 	}
 end
 
+-- Bête vivante la plus proche qui convient (nil : toutes). Les monstres posés portent l'attribut `Species`.
+local function nearestBeast(player: Player, objective: any): any
+	local root = rootOf(player)
+	local folder = Workspace:FindFirstChild("Greybox")
+	if root == nil or folder == nil then
+		return nil
+	end
+	local best, bestDistance = nil, math.huge
+	for _, part in folder:GetChildren() do
+		local species = part:GetAttribute("Species")
+		if
+			part:IsA("BasePart")
+			and type(species) == "string"
+			and part:GetAttribute("Dead") ~= true
+			and (
+				objective == nil
+				or objective.target == "*"
+				or objective.target == species
+				or (objective.also ~= nil and table.find(objective.also, species) ~= nil)
+			)
+		then
+			local distance = flatDistance(root.Position, part.Position.X, part.Position.Z)
+			if distance < bestDistance then
+				best, bestDistance = { x = part.Position.X, z = part.Position.Z }, distance
+			end
+		end
+	end
+	return best
+end
+
+local function npcAt(id: string): { x: number, z: number }?
+	local at = NpcService.positionOfId(id)
+	return if at ~= nil then { x = at.X, z = at.Z } else nil
+end
+
 -- Où aller : personnage, point, étape, repère ou ville. Nil quand l'objectif se fait n'importe où.
 local function targetOf(player: Player, data: any): any
 	local now = currentOf(player, data)
 	local objective = if now ~= nil then now.objective else nil
+	if secours() and now ~= nil then
+		if now.locked then
+			return nearestBeast(player, nil) -- il faut des niveaux : aller chasser
+		end
+		if objective == nil then
+			return nil
+		end
+		local beast = if objective.type == "kill" then nearestBeast(player, objective) else nil
+		local _, state, context = currentOf(player, data)
+		return beast
+			or StoryFlow.guideSpot(
+				story,
+				now.quest,
+				state.index,
+				now.count,
+				context,
+				npcAt,
+				placeAt,
+				Lieux.centres
+			)
+	end
 	if objective == nil then
 		return nil
 	end
@@ -462,6 +593,81 @@ local function people(): ({ any }, { any })
 	return places, list
 end
 
+-- Personnages de la carte que le récit fait parler (Recit.postes) : leur fiche les place aux anciennes coordonnées.
+-- Sans Workspace.World (nouvelle carte), ils prennent le poste du récit.
+local function movePostes()
+	local places: { any } = {}
+	local moved: { [any]: string } = {}
+	for id, poste in Recit.postes do
+		local known = NpcData.byId[id]
+		if known ~= nil then
+			local place = "recit_" .. known.place
+			local centre = Lieux.centres[known.place] or poste
+			if NpcData.placeNames[place] == nil then
+				table.insert(places, {
+					id = place,
+					name = NpcData.placeNames[known.place] or known.place,
+					x = 0,
+					y = terrainHeight(centre.x, centre.z),
+					z = 0,
+				})
+			end
+			moved[known] = place
+			known.faceX, known.faceZ = centre.x, centre.z
+			known.x, known.z = poste.x, poste.z
+		end
+	end
+	NpcService.addPeople(places, {})
+	for known, place in moved do
+		known.place = place
+	end
+end
+
+-- Personne d'autre n'ouvre les habitants quand `habitantsVal` est éteint : sans eux, aucune scène ne se joue.
+local function openVillage()
+	if (ServerConfig.features :: any).habitantsVal == true then
+		return
+	end
+	task.spawn(function()
+		if Workspace:FindFirstChild("World") ~= nil then
+			return
+		end
+		local carte = Workspace:WaitForChild("Carte", MAP_WAIT_SECONDS)
+		local village = if carte then carte:WaitForChild("ValDAube", MAP_WAIT_SECONDS) else nil
+		if village ~= nil then
+			NpcService.openValDAube(village)
+		end
+	end)
+end
+
+-- Entrée d'un donjon dont le terrain définitif manque : la provisoire, comme le donjon lui-même.
+local function fallbackEntrances()
+	task.spawn(function()
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Include
+		params.FilterDescendantsInstances = { Workspace.Terrain }
+		local function ground(x: number, z: number): boolean
+			local hit = Workspace:Raycast(Vector3.new(x, 900, z), Vector3.new(0, -1100, 0), params)
+			return hit ~= nil and hit.Material ~= Enum.Material.Water
+		end
+		for attempt = 1, ENTRANCE_TRIES do
+			local missingGround = false
+			for id, spots in DungeonEntrees do
+				if not ground(spots.lieu.x, spots.lieu.z) then
+					missingGround = true
+					if attempt == ENTRANCE_TRIES and ground(spots.attente.x, spots.attente.z) then
+						Lieux.entrees[id] = { x = spots.attente.x, z = spots.attente.z }
+					end
+				end
+			end
+			if not missingGround then
+				return
+			end
+			task.wait(ENTRANCE_RETRY)
+		end
+	end)
+end
+
 -- Pièces manquantes au câblage, ou nil si tout est là. L'histoire refuse de démarrer à moitié.
 local function missing(): string?
 	local features = ServerConfig.features :: any
@@ -496,6 +702,13 @@ function StoryService.start()
 			known.place, known.x, known.z = person.place, person.x, person.z
 			known.faceX, known.faceZ = person.faceX, person.faceZ
 		end
+	end
+	if secours() then
+		if Workspace:FindFirstChild("World") == nil then
+			movePostes()
+		end
+		fallbackEntrances()
+		openVillage()
 	end
 	local marks: { any } = {}
 	for id, spot in Recit.reperes do

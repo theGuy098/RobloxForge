@@ -8,6 +8,7 @@ local Vec = require("./Vec")
 local Categories = require("../../data/combat/Categories")
 local Bricks = require("../../data/combat/Bricks")
 local Balance = require("../../data/combat/Balance")
+local GestesArmes = require("../../data/combat/GestesArmes")
 local common = require("../../data/combat/moves/common")
 
 export type Hit = { t: number, kind: string }
@@ -39,6 +40,43 @@ local cache: { [string]: Set } = {}
 local actionCache: { [string]: Action } = {}
 -- Erreurs de résolution inverse par animation (tests et mise au point).
 Moveset.reports = {} :: { [string]: Choreo.Report }
+
+-- Drapeau gestesArmes : jeu de poses refait (data/combat/gestes) à la place de celui de l'arme.
+local gestes = false
+
+function Moveset.choisirGestes(actif: boolean)
+	if gestes == actif then
+		return
+	end
+	gestes = actif
+	table.clear(cache)
+end
+
+-- Chorégraphie à compiler. Seules les poses et les images clés changent : durée, impacts et avance sont
+-- toujours lus dans le coup d'origine. Les briques (capacités, ultimes) gardent les poses d'origine.
+local refaits: { [string]: any } = {}
+local function choregraphie(moveset: any): any
+	local neuf = if gestes then GestesArmes[moveset.id] else nil
+	if not neuf then
+		return moveset
+	end
+	local fait = refaits[moveset.id]
+	if not fait then
+		fait = table.clone(moveset)
+		fait.poses = table.clone(moveset.poses)
+		for name, pose in neuf.poses do
+			fait.poses[name] = pose
+		end
+		fait.combo = {}
+		for index, step in moveset.combo do
+			local copy = table.clone(step)
+			copy.keys = neuf.combo[index] or step.keys
+			fait.combo[index] = copy
+		end
+		refaits[moveset.id] = fait
+	end
+	return fait
+end
 
 local function options(moveset: any): Choreo.Options
 	return {
@@ -92,11 +130,12 @@ local MELEE = { melee = true }
 
 local function comboAction(
 	category: Categories.Category,
+	moveset: any,
 	index: number,
 	step: any,
-	previous: any
+	previous: any,
+	pause: (() -> ())?
 ): (Action, any)
-	local moveset = category.moveset
 	local keys = step.keys
 	local duration = step.duration
 	local hits: { Hit } = {}
@@ -159,6 +198,7 @@ local function comboAction(
 	}
 	local settings = options(moveset)
 	settings.previous = previous
+	settings.pause = pause
 	local anim, report = Choreo.compile(spec, settings)
 	Moveset.reports[anim.id] = report
 	local action: Action = {
@@ -265,11 +305,11 @@ function Moveset.get(categoryId: string?, pause: (() -> ())?): Set
 	if cached then
 		return cached
 	end
-	local moveset = category.moveset
+	local moveset = choregraphie(category.moveset)
 	local combo = {}
 	local previous = nil
 	for index, step in moveset.combo do
-		combo[index], previous = comboAction(category, index, step, previous)
+		combo[index], previous = comboAction(category, moveset, index, step, previous, pause)
 		if pause then
 			pause()
 		end

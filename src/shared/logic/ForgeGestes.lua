@@ -9,6 +9,7 @@ local DataSchema = require("./DataSchema")
 local Forge = require("./Forge")
 local ItemHistory = require("./ItemHistory")
 local ItemStats = require("./ItemStats")
+local Melt = require("./Melt")
 local Smithing = require("./Smithing")
 
 local ForgeGestes = {}
@@ -33,7 +34,6 @@ export type Effets = {
 	usure: number, -- multiplicateur des points de durabilité perdus
 	recul: number,
 	eblouir: number,
-	vente: number,
 }
 export type Fiche = {
 	points: Points, -- valeur de chaque qualité, 0 à 20
@@ -170,7 +170,6 @@ function ForgeGestes.effets(points: Points): Effets
 		usure = 1 - e.usure * ecart("souplesse"),
 		recul = 1 + e.recul * ecart("poids"),
 		eblouir = 1 + e.eblouir * ecart("eclat"),
-		vente = 1 + e.vente * ecart("eclat"),
 	}
 end
 
@@ -364,6 +363,53 @@ function ForgeGestes.new(feux: { Data.Choix }?)
 		return bornes
 	end
 
+	-- Ce geste répond-il à ce qui est sur l'enclume ? nil : rien à juger (ou rien de choisi).
+	function regles.juste(decisions: Decisions, id: string): boolean?
+		local accord = Data.qualite.accords[id]
+		local valeur = decisions[id]
+		if accord == nil or valeur == nil then
+			return nil
+		end
+		local regarde: string? = decisions[accord.selon]
+		if regarde ~= nil and Data.matieres[accord.selon] ~= nil then
+			local nature = ForgeGestes.nature(accord.selon, regarde)
+			regarde = if nature then nature.id else nil
+		end
+		if regarde == nil then
+			return nil
+		end
+		return accord.juste[regarde] == valeur
+	end
+
+	-- Bornes de la qualité quand les `faites` premières étapes sont passées : un geste pas encore fait compte dans les
+	-- deux sens, pour qu'essayer une carte ne révèle rien.
+	function regles.bornesQualite(decisions: Decisions, forgeLevel: number, faites: number): Borne
+		local q = Data.qualite
+		local min = q.base + math.clamp(math.floor(forgeLevel / q.niveauxParPoint), 0, q.main)
+		local max = min
+		for _, rubrique in Data.rubriques do
+			if q.accords[rubrique.id] ~= nil then
+				local passee = (table.find(Data.etapes, rubrique.etape) :: number) <= faites
+				local juste: boolean? = nil
+				if passee then
+					juste = regles.juste(decisions, rubrique.id)
+				end
+				if juste ~= false then
+					max += q.geste
+				end
+				if juste == true then
+					min += q.geste
+				end
+			end
+		end
+		return { min = math.min(min, 100), max = math.min(max, 100) }
+	end
+
+	-- Qualité de l'arme finie (0 à 100), sans hasard.
+	function regles.qualite(decisions: Decisions, forgeLevel: number): number
+		return regles.bornesQualite(decisions, forgeLevel, #Data.etapes).min
+	end
+
 	-- Signature gravée dans l'objet : une lettre par décision, puis l'empreinte du métal. 14 octets.
 	function regles.signature(decisions: Decisions): string?
 		local texte = VERSION
@@ -485,11 +531,7 @@ function ForgeGestes.new(feux: { Data.Choix }?)
 		if not ForgeGestes.payable(decisions, data.materials) then
 			return refus("matieres")
 		end
-		local count = 0
-		for _ in data.items do
-			count += 1
-		end
-		if count >= DataSchema.MAX_ITEMS then
+		if DataSchema.bagCount(data) >= DataSchema.MAX_ITEMS then
 			return refus("sac_plein")
 		end
 		local a = analyse(decisions)
@@ -516,6 +558,8 @@ function ForgeGestes.new(feux: { Data.Choix }?)
 			-- Aucun choix ne change la puissance : les qualités ne font que déplacer des points.
 			power = ItemStats.power(niveau, rarete, arme.itemLevel),
 			damaged = false,
+			-- La main et les gestes (niveau de forge d'avant cette arme, comme la fourchette montrée).
+			quality = regles.qualite(decisions, data.forgeLevel),
 		}
 		if not ItemHistory.sign(item, demande.artisan, demande.jour, demande.lieu) then
 			return refus("artisan")
@@ -530,6 +574,12 @@ function ForgeGestes.new(feux: { Data.Choix }?)
 		end
 		item.history = nil
 		ItemHistory.add(item, "forge", demande.jour, court, lieu, signature)
+		-- Ce que les matières valaient : la fonte n'en rendra jamais plus.
+		local cout = 0
+		for cle, quantite in ForgeGestes.cout(decisions) do
+			cout += Melt.price(cle) * quantite
+		end
+		Melt.stampCost(item, cout)
 		if demande.nom ~= nil then
 			local nomme, raison = ItemHistory.setGivenName(item, demande.nom, demande.jour)
 			if not nomme then

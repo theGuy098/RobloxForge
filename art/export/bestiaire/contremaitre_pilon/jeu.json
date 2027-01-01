@@ -1,0 +1,18 @@
+{
+ "id": "contremaitre_pilon",
+ "morphotype": "Massif",
+ "taille": 12.5,
+ "rang": "boss",
+ "style": {
+  "m1": "coup_poing",
+  "allure": "lourd",
+  "cone": {
+   "variante": "onde",
+   "effet": "repousse"
+  },
+  "charge": {
+   "variante": "ruee",
+   "effet": "repousse"
+  }
+ }
+}

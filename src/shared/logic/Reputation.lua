@@ -547,6 +547,16 @@ function Reputation.price(terms: Terms, base: number, selling: boolean?): number
 	return math.ceil(base * terms.buy - 1e-9)
 end
 
+-- Ville dont le rayon couvre le point (x, z) ; `towns` : RegionMap.towns. nil hors de toute ville.
+function Reputation.townAt(towns: { any }, x: number, z: number): string?
+	for _, town in towns do
+		if (x - town.x) ^ 2 + (z - town.z) ^ 2 <= town.radius ^ 2 then
+			return town.id
+		end
+	end
+	return nil
+end
+
 -- Fait de jeu (GameEvents) vers acte de réputation, ou nil si le fait ne regarde pas la réputation.
 function Reputation.fromEvent(data: any, eventName: any, payload: any): string?
 	local rule = if type(eventName) == "string" then data.events[eventName] else nil
@@ -554,6 +564,10 @@ function Reputation.fromEvent(data: any, eventName: any, payload: any): string?
 		return nil
 	end
 	if rule.field ~= nil and (type(payload) ~= "table" or payload[rule.field] ~= rule.value) then
+		return nil
+	end
+	local unless = rule.unless
+	if unless ~= nil and type(payload) == "table" and payload[unless.field] == unless.value then
 		return nil
 	end
 	return rule.act

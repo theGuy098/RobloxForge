@@ -122,6 +122,7 @@ local ServerConfig: ServerConfig = {
 		bossEchelle = false, -- boss plus solide avec plusieurs joueurs (BossScaling) : à valider en Studio
 		guilde = false, -- Tour de la Guilde : inscription, rangs, contrats ; jamais vue dans Studio
 		reputation = false, -- page Liens : villes, factions, amis (ReputationService)
+		amisPremieresHeures = false, -- douze amis de plus au Val et à Hautépine ; demande `reputation`
 		ouverture = false, -- scène d'arrivée de 4 minutes, jamais vue en Studio
 		pvp = false, -- combat entre joueurs selon la zone (plan §14.2) ; demande aussi `death`
 		crime = false, -- crime, primes, chasseurs (plan §14.3)
@@ -133,7 +134,30 @@ local ServerConfig: ServerConfig = {
 		verrouillage = false, -- bouton tactile de visée verrouillée : à voir sur téléphone
 		statuts = false, -- brûlure, gel, poison, saignement posés par les finishers : à régler en Studio
 		postesValDAube = false, -- repères invisibles : forge, atelier, boutique, livres, feu du Val d'Aube
+		combatsVal = false, -- bêtes des repaires : combats de 4 à 7 s, deux attaquants à la fois ; demande `monstresVal`
 		monstresVal = false, -- les 8 monstres du Val d'Aube (ReperesMonstresService) : à voir en Studio
+		sonsActions = false, -- un son net par action (SfxController)
+		barresVivantes = false, -- vie et énergie en rubans à côté des personnages (BarresVivantesController) : à voir en Studio
+		histoireSecours = false, -- l'histoire ne bloque jamais : remplace ou saute ce qui ne tourne pas (StoryFlow.readiness)
+		retoursCombat = false, -- expérience qui vole vers la marque, gros impacts, recharges lisibles (RetoursCombatController)
+		gestesArmes = false, -- coups de base refaits : élan, frappe, tenue, retour (data/combat/gestes) ; à voir en Studio
+		recolte = false, -- gisements du Val d'Aube (GatherRegionService) ; jamais avec GatherService
+		peche = false, -- pêche au Val d'Aube (PecheService)
+		cuisine = false, -- cuisine et repas (RepasService) : dégâts, défense, expérience, vie rendue
+		fauneAmbiance = false, -- petits animaux d'ambiance ; une espèce sans modèle installé ne paraît pas
+		pageUnique = false, -- sac en liste et fiche, un seul bouton (PageListeFiche) : à voir sur téléphone
+		forgeGestes = false, -- forge en cinq gestes : seule façon de faire une arme (ForgeGestesService)
+		arbreMarque = false, -- stats automatiques et arbre de la marque ; la conversion du profil est définitive
+		butinEnAttente = false, -- sac plein : l'équipement gagné est gardé de côté au lieu d'être perdu
+		animMonstres = false, -- poses vivantes des monstres (logic/monstres/poses/Vivant) : à voir en Studio
+		mobilierServices = false, -- meubles 3D autour des repères des services ; demande les modèles importés
+		nomsAnglais = false, -- noms d'objets, de monstres, de gens et de quêtes en anglais (noms/NomsTables)
+		reglagesSauves = false, -- langue, volumes, accessibilité et qualité gardés dans le profil (ReglagesService)
+		repairesRoute = false, -- monstres vers Brèchemoulin et la capitale ; à allumer avec repairesSylve et monstresVal
+		repairesSylve = false, -- monstres et bois autour de Hautépine
+		repairesCote = false, -- bêtes et gisements de la Côte des Brisants et des Basses-Fanges ; avec `monstresVal`, `recolte`
+		objets3D = false, -- vrais modèles en main et au prologue (ReplicatedStorage.ObjetsTenus, ObjetsHistoire) ; à voir en Studio
+		marqueAvantBras = false, -- marque sur l'avant-bras, caméra aux yeux, carte sortie du sac ; demande interfaceGestures et emotes
 	},
 	kickMessages = {
 		sessionStartFailed = "Vos données sont momentanément indisponibles (sauvegarde en ligne injoignable ou session encore ouverte ailleurs). Réessayez dans quelques minutes.",
@@ -269,6 +293,77 @@ ServerConfig.profiles = {
 			"emotes",
 		},
 		services = with({ "AntiCheatService", "ErrorTelemetryService" }, PLAYER_SERVICES),
+		controllers = PLAYER_CONTROLLERS,
+		menu = true,
+		slimeIntro = false,
+		oldWorld = false,
+	},
+	-- Profil d'essai (08_PLAN.md) : val_daube, plus une étape à la fois. Sauvegarde à part, jamais celle du jeu. Se choisit
+	-- avec l'attribut `Profil` = "tranche" dans une copie de la place.
+	tranche = {
+		storeName = "PlayerData_tranche_v1",
+		features = {
+			"dayNightWeather",
+			"lightShafts",
+			"water",
+			"settingsScreen",
+			"audioBalade",
+			"footsteps",
+			"quests",
+			"dialogue",
+			"story",
+			"guide",
+			"death",
+			"monsterModels",
+			"interfaceGestures",
+			"emotes",
+			"monstresVal",
+			"postesValDAube",
+			"habitantsVal",
+			"tutorialHints",
+			"sonsActions",
+			"barresVivantes",
+			"histoireSecours",
+			"retoursCombat",
+			"gestesArmes",
+			"recolte",
+			"peche",
+			"cuisine",
+			"pageUnique",
+			"marqueAvantBras",
+			"forgeGestes",
+			"arbreMarque",
+			"butinEnAttente",
+			"mobilierServices",
+			"reglagesSauves",
+			"objets3D",
+			"animMonstres",
+			"terrainContinent",
+			"dungeons",
+			"bossTelegraph",
+			"social",
+			"repairesRoute",
+			"repairesSylve",
+			"music",
+			"coffres",
+			"passeurs",
+			"guilde",
+			"reputation",
+			"ouverture",
+			"combatsVal",
+			"statuts",
+			"verrouillage",
+			"amisPremieresHeures",
+			"atelier",
+			"gestesVie",
+			"fauneAmbiance",
+			"nomsAnglais",
+			"repairesCote",
+		},
+		services = with(
+			{ "AntiCheatService", "ErrorTelemetryService", "MarketService" },
+			PLAYER_SERVICES
+		),
 		controllers = PLAYER_CONTROLLERS,
 		menu = true,
 		slimeIntro = false,

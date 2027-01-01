@@ -54,7 +54,8 @@ function MovementController.start()
 		end
 		local sprinting = ctrlHeld
 			and humanoid.MoveDirection.Magnitude > 0.1
-			and PageManager.current() == nil
+			-- La scène d'ouverture tient l'écran mais demande de courir.
+			and (PageManager.current() == nil or PageManager.current() == "ouverture")
 		local speed = if sprinting then SPRINT_SPEED else WALK_SPEED
 		local now = os.clock()
 		for tag, limit in limits do

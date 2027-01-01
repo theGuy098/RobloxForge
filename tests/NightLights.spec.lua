@@ -10,6 +10,37 @@ local function candidate(x, kind, sticky)
 end
 
 return function()
+	describe("NightLights.steady : rien à relire tant que le niveau ne peut pas bouger", function()
+		it("est vrai en plein jour et en pleine nuit, minuit compris", function()
+			expect(NightLights.steady(9, 15)).to.equal(true)
+			expect(NightLights.steady(19, 3)).to.equal(true)
+		end)
+
+		it("est faux dès qu'un fondu est en jeu ou traversé", function()
+			for _, hours in
+				{ { 17, 17.5 }, { 17.5, 17.6 }, { 17.6, 18 }, { 5, 6.5 }, { 6.5, 8 }, { 3, 12 } }
+			do
+				expect(NightLights.steady(hours[1], hours[2])).to.equal(false)
+			end
+			expect(NightLights.steady(0 / 0, 12)).to.equal(false)
+		end)
+
+		it("ne dit vrai que si le niveau de chaque tour est resté le même", function()
+			for a = 0, 239 do
+				for b = 0, 239 do
+					if NightLights.steady(a / 10, b / 10) then
+						for _, turn in { 0, 0.5, 1 } do
+							expect(NightLights.level(a / 10, turn)).to.be.near(
+								NightLights.level(b / 10, turn),
+								0.001
+							)
+						end
+					end
+				end
+			end
+		end)
+	end)
+
 	describe("NightLights.level : fondus du soir et du matin", function()
 		it("est éteint en journée, de 7 h jusqu'au couchant", function()
 			for _, hour in { 7, 9, 12, 15.6, 16.57, 17.3 } do

@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 127 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 131 monstres.
 -- Comme rigs_fiches_couleurs.lua. Rôle `peau` : blanc, car la couleur vient de TextureID.
 return {
 	abeille_ouvriere = {
@@ -103,6 +103,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 1, 0.1804, 0.298, "Neon", 0 },
 	},
+	contremaitre_pilon = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 1, 0.5882, 0.1569, "Neon", 0 },
+		lueur_lampe = { 1, 0.8902, 0.6039, "Neon", 0 },
+	},
 	crabe_au_temple = {
 		lueur = { 0.3725, 1, 0.9412, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -180,6 +185,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 1, 0.898, 0.3608, "Neon", 0 },
 	},
+	forgeron_spectral = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_braise = { 1, 0.7059, 0.2353, "Neon", 0 },
+		lueur = { 1, 0.9647, 0.8157, "Neon", 0 },
+	},
 	forgeronne_infernale = {
 		lueur = { 1, 0.6902, 0.1216, "Neon", 0 },
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
@@ -200,6 +210,11 @@ return {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur_lilas = { 0.7529, 0.549, 1, "Neon", 0 },
 		lueur_rose = { 1, 0.2392, 0.498, "Neon", 0 },
+	},
+	golem_fournaise = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur_braise = { 1, 0.4941, 0.1216, "Neon", 0 },
+		lueur_lave = { 1, 0.6941, 0.2314, "Neon", 0 },
 	},
 	golem_menhir = {
 		lueur_rune = { 0.2471, 0.8157, 0.9098, "Neon", 0 },
@@ -518,6 +533,10 @@ return {
 	sphinge_des_enigmes = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },
 		lueur = { 0.3333, 0.902, 1, "Neon", 0 },
+	},
+	statue_lanciere = {
+		peau = { 1, 1, 1, "SmoothPlastic", 0 },
+		lueur = { 0.498, 0.8314, 1, "Neon", 0 },
 	},
 	sylvain_ronceux = {
 		peau = { 1, 1, 1, "SmoothPlastic", 0 },

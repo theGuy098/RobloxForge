@@ -22,11 +22,13 @@ local ProgressionData = require(Shared.data.ProgressionData)
 local TradeData = require(Shared.data.TradeData)
 local InventoryTransfer = require(Shared.logic.InventoryTransfer)
 local Stats = require(Shared.logic.Stats)
+local StatsAuto = require(Shared.logic.StatsAuto)
 local Transport = require(Shared.logic.Transport)
 local TradeFlow = require(Shared.logic.TradeFlow)
 local TradeSession = require(Shared.logic.TradeSession)
 local AuditLog = require(script.Parent.AuditLog)
 local ProgressionService = require(script.Parent.ProgressionService)
+local TradeGel = require(script.Parent.TradeGel)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
@@ -561,7 +563,11 @@ end
 local function capacityOf(data: any): number
 	local cap = stats.maxPointsPerStat(data.level)
 	local bonus = if cap > 0
-		then MarketData.transport.maxStatBonus * math.clamp((data.stats.Force or 0) / cap, 0, 1)
+		then MarketData.transport.maxStatBonus * math.clamp(
+			(StatsAuto.stats(data).Force or 0) / cap,
+			0,
+			1
+		)
 		else 0
 	return transport.capacity(data.classId, bonus)
 end
@@ -620,7 +626,8 @@ function TradeService.configure(newDeps: Deps): boolean
 end
 
 -- Quantité d'un objet gelée par l'échange du joueur (zéro hors échange, ou service inactif). Les services
--- qui vendent, donnent ou déposent des objets doivent la retrancher de ce qu'ils peuvent céder.
+-- qui vendent, donnent, consomment ou déposent des objets la retranchent de ce qu'ils peuvent céder, au moment
+-- de valider et sans rien attendre avant d'écrire.
 function TradeService.frozenQuantity(player: Player, itemKey: string): number
 	local state = flow
 	if state == nil then
@@ -629,10 +636,23 @@ function TradeService.frozenQuantity(player: Player, itemKey: string): number
 	return TradeFlow.frozenQuantity(state, idOf(player), itemKey)
 end
 
+-- Écus gelés par l'échange du joueur (même règle) : à retrancher de ce qu'il peut dépenser.
+function TradeService.frozenEcus(player: Player): number
+	local state = flow
+	if state == nil then
+		return 0
+	end
+	return TradeFlow.frozenEcus(state, idOf(player))
+end
+
 function TradeService.start()
 	if deps == nil then
 		TradeService.configure(DEFAULT_DEPS)
 	end
+	TradeGel.brancher({
+		frozenQuantity = TradeService.frozenQuantity,
+		frozenEcus = TradeService.frozenEcus,
+	})
 	RemoteService.on("TradeRequest", onRequest)
 	RemoteService.on("TradeRespond", onRespond)
 	RemoteService.on("TradeOffer", onOffer)

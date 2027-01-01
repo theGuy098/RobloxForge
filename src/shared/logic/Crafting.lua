@@ -3,7 +3,13 @@
 -- triviales sans gain, plafond d'XP par heure), consommables et boutique PNJ.
 -- Logique pure : données et horloge injectées (`now` en secondes).
 
+local DataSchema = require("./DataSchema")
 local ItemStats = require("./ItemStats")
+
+-- Écus et piles ne dépassent jamais le plafond du profil.
+local function capped(total: number): number
+	return math.min(DataSchema.LIMITS.counter, total)
+end
 
 export type Skill = { level: number, xp: number, windowStart: number, windowXp: number }
 export type State = {
@@ -159,9 +165,10 @@ function Crafting.new(data: any, materialData: any, consumableData: any, recipeD
 		end
 		local output = recipe.output
 		if output.kind == "material" then
-			state.materials[output.id] = (state.materials[output.id] or 0) + output.count
+			state.materials[output.id] = capped((state.materials[output.id] or 0) + output.count)
 		else
-			state.consumables[output.id] = (state.consumables[output.id] or 0) + output.count
+			state.consumables[output.id] =
+				capped((state.consumables[output.id] or 0) + output.count)
 		end
 
 		-- Fenêtre glissante d'une heure : l'XP gagnée dans la fenêtre est plafonnée.
@@ -208,7 +215,7 @@ function Crafting.new(data: any, materialData: any, consumableData: any, recipeD
 			return false, "not_enough_ecus"
 		end
 		state.ecus -= total
-		state.consumables[consumableId] = (state.consumables[consumableId] or 0) + count
+		state.consumables[consumableId] = capped((state.consumables[consumableId] or 0) + count)
 		return true, nil
 	end
 
@@ -225,7 +232,7 @@ function Crafting.new(data: any, materialData: any, consumableData: any, recipeD
 		end
 		local gain = sellPrice(materialId) * count
 		state.materials[materialId] -= count
-		state.ecus += gain
+		state.ecus = capped(state.ecus + gain)
 		return true, nil, gain
 	end
 

@@ -198,7 +198,7 @@ local quests: { Ecriture.Quest } = {
 				label = { "Partager le plat à table", "Share the dish at the table" },
 			},
 		},
-		reward = { xp = 330, ecus = 50, consumables = { ragout = 2 } },
+		reward = { xp = 520, ecus = 50, consumables = { ragout = 2 } },
 	},
 	{
 		id = "c0_04",
@@ -235,7 +235,7 @@ local quests: { Ecriture.Quest } = {
 				label = { "T'asseoir et regarder les toits", "Sit and look at the roofs" },
 			},
 		},
-		reward = { xp = 400, ecus = 60 },
+		reward = { xp = 560, ecus = 60 },
 	},
 	{
 		id = "c0_05",
@@ -267,12 +267,13 @@ local quests: { Ecriture.Quest } = {
 				label = { "Saluer Sergent Ulric", "Greet Sergeant Ulric" },
 			},
 		},
-		reward = { xp = 780, ecus = 120 },
+		reward = { xp = 1050, ecus = 120 },
 	},
 	{
 		id = "c0_06",
 		title = { "La cave qui respire", "The Cellar That Breathes" },
-		level = 11,
+		level = 10,
+		chasse = "chasse_loin",
 		objectives = {
 			{
 				type = "talk",
@@ -295,18 +296,20 @@ local quests: { Ecriture.Quest } = {
 					target = "loup_gris",
 					also = BETES,
 					count = 8,
-					lien = "monstres",
+					-- Aucun repaire près du moulin : sans chasse à portée, la porte de la cave.
+					lien = "chasse_loin",
 					standIn = { type = "interact", target = "porte_de_la_cave" },
 				},
 				label = { "Dégager la cave", "Clear the cellar" },
 			},
 		},
-		reward = { xp = 310, ecus = 70 },
+		reward = { xp = 850, ecus = 70 },
 	},
 	{
 		id = "c0_07",
 		title = { "Le Dormeur", "The Sleeper" },
-		level = 12,
+		level = 11,
+		chasse = "chasse_loin",
 		objectives = {
 			{
 				type = "interact",
@@ -330,12 +333,12 @@ local quests: { Ecriture.Quest } = {
 				label = { "Retrouver Jorna", "Go back to Jorna" },
 			},
 		},
-		reward = { xp = 330, ecus = 80 },
+		reward = { xp = 850, ecus = 80 },
 	},
 	{
 		id = "c0_08",
 		title = { "Le premier livre", "The First Book" },
-		level = 13,
+		level = 12,
 		objectives = {
 			{
 				type = "talk",
@@ -349,12 +352,12 @@ local quests: { Ecriture.Quest } = {
 				label = { "Ouvrir ton livre de classe", "Open your class book" },
 			},
 		},
-		reward = { xp = 740, ecus = 100 },
+		reward = { xp = 1400, ecus = 100 },
 	},
 	{
 		id = "c0_09",
 		title = { "La lumière dans ta main", "The Light in Your Hand" },
-		level = 15,
+		level = 14,
 		objectives = {
 			{
 				type = "rest",
@@ -374,12 +377,12 @@ local quests: { Ecriture.Quest } = {
 				label = { "Parler à Nils, qui ne dort pas", "Talk to Nils, who isn't asleep" },
 			},
 		},
-		reward = { xp = 860, ecus = 100 },
+		reward = { xp = 1600, ecus = 100 },
 	},
 	{
 		id = "c0_10",
 		title = { "La route de la capitale", "The Road to the Capital" },
-		level = 17,
+		level = 16,
 		objectives = {
 			{
 				type = "talk",
@@ -415,7 +418,7 @@ local quests: { Ecriture.Quest } = {
 				label = { "Descendre la grande avenue", "Walk down the great avenue" },
 			},
 		},
-		reward = { xp = 1500, ecus = 200 },
+		reward = { xp = 2000, ecus = 200 },
 	},
 }
 

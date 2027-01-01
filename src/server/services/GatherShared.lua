@@ -49,8 +49,13 @@ function GatherShared.ledger(player: Player): GatherRules.Ledger
 	return ledger
 end
 
+-- Au départ d'un joueur, le geste en cours est oublié mais ses plafonds horaires restent : se reconnecter sur le
+-- même serveur ne les remet pas à zéro.
 function GatherShared.forget(player: Player)
-	ledgers[player.UserId] = nil
+	local ledger = ledgers[player.UserId]
+	if ledger ~= nil then
+		ledger.open = nil
+	end
 end
 
 function GatherShared.root(player: Player): BasePart?

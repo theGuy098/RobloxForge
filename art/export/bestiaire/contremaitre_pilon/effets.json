@@ -1,0 +1,22 @@
+{
+ "attack_contremaitre_pilon": {"layers": [
+  {"kind": "trail", "anchor": "weapon", "joint": "PoingD", "texture": "flame", "size": 1.5, "duration": 0.3, "count": 8, "speed": 3, "offset": [0, 0, 0], "color": [255, 150, 40], "color2": [176, 180, 188]},
+  {"kind": "burst", "anchor": "weapon", "joint": "PoingD", "repere": "impact", "texture": "flame", "size": 0.88, "duration": 0.5, "count": 18, "speed": 8, "offset": [0, 0, 0], "color": [255, 150, 40], "color2": [176, 180, 188]}
+ ]},
+ "special_contremaitre_pilon": {"layers": [
+  {"kind": "ring", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "flame", "size": 18.8, "duration": 0.6, "offset": [0, 0, 0], "color": [255, 150, 40], "color2": [176, 180, 188]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "repere": "impact", "texture": "flame", "size": 1.0, "duration": 0.8, "count": 30, "speed": 10, "offset": [0, 0, 0], "color": [255, 150, 40], "color2": [176, 180, 188]}
+ ]},
+ "death_contremaitre_pilon": {"layers": [
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "texture": "smoke", "size": 1.5, "duration": 1.2, "count": 27, "speed": 5, "offset": [0, 0, 0], "color": [255, 150, 40], "color2": [176, 180, 188]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "texture": "flame", "size": 0.88, "duration": 1.6, "count": 18, "speed": 3, "offset": [0, 0, 0], "color": [255, 150, 40], "color2": [176, 180, 188]}
+ ]},
+ "aura_contremaitre_pilon": {"layers": [
+  {"kind": "aura", "anchor": "caster", "joint": "Poitrine", "texture": "flame", "size": 0.45, "duration": 2.4, "count": 12, "speed": 1, "loop": true, "offset": [0, 0, 0], "color": [255, 150, 40], "color2": [176, 180, 188]}
+ ]},
+ "ultimate_contremaitre_pilon": {"layers": [
+  {"kind": "shockwave", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "flame", "size": 30, "duration": 0.9, "offset": [0, 0, 0], "color": [255, 150, 40], "color2": [176, 180, 188]},
+  {"kind": "column", "anchor": "ground", "joint": "Racine", "repere": "impact", "texture": "flame", "size": 12.5, "duration": 1.2, "offset": [0, 0, 0], "color": [255, 150, 40], "color2": [176, 180, 188]},
+  {"kind": "burst", "anchor": "caster", "joint": "Poitrine", "repere": "impact", "texture": "flame", "size": 1.25, "duration": 1.2, "count": 40, "speed": 16, "offset": [0, 0, 0], "color": [255, 150, 40], "color2": [176, 180, 188]}
+ ]}
+}

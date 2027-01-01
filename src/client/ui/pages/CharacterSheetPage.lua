@@ -13,6 +13,7 @@ local ClassData = require(Shared.data.ClassData)
 local CombatConfig = require(Shared.data.CombatConfig)
 local ProgressionData = require(Shared.data.ProgressionData)
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.noms.Noms)
 local CharacterSheet = require(Shared.logic.CharacterSheet)
 local Classes = require(Shared.logic.Classes)
 local ItemCompare = require(Shared.logic.ItemCompare)
@@ -107,7 +108,7 @@ local function nameOf(descriptor: any?, fallback: string): string
 		return fallback
 	end
 	local item = ItemCompare.resolve(descriptor)
-	return if item ~= nil then item.name else fallback
+	return if item ~= nil then Noms.dire(item.name) else fallback
 end
 
 -- Construit la fiche à partir de l'état client. Renvoie l'équipement (pour la carte d'équipement) et la vue.

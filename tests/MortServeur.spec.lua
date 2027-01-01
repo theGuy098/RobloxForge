@@ -8,6 +8,7 @@ return function()
 	local Faux = (require :: any)("./support/FauxServeur")
 	local DeathDrops = (require :: any)("../src/shared/logic/DeathDrops")
 	local ArmorDefense = (require :: any)("../src/shared/logic/ArmorDefense")
+	local ClassData = (require :: any)("../src/shared/data/ClassData")
 	local PIECE = { part = { Position = Faux.Vector3.zero }, effects = {} }
 
 	local function item(extra)
@@ -42,8 +43,8 @@ return function()
 			},
 			materials = { fer_brut = 7 },
 			books = {
-				actif = { classId = "x", state = "equipped" },
-				libre = { classId = "y", state = "free" },
+				actif = { classId = ClassData.classes[1].id, state = "equipped" },
+				libre = { classId = ClassData.classes[2].id, state = "free" },
 			},
 			equippedWeaponId = "arme",
 		}
@@ -255,6 +256,21 @@ return function()
 			expect(data.items.arme).to.be.ok()
 			expect(data.materials.fer_brut).to.equal(7)
 			expect(data.crime.fallen).to.equal(nil)
+		end)
+		it("un reste de lot périmé ne part pas au tueur quand la victime s'en va", function()
+			local monde, Death = mondeAvecMort()
+			monde.hasard = toutTombe
+			local data, preneur = profil(20, sac()), profil(20)
+			local victime = monde.joueur(1, data)
+			local tueur = monde.joueur(2, preneur)
+			tue(Death, victime, tueur)
+			-- Livre de la même classe racheté entre-temps : celui du lot ne peut pas rentrer.
+			data.books.rachat = { classId = ClassData.classes[2].id, state = "free" }
+			monde.avance(DeathDrops.LIFETIME_SECONDS + 5, 1)
+			expect(next(DeathDrops.lots(data))).to.be.ok()
+			monde.quitte(victime)
+			expect(preneur.books.libre).to.equal(nil)
+			expect(next(DeathDrops.lots(data))).to.be.ok()
 		end)
 		it("se déconnecter après la mort ne sauve pas les objets", function()
 			local monde, Death = mondeAvecMort()
