@@ -416,8 +416,10 @@ local function forgeFree(
 		+ (Smithing.hardness[category] or 0)
 
 	-- Les matériaux sont consommés dans tous les cas (réussite ou échec).
+	local cost = 0
 	for _, entry in list do
 		data.materials[entry.id] -= entry.count
+		cost += Melt.price(entry.id) * entry.count
 	end
 	if random:NextNumber() < forge.failureChance(effective, target, score, affinity) then
 		AuditLog.record(
@@ -457,6 +459,7 @@ local function forgeFree(
 			damaged = false,
 		}
 		sign(player, data.items[armorId])
+		Melt.stampCost(data.items[armorId], cost)
 		local aLevel, aXp =
 			forge.addForgeXp(data.forgeLevel, data.forgeXp, forge.xpForItem(itemLevel, rarity))
 		data.forgeLevel, data.forgeXp = aLevel, aXp
@@ -488,6 +491,7 @@ local function forgeFree(
 		damaged = false,
 	}
 	sign(player, data.items[itemId])
+	Melt.stampCost(data.items[itemId], cost)
 	local level, xp =
 		forge.addForgeXp(data.forgeLevel, data.forgeXp, forge.xpForItem(itemLevel, rarity))
 	data.forgeLevel, data.forgeXp = level, xp
@@ -641,8 +645,19 @@ function ForgeService.start()
 			affinity = affinity,
 			onFailure = onFailure,
 		})
-		if result.item and not result.failed then
-			sign(player, result.item)
+		if result.item then
+			if result.failed then
+				-- Pièce ratée : pas de signature, mais son coût se note sur la même ligne.
+				ItemHistory.add(result.item, "forge", os.time() // 86400, player.DisplayName, "")
+			else
+				sign(player, result.item)
+			end
+			-- Prix des matières communes de la recette : jamais plus que ce qui a été réellement pris.
+			local cost = 0
+			for _, input in recipe.inputs do
+				cost += Melt.price(input.material) * input.count
+			end
+			Melt.stampCost(result.item, cost)
 		end
 		if result.ok then
 			DestinyService.action(player, "forge")
