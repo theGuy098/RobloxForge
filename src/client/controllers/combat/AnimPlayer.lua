@@ -11,6 +11,7 @@ local RunService = game:GetService("RunService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AnimDef = require(Shared.logic.combat.AnimDef)
 local Moveset = require(Shared.logic.combat.Moveset)
+local ServerConfig = require(Shared.data.ServerConfig)
 local Balance = require(Shared.data.combat.Balance)
 local Rig = require(Shared.data.combat.Rig)
 
@@ -56,6 +57,10 @@ type Actor = {
 }
 
 local AnimPlayer = {}
+
+-- Coups de base refaits (data/combat/gestes), éteints par défaut.
+local GESTES = (ServerConfig.features :: any).gestesArmes == true
+Moveset.choisirGestes(GESTES)
 
 local LOWER = {
 	RightHip = true,
@@ -303,6 +308,17 @@ local function update(actor: Actor, dt: number)
 	local velocity = actor.root.AssemblyLinearVelocity
 	local speed = math.sqrt(velocity.X * velocity.X + velocity.Z * velocity.Z)
 	local moving = if AIRBORNE[state] then 1 else math.clamp((speed - 0.5) / 7, 0, 1)
+	-- L'élan du coup pousse le personnage : sans ordre de marche, ce n'est pas une course et les appuis de la
+	-- pose restent. MoveDirection n'est fiable que pour le joueur local.
+	if
+		GESTES
+		and action
+		and actor.character == Players.LocalPlayer.Character
+		and humanoid.MoveDirection.Magnitude < 0.1
+		and string.find(action.def.id, ".auto.", 1, true)
+	then
+		moving = 0
+	end
 	actor.move += (moving - actor.move) * math.min(1, dt * 10)
 
 	-- Avance de l'action et marqueurs.
