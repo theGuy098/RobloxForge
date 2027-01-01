@@ -133,7 +133,8 @@ local function comboAction(
 	moveset: any,
 	index: number,
 	step: any,
-	previous: any
+	previous: any,
+	pause: (() -> ())?
 ): (Action, any)
 	local keys = step.keys
 	local duration = step.duration
@@ -197,6 +198,7 @@ local function comboAction(
 	}
 	local settings = options(moveset)
 	settings.previous = previous
+	settings.pause = pause
 	local anim, report = Choreo.compile(spec, settings)
 	Moveset.reports[anim.id] = report
 	local action: Action = {
@@ -307,7 +309,7 @@ function Moveset.get(categoryId: string?, pause: (() -> ())?): Set
 	local combo = {}
 	local previous = nil
 	for index, step in moveset.combo do
-		combo[index], previous = comboAction(category, moveset, index, step, previous)
+		combo[index], previous = comboAction(category, moveset, index, step, previous, pause)
 		if pause then
 			pause()
 		end

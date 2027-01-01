@@ -57,7 +57,7 @@ return function()
 			local features = ServerConfig.features
 			local before = { atelier = features.atelier, gestes = features.forgeGestes }
 			features.atelier, features.forgeGestes = true, false
-			local monde = FauxServeur.monde({})
+			local monde = FauxServeur.monde({ doubles = { ForgeService = false } })
 			local ok, err = pcall(function()
 				local forge = monde.service("ForgeService")
 				forge.start()

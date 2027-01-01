@@ -36,6 +36,8 @@ export type Options = {
 	weaponLength: number,
 	-- Dernière pose de l'animation précédente : la nouvelle en repart sans saut.
 	previous: { joints: { [string]: any }, edge: vector }?,
+	-- Appelé en cours de route quand des trajets sont subdivisés : étale le calcul sur plusieurs images.
+	pause: (() -> ())?,
 }
 
 export type Report = { handError: number, offError: number, footError: number, edge: vector }
@@ -131,7 +133,7 @@ local function stateBetween(a: any, b: any, w: number): any
 	if a.edge and b.edge then
 		mixed.edge = swingBetween(a.edge, b.edge, w)
 	end
-	local from, to = a.off, b.off
+	local from: any, to: any = a.off, b.off
 	if type(from) == "table" and type(to) == "table" then
 		if from.grip and to.grip then
 			mixed.off = { grip = lerp(from.grip, to.grip, w) }
@@ -440,6 +442,9 @@ function Choreo.compile(spec: any, options: Options): (AnimDef.AnimDef, Report)
 		end
 
 		keyposes[i] = { t = key.t, joints = joints }
+		if options.pause and #keys > #spec.keys and i % 3 == 0 then
+			options.pause()
+		end
 	end
 	report.edge = frames[#frames].edge
 

@@ -111,7 +111,7 @@ function Melt.quote(item: any, kind: string, forgeLevel: number): { Yield }
 			max = math.max(1, math.floor(each * cfg.maxShare)),
 		})
 	end
-	local limit = budget(item)
+	local limit: number? = nil
 	if limit ~= nil then
 		-- On retire une matière à la fois, là où la part vaut le plus, jusqu'à passer sous le plafond.
 		while true do
