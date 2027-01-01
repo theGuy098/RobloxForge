@@ -241,10 +241,15 @@ function GuildeJoueurs.begin(
 	return op, nil
 end
 
--- Un objet unique qui ne peut pas entrer dans le sac n'est pas confié à `data.market` : MarketService réécrit ce
+-- Ce qui ne peut pas entrer dans le sac ou la bourse n'est pas confié à `data.market` : MarketService réécrit ce
 -- dépôt avec ce qu'il a en mémoire. L'intention reste alors en attente et sera réglée quand il y aura de la place.
 local function blocked(data: any, op: Op, detail: any, maxBooks: number): boolean
-	return op.itemKey ~= nil and MarketDepot.bagRefusal(data, op.itemKey, detail, maxBooks) ~= nil
+	if op.ecus ~= nil then
+		return op.ecus > MarketDepot.ecuRoom(data)
+	end
+	local key = op.itemKey :: string
+	return MarketDepot.bagRefusal(data, key, detail, maxBooks) ~= nil
+		or not MarketDepot.stackFits(data, key, op.quantity or 1)
 end
 
 -- L'opération n'est jamais partie (ou a été refusée) : le dépôt revient au sac. Faux : elle reste en attente.

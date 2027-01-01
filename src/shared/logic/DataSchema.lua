@@ -303,9 +303,9 @@ DataSchema.LIMITS = {
 	pendingText = 256,
 	pendingOps = 64,
 	pendingTowns = 64,
-	pendingGoods = 5000,
 	pendingDepth = 8,
-	-- Taille JSON (majorée) des quatre champs ensemble. Limite d'un DataStore : 4 194 304.
+	-- Taille JSON (majorée) des quatre champs ensemble au-delà de laquelle DataHealth signale le profil (jamais un
+	-- refus : les listes sont plafonnées là où elles se remplissent). Limite d'un DataStore : 4 194 304.
 	pendingBytes = 2000000,
 }
 
@@ -1023,8 +1023,8 @@ local function isTable(value: any): boolean
 	return type(value) == "table"
 end
 
-local function isShortMap(value: any, max: number, isValue: (any) -> boolean): boolean
-	if type(value) ~= "table" or countEntries(value) > max then
+local function isShortMap(value: any, max: number?, isValue: (any) -> boolean): boolean
+	if type(value) ~= "table" or (max ~= nil and countEntries(value) > max) then
 		return false
 	end
 	for key, item in value :: { [any]: any } do
@@ -1036,16 +1036,15 @@ local function isShortMap(value: any, max: number, isValue: (any) -> boolean): b
 end
 
 -- Écus et marchandises engagés ou en dépôt. La fiche d'un objet n'est pas rejugée ici (elle était valide en
--- sortant du sac) : seule sa taille compte, dans le total des quatre champs.
+-- sortant du sac). Aucune borne de longueur : une liste trop longue doit pouvoir être vidée par le joueur.
 local function isBundle(value: any): boolean
-	local max = DataSchema.LIMITS.pendingGoods
 	return type(value) == "table"
 		and optional(value.ecus, isWhole)
 		and optional(value.goods, function(goods: any): boolean
-			return isShortMap(goods, max, isWhole)
+			return isShortMap(goods, nil, isWhole)
 		end)
 		and optional(value.details, function(details: any): boolean
-			return isShortMap(details, max, isTable)
+			return isShortMap(details, nil, isTable)
 		end)
 end
 
@@ -1167,17 +1166,11 @@ local PENDING_CHECKS: { [string]: (any) -> boolean } = {
 
 -- Nom du premier des quatre champs qui est invalide, ou nil. Un champ absent est toujours accepté.
 function DataSchema.pendingProblem(d: any): string?
-	local total = 0
 	for _, name in DataSchema.PENDING_FIELDS do
 		local value = d[name]
 		if value ~= nil then
-			local bytes = jsonSize(value, 0)
-			if bytes == nil or not PENDING_CHECKS[name](value) then
+			if jsonSize(value, 0) == nil or not PENDING_CHECKS[name](value) then
 				return "invalid " .. name
-			end
-			total += bytes
-			if total > DataSchema.LIMITS.pendingBytes then
-				return "too large " .. name
 			end
 		end
 	end

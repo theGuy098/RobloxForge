@@ -443,6 +443,40 @@ local function floorOf(data: any): number
 	return BoutiqueLouee.state(data).seq + 1
 end
 
+-- Vrai si la demande ferait venir au dépôt une marchandise de plus alors qu'il est plein. Reprendre, payer le loyer
+-- ou encaisser reste toujours permis ; un dépôt déjà au-dessus est accepté, le joueur le vide.
+local function depotFull(state: State, request: Request): boolean
+	local kind = request.kind
+	if kind ~= "stock" and kind ~= "buy" and kind ~= "unstock" and kind ~= "close" then
+		return false
+	end
+	local held = state.depot[request.town]
+	-- Un achat qui grossit une pile déjà au dépôt ne l'allonge pas.
+	if kind == "buy" and held ~= nil and (held.goods or {})[request.itemKey or ""] ~= nil then
+		return false
+	end
+	local total = 0
+	for _, bundle in state.depot do
+		total += count(bundle.goods or {})
+	end
+	return total >= BoutiquesData.maxDepot
+end
+
+-- Écus gardés au dépôt parce que la bourse était pleine : versés dès qu'il y a de la place.
+function BoutiqueLouee.collectEcus(data: any)
+	local towns = {}
+	for town, held in BoutiqueLouee.state(data).depot do
+		if (held.ecus or 0) > 0 then
+			table.insert(towns, town)
+		end
+	end
+	for _, town in towns do
+		withDepot(data, function()
+			return MarketDepot.withdrawEcus(data, town)
+		end)
+	end
+end
+
 -- Engage les biens et inscrit l'opération. Un refus ne change rien.
 function BoutiqueLouee.begin(
 	data: any,
@@ -458,6 +492,9 @@ function BoutiqueLouee.begin(
 		return nil, "busy"
 	end
 	local kind = request.kind
+	if depotFull(state, request) then
+		return nil, "depot_full"
+	end
 	local escrow = MarketTown.bundle()
 	local classes: { string }? = nil
 	local ecus = 0
@@ -568,7 +605,8 @@ function BoutiqueLouee.settle(data: any, id: string, outcome: Outcome, maxBooks:
 	back.goods, back.details = back.goods or {}, back.details or {}
 	claim.goods, claim.details = claim.goods or {}, claim.details or {}
 	giveBack(data, op.town, back, maxBooks)
-	data.ecus += claim.ecus
+	-- L'argent va dans la bourse jusqu'à son plafond, le reste attend au dépôt.
+	giveBack(data, op.town, { ecus = claim.ecus, goods = {}, details = {} }, maxBooks)
 	claim.ecus = 0
 	withDepot(data, function()
 		MarketDepot.deposit(data, op.town, claim)
@@ -594,6 +632,7 @@ function BoutiqueLouee.withdraw(
 	local ok, reason = withDepot(data, function()
 		return MarketDepot.withdrawGoods(data, town, itemKey, quantity, room, maxBooks)
 	end)
+	BoutiqueLouee.collectEcus(data)
 	return ok == true, reason
 end
 
@@ -607,6 +646,7 @@ function BoutiqueLouee.send(port: Port, player: string, maxBooks: number): { [st
 	if data == nil then
 		return results
 	end
+	BoutiqueLouee.collectEcus(data)
 	local touched: { [string]: boolean } = {}
 	for _, op in BoutiqueLouee.pending(data) do
 		local outcome: Outcome? = nil

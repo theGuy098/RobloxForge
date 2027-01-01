@@ -85,6 +85,8 @@ local texts: { [string]: string } = {
 	err_already_owned = "Tu possèdes déjà un livre de cette classe.",
 	err_book_limit = "Tu ne peux pas porter plus de livres.",
 	err_too_heavy = "C'est trop lourd : vide ton sac d'abord.",
+	err_depot_full = "Ton dépôt est plein : retire d'abord tes marchandises.",
+	err_wallet_full = "Ta bourse est pleine : le reste t'attend au dépôt.",
 	err_generic = "Action impossible.",
 }
 

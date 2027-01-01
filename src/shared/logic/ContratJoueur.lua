@@ -520,6 +520,30 @@ local function pay(data: any, held: Bundle, amount: number)
 	held.ecus += amount - now
 end
 
+-- Écus gardés au dépôt parce que la bourse était pleine : versés dès qu'il y a de la place. Vrai si la bourse a reçu
+-- quelque chose.
+function ContratJoueur.collectEcus(data: any): boolean
+	local state = data.contratsJoueurs
+	if type(state) ~= "table" then
+		return false
+	end
+	local before = data.ecus
+	local towns = {}
+	for town, held in state.depot or {} do
+		if (held.ecus or 0) > 0 then
+			table.insert(towns, town)
+		end
+	end
+	for _, town in towns do
+		local held = state.depot[town]
+		local amount = held.ecus
+		held.ecus = 0
+		pay(data, held, amount)
+		prune(state, town)
+	end
+	return data.ecus > before
+end
+
 -- Rend au sac ce qui peut y entrer ; le reste va au dépôt des contrats de la ville.
 local function restore(data: any, town: string, bundle: Bundle, maxBooks: number)
 	local state = ContratJoueur.state(data)
@@ -635,6 +659,7 @@ function ContratJoueur.undo(data: any, id: string, maxBooks: number)
 	if op ~= nil then
 		state.ops[id] = nil
 		restore(data, op.town, op.escrow, maxBooks)
+		ContratJoueur.collectEcus(data)
 	end
 end
 
@@ -655,6 +680,7 @@ function ContratJoueur.settle(data: any, id: string, outcome: Outcome, maxBooks:
 		state.towns[op.town] = true
 	end
 	prune(state, op.town)
+	ContratJoueur.collectEcus(data)
 	return true
 end
 
@@ -690,6 +716,7 @@ function ContratJoueur.withdraw(
 	end
 	MarketDepot.give(data, itemKey, quantity, copy(detail))
 	prune(state, town)
+	ContratJoueur.collectEcus(data)
 	return true, nil
 end
 

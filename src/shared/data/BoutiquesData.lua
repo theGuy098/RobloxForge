@@ -27,6 +27,9 @@ local BoutiquesData = {
 	maxOrderValue = MarketData.maxOrderValue,
 	-- Opérations en attente d'un même joueur.
 	maxPending = 8,
+	-- Marchandises différentes au dépôt des étals (toutes villes) : au-delà, plus de vente, d'achat ni de retour
+	-- demandé. Les lots rendus par un loyer échu y arrivent toujours.
+	maxDepot = 100,
 	-- Une opération confirmée reste reconnue ce temps (s) ; jamais confirmée, elle est gardée plus d'un an.
 	tombstoneSeconds = 3600,
 	orphanSeconds = 400 * 86400,

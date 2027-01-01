@@ -284,22 +284,24 @@ local function biggestItem()
 	}
 end
 
--- Dépôt d'étal rempli d'objets énormes jusqu'au plafond de taille. Renvoie le nombre d'objets.
-local function fillDepot(data)
+-- Dépôt d'étal de `n` objets énormes.
+local function fillDepot(data, n)
 	local depot = { ecus = 0, goods = {}, details = {} }
 	data.boutiques = { seq = 0, ops = {}, towns = {}, depot = { val_daube = depot } }
-	local used, n = DataSchema.jsonSize(data.boutiques), 0
-	while true do
-		local key = string.format("item:00000000-0000-0000-0000-%012d", n + 1)
-		local cost = DataSchema.jsonSize(biggestItem()) + 2 * #key + 40
-		if used + cost > DataSchema.LIMITS.pendingBytes then
-			return n
-		end
-		used += cost
-		n += 1
+	for i = 1, n do
+		local key = string.format("item:00000000-0000-0000-0000-%012d", i)
 		depot.goods[key] = 1
 		depot.details[key] = biggestItem()
 	end
+end
+
+-- Le plus gros dépôt que la logique laisse grossir : le plafond, plus les lots de tous les étals rendus d'un coup.
+local function worstDepot()
+	local towns = 0
+	for _ in BoutiquesData.villes do
+		towns += 1
+	end
+	return BoutiquesData.maxDepot + towns * BoutiquesData.slots
 end
 
 return function()
@@ -475,31 +477,23 @@ return function()
 			expect(schema.validate(data)).to.equal(false)
 		end)
 
-		it(
-			"accepte des centaines d'objets en dépôt, refuse au-delà du plafond de taille",
-			function()
-				local data = rich()
-				local n = fillDepot(data)
-				expect(n > 1000).to.equal(true)
-				local ok, reason = schema.validate(data)
-				expect(reason).to.equal(nil)
-				expect(ok).to.equal(true)
-				local depot = data.boutiques.depot.val_daube
-				for i = 1, 20 do
-					depot.details["item:z" .. i] = biggestItem()
-				end
-				ok, reason = schema.validate(data)
-				expect(ok).to.equal(false)
-				expect(reason).to.equal("too large boutiques")
-				-- Trop grand : gardé tel quel quand même.
-				local repaired = DataHealth.repair(data, PlayerDefaults)
-				expect(same(repaired.boutiques, data.boutiques)).to.equal(true)
-			end
-		)
-
-		it("pire cas sous les 4 Mo : champs au plafond et sac plein d'objets énormes", function()
+		it("au-delà du seuil de taille : signalé, gardé, jamais refusé", function()
 			local data = rich()
-			fillDepot(data)
+			fillDepot(data, 2000)
+			expect(DataSchema.jsonSize(data.boutiques) > DataSchema.LIMITS.pendingBytes).to.equal(
+				true
+			)
+			local ok, reason = schema.validate(data)
+			expect(reason).to.equal(nil)
+			expect(ok).to.equal(true)
+			local repaired = DataHealth.repair(data, PlayerDefaults)
+			expect(same(repaired.boutiques, data.boutiques)).to.equal(true)
+			expect(DataHealth.inspect(data, PlayerDefaults).ok).to.equal(false)
+		end)
+
+		it("pire dépôt d'étal et sac plein d'objets énormes : sous les 4 Mo", function()
+			local data = rich()
+			fillDepot(data, worstDepot())
 			for i = 1, DataSchema.MAX_ITEMS - 2 do
 				data.items[string.format("00000000-0000-0000-0000-%012d", i + 500000)] =
 					biggestItem()

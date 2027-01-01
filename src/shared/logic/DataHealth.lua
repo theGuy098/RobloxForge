@@ -1555,10 +1555,21 @@ end
 -- Les autres champs neufs portent des biens en attente : rien n'est retiré ni corrigé, seulement signalé.
 local function checkPending(entries: { Entry }, data: { [any]: any })
 	checkRareQuests(entries, data)
+	local total = 0
 	for _, name in DataSchema.PENDING_FIELDS do
-		if data[name] ~= nil and DataSchema.pendingProblem({ [name] = data[name] }) ~= nil then
-			unrepairable(entries, name, data[name])
+		if data[name] ~= nil then
+			if DataSchema.pendingProblem({ [name] = data[name] }) ~= nil then
+				unrepairable(entries, name, data[name])
+			end
+			total += DataSchema.jsonSize(data[name]) or 0
 		end
+	end
+	if total > DataSchema.LIMITS.pendingBytes then
+		note(
+			entries,
+			"listes en attente : " .. total .. " octets, à vider (rien n'est retiré)",
+			false
+		)
 	end
 end
 
