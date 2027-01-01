@@ -24,7 +24,7 @@ return {
 		{ -190, 66.4, 7056 },
 	} :: { Point },
 	-- Où sort un évadé : sur la route de Vigile-sur-Neige, HORS de la ville (dedans, il serait repris aussitôt).
-	sortieEvasion = { x = 5850, z = -20150 },
+	sortieEvasion = { x = 6138, z = -21248 },
 
 	regles = {
 		parPoste = 2,

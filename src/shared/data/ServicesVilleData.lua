@@ -71,9 +71,9 @@ ServicesVilleData.villes = {
 		source = "docs/plans_villes/cantelame : souk des lentilles, arrivée du passeur, garde du péage",
 	},
 	vigile_sur_neige = {
-		coffre = { 5966, 86, -21790 },
-		passeur = { 5745, 75, -21570 },
-		poste = { 5852, 97, -21948 },
+		coffre = { 5966, 83.7, -21790 },
+		passeur = { 5745, 76.5, -21570 },
+		poste = { 5852, 102.6, -21948 },
 		source = "nord_plan.py : parcelles réservées à la halle et à l'écurie, poste des veilleurs",
 	},
 	feuillancre = {
