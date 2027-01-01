@@ -14,6 +14,7 @@ local Profiles = require(Shared.logic.combat.Profiles)
 local AnimPlayer = require(script.Parent.AnimPlayer)
 local CombatFx = require(script.Parent.CombatFx)
 local FxDirector = require(script.Parent.FxDirector)
+local GestesClasse = require(script.Parent.GestesClasse)
 local SfxController = require(script.Parent.Parent.SfxController)
 local VfxPlayer = require(script.Parent.Parent.VfxPlayer)
 
@@ -657,7 +658,12 @@ local POSES: { [string]: string } = {
 	guard = "block",
 }
 
-function Performer.pose(character: Model, pose: string, windup: number)
+-- `id` : compétence de classe, pour son geste à elle (drapeau `animCompetences`).
+function Performer.pose(character: Model, pose: string, windup: number, id: string?)
+	if id and GestesClasse.jouer(character, id, windup) then
+		renew(character)
+		return
+	end
 	local set = AnimPlayer.set(character)
 	local which = POSES[pose]
 	if not set or not which then

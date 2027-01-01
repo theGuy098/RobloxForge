@@ -19,6 +19,7 @@ local SfxController = require(script.Parent.SfxController)
 local VfxIndicator = require(script.Parent.VfxIndicator)
 local VfxMotifs = require(script.Parent.VfxMotifs)
 local VfxPlayer = require(script.Parent.VfxPlayer)
+local GestesClasse = require(script.Parent.combat.GestesClasse)
 local Performer = require(script.Parent.combat.Performer)
 local FxDirector = require(script.Parent.combat.FxDirector)
 
@@ -263,7 +264,7 @@ local function playSkill(effect: any, def: any, context: VfxPlayer.Context)
 	classFx(motif, context, context.casterPosition, "cast")
 	local character = context.caster and context.caster.Parent
 	if character and character:IsA("Model") then
-		Performer.pose(character, def.animation.pose, windup)
+		Performer.pose(character, def.animation.pose, windup, def.id)
 	end
 	task.delay(windup, function()
 		local target: Vector3
@@ -408,6 +409,7 @@ local function onEvent(event: any)
 end
 
 function VfxController.start()
+	GestesClasse.start()
 	task.spawn(function()
 		RemoteClient.listen("PlayVfx", onEvent)
 	end)
