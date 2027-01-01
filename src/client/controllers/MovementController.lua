@@ -14,6 +14,8 @@ local SPRINT_SPEED = 26
 
 local ctrlHeld = false
 local limits: { [string]: { speed: number, untilAt: number } } = {}
+-- Vitesse de la monture, dictée par le serveur (MountController) ; nil à pied.
+local ride: number? = nil
 
 -- Vitesse maximale pendant `duration` secondes (`speed` nil : retire la limite).
 function MovementController.limit(tag: string, speed: number?, duration: number)
@@ -22,6 +24,11 @@ function MovementController.limit(tag: string, speed: number?, duration: number)
 	else
 		limits[tag] = nil
 	end
+end
+
+-- En selle, la vitesse est celle de la monture (le sprint ne s'y ajoute pas). nil : à pied.
+function MovementController.ride(speed: number?)
+	ride = speed
 end
 
 local function living(): Humanoid?
@@ -56,7 +63,7 @@ function MovementController.start()
 			and humanoid.MoveDirection.Magnitude > 0.1
 			-- La scène d'ouverture tient l'écran mais demande de courir.
 			and (PageManager.current() == nil or PageManager.current() == "ouverture")
-		local speed = if sprinting then SPRINT_SPEED else WALK_SPEED
+		local speed = ride or (if sprinting then SPRINT_SPEED else WALK_SPEED)
 		local now = os.clock()
 		for tag, limit in limits do
 			if now < limit.untilAt then

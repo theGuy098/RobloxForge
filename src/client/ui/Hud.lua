@@ -208,6 +208,13 @@ local PLACE_PAGES: { { flag: string, name: string, load: () -> any } } = {
 		end,
 	},
 	{
+		flag = "etageGuilde",
+		name = "EtagePage",
+		load = function()
+			return require(script.Parent.pages.EtagePage)
+		end,
+	},
+	{
 		flag = "boutiquesLouees",
 		name = "BoutiqueLoueePage",
 		load = function()

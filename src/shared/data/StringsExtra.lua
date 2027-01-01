@@ -45,6 +45,7 @@ local packs: { [string]: Pack } = {
 	DonjonsFin = optional("DonjonsFin", "donjonsFin"),
 	QueteRare = optional("QueteRare", "quetesRares"),
 	Boutiques = optional("Boutiques", "boutiquesLouees"),
+	Etage = optional("Etage", "etageGuilde"),
 	GuildeJoueurs = optional("GuildeJoueurs", "guildeJoueurs"),
 	ContratsJoueurs = optional("ContratsJoueurs", "contratsJoueurs"),
 	EcranMort = optional("EcranMort", "ecranMort"),

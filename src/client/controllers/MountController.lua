@@ -1,5 +1,6 @@
 --!strict
--- Contrôleur client des montures et du planeur : touches et lecture de l'état. Aucune règle ici :
+-- Contrôleur client des montures et du planeur : touches, lecture de l'état et lancement de l'affichage
+-- (monture/MontureAffichage). Aucune règle ici :
 -- le client n'envoie qu'une intention (invoquer telle monture, descendre, ouvrir ou fermer le
 -- planeur) et affiche ce que le serveur renvoie (remote MountChanged). Les appels sont protégés.
 --
@@ -10,6 +11,8 @@
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local PageManager = require(script.Parent.Parent.ui.PageManager)
+local MontureAffichage = require(script.Parent.monture.MontureAffichage)
+local MovementController = require(script.Parent.MovementController)
 local RemoteClient = require(script.Parent.RemoteClient)
 
 export type MountState = {
@@ -125,6 +128,15 @@ function MountController.start()
 		current.gliding = player:GetAttribute("Gliding") == true
 	end)
 
+	-- Vitesse en selle : le serveur la donne, MovementController l'applique.
+	local function pace()
+		local speed = player:GetAttribute("MountPace")
+		MovementController.ride(if type(speed) == "number" then speed else nil)
+	end
+	player:GetAttributeChangedSignal("MountPace"):Connect(pace)
+	pace()
+
+	MontureAffichage.start()
 	UserInputService.InputBegan:Connect(onKey)
 end
 

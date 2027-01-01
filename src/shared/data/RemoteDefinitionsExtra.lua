@@ -53,6 +53,7 @@ local builders: { Builder } = {
 	require("./remotes/QueteRare") :: any,
 	require("./remotes/Boutiques") :: any,
 	require("./remotes/GuildeJoueurs") :: any,
+	require("./remotes/Etage") :: any,
 	require("./remotes/ContratsJoueurs") :: any,
 	require("./remotes/Boss") :: any,
 }

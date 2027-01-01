@@ -80,6 +80,8 @@ export type Flow = {
 	glider: GliderState?,
 	-- Énergie du planeur conservée entre deux vols.
 	gliderEndurance: number,
+	-- Montures à bout de souffle : au trot jusqu'à avoir repris SECOND_WIND de leur endurance.
+	winded: { [string]: boolean },
 }
 
 export type Context = {
@@ -95,6 +97,8 @@ local COOLDOWN_SECONDS = 3
 local GLIDER_RECHARGE_PER_SECOND = 10
 -- Pas utilisé pour ouvrir le planeur : l'ouverture passe par Glider.step, qui vérifie les conditions.
 local DEPLOY_STEP_SECONDS = 1 / 60
+-- Part de l'endurance à reprendre avant de regaloper après épuisement.
+local SECOND_WIND = 0.3
 
 local MountFlow = {}
 
@@ -128,6 +132,7 @@ function MountFlow.new(): Flow
 		alive = true,
 		glider = nil,
 		gliderEndurance = Glider.CONFIG.enduranceMax,
+		winded = {},
 	}
 end
 
@@ -312,7 +317,7 @@ function MountFlow.mountSpeed(flow: Flow): number
 	if mount == nil then
 		return 0
 	end
-	return Mounts.currentSpeed(flow.mounts, mount, nil, true)
+	return Mounts.currentSpeed(flow.mounts, mount, nil, not flow.winded[mount.id])
 end
 
 -- Use ou recharge l'endurance de la monture montée. `moving` : le joueur avance, donc galope.
@@ -322,7 +327,15 @@ function MountFlow.stepMount(flow: Flow, dt: number, moving: boolean): Flow
 		return flow
 	end
 	local next = copyFlow(flow)
-	next.mounts = Mounts.stepEndurance(flow.mounts, mount, moving, dt)
+	-- Une monture à bout de souffle trotte : elle récupère même en avançant. Sans cela, quelques
+	-- centièmes regagnés à chaque pas rendaient le galop presque sans fin.
+	local winded = flow.winded[mount.id] == true
+	next.mounts = Mounts.stepEndurance(flow.mounts, mount, moving and not winded, dt)
+	local left = Mounts.enduranceOf(next.mounts, mount)
+	if left <= 0 or (winded and left >= mount.enduranceSeconds * SECOND_WIND) then
+		next.winded = table.clone(flow.winded)
+		next.winded[mount.id] = if left <= 0 then true else nil :: any
+	end
 	return next
 end
 
@@ -339,8 +352,12 @@ function MountFlow.onDeath(flow: Flow): Flow
 	return next
 end
 
+-- Un nouveau personnage est à pied, même s'il est apparu sans passer par la mort.
 function MountFlow.onRespawn(flow: Flow): Flow
 	local next = copyFlow(flow)
+	next.mounts = Mounts.dismount(flow.mounts)
+	next.summon = nil
+	next.glider = nil
 	next.alive = true
 	return next
 end

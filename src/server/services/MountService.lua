@@ -13,6 +13,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local MountFlow = require(Shared.logic.MountFlow)
 local Mounts = require(Shared.logic.Mounts)
 local MountData = require(Shared.data.MountData)
+local Securite = require(Shared.logic.montures.Securite)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
@@ -26,6 +27,15 @@ local GROUND_RAY_LENGTH = 1000
 local MOVING_SPEED = 2
 -- Intervalle minimal entre deux envois d'état (MountChanged) hors changement d'état.
 local PUSH_INTERVAL = 0.5
+-- Vitesse à pied, rendue à la descente (MovementController).
+local FOOT_SPEED = MountData.WALK_SPEED
+-- Hauteur libre nécessaire au-dessus de la racine pour appeler la monture, puis pour y rester.
+local CEILING_SUMMON = 12
+local CEILING_RIDE = 7
+-- Le plafond doit être bas aussi longtemps avant de faire descendre : une arche se traverse.
+local CEILING_SECONDS = 0.6
+-- Intervalle de relecture de la possession (le profil peut arriver après le personnage).
+local SYNC_SECONDS = 5
 
 export type OwnershipReader = (player: Player, mountId: string) -> boolean
 
@@ -36,9 +46,16 @@ type Track = {
 	-- Vie vue au pas précédent : une baisse signale un coup qui annule une invocation.
 	health: number,
 	lastPushAt: number,
+	-- Dernier coup reçu, dernière position vue, durée sous un plafond bas, dernière relecture.
+	hurtAt: number,
+	position: Vector3?,
+	underCeiling: number,
+	syncedAt: number,
 }
 
 local tracked: { [Player]: Track } = {}
+-- Blocages ajoutés par d'autres services (donjon, prison, duel) : raison du refus ou nil.
+local blockers: { (player: Player) -> string? } = {}
 local started = false
 
 -- Possession lue dans le profil. Champ proposé : `mounts = { [mountId] = true }`, à ajouter au
@@ -77,6 +94,82 @@ local function setAttribute(player: Player, name: string, value: any)
 	end
 end
 
+-- Personnage utilisable : humanoïde vivant et racine. nil sinon (chargement, mort en cours).
+local function partsOf(player: Player): (Model?, Humanoid?, BasePart?)
+	local character = player.Character
+	if character == nil then
+		return nil, nil, nil
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local root = character:FindFirstChild("HumanoidRootPart")
+	if humanoid == nil or humanoid.Health <= 0 or root == nil or not root:IsA("BasePart") then
+		return nil, nil, nil
+	end
+	return character, humanoid, root
+end
+
+-- Ajoute un blocage : tant que `blocker` renvoie une raison, le joueur ne monte pas et descend.
+function MountService.addBlocker(blocker: (player: Player) -> string?)
+	table.insert(blockers, blocker)
+end
+
+local function blockedBy(player: Player): string?
+	for _, blocker in blockers do
+		local reason = blocker(player)
+		if reason ~= nil then
+			return reason
+		end
+	end
+	return nil
+end
+
+-- Toit proche au-dessus de la tête. Seuls les objets solides comptent : le feuillage ne gêne pas.
+local function ceilingWithin(character: Model, root: BasePart, height: number): boolean
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	-- Un autre joueur au-dessus n'est pas un toit.
+	local characters: { Instance } = { character }
+	for _, other in Players:GetPlayers() do
+		if other.Character ~= nil and other.Character ~= character then
+			table.insert(characters, other.Character)
+		end
+	end
+	params.FilterDescendantsInstances = characters
+	params.RespectCanCollide = true
+	return workspace:Raycast(root.Position, Vector3.new(0, height, 0), params) ~= nil
+end
+
+local function situationOf(
+	player: Player,
+	track: Track,
+	humanoid: Humanoid,
+	root: BasePart,
+	lowCeiling: boolean
+): Securite.Situation
+	local state = humanoid:GetState()
+	return {
+		dansEau = state == Enum.HumanoidStateType.Swimming
+			or humanoid.FloorMaterial == Enum.Material.Water,
+		plafondBas = lowCeiling,
+		enCombat = player:GetAttribute("InCombat") == true
+			or os.clock() - track.hurtAt < Securite.COMBAT_SECONDES,
+		assis = humanoid.Sit or humanoid.PlatformStand,
+		vitesseY = root.AssemblyLinearVelocity.Y,
+	}
+end
+
+-- Refus propres au monde (eau, toit, combat, en l'air...), avant les règles de MountFlow.
+local function refusalFor(player: Player, track: Track): string?
+	local character, humanoid, root = partsOf(player)
+	if character == nil or humanoid == nil or root == nil then
+		return "no_character"
+	end
+	local low = ceilingWithin(character, root, CEILING_SUMMON)
+	local situation = situationOf(player, track, humanoid, root, low)
+	return blockedBy(player)
+		or Securite.refus(situation, humanoid.FloorMaterial == Enum.Material.Air)
+end
+
 -- Attributs lus par l'anti-triche (contrat dans docs/anticheat_integration.md) :
 --   `Mounted` : vitesse maximale de la monture montée (nombre), absent à pied ;
 --   `Gliding` : vrai pendant un vol ouvert ;
@@ -85,6 +178,18 @@ local function applyAttributes(player: Player, flow: MountFlow.Flow)
 	local mount = Mounts.find(flow.mounts.mounted)
 	setAttribute(player, "Mounted", if mount ~= nil then mount.maxSpeedStudsPerSecond else nil)
 	setAttribute(player, "Gliding", flow.glider ~= nil and flow.glider.gliding)
+	-- Lus par tous les clients : quelle monture afficher, et à quelle vitesse avance son cavalier.
+	setAttribute(player, "MountId", if mount ~= nil then mount.id else nil)
+	local pace = if mount ~= nil then MountFlow.mountSpeed(flow) else nil
+	local previous = player:GetAttribute("MountPace")
+	setAttribute(player, "MountPace", pace)
+	if pace == nil and previous ~= nil then
+		local character = player.Character
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		if humanoid ~= nil then
+			humanoid.WalkSpeed = FOOT_SPEED
+		end
+	end
 end
 
 -- Envoie l'état des montures au client. Hors changement d'état, l'envoi est espacé de PUSH_INTERVAL.
@@ -119,20 +224,6 @@ local function commit(player: Player, track: Track, flow: MountFlow.Flow, force:
 	end)
 	applyAttributes(player, track.flow)
 	pushState(player, track, force)
-end
-
--- Personnage utilisable : humanoïde vivant et racine. nil sinon (chargement, mort en cours).
-local function partsOf(player: Player): (Model?, Humanoid?, BasePart?)
-	local character = player.Character
-	if character == nil then
-		return nil, nil, nil
-	end
-	local humanoid = character:FindFirstChildOfClass("Humanoid")
-	local root = character:FindFirstChild("HumanoidRootPart")
-	if humanoid == nil or humanoid.Health <= 0 or root == nil or not root:IsA("BasePart") then
-		return nil, nil, nil
-	end
-	return character, humanoid, root
 end
 
 -- Position, cap et sol sous le personnage, pour le planeur. Le sol est trouvé par un rayon vers le
@@ -176,6 +267,9 @@ local function onCharacterAdded(player: Player, character: Model)
 	end)
 	track.health = humanoid.Health
 	track.airTime = 0
+	track.hurtAt = -math.huge
+	track.position = nil
+	track.underCeiling = 0
 	commit(player, track, MountFlow.onRespawn(track.flow), true)
 end
 
@@ -185,6 +279,10 @@ local function trackPlayer(player: Player)
 		airTime = 0,
 		health = 0,
 		lastPushAt = -math.huge,
+		hurtAt = -math.huge,
+		position = nil,
+		underCeiling = 0,
+		syncedAt = os.clock(),
 	}
 	tracked[player] = track
 	-- Le réglage de boost n'existe pas encore : 1 signifie « aucun boost » pour l'anti-triche.
@@ -209,9 +307,59 @@ local function tick(dt: number)
 		-- Coup reçu depuis le pas précédent (annule une invocation en cours).
 		local tookDamage = humanoid.Health < track.health
 		track.health = humanoid.Health
+		if tookDamage then
+			track.hurtAt = os.clock()
+		end
+
+		-- Possession : le profil peut être chargé après le personnage, ou changer en cours de jeu.
+		if os.clock() - track.syncedAt >= SYNC_SECONDS then
+			track.syncedAt = os.clock()
+			local synced = MountFlow.syncOwnership(flow, function(mountId: string)
+				return ownershipReader(player, mountId)
+			end)
+			for _, mount in MountData.list do
+				if synced.mounts.owned[mount.id] ~= flow.mounts.owned[mount.id] then
+					flow = synced
+					track.flow = flow
+					pushState(player, track, true)
+					break
+				end
+			end
+		end
+
+		-- Téléportation (carte, donjon, prison, dialogue) : la monture reste sur place.
+		local position = root.Position
+		local previous = track.position
+		track.position = position
+		if previous ~= nil then
+			local d = position - previous
+			if Securite.teleporte(d.X, d.Y, d.Z, dt) then
+				flow = MountFlow.onTeleport(flow)
+				track.flow = flow
+				pushState(player, track, true)
+			end
+		end
+
+		-- En selle : eau, toit, coup reçu, siège, grande chute ou blocage font descendre.
+		if flow.mounts.mounted ~= nil then
+			local low = ceilingWithin(character, root, CEILING_RIDE)
+			track.underCeiling = if low then track.underCeiling + dt else 0
+			local situation =
+				situationOf(player, track, humanoid, root, track.underCeiling >= CEILING_SECONDS)
+			if blockedBy(player) ~= nil or Securite.descente(situation) ~= nil then
+				flow = (MountFlow.dismount(flow, os.clock()))
+				track.flow = flow
+				pushState(player, track, true)
+			end
+		end
 
 		local status: string
 		flow, status = MountFlow.stepSummon(flow, dt, tookDamage, contextOf(player))
+		-- Les conditions doivent encore tenir au moment de monter.
+		if status == "mounted" and refusalFor(player, track) ~= nil then
+			flow = (MountFlow.dismount(flow, os.clock()))
+			status = "cancelled"
+		end
 
 		-- Endurance et vitesse de la monture. Le serveur fixe la vitesse : le client ne la dicte pas.
 		local horizontal =
@@ -275,6 +423,10 @@ function MountService.start()
 		if track == nil then
 			return reply(false, "not_ready")
 		end
+		local refusal = refusalFor(player, track)
+		if refusal ~= nil then
+			return reply(false, refusal)
+		end
 		local flow, reason =
 			MountFlow.requestSummon(track.flow, mountId, contextOf(player), os.clock())
 		commit(player, track, flow, true)
@@ -314,7 +466,7 @@ function MountService.start()
 	RunService.Heartbeat:Connect(tick)
 end
 
--- Téléportation (MapTeleportService, NpcService) : la monture et le planeur ne suivent pas.
+-- Téléportation signalée par un autre service (le pas de serveur les détecte aussi de lui-même).
 function MountService.onTeleport(player: Player)
 	local track = tracked[player]
 	if track ~= nil then

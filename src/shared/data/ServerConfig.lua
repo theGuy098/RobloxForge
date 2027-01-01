@@ -159,6 +159,7 @@ local ServerConfig: ServerConfig = {
 		chapitre4 = false, -- histoire : chapitres 4 à 8, joués côté serveur (demande story) ; jamais vus dans Studio
 		donjonsChapitres = false, -- trois donjons des chapitres 3 à 5 (demande dungeons)
 		donjonsFin = false, -- cinq donjons des chapitres 6 à 8 (demande dungeons)
+		etageGuilde = false, -- étage de guilde à la Tour (plan §17.3) ; demande guildeJoueurs
 		petitsObjets3d = false, -- petits objets modelés (outils, gisements, sac, héron) à la place des formes simples
 		bossPhasesNouveaux = false, -- combats de 12 boss du monde ; fiches prêtes, service à venir
 		ambianceRegions = false, -- ambiance sonore et lumière propres à chaque région et ville
