@@ -22,28 +22,36 @@ Rien n'est vu dans Studio : tout est essayé hors du jeu. Tous les drapeaux ci-d
 | Gardes, geôle, primes | `gardes` (jamais `prison` sans lui) | `prison_gardes.md` |
 | Habitants vivants | `pnjVivants` | `pnj_vivants.md` |
 | Deux boss en 3D (Wyrm, Meunier), à envoyer | hors `prets` | `boss3d_*.md` |
-| Croquevase prête à poser | aucun | `croquevase.md` |
+| Histoire jouable du prologue à la fin du chapitre 8 (joueur simulé) | `chapitre4` + `histoireSecours` | `histoire_complete.md` |
+| Étage de guilde | `etageGuilde` | `etage_guilde.md` |
+| Cavalier et galop, trois montures 3D | `mounts` | `cavalier.md` |
+| Un geste par compétence, 42 classes | `animCompetences` | `anim_competences.md` |
+| 127 contrats de guilde par région, ambiance par région, petits objets 3D | `contratsRegions`, `ambianceRegions`, `petitsObjets3d` | du même nom |
+| Douze combats de boss à phases | `bossPhasesNouveaux` (avec `bossTelegraph`) | dans `branchement/` |
+| Plafonds des dépôts et des écus, champs neufs sauvegardés | aucun | `plafonds.md`, `profil_champs_neufs.md` |
+| Croquevase, Selvent, Cantelame, Vigile, Dernier-Feu prêtes à poser | aucun | `croquevase.md`, `*_pose.md` |
+| Guide d'essai dans Studio, groupe par groupe | `tranche` | `../ESSAI_STUDIO.md` |
 
-## En cours (1er janvier 2027)
+## En cours (1er janvier 2027, soir)
 | Front | Drapeau |
 |---|---|
-| Histoire jouée du prologue à la fin du chapitre 8 | `chapitre4` |
-| Sauvegarde des champs neufs ; succès reliés au jeu | aucun ; `rewards` |
-| Étage de guilde (plan §17.3) | `etageGuilde` |
-| Attaques des monstres et des boss ; phases des nouveaux boss | à venir |
-| Poses des compétences de classe | `animCompetences` |
-| Montures en 3D ; cavalier et galop | `mounts` |
-| Daltonisme et taille du texte | `confortLecture` |
-| Contrats de guilde des régions | `guilde` |
-| Selvent, Cantelame, Feuillancre prêtes à poser | aucun |
+| Attaques des monstres et des boss ; service des grands boss | `animAttaques` ; `bossPhasesNouveaux` |
+| Montures 3D suivantes ; écurie et bouton téléphone | `mounts` |
+| Projets et boss de guilde ; courrier des ventes | `projetsGuilde` ; `courrier` |
+| Succès reliés au jeu ; plafond d'écus partout | `rewards` ; aucun |
+| Confort de lecture (daltonisme, taille du texte) | `confortLecture` |
+| Magasins de données à part pour les essais | aucun |
 | Grands rôles des chapitres 4 à 8 en 3D | à venir |
-| Petits objets 3D reliés ; ambiance par région | `petitsObjets3d` ; `ambianceRegions` |
+| Feuillancre, Cruxmont, Brasillon, Port-de-Mareval prêtes à poser ; bord des routes | aucun |
+| Gestes de métiers et de vie | `animMetiers` |
 
 ## Libre
-Courrier des ventes ; 9e entrée de roue ; scripts de pose de Dernier-Feu et Vigile ; plan de Cruxmont ; textures d'effets sans numéro ; boss de guilde ; boss de donjon qui n'émettent pas `bossKilled`.
+9e entrée de roue ; textures d'effets sans numéro ; éclats de Fêlure comptés dans la sauvegarde ; Anse-aux-Mouettes ; pièces mobiles d'armes.
 
 ## À demander au créateur
 1. Chapitre 6 : Haldren dit qui est le Primat. D'accord ?
 2. La peine de prison court aussi quand on a quitté le jeu (15 min au plus). D'accord ?
 3. Fins des huit donjons et prix (étals, contrats, guilde) : inventés faute de chiffres dans le plan.
 4. Éclats de Fêlure : 4 par joueur et par serveur ; changer de serveur en redonne.
+5. L'étage de guilde remplace la maison individuelle, comme le dit le plan §17.3. D'accord ?
+6. Deux fichiers publics contiennent une adresse e-mail et des chemins du PC. Les retirer, ou rendre le dépôt privé ?
