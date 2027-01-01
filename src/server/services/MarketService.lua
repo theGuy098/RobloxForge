@@ -535,8 +535,8 @@ local function claimGoods(player: Player, itemKey: string, quantity: number): an
 	end)
 end
 
--- Départ du joueur : à appeler AVANT la libération de son profil. Ses ordres sont retirés et leur
--- contenu reste dans son profil.
+-- Départ du joueur, AVANT la libération de son profil : ses ordres sont retirés et leur contenu reste dans son
+-- profil. Appelé par init.server.lua (PlayerService.onLeaving, `launcher.each("forget")`).
 function MarketService.forget(player: Player)
 	local playerId = idOf(player)
 	if sessions[playerId] ~= player then

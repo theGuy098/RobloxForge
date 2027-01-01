@@ -120,7 +120,7 @@ end
 
 -- Pose située à la fraction `w` entre deux états complets.
 local function stateBetween(a: any, b: any, w: number): any
-	local mixed = table.clone(b)
+	local mixed: any = table.clone(b)
 	mixed.hips = fieldsBetween(a.hips, b.hips or {}, w)
 	mixed.chest = fieldsBetween(a.chest, b.chest or {}, w)
 	mixed.air = lerp(a.air or 0, b.air or 0, w)

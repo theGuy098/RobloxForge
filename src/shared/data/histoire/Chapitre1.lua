@@ -86,7 +86,7 @@ local quests: { Ecriture.Quest } = {
 				label = { "Gagner Hautépine", "Reach Hautépine" },
 			},
 		},
-		reward = { xp = 1900, ecus = 120 },
+		reward = { xp = 2500, ecus = 120 },
 	},
 	{
 		id = "c1_03",

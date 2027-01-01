@@ -31,6 +31,7 @@ return function()
 	local GatherSpots = Loader.load("logic", "GatherSpots")
 	local CarteRelief = Loader.load("logic", "CarteRelief")
 	local Region = Loader.load("logic", "Region")
+	local Equilibrage = Loader.load("data", "monstres/equilibrage")
 	local TutorialData = Loader.load("data", "TutorialData")
 	local PlayerDefaults = Loader.load("data", "PlayerDefaults")
 	local ProgressionData = Loader.load("data", "ProgressionData")
@@ -264,13 +265,19 @@ return function()
 			game_.at = { x = to.x, z = to.z }
 		end
 
+		-- Expérience d'une bête de repaire (drapeau `combatsVal` : 0,75, comme ReperesMonstresService).
+		local function prime(level)
+			local part = if features.combatsVal then Equilibrage.combatsVal.experience else 1
+			return math.floor(progression.monsterXp(data.level, level) * part)
+		end
+
 		local function fight(beast)
 			walk(beast, "chasse")
 			game_.seconds += FIGHT
 			mark("combat")
 			tutorial("attacked")
 			tutorial("dodged")
-			earn(progression.monsterXp(data.level, beast.level))
+			earn(prime(beast.level))
 			fact("monsterKilled", { target = beast.species, species = beast.species })
 			fact("lootCollected")
 		end
@@ -281,7 +288,7 @@ return function()
 			while (current()).locked do
 				local best, rate = nil, 0
 				for _, beast in monde(routes).beasts do
-					local r = progression.monsterXp(data.level, beast.level)
+					local r = prime(beast.level)
 						/ (distance(game_.at, beast) / SPEED / 4 + FIGHT + 6)
 					if r > rate then
 						best, rate = beast, r
@@ -297,7 +304,7 @@ return function()
 				kills += 1
 				game_.at = { x = best.x, z = best.z }
 				game_.seconds += FIGHT + 6
-				earn(progression.monsterXp(data.level, best.level))
+				earn(prime(best.level))
 			end
 			if kills > 0 then
 				table.insert(

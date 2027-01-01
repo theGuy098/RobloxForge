@@ -140,6 +140,7 @@ local ServerConfig: ServerConfig = {
 		barresVivantes = false, -- vie et énergie en rubans à côté des personnages (BarresVivantesController) : à voir en Studio
 		histoireSecours = false, -- l'histoire ne bloque jamais : remplace ou saute ce qui ne tourne pas (StoryFlow.readiness)
 		retoursCombat = false, -- expérience qui vole vers la marque, gros impacts, recharges lisibles (RetoursCombatController)
+		gestesArmes = false, -- coups de base refaits : élan, frappe, tenue, retour (data/combat/gestes) ; à voir en Studio
 		recolte = false, -- gisements du Val d'Aube (GatherRegionService) ; jamais avec GatherService
 		peche = false, -- pêche au Val d'Aube (PecheService)
 		cuisine = false, -- cuisine et repas (RepasService) : dégâts, défense, expérience, vie rendue
@@ -324,6 +325,7 @@ ServerConfig.profiles = {
 			"barresVivantes",
 			"histoireSecours",
 			"retoursCombat",
+			"gestesArmes",
 			"recolte",
 			"peche",
 			"cuisine",
