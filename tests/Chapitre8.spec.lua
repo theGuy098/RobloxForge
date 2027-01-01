@@ -241,7 +241,8 @@ local function play(plan)
 			progress(nil)
 			continue
 		end
-		local objective = now.objective
+		-- Sans le secours (`plan.ready` nil), un donjon fermé se remplace par le geste que le serveur montre.
+		local objective = now.objective and StoryFlow.touchable(now.objective)
 		if objective == nil then
 			assert(progress(nil), now.quest.id .. " : bloquée sans objectif")
 			continue
@@ -353,6 +354,28 @@ return function()
 				end
 			end
 			expect(seed).to.equal(216)
+		end)
+
+		it("garde un remplaçant sans service à chaque étape de donjon", function()
+			local off = StoryFlow.readiness({}, nil)
+			local dungeons = {}
+			for _, quest in written() do
+				for _, objective in quest.objectives do
+					if objective.type == "dungeon" then
+						table.insert(dungeons, objective.target)
+						local alone = StoryFlow.effective(objective, { ready = off, level = 200 })
+						expect(StoryFlow.GESTURES[alone.type]).to.equal(true)
+						expect(StoryFlow.touchable(objective).path).to.equal(objective.standIn.path)
+						expect(StoryFlow.required(objective)).to.equal(#objective.standIn.path)
+						for _, id in alone.path do
+							expect(Recit.points[id]).to.be.ok()
+						end
+					end
+				end
+			end
+			expect(table.concat(dungeons, " ")).to.equal(
+				"enclume_fendue crypte_des_trois_couronnes"
+			)
 		end)
 
 		it("relit chaque choix des chapitres d'avant", function()
@@ -469,11 +492,16 @@ return function()
 			local used = {}
 			for _, quest in written() do
 				for _, objective in quest.objectives do
-					used[objective.target] = true
-					used[objective.at or ""] = true
-					used[objective.scene or ""] = true
-					for _, id in objective.path or {} do
-						used[id] = true
+					-- Le remplaçant d'un donjon fermé se joue aussi : ses points comptent.
+					local step = objective
+					while step ~= nil do
+						used[step.target] = true
+						used[step.at or ""] = true
+						used[step.scene or ""] = true
+						for _, id in step.path or {} do
+							used[id] = true
+						end
+						step = step.standIn
 					end
 				end
 			end

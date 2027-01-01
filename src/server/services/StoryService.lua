@@ -140,7 +140,7 @@ local function gesturePoint(_player: Player, now: any): (string?, any, number?, 
 	if now == nil or now.objective == nil then
 		return nil, nil, nil, nil
 	end
-	local objective = now.objective
+	local objective = StoryFlow.touchable(now.objective)
 	local id: string? = nil
 	local ready = readyNow()
 	-- La cuisine tourne : c'est elle qui valide, toucher le chaudron ne suffit pas.
@@ -371,7 +371,7 @@ local function onInteract(player: Player, pointId: string)
 		AuditLog.record("story_point_too_far", { userId = player.UserId, point = pointId }, "warn")
 		return
 	end
-	local objective = now.objective
+	local objective = StoryFlow.touchable(now.objective)
 	if objective.scene ~= nil then
 		local position = Vector3.new(x, ground + 2, z)
 		playScene(player, story.scenes[objective.scene], function(): Vector3?

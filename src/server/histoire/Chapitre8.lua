@@ -3,8 +3,8 @@
 -- La question : qu'est-ce que tu refuses de perdre ?
 -- SECRET D'AUTEUR : ce chapitre reste côté serveur, comme Chapitre3 : ses textes partent déjà traduits, scène par
 -- scène. La voix ne dit jamais « sceau », et aucun texte ne dit qui elle est.
--- Ni donjon ni monstre du jeu n'existent pour l'Enclume Fendue, la crypte et le gardien : ces étapes sont des gestes
--- et des scènes (voir docs/reprise/branchement/chapitre8.md).
+-- L'Enclume Fendue et la crypte sont des donjons (drapeau `donjonsFin`) ; fermés, des gestes les remplacent. Le
+-- gardien de la forge reste des gestes et des scènes (voir docs/reprise/branchement/chapitre8.md).
 -- Positions : repère de la nouvelle carte (docs/refonte/donnees/carte_orrevane.json), jamais vues en place.
 
 local Chapitre8 = {}
@@ -84,9 +84,14 @@ local quests: { any } = {
 				label = { "Entrer à l'Enclume Fendue", "Enter the Split Anvil" },
 			},
 			{
-				type = "interact",
-				target = "fissure_1",
-				path = { "fissure_1", "fissure_2", "fissure_3" },
+				-- Donjon fermé : les trois fissures se referment à la main.
+				type = "dungeon",
+				target = "enclume_fendue",
+				standIn = {
+					type = "interact",
+					target = "fissure_1",
+					path = { "fissure_1", "fissure_2", "fissure_3" },
+				},
 				label = { "Réparer, sans maître", "Mend, with no master" },
 			},
 			{
@@ -192,9 +197,14 @@ local quests: { any } = {
 				label = { "Descendre dans la crypte", "Go down into the crypt" },
 			},
 			{
-				type = "interact",
-				target = "couronne_1",
-				path = { "couronne_1", "couronne_2", "couronne_3" },
+				-- Donjon fermé : les couronnes tombent d'un geste.
+				type = "dungeon",
+				target = "crypte_des_trois_couronnes",
+				standIn = {
+					type = "interact",
+					target = "couronne_1",
+					path = { "couronne_1", "couronne_2", "couronne_3" },
+				},
 				label = { "Faire tomber les trois couronnes", "Bring down the three crowns" },
 			},
 			{
@@ -1065,7 +1075,7 @@ end
 
 Chapitre8.points = {
 	-- Les Confins
-	table_des_cassures = at(-9632, -9148, "regarder", "La table des cassures", "The broken things"),
+	table_des_cassures = at(-9634, -9150, "regarder", "La table des cassures", "The broken things"),
 	cerceau = at(-14100, -12350, "regarder", "La fille au cerceau", "The girl with the hoop"),
 	pierre_1 = at(-11060, -19580, "suivre", "Pierre suspendue", "Hanging stone"),
 	pierre_2 = at(-11100, -19620, "suivre", "Pierre suspendue", "Hanging stone"),

@@ -192,7 +192,7 @@ local quests: { any } = {
 			{
 				-- Pas de donjon ouvert : une chasse ; sans rien à chasser : les trois tambours.
 				type = "dungeon",
-				target = "kourgane",
+				target = "kourgane_du_premier_khan",
 				standIn = {
 					type = "kill",
 					target = "*",
@@ -756,19 +756,19 @@ Chapitre4.points = {
 	chariot_2 = at(-15009, 11300, "suivre", "Le dernier chariot", "The last wagon"),
 	chariot_3 = at(-15090, 11560, "suivre", "Le dernier chariot", "The last wagon"),
 	chariot_4 = at(-15170, 11720, "suivre", "Le dernier chariot", "The last wagon"),
-	puits_de_selvent = at(-15194, 11760, "regarder", "Le puits", "The well"),
+	puits_de_selvent = at(-15217, 11779, "regarder", "Le puits", "The well"),
 	-- La colline du vent
-	voile_du_feu_1 = at(-14690, 11450, "travailler", "Première voile", "First sail"),
-	voile_du_feu_2 = at(-14680, 11435, "travailler", "Deuxième voile", "Second sail"),
-	voile_du_feu_3 = at(-14668, 11425, "travailler", "Troisième voile", "Third sail"),
-	enclume_du_vent = at(-14663, 11463, "travailler", "L'enclume sur essieu", "The wheeled anvil"),
+	voile_du_feu_1 = at(-14619, 11470, "travailler", "Première voile", "First sail"),
+	voile_du_feu_2 = at(-14624, 11474, "travailler", "Deuxième voile", "Second sail"),
+	voile_du_feu_3 = at(-14629, 11485, "travailler", "Troisième voile", "Third sail"),
+	enclume_du_vent = at(-14632, 11470, "travailler", "L'enclume sur essieu", "The wheeled anvil"),
 	colline_du_vent = at(-14655, 11470, "parler", "La colline du vent", "The windy hill"),
 	-- Le cheval, au-delà du haras
 	traces_1 = at(-15420, 12080, "suivre", "Des traces", "Hoofprints"),
-	traces_2 = at(-15640, 12220, "suivre", "Des traces", "Hoofprints"),
-	traces_3 = at(-15860, 12330, "suivre", "Des traces fraîches", "Fresh hoofprints"),
-	herbe_haute = at(-15900, 12350, "attendre", "L'herbe haute", "The tall grass"),
-	monture_sauvage = at(-15915, 12358, "main", "Le cheval sans nom", "The nameless horse"),
+	traces_2 = at(-15390, 12190, "suivre", "Des traces", "Hoofprints"),
+	traces_3 = at(-15365, 12320, "suivre", "Des traces fraîches", "Fresh hoofprints"),
+	herbe_haute = at(-15340, 12440, "attendre", "L'herbe haute", "The tall grass"),
+	monture_sauvage = at(-15325, 12458, "main", "Le cheval sans nom", "The nameless horse"),
 	-- Champ des Dix Mille Lances
 	lance_penchee_1 = at(-14290, -2180, "regarder", "Lance penchée", "Leaning lance"),
 	lance_penchee_2 = at(-14360, -2260, "regarder", "Lance penchée", "Leaning lance"),
@@ -800,6 +800,8 @@ Chapitre4.reperes = {
 	selvent = { x = -15010, z = 10700, radius = 200 },
 	dix_mille_lances = { x = -14350, z = -2230, radius = 200 },
 	kourgane = { x = -14500, z = 2000, radius = 150 },
+	-- Cible de l'étape de donjon : sans lui, la flèche n'aurait nulle part où aller sans le secours.
+	kourgane_du_premier_khan = { x = -14500, z = 2000, radius = 150 },
 	arbre_aux_rubans = { x = -8870, z = 7000, radius = 90 },
 }
 

@@ -125,10 +125,21 @@ function StoryFlow.required(objective: Objective): number
 	if objective.path ~= nil then
 		return #objective.path
 	end
+	-- Donjon et son remplaçant : la quantité du remplaçant (bêtes à abattre, ou gestes d'un trajet).
 	if objective.type == "dungeon" and objective.standIn ~= nil then
-		return objective.standIn.count or 1
+		return StoryFlow.required(objective.standIn)
 	end
 	return objective.count or 1
+end
+
+-- Objectif à montrer et à toucher. Sans `context.ready`, un donjon écrit accepte aussi son remplaçant : si celui-ci
+-- est un geste, son point doit apparaître, sinon rien ne permet de l'accomplir quand le donjon est fermé.
+function StoryFlow.touchable(objective: Objective): Objective
+	local standIn = objective.standIn
+	if objective.type == "dungeon" and standIn ~= nil and StoryFlow.GESTURES[standIn.type] then
+		return standIn
+	end
+	return objective
 end
 
 -- Domaine d'un objectif qui n'écrit pas son `lien`.
@@ -575,6 +586,7 @@ function StoryFlow.pointOf(story: Story, objective: Objective?, count: number): 
 	if objective == nil then
 		return nil
 	end
+	objective = StoryFlow.touchable(objective)
 	if objective.path ~= nil then
 		return story.points[objective.path[count + 1] or ""]
 	end

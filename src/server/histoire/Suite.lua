@@ -225,7 +225,7 @@ local quests: { { any } } = {
 		69,
 		"Le Kourgane",
 		"The Kurgan",
-		{ etape("dungeon", "kourgane", "Le Porte-Soleil ; la voix veut la corne") },
+		{ etape("dungeon", "kourgane_du_premier_khan", "Le Porte-Soleil ; la voix veut la corne") },
 	},
 	{
 		"c4_07",
@@ -562,7 +562,7 @@ local quests: { { any } } = {
 			etape("talk", "port_de_mareval_passeur", "Orsa Venn est là", { "flag:phare=noir" }),
 			etape("talk", "port_marin", "Les pêcheurs sont là", { "flag:phare=rallume" }),
 			etape("talk", "selvent_khane", "Les cavaliers sont là", { "flag:serment=clan" }),
-			etape("dungeon", "crypte", "Le combat"),
+			etape("dungeon", "crypte_des_trois_couronnes", "Le combat"),
 		},
 	},
 	{
