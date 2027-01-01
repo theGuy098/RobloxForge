@@ -1,5 +1,5 @@
 --!nonstrict
--- Chapitre 2 : « La marée ne rend pas tout » (Route de l'Ouest, Port-de-Mareval, Anse-aux-Mouettes, niveaux 30 à 40).
+-- Chapitre 2 : « La marée ne rend pas tout » (Route de l'Ouest, Port-de-Mareval, Anse-aux-Mouettes, niveaux 26 à 40).
 -- La question : que doit-on à ceux qui sont partis ?
 -- SECRET D'AUTEUR : ce chapitre reste côté serveur. Il est assemblé par Chapitre2Recit, et ses textes partent
 -- déjà traduits au joueur, scène par scène : rien n'en est lisible d'avance dans shared/ ou client/.
@@ -27,7 +27,20 @@ function Chapitre2.traversee(donjonsAllumes: boolean): any
 		type = "dungeon",
 		target = "galeries_du_phare",
 		lien = if donjonsAllumes then nil else "donjons",
-		standIn = if donjonsAllumes then nil else { type = "kill", target = "*", count = 12 },
+		standIn = if donjonsAllumes
+			then nil
+			else {
+				type = "kill",
+				target = "*",
+				count = 12,
+				-- Sans repaires sur la côte : on cherche le passage à pied.
+				chasse = "chasse_cote",
+				standIn = {
+					type = "interact",
+					target = "passage_1",
+					path = { "passage_1", "passage_2", "passage_3" },
+				},
+			},
 		label = { "Traverser les Galeries", "Make your way through" },
 	}
 end
@@ -41,7 +54,8 @@ local quests: { any } = {
 	{
 		id = "c2_01",
 		title = { "Le convoi du Couchant", "The Sunset Convoy" },
-		level = 30,
+		level = 26,
+		chasse = "chasse_cote",
 		objectives = {
 			{
 				type = "talk",
@@ -71,12 +85,13 @@ local quests: { any } = {
 				label = { "Découvrir la criée de Mareval", "See the fish market at Mareval" },
 			},
 		},
-		reward = { xp = 1900, ecus = 220 },
+		reward = { xp = 5300, ecus = 220 },
 	},
 	{
 		id = "c2_02",
 		title = { "Le prix du sel", "The Price of Salt" },
-		level = 31,
+		level = 28,
+		chasse = "chasse_cote",
 		objectives = {
 			{
 				type = "talk",
@@ -97,12 +112,13 @@ local quests: { any } = {
 				label = { "Voir la Capitaine Orsa Venn", "Meet Captain Orsa Venn" },
 			},
 		},
-		reward = { xp = 2000, ecus = 300 },
+		reward = { xp = 6500, ecus = 300 },
 	},
 	{
 		id = "c2_03",
 		title = { "Le feu de mer", "The Sea Fire" },
-		level = 33,
+		level = 30,
+		chasse = "chasse_cote",
 		objectives = {
 			{
 				type = "talk",
@@ -122,12 +138,13 @@ local quests: { any } = {
 				label = { "Montrer la lame à Dagur", "Show Dagur the blade" },
 			},
 		},
-		reward = { xp = 2800, ecus = 250 },
+		reward = { xp = 7700, ecus = 250 },
 	},
 	{
 		id = "c2_04",
 		title = { "À marée basse", "At Low Tide" },
-		level = 35,
+		level = 32,
+		chasse = "chasse_cote",
 		objectives = {
 			{
 				type = "reach",
@@ -152,12 +169,13 @@ local quests: { any } = {
 				label = { "Lire le journal de bord", "Read the ship's log" },
 			},
 		},
-		reward = { xp = 2100, ecus = 260 },
+		reward = { xp = 8500, ecus = 260 },
 	},
 	{
 		id = "c2_05",
 		title = { "Le phare éteint", "The Dark Lighthouse" },
-		level = 36,
+		level = 34,
+		chasse = "chasse_cote",
 		objectives = {
 			{
 				type = "talk",
@@ -178,12 +196,13 @@ local quests: { any } = {
 				label = { "Examiner la grande lampe", "Examine the great lamp" },
 			},
 		},
-		reward = { xp = 2200, ecus = 240 },
+		reward = { xp = 9300, ecus = 240 },
 	},
 	{
 		id = "c2_06",
 		title = { "Les Galeries du Phare", "The Lighthouse Galleries" },
-		level = 38,
+		level = 36,
+		chasse = "chasse_cote",
 		objectives = {
 			{
 				type = "reach",
@@ -198,12 +217,13 @@ local quests: { any } = {
 				label = { "Ouvrir le registre de livraisons", "Open the delivery book" },
 			},
 		},
-		reward = { xp = 2600, ecus = 300 },
+		reward = { xp = 10200, ecus = 300 },
 	},
 	{
 		id = "c2_07",
 		title = { "Rallumer", "Lighting It Again" },
-		level = 39,
+		level = 38,
+		chasse = "chasse_cote",
 		objectives = {
 			{
 				type = "talk",
@@ -225,12 +245,13 @@ local quests: { any } = {
 				label = { "Décider, en haut du phare", "Decide, at the top of the lighthouse" },
 			},
 		},
-		reward = { xp = 2000, ecus = 200 },
+		reward = { xp = 5300, ecus = 200 },
 	},
 	{
 		id = "c2_08",
 		title = { "L'homme qui revient", "The Man Who Comes Back" },
-		level = 40,
+		level = 39,
+		chasse = "chasse_cote",
 		objectives = {
 			{
 				type = "talk",
@@ -265,7 +286,7 @@ local quests: { any } = {
 				label = { "Rentrer chez Haldren", "Go home to Haldren" },
 			},
 		},
-		reward = { xp = 3400, ecus = 350 },
+		reward = { xp = 12200, ecus = 350 },
 	},
 } :: any -- (le vérificateur de types se perd dans ces grandes tables ; les tests les contrôlent)
 
@@ -970,6 +991,20 @@ Chapitre2.points = {
 	pied_du_phare = at(-27000, 3500, "regarder", "Phare des Brisants", "Breakers Lighthouse"),
 	lanterne_du_phare = at(-27010, 3490, "travailler", "La grande lampe", "The great lamp"),
 	registre_des_livraisons = at(-26990, 3520, "regarder", "Une niche sèche", "A dry alcove"),
+	-- Remplaçant de la traversée des Galeries, quand il n'y a rien à chasser.
+	passage_1 = at(-27040, 3540, "suivre", "Vanne basse", "Low sluice"),
+	passage_2 = at(-27080, 3500, "suivre", "Deuxième vanne", "Second sluice"),
+	passage_3 = at(-27040, 3460, "suivre", "Dernière vanne", "Last sluice"),
+}
+
+-- Retour offert à la fin d'une scène (drapeau `histoireSecours`) : les longs chemins déjà parcourus ne se refont pas à
+-- pied. `when` : la première destination dont les conditions passent.
+Chapitre2.retours = {
+	c1_aube = { { x = -942, z = -975, y = 117 } }, -- la Tour, à Auréval
+	c2_oreline = { { x = -25300, z = 11945, y = 3 } }, -- l'Anse-aux-Mouettes
+	c2_wenna = { { x = -27480, z = 1045, y = 57 } }, -- Mareval
+	c2_orsa = { { x = -25320, z = 11935, y = 3 } },
+	c2_chanson = { { x = -250, z = 7150, y = 74 } }, -- le Val d'Aube
 }
 
 Chapitre2.reperes = {

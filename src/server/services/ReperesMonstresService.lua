@@ -23,6 +23,7 @@ local Equilibrage = require(Shared.data.monstres.equilibrage)
 local Reapparition = require(Shared.data.donjons.Reapparition)
 local ReperesData = require(Shared.data.ReperesMonstresData)
 local Routes = require(Shared.data.ReperesMonstresRoutes)
+local Cote = require(Shared.data.ReperesMonstresCote)
 local Retires = require(Shared.data.monstres.retires)
 local ReperesMonstres = require(Shared.logic.ReperesMonstres)
 local Activite = require(Shared.logic.ReperesMonstresActivite)
@@ -645,7 +646,7 @@ end
 
 -- Calcule les repaires des zones allumées et prêtes. Rend leurs traces avec celles de la région.
 local function preparerRoutes(graine: number, traces: { ReperesMonstres.Trace })
-	for _, zone in Routes.zones do
+	for _, zone in Cote.avecRoutes() do
 		local features = ServerConfig.features :: any
 		if features[zone.drapeau] ~= true or not Routes.zonePrete(zone) then
 			continue

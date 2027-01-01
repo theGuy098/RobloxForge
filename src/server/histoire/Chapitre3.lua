@@ -1,5 +1,5 @@
 --!nonstrict
--- Chapitre 3 : « Ceux qu'on n'a pas enterrés » (Basses-Fanges, Croquevase, niveaux 42 à 56).
+-- Chapitre 3 : « Ceux qu'on n'a pas enterrés » (Basses-Fanges, Croquevase, niveaux 41 à 55).
 -- La question : garde-t-on ses morts pour eux, ou pour soi ?
 -- SECRET D'AUTEUR : ce chapitre reste côté serveur. Il est assemblé par Chapitre2Recit, et ses textes partent
 -- déjà traduits au joueur, scène par scène : rien n'en est lisible d'avance dans shared/ ou client/.
@@ -19,7 +19,8 @@ local quests: { any } = {
 	{
 		id = "c3_01",
 		title = { "La gorge", "The Gorge" },
-		level = 42,
+		level = 41,
+		chasse = "chasse_cote",
 		objectives = {
 			{
 				type = "reach",
@@ -39,12 +40,13 @@ local quests: { any } = {
 				label = { "Suivre le sentier à pied", "Follow the footpath" },
 			},
 		},
-		reward = { xp = 2900, ecus = 280 },
+		reward = { xp = 6000, ecus = 280 },
 	},
 	{
 		id = "c3_02",
 		title = { "La ville dans la souche", "The Town in the Stump" },
-		level = 43,
+		level = 42,
+		chasse = "chasse_cote",
 		objectives = {
 			{
 				type = "reach",
@@ -64,12 +66,13 @@ local quests: { any } = {
 				label = { "Poser la main sur l'écorce", "Lay your hand on the bark" },
 			},
 		},
-		reward = { xp = 3000, ecus = 300 },
+		reward = { xp = 13000, ecus = 300 },
 	},
 	{
 		id = "c3_03",
 		title = { "Le feu de vase", "The Mud Fire" },
-		level = 45,
+		level = 44,
+		chasse = "chasse_cote",
 		objectives = {
 			{
 				type = "talk",
@@ -80,6 +83,10 @@ local quests: { any } = {
 			{
 				type = "craft",
 				target = "potion_soin",
+				-- Aucun établi à Croquevase : le bain se prépare au feu d'Ysmé (`etabli_croquevase` jamais prêt). Le jour où
+				-- la souche a son établi, ce remplaçant disparaît.
+				lien = "etabli_croquevase",
+				standIn = { type = "interact", target = "bain_d_ysme" },
 				label = { "Préparer un bain de soin", "Brew a healing draught" },
 			},
 			{
@@ -89,12 +96,13 @@ local quests: { any } = {
 				label = { "Tremper le masque dans la vase", "Dip the mask in the mud" },
 			},
 		},
-		reward = { xp = 3300, ecus = 320 },
+		reward = { xp = 14000, ecus = 320 },
 	},
 	{
 		id = "c3_04",
 		title = { "Des noms sur l'eau", "Names on the Water" },
-		level = 48,
+		level = 46,
+		chasse = "chasse_cote",
 		objectives = {
 			{
 				type = "talk",
@@ -115,12 +123,13 @@ local quests: { any } = {
 				label = { "Écouter l'eau", "Listen to the water" },
 			},
 		},
-		reward = { xp = 3500, ecus = 340 },
+		reward = { xp = 15600, ecus = 340 },
 	},
 	{
 		id = "c3_05",
 		title = { "Le prix d'un secret", "The Price of a Secret" },
-		level = 50,
+		level = 48,
+		chasse = "chasse_cote",
 		objectives = {
 			{
 				type = "talk",
@@ -135,12 +144,13 @@ local quests: { any } = {
 				label = { "Voir la lanterne oubliée", "See the forgotten lantern" },
 			},
 		},
-		reward = { xp = 3600, ecus = 360 },
+		reward = { xp = 16200, ecus = 360 },
 	},
 	{
 		id = "c3_06",
 		title = { "Le Marais des Noyés", "The Marsh of the Drowned" },
-		level = 53,
+		level = 50,
+		chasse = "chasse_cote",
 		objectives = {
 			{
 				type = "reach",
@@ -150,7 +160,18 @@ local quests: { any } = {
 			{
 				type = "dungeon",
 				target = "marais_des_noyes",
-				standIn = { type = "kill", target = "*", count = 14 },
+				standIn = {
+					type = "kill",
+					target = "*",
+					count = 14,
+					-- Sans repaires dans les Fanges : on passe les gués à pied.
+					chasse = "chasse_cote",
+					standIn = {
+						type = "interact",
+						target = "gue_1",
+						path = { "gue_1", "gue_2", "gue_3" },
+					},
+				},
 				label = { "Traverser le marais", "Make your way through the marsh" },
 			},
 			{
@@ -160,12 +181,13 @@ local quests: { any } = {
 				label = { "Approcher la barque", "Go to the boat" },
 			},
 		},
-		reward = { xp = 4500, ecus = 420 },
+		reward = { xp = 17300, ecus = 420 },
 	},
 	{
 		id = "c3_07",
 		title = { "Prêter l'oreille", "Lending an Ear" },
-		level = 55,
+		level = 52,
+		chasse = "chasse_cote",
 		objectives = {
 			{
 				type = "reach",
@@ -185,12 +207,13 @@ local quests: { any } = {
 				label = { "Répondre aux Murmurants", "Give the Murmurers your answer" },
 			},
 		},
-		reward = { xp = 3800, ecus = 380 },
+		reward = { xp = 19100, ecus = 380 },
 	},
 	{
 		id = "c3_08",
 		title = { "La même brûlure", "The Same Burn" },
-		level = 56,
+		level = 54,
+		chasse = "chasse_cote",
 		objectives = {
 			{
 				type = "talk",
@@ -219,7 +242,7 @@ local quests: { any } = {
 				label = { "Regarder l'étagère du haut", "Look at the top shelf" },
 			},
 		},
-		reward = { xp = 4000, ecus = 400 },
+		reward = { xp = 10000, ecus = 400 },
 	},
 } :: any -- (le vérificateur de types se perd dans ces grandes tables ; les tests les contrôlent)
 
@@ -766,6 +789,11 @@ Chapitre3.points = {
 	lanterne_des_eaux_2 = at(17540, 17000, "lacher", "Deuxième lanterne", "Second lantern"),
 	lanterne_des_eaux_3 = at(17580, 17040, "lacher", "Troisième lanterne", "Third lantern"),
 	eau_des_noms = at(17620, 17080, "ecouter", "L'eau qui parle", "The speaking water"),
+	bain_d_ysme = at(17305, 16600, "travailler", "Le feu d'Ysmé", "Ysmé's fire"),
+	-- Gués du marais (remplaçant de sa traversée, quand il n'y a rien à chasser)
+	gue_1 = at(20410, 19405, "suivre", "Premier gué", "First ford"),
+	gue_2 = at(20415, 19415, "suivre", "Deuxième gué", "Second ford"),
+	gue_3 = at(20425, 19425, "suivre", "Dernier gué", "Last ford"),
 	-- Auréval, Ville Basse
 	lanterne_oubliee = at(-1200, -790, "regarder", "Échoppe fermée", "Shuttered shop"),
 	-- Marais des Noyés
@@ -781,6 +809,18 @@ Chapitre3.points = {
 		fr = "L'étagère du haut",
 		en = "The top shelf",
 	},
+}
+
+-- Retours (voir Chapitre2.retours).
+Chapitre3.retours = {
+	c3_noms = { { x = -1180, z = -805, y = 115 } }, -- la Ville Basse d'Auréval
+	c3_lanterne_oubliee = { { x = 17300, z = 16600, y = 25 } }, -- Croquevase
+	c3_oreille = {
+		{ x = -950, z = -10675, y = 41, when = { "flag:cachette=dite" } }, -- Hautépine
+		{ x = -27455, z = 990, y = 55 }, -- Mareval
+	},
+	c3_aubin = { { x = -250, z = 7150, y = 74 } },
+	c3_ronan = { { x = -250, z = 7150, y = 74 } },
 }
 
 Chapitre3.reperes = {

@@ -111,7 +111,7 @@ return function()
 			end
 		)
 
-		it("quatre clefs ajoutent une règle et son défaut, une seule fois", function()
+		it("neuf clefs ajoutent une règle et son défaut, une seule fois", function()
 			local compte = 0
 			for secteur, r in ProgressionData.arbre.clefs do
 				compte += 1
@@ -132,7 +132,7 @@ return function()
 				end
 				assert(bon > 0 and mauvais > 0, `clef {secteur} sans défaut`)
 			end
-			expect(compte <= 4).to.equal(true)
+			expect(compte).to.equal(9) -- restent les clefs de métier : 2, 6 et 12
 			local tout = {}
 			for anneau = 1, 25 do
 				table.insert(tout, Arbre.id(anneau, 3, 2))

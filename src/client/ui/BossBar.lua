@@ -9,6 +9,7 @@ local Workspace = game:GetService("Workspace")
 local Strings = require(ReplicatedStorage:WaitForChild("Shared").data.Strings)
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Noms = require(Shared.data.noms.Noms)
 local HudLayout = require(Shared.logic.HudLayout)
 local ServerConfig = require(Shared.data.ServerConfig)
 local HudCurtain = require(script.Parent.HudCurtain)
@@ -162,7 +163,7 @@ function BossBar.start()
 				shownName, shownLevel, shownLanguage = name, level, language
 				title.Text = Strings.get(
 					"interfaces_boss_titre",
-					name or Strings.get("interfaces_boss_nom"),
+					if name then Noms.dire(name :: string) else Strings.get("interfaces_boss_nom"),
 					tostring(level or "?")
 				)
 			end

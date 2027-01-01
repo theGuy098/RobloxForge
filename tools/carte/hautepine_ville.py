@@ -22,13 +22,15 @@ from scipy import ndimage as ndi
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "villes"))
 import brechemoulin_ville as bm  # Rect, monde
+import couverture as cv
 import importer_modeles as imp
 import sylve_plan as sylve
 
 R = imp.RACINE
 DOSSIER = R / "docs/plans_villes/hautepine"
 IMAGE = R / "art/preview/carte/hautepine_plan.png"
-PAQUET = R / "art/export/envoi/pose/hautepine_ville.rbxm"
+LOTS = R / "art/export/envoi/pose"
+PAQUET = LOTS / "hautepine_ville.rbxm"
 RECTANGLE = (-2816, 896, -12672, -8832)  # docs/refonte/RELIEF_VILLES.md
 CADRE = (-1810, -340, -11310, -10130)  # x0, x1, z0, z1 : la ville, pour les contrôles à pied et l'image
 PLAFOND = 500_000  # triangles vus d'une rue (docs/refonte/TERRITOIRES.md)
@@ -38,8 +40,10 @@ DECOR = {"tas_de_bois": "val_daube_champs", "brouette_outils": "val_daube_champs
          "puits_village": "val_daube_village", "etal_fruits_village": "val_daube_village",
          "etal_soupe": "val_daube_village", "pont_midi": "val_daube_route", "vieux_chene_hautepine": "arbres_villes"}
 ESCALIER = "hautepine_passerelle_escalier"
+PIN = "pin_sylvestre_droit"  # le « pin noir » du plan n'a pas de modèle à trois distances
 # Terrasses à 6 studs dont la rambarde attend une passerelle (`raccords` du manifeste) : un escalier à chacune.
 RACCORDS = ["auberge_hautepine", "clocher_brume", "pavillon_chasse"]
+FEUILLUS = set(sylve.FORET + sylve.JEUNES) | {"frene_b"}
 
 # data/ServicesVilleData.hautepine et data/histoire/Chapitre1 (postes, gens, points) : recopiés, puis contrôlés.
 SERVICES = {"coffre": (-1096.4, -10768.5), "passeur": (-1104.0, -10616.0), "poste": (-1204.0, -10353.3)}
@@ -49,7 +53,7 @@ OBJETS = {"dortoir (dix_lits)": (-1058, -10716), "vieux_chene (récit)": (-910, 
           "bois tombé 3": (-852, -10660), "trace 1": (-790, -10840), "trace 2": (-670, -10910), "trace 3": (-530, -10960),
           "affût de Rédan": (-560, -10950)}
 # Positions à corriger (lignes dans la note de branchement) : contrôlées à la place des anciennes.
-CORRIGE = {}
+CORRIGE = {"Maëlis (poste)": (-966, -10692), "trace 2": (-673, -10904)}
 BOIS_FIXES = [(-560, -10700), (-520, -10820), (-600, -10560), (-470, -10640)]  # GatherRegions.marches_sylvestres
 EMPLACE = {"coffre": (-4, 4, -2.25, 2.1), "passeur": (-5.05, 5.04, -2.25, 2.3), "poste": (-2.74, 3.65, -2.78, 2.68),
            "marche": (-4.7, 4.7, -3.94, 2.42)}  # data/MobilierServicesData
@@ -160,6 +164,13 @@ def finir(v):
     v.arbres = [a for a in v.arbres if not any(r.touche(bm.Rect(a[1], a[2], 1, 0, 3, 3)) for r in bloqueurs + fixes)]
     v.arbres_retires = avant - len(v.arbres)
     v.escaliers = len(escaliers)
+    # Grands arbres et pins, en attente dans le plan : le modèle livré, proche des rues ou lointain.
+    for a in v.arbres:
+        if a[5] == "moyen" and v.acces[v.case(a[1], a[2])] >= 30:  # budget : le feuillu moyen pèse sept lointains
+            a[5] = "loin"
+        if a[5] == "attend":
+            a[0] = PIN if a[0] == "Arbre_pin_noir_v2_02" else a[0]
+            a[5] = "moyen" if v.acces[v.case(a[1], a[2])] < 45 else "loin"
 
 
 FICHES = {}
@@ -288,9 +299,10 @@ def atteint(vu, x, z, rayon=3):
     return bool(vu[max(j - rayon, 0):j + rayon + 1, max(i - rayon, 0):i + rayon + 1].any())
 
 
-def chutes(boites, pas=0.5):
+def chutes(boites, pas=0.5, maille=None):
     """Bords de plancher sans garde-corps, à pied depuis le sol : (longueur en studs, hauteur, centre x, z) par bord.
-    Boîtes (centre, taille, rotation, genre) en repère du jeu, sol à y = 0."""
+    Boîtes (centre, taille, rotation, genre) en repère du jeu, sol à y = 0. `maille` : points semés sur les pièces en
+    collision de maillage (nx3) ; une rambarde visible sans boîte arrête ainsi le joueur, comme dans Studio."""
     coins = []
     for c, t, rot, _ in boites:
         e = np.abs(rot) @ (t / 2)
@@ -334,6 +346,12 @@ def chutes(boites, pas=0.5):
             r.append((fusion, [w for k, (_, w) in enumerate(fusion) if k + 1 == len(fusion) or fusion[k + 1][0] - w >= 4.5]))
         sols.append(r)
     nz, nx = len(gz), len(gx)
+    garde = {}
+    if maille is not None:
+        i = np.floor((maille[:, 0] - a[0]) / pas + 0.5).astype(int)
+        j = np.floor((maille[:, 2] - a[2]) / pas + 0.5).astype(int)
+        for q in np.nonzero((i >= 0) & (i < nx) & (j >= 0) & (j < nz))[0]:
+            garde.setdefault((int(j[q]), int(i[q])), []).append(float(maille[q, 1]))
     vu, file, bords = set(), deque(), {}
     for j in range(nz):
         for i in (0, nx - 1):
@@ -350,8 +368,15 @@ def chutes(boites, pas=0.5):
             if monte:
                 n = max(monte)
             elif not bloque:
+                # Un plancher continue sous un plafond bas (cloche) : on n'y passe pas, mais on n'y tombe pas.
+                if h >= 3 and any(abs(w - h) <= 1.25 for _, w in fusion):
+                    continue
                 n = max((w for w in hauts if w <= h + 1.25), default=0.0)
                 if h >= 3 and h - n >= 3:
+                    # Une rambarde à une case près (le personnage a 1 stud de rayon) empêche la chute.
+                    if any(h + 1.6 < y < h + 4.0 for u in (-1, 0, 1) for w in (-1, 0, 1)
+                           for y in garde.get((bj + u, bi + w), ())):
+                        continue
                     bords[(bj, bi)] = h
             else:
                 continue
@@ -367,23 +392,118 @@ def chutes(boites, pas=0.5):
     for k in range(1, n + 1):
         j, i = np.nonzero(ids == k)
         if len(j) * pas >= 1.5:
-            out.append((len(j) * pas, max(bords[(q, r)] for q, r in zip(j, i)), float(gx[i].mean()), float(gz[j].mean())))
+            out.append((len(j) * pas, max(bords[(q, r)] for q, r in zip(j, i)), float(gx[i].mean()), float(gz[j].mean()),
+                        [(float(gx[r]), float(bords[(q, r)]), float(gz[q])) for q, r in zip(j, i)]))
     return out
+
+
+# Garde-corps à ajouter là où le modèle n'a ni boîte ni rambarde : (pied, pied) d'un côté à l'autre, repère du modèle.
+# Le poseur les bâtit en bois (lisse, potelets) avec une paroi invisible de HAUT studs ; ils comptent dans le contrôle.
+HAUT, EPAIS = 6.0, 0.6  # la lisse visible est à 3,5 ; la paroi monte plus haut pour qu'on ne grimpe pas dessus
+GARDES = {
+    "auberge_hautepine": [((5.1, 3.45, -3.55), (8.3, 5.37, -3.55)), ((6.6, 5.7, -3.0), (8.2, 7.7, -3.0))],
+    "clocher_brume": [((-1.4, 47.6, -9.2), (5.9, 47.6, -9.2)), ((6.25, 6.0, -3.0), (9.75, 6.0, -3.0))],
+}
+
+
+def paroi(a, b):
+    """Boîte (centre, taille, rotation, genre) d'un garde-corps droit ou en pente."""
+    a, b = np.array(a, float), np.array(b, float)
+    d = b - a
+    u = d / np.linalg.norm(d)
+    haut = np.array([0.0, 1.0, 0.0]) - u * u[1]
+    haut /= np.linalg.norm(haut)
+    return ((a + b) / 2 + haut * HAUT / 2, np.array([np.linalg.norm(d), HAUT, EPAIS]),
+            np.column_stack([u, haut, np.cross(u, haut)]), "bloc")
+
+
+def gardes_monde(poses):
+    """{x, y, z des deux pieds} de chaque garde-corps, à sa place dans la ville."""
+    out = []
+    for p in poses:
+        for a, b in GARDES.get(p.nom, []):
+            q = []
+            for x, y, z in (a, b):
+                wx, wz = bm.monde(p.x, p.z, p.lacet, x, z)
+                q += [round(wx, 2), round(p.y - p.f["sol"] + y, 2), round(wz, 2)]
+            out.append(q)
+    return out
+
+
+def solides_maillage():
+    """{modèle: pièces en collision de maillage}, d'après les lots réellement fabriqués."""
+    out = {}
+    for f in sorted((R / "art/export/envoi/pose").glob("hautepine_[0-9].json")):
+        for x in json.loads(f.read_text(encoding="utf-8")):
+            out[x["nom"]] = {p["nom"] for p in x["pieces"] if p["solidite"] == "maillage"}
+    return out
+
+
+def maille(nom, solides):
+    """Points semés sur les pièces en maillage d'un modèle et de son intérieur."""
+    d, points = domaine_de(nom), []
+    for x in imp.manifeste(d)["modeles"]:
+        if x["nom"] in (nom, nom + "_interieur"):
+            for piece, t in cv.triangles(imp.CARTE / d / x.get("fichier", x["nom"] + ".glb")).items():
+                if piece in solides.get(x["nom"], ()):
+                    points.append(cv.semer(t, 150_000, np.random.default_rng(1))[1])
+    return np.concatenate(points) if points else np.empty((0, 3))
 
 
 def chutes_des_modeles():
     """Chaque modèle habité, puis chaque terrasse à raccord avec ses escaliers."""
-    out = {}
-    for nom in sorted(n for n in FICHES if domaine_de(n) == "hautepine"):
+    out, solides = {}, solides_maillage()
+    # L'escalier seul finit dans le vide par dessein : il n'est posé que contre un raccord, contrôlé avec son bâtiment.
+    for nom in sorted(n for n in FICHES if domaine_de(n) == "hautepine" and n != ESCALIER):
         boites = list(FICHES[nom]["boites"])
+        points = [maille(nom, solides)]
         if nom in RACCORDS:
             for (rx, rz), lacet, (nx, nz) in raccords_monde(nom, 0, 0, 0):
                 co, si = math.cos(math.radians(lacet)), math.sin(math.radians(lacet))
                 tour = np.array([[co, 0, si], [0, 1, 0], [-si, 0, co]])
                 o = np.array([rx + 8 * nx, 0, rz + 8 * nz])
                 boites += [(tour @ c + o, t, tour @ rot, g) for c, t, rot, g in fiche(ESCALIER)["boites"]]
-        out[nom] = chutes(boites)
+                points.append(maille(ESCALIER, solides) @ tour.T + o)
+        boites += [paroi(a, b) for a, b in GARDES.get(nom, [])]
+        out[nom] = chutes(boites, maille=np.concatenate(points))
     return {n: c for n, c in out.items() if c}
+
+
+def grands():
+    """{modèle: triangles posés par niveau}, lus dans le lot des arbres."""
+    t = {x["nom"]: x["triangles"] for x in json.loads((LOTS / "hautepine_arbres.json").read_text(encoding="utf-8"))}
+    return {n: {"moyen": t[n + "_LOD1"], "loin": t[n + "_LOD2"]} for n in t if n + "_LOD1" in t}
+
+
+def controler_lots(v):
+    """Chaque modèle posé (bâtiment, intérieur, vantail, arbre) est dans un lot, et chaque GLB pas encore en ligne
+    est dans un fichier à envoyer, à jour."""
+    fautes, fiches, envois = [], {}, {}
+    for f in sorted(LOTS.glob("hautepine_*.json")):
+        if f.stem.endswith("_maillages"):
+            for cle, sha in json.loads(f.read_text(encoding="utf-8")).items():
+                envois[cle] = sha
+                if imp.empreinte(imp.CARTE / cle) != sha:
+                    fautes.append(f"{cle} a changé depuis {f.stem} : relancer hautepine_lots.py")
+        else:
+            fiches |= {x["nom"]: x for x in json.loads(f.read_text(encoding="utf-8"))}
+    voulus = {q["nom"] for q in v.poses}
+    for m, _, _, _, _, niveau in v.arbres:
+        if m in FEUILLUS:
+            continue  # ServerStorage.ArbresPetitesFeuilles, déjà dans la place
+        voulus.add(m + ("_LOD1" if niveau == "moyen" else "_LOD2"))
+    for nom in list(voulus):
+        x = fiches.get(nom, {})
+        voulus |= set(x.get("interieurs", [])) | {p["vantail"] for p in x.get("portes", [])}
+    for nom in list(voulus):
+        voulus |= {p["vantail"] for p in fiches.get(nom, {}).get("portes", [])}
+    fautes += [f"posé mais dans aucun lot : {n}" for n in sorted(voulus - set(fiches))]
+    empreintes = {s[:12] for s in envois.values()}
+    fautes += [f"ni en ligne ni dans un fichier à envoyer : {n}" for n in sorted(voulus & set(fiches))
+               if not fiches[n]["id"] and fiches[n]["empreinte"] not in empreintes]
+    cles = [q["cle"] for q in v.poses]
+    fautes += [f"clé en double : {c}" for c in sorted({c for c in cles if cles.count(c) > 1})]
+    return fautes, len(voulus)
 
 
 def triangles(v, poses, oeil, cap):
@@ -406,16 +526,10 @@ def triangles(v, poses, oeil, cap):
         if d is not None:
             total += p.f["tris"][0 if d < 150 else 1 if d < 350 else 2] + (p.f["dedans"] if d < 90 else 0)
     ARBRE = {"moyen": 3200, "loin": 470}  # VegetationContinentData.triangles, feuillus
-    GRAND = {"hautepine_grand_arbre_a": (1074, 184), "hautepine_grand_arbre_b": (960, 212),
-             "hautepine_grand_arbre_c": (886, 184), "Arbre_pin_noir_v2_02": (860, 282)}
+    GRAND = grands()
     for m, x, z, _, _, niveau in v.arbres:
-        d = vu(x, z, 10)
-        if d is None:
-            continue
-        if m in GRAND:
-            total += GRAND[m][0 if d < 150 else 1]
-        else:
-            total += ARBRE["moyen" if niveau == "moyen" and d < 260 else "loin"]
+        if vu(x, z, 10) is not None:
+            total += GRAND.get(m, ARBRE)[niveau]
     return total
 
 
@@ -544,7 +658,8 @@ def paqueter(v, tampon):
         # Le Poseur donne l'origine à y - niveau_sol ; les hauteurs du plan sont des sols, sauf le pont (son origine).
         y = q["y"] + (fiche(q["nom"])["sol"] if q["nom"] == "pont_midi" else 0)
         lignes.append(f"{q['nom']} {q['x']:.2f} {q['z']:.2f} {q['lacet']:g} y={y:.2f} sol=garder cle={q['cle']}")
-    donnees = {"poses": lignes, "teintes": teintes, "arbres": v.arbres}
+    donnees = {"poses": lignes, "teintes": teintes, "arbres": v.arbres,
+               "gardes": gardes_monde([Pose(q) for q in v.poses])}
     DOSSIER.mkdir(parents=True, exist_ok=True)
     imp.ecrire(DOSSIER / "pose.json", json.dumps(donnees, ensure_ascii=False, separators=(",\n", ":")))
     relief = couper(base64.b64encode(octets.tobytes()).decode())
@@ -567,9 +682,11 @@ def main():
         v = construire(tampon)
         poses = [Pose(q) for q in v.poses]
         fautes, avis, vu, _, loin = controler(v, poses)
+        manquants, modeles_poses = controler_lots(v)
+        fautes += manquants
         for nom, c in chutes_des_modeles().items():
             fautes.append(f"plancher sans garde-corps, {nom} : "
-                          + ", ".join(f"{l:.1f} studs à {h:.1f} de haut vers ({x:.0f}, {z:.0f})" for l, h, x, z in c))
+                          + ", ".join(f"{l:.1f} studs à {h:.1f} de haut vers ({x:.0f}, {z:.0f})" for l, h, x, z, _ in c))
         vues = {"arrivée, vers le nord": ((-1245, -10300), 20), "Porte de la Sylve": ((-1180, -10420), 25),
                 "place, vers le nord": ((-1020, -10730), 0), "place, vers l'est": ((-1040, -10780), 90),
                 "place, vers l'ouest": ((-960, -10780), 270), "Allée, vers la tribune": ((-1100, -10820), 300)}
@@ -579,6 +696,8 @@ def main():
                 fautes.append(f"{k} triangles vus ({n}), plafond {PLAFOND}")
         dessiner(v, poses, vu)
         noms = paqueter(v, tampon)
+        gardes = len(gardes_monde(poses))
+    print(f"{modeles_poses} modèles différents à poser, tous cherchés dans les lots ; {gardes} garde-corps ajoutés")
     print(f"{len(v.poses)} poses dont {v.escaliers} escaliers ajoutés ({len(v.retires)} petits décors retirés) ; "
           f"{len(v.arbres)} arbres ({v.arbres_retires} retirés) ; plus loin du centre {loin:.0f} (repaires à 1 750 et plus)")
     print("triangles vus : " + " ; ".join(f"{n} {k}" for n, k in tris.items()))

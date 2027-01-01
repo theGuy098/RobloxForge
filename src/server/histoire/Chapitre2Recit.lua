@@ -43,7 +43,14 @@ local function assemble(): any
 			Lieux.centres[id] = centre
 		end
 	end
-	return RecitComplet.complete(Recit.build({ Prologue, Chapitre1, Chapitre2, Chapitre3 }))
+	local story = RecitComplet.complete(Recit.build({ Prologue, Chapitre1, Chapitre2, Chapitre3 }))
+	story.retours = {}
+	for _, chapitre in { Chapitre2, Chapitre3 } do
+		for scene, retours in chapitre.retours do
+			story.retours[scene] = retours
+		end
+	end
+	return story
 end
 
 local Chapitre2Recit = assemble()

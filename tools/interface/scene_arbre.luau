@@ -200,4 +200,48 @@ scene("arbre_achat", function(w)
 	assert(#achats == 1, "achat par appui maintenu : " .. #achats)
 end)
 
+-- Une technique prise : la fiche nomme la compétence et dit dans quelle case elle est.
+scene("arbre_technique", function(w)
+	local list = {}
+	for anneau = 1, 6 do
+		table.insert(list, `{anneau}.1.2`)
+	end
+	monte(w, vue(list, 30), 30)
+	toucher(w, w.texte("arbre_proche"))
+	toucher(w, w.texte("arbre_recentrer"))
+	-- La case dépend de la classe du joueur d'essai : n'importe laquelle des quatre.
+	local function lu()
+		for _, e in w.controle.affiches(w) do
+			for case = 1, 4 do
+				local attendu = string.format(w.texte("arbre_tech_case"), case)
+				if e.node:IsA("TextLabel") and e.node.Text == attendu then
+					return true
+				end
+			end
+		end
+		return false
+	end
+	-- « Recentrer » met le dernier nœud pris (la technique 6.1.2) au milieu de la toile.
+	local toile
+	for _, e in w.controle.affiches(w) do
+		if e.node.Name == "Toile" then
+			toile = e.node
+		end
+	end
+	local milieu = toile.AbsolutePosition + toile.AbsoluteSize / 2
+	local centre, proche = nil, math.huge
+	for _, e in w.controle.affiches(w) do
+		local n = e.node
+		if n:IsA("TextButton") and n.Parent.Parent and n.Parent.Parent.Name == "Toile" then
+			local ecart = (n.AbsolutePosition + n.AbsoluteSize / 2 - milieu).Magnitude
+			if ecart < proche then
+				centre, proche = n, ecart
+			end
+		end
+	end
+	w.fire(centre, "Activated")
+	w.avance(0.3)
+	assert(lu(), "la fiche de la technique ne dit pas sa case")
+end)
+
 return noms
