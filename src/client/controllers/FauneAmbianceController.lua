@@ -45,6 +45,9 @@ local FISH_COLOR = Color3.fromRGB(70, 90, 100)
 -- Les échassiers n'ont qu'une pose de vol (ailes ouvertes, pattes en arrière) : posés, ils seraient couchés au sol.
 local NO_STANDING = { echassier = true }
 local VIVANT = (ServerConfig.features :: any).animMonstres == true
+-- Drapeau `petitsObjets3d` : échassier debout quand son modèle est installé, et seuls les animaux à l'écran bougent.
+local PETITS = (ServerConfig.features :: any).petitsObjets3d == true
+local EN_VUE = 0.35 -- cosinus de l'angle avec le regard : un peu plus large que l'écran
 
 -- Un individu : son modèle articulé, ou le volume d'un poisson.
 type Body = {
@@ -124,7 +127,19 @@ end
 local function templateOf(species: any): Model?
 	local templates = ReplicatedStorage:FindFirstChild("MonsterVisuals")
 	local template = templates and templates:FindFirstChild(species.id)
+	if PETITS and species.kind == "echassier" and templates ~= nil then
+		template = templates:FindFirstChild(species.id .. "_debout") or template
+	end
 	return if template ~= nil and template:IsA("Model") then template else nil
+end
+
+-- Vrai si l'espèce peut se tenir posée : un échassier n'a qu'un modèle de vol, sauf son modèle debout.
+local function canStand(species: any): boolean
+	if not NO_STANDING[species.kind] then
+		return true
+	end
+	local template = if PETITS then templateOf(species) else nil
+	return template ~= nil and string.sub(template.Name, -7) == "_debout"
 end
 
 local function makeFish(): Part
@@ -166,12 +181,17 @@ local function makeBody(species: any, phase: number): Body?
 	end
 	local rig = ModelAnimator.new(model)
 	local def = Catalogue[species.id]
-	local animParams = if def ~= nil then table.clone(def.animParams) else nil
+	-- Le modèle debout a un squelette de bipède : les réglages de vol du catalogue ne le concernent pas.
+	local debout = string.sub(template.Name, -7) == "_debout"
+	local animParams = if def ~= nil and not debout then table.clone(def.animParams) else nil
 	local gestes = GestesAnimaux[species.id]
 	if animParams ~= nil and gestes ~= nil and gestes.fuite then
 		animParams.allure = "fuite" -- course = galop tête haute
 	end
-	local morphotype = if def ~= nil then def.morphotype else "Quadrupede"
+	local morphotype = if debout
+		then "Bipede"
+		elseif def ~= nil then def.morphotype
+		else "Quadrupede"
 	local params: any = Poses.params(morphotype, animParams, phase)
 	if VIVANT then
 		params.vivant = true
@@ -211,7 +231,10 @@ local function place(group: Group, dt: number)
 		if dt > 0 then
 			local clock = os.clock()
 			local flying = body.morphotype == "Volant"
-			local anim = if running then "course" else "repos"
+			-- Un échassier debout s'envole pattes pendantes, sans marcher en l'air.
+			local anim = if running and not (PETITS and species.kind == "echassier")
+				then "course"
+				else "repos"
 			if running then
 				local stride = Poses.foulee(body.morphotype, "course", rig.hauteur, body.params)
 				body.cycles += species.speed * dt / math.max(stride, 0.1)
@@ -264,7 +287,7 @@ local function spawnGroup(spawn: FauneAmbiance.Spawn)
 		groups[key] ~= nil
 		or (scared[key] or 0) > os.clock()
 		or folder == nil
-		or NO_STANDING[species.kind]
+		or not canStand(species)
 		or (species.kind ~= "poisson" and templateOf(species) == nil)
 	then
 		return
@@ -371,6 +394,16 @@ local function flee(group: Group, px: number, pz: number, dt: number)
 	end
 end
 
+-- Devant la caméra (sans caméra : oui).
+local function onScreen(x: number, y: number, z: number): boolean
+	local camera = Workspace.CurrentCamera
+	if camera == nil then
+		return true
+	end
+	local to = Vector3.new(x, y, z) - camera.CFrame.Position
+	return to.Magnitude < 8 or to.Unit:Dot(camera.CFrame.LookVector) > EN_VUE
+end
+
 local function decide(px: number, pz: number, speed: number, airborne: boolean)
 	local noise = FauneAmbiance.noiseRadius(cfg, speed, airborne, false)
 	local now, clock = hour(), os.clock()
@@ -390,7 +423,15 @@ local function decide(px: number, pz: number, speed: number, airborne: boolean)
 			group.yaw = math.atan2(px - group.x, pz - group.z) + math.pi
 		end
 		group.mode = mode
-		table.insert(list, { key = key, x = group.x, z = group.z, mode = mode })
+		-- Une fuite commencée se termine, vue ou non.
+		if
+			not PETITS
+			or mode == "fuite"
+			or mode == "envol"
+			or onScreen(group.x, group.y, group.z)
+		then
+			table.insert(list, { key = key, x = group.x, z = group.z, mode = mode })
+		end
 		-- Un oiseau parti ne revient pas tout de suite.
 		if mode == "envol" and clock >= group.stopAt - 0.05 then
 			scared[key] = clock + SCARED_SECONDS

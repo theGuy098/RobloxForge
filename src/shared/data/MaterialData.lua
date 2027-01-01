@@ -103,6 +103,7 @@ shard.stats = { durete = 70, tranchant = 60, souplesse = 20, conduction = 85, vi
 shard.weight = 0.4
 shard.value = 220
 shard.usages = { "forge", "enchantement" }
+shard.source = "felure"
 shard.provenance = { "felure" }
 
 return MaterialData

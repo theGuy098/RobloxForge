@@ -40,6 +40,7 @@ export type Held = {
 	light: PointLight?,
 	folder: Folder,
 	vrai: Vrai?,
+	effaces: { [BasePart]: number }?, -- transparences du sac porté, à rendre
 }
 
 local HeldObjects = {}
@@ -62,6 +63,9 @@ local MATERIALS: { [string]: Enum.Material } = {
 local LIMBS = { "RightHand", "LeftHand", "Head", "LeftLowerArm", "UpperTorso" }
 local LIGHT_BRIGHTNESS = 1.6
 local OBJETS_3D = (ServerConfig.features :: any).objets3D == true
+-- Drapeau `petitsObjets3d` : le sac porté au dos (SacDosService) s'efface pendant un geste qui montre le sien.
+local SAC_PORTE = (ServerConfig.features :: any).petitsObjets3d == true
+local GESTES_DU_SAC: { [string]: boolean } = { sac = true, carte_du_sac = true }
 
 -- Vrai modèle rangé par tools/studio/installer_objets3d.luau : origine au point de prise. Nil : drapeau éteint ou
 -- modèle pas encore importé, l'appelant garde son objet d'aujourd'hui.
@@ -239,9 +243,30 @@ local function placerVrai(
 	vrai.vu = true
 end
 
+-- Efface le sac porté et retient ses transparences (une seule fois par objet tenu).
+local function effacerSac(held: Held, character: Model)
+	local cle = (held.object :: any).modele
+	if not SAC_PORTE or held.effaces ~= nil or not GESTES_DU_SAC[cle or ""] then
+		return
+	end
+	local porte = character:FindFirstChild("SacDos")
+	if porte == nil then
+		return
+	end
+	local effaces: { [BasePart]: number } = {}
+	for _, part in porte:GetDescendants() do
+		if part:IsA("BasePart") then
+			effaces[part] = part.Transparency
+			part.Transparency = 1
+		end
+	end
+	held.effaces = effaces
+end
+
 -- Replace l'objet à l'instant `t` du geste ; `fade` : 0 visible, 1 invisible. Renvoie les coins (monde) de la surface
 -- qui devient la page.
 function HeldObjects.update(held: Held, character: Model, t: number, fade: number): { Vector3 }
+	effacerSac(held, character)
 	local root = character:FindFirstChild("HumanoidRootPart")
 	if root == nil or not root:IsA("BasePart") then
 		return {}
@@ -291,6 +316,13 @@ function HeldObjects.update(held: Held, character: Model, t: number, fade: numbe
 end
 
 function HeldObjects.destroy(held: Held)
+	local effaces = held.effaces
+	if effaces ~= nil then
+		for part, transparence in effaces do
+			part.Transparency = transparence
+		end
+		held.effaces = nil
+	end
 	held.folder:Destroy()
 end
 

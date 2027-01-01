@@ -56,7 +56,7 @@ local function icon(def: any, locked: boolean)
 		Theme.corner(tile, 8)
 		Theme.stroke(tile, Theme.colors.trim, 2)
 		local function mark(x: number, y: number, w: number, h: number, turn: number?): Frame
-			local bar = Theme.frame(tile, Color3.fromRGB(40, 30, 22), UDim2.fromScale(w, h))
+			local bar = Theme.frame(tile, Theme.colors.text, UDim2.fromScale(w, h))
 			bar.AnchorPoint = Vector2.new(0.5, 0.5)
 			bar.Position = UDim2.fromScale(x, y)
 			bar.Rotation = turn or 0
@@ -74,7 +74,7 @@ local function icon(def: any, locked: boolean)
 			local ring = mark(0.5, 0.5, 0.56, 0.56)
 			ring.BackgroundTransparency = 1
 			Theme.corner(ring, size)
-			Theme.stroke(ring, Color3.fromRGB(40, 30, 22), 4)
+			Theme.stroke(ring, Theme.colors.text, 4)
 			mark(0.5, 0.5, 0.14, 0.14)
 		elseif shape == "cone" then
 			mark(0.5, 0.48, 0.12, 0.62)

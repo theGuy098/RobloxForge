@@ -54,8 +54,8 @@ ServicesVilleData.villes = {
 	},
 	croquevase = {
 		coffre = { 17614, 18.4, 16726 },
-		passeur = { 17702.6, 18.4, 16461.5 },
-		poste = { 17277.8, 28.9, 16516.5 },
+		passeur = { 17702.6, 18.9, 16461.5 },
+		poste = { 17277.8, 29.0, 16516.5 },
 		source = "docs/plans_villes/croquevase : halle aux remèdes, passeuse, garde de la levée",
 	},
 	selvent = {

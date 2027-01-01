@@ -73,11 +73,11 @@ local function receive(answer: any, done: string?)
 	end
 end
 
+local PREFIX = "GuildeJoueurs" -- début du nom de chaque remote (voir data/remotes/GuildeJoueurs)
 local function send(done: string?, remote: string, ...: any)
 	local args = table.pack(...)
 	task.spawn(function()
-		local ok, answer =
-			RemoteClient.invoke("GuildeJoueurs" .. remote, table.unpack(args, 1, args.n))
+		local ok, answer = RemoteClient.invoke(PREFIX .. remote, table.unpack(args, 1, args.n))
 		receive(if ok then answer else nil, done)
 		refresh()
 	end)
