@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local CityAttackData = require(Shared.data.CityAttackData)
 local CityAttack = require(Shared.logic.CityAttack)
+local DataService = require(script.Parent.Parent.persistence.DataService)
 local RegionMap = require(Shared.data.RegionMap)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
@@ -15,11 +16,14 @@ export type Deps = {
 	world: any,
 	-- Faux si le geste n'est pas permis (outil, ingrédient...). Par défaut : tout est permis.
 	canAct: ((player: Player, role: string) -> boolean)?,
+	-- Les monstres de l'assaut (AssautMonstres par défaut).
+	monsters: any?,
 }
 
 local CityAttackService = {}
 
 local deps: Deps? = nil
+local monsters: any = nil
 local battle: CityAttack.Battle? = nil
 local battleId = ""
 local participated = false
@@ -97,11 +101,16 @@ local function step(dt: number)
 	local phase = CityAttack.phase(attack, now)
 	world.setActive("evenements", phase == "assaut" or phase == "reglement")
 
+	local levels: { number } = {}
 	if phase == "assaut" then
 		local present = 0
 		for _, player in Players:GetPlayers() do
 			if inTown(player, attack.town) then
 				present += 1
+				local data: any = DataService.get(player)
+				if data ~= nil then
+					table.insert(levels, data.level)
+				end
 			end
 		end
 		if battleId ~= attack.id then
@@ -118,6 +127,13 @@ local function step(dt: number)
 		end
 		CityAttack.tick(battle :: CityAttack.Battle, math.min(dt, 5), present)
 	end
+
+	-- Vagues à la porte : posées pendant l'assaut, retirées dès qu'il est fini ou perdu.
+	monsters.sync(
+		attack,
+		if phase == "assaut" and battleId == attack.id then battle else nil,
+		levels
+	)
 
 	local current = battle
 	-- Le serveur rapporte dès que sa bataille est jouée, s'il y a eu au moins un défenseur.
@@ -157,6 +173,7 @@ local function step(dt: number)
 	end
 
 	local own = if battleId == attack.id then current else nil
+	local door = if phase == "signes" or phase == "assaut" then monsters.gate(attack) else nil
 	local news = {
 		town = attack.town,
 		phase = phase,
@@ -164,9 +181,13 @@ local function step(dt: number)
 		start = attack.start,
 		gate = if own ~= nil then math.floor(own.gate) else nil,
 		wave = if own ~= nil then own.wave else nil,
+		lost = if own ~= nil then own.lost else nil,
+		alive = if phase == "assaut" then monsters.alive() else nil,
+		door = if door ~= nil then { id = door.id, x = door.x, z = door.z } else nil,
 	}
 	-- Envoyé seulement quand quelque chose change, et une fois à chaque nouveau joueur.
-	lastNews = `{attack.id}|{phase}|{#news.signs}|{news.gate}|{news.wave}`
+	lastNews =
+		`{attack.id}|{phase}|{#news.signs}|{news.gate}|{news.wave}|{news.alive}|{news.lost}|{door ~= nil}`
 	for _, player in Players:GetPlayers() do
 		if told[player] ~= lastNews then
 			told[player] = lastNews
@@ -180,6 +201,21 @@ function CityAttackService.start(injected: Deps?)
 		return
 	end
 	deps = injected
+	monsters = injected.monsters or require(script.Parent.AssautMonstres)
+	if monsters.start then
+		monsters.start({
+			onHit = function(player: Player)
+				CityAttackService.recordHit(player)
+			end,
+			onKill = function(_player: Player, points: number)
+				local current = battle
+				if current ~= nil and deps ~= nil then
+					participated = true
+					CityAttack.slay(current, points)
+				end
+			end,
+		})
+	end
 	Players.PlayerRemoving:Connect(function(player)
 		told[player] = nil
 	end)

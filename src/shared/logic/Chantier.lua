@@ -177,6 +177,77 @@ function Chantier.transportUnits(fromX: number, fromZ: number, chantierId: strin
 	)
 end
 
+-- Ce qu'il faut pour un don : le sac, le retrait et l'état commun, fournis par le serveur.
+export type Io = {
+	bag: (source: string) -> { [string]: number }?,
+	-- Retire tout ou rien ; faux : rien n'a été retiré.
+	take: (source: string, ops: { any }) -> boolean,
+	read: (needKey: string) -> number,
+}
+
+-- Un don : vérifié, retiré du sac, puis rendu à l'appelant pour être compté. Rien n'est à compter si un
+-- motif est rendu. Aucun des appels de `io` ne doit attendre : deux demandes ne peuvent pas se croiser.
+function Chantier.donate(
+	chantierId: string,
+	needKey: string,
+	itemId: string,
+	amount: number,
+	io: Io
+): (Gift?, string?)
+	local chantier = byId[chantierId]
+	local entry = if chantier ~= nil then need(chantier, needKey) else nil
+	local bag = if entry ~= nil then io.bag(entry.source) else nil
+	if bag == nil then
+		return nil, "unknown"
+	end
+	local gift, why = Chantier.planGift(
+		chantierId,
+		needKey,
+		itemId,
+		amount,
+		bag,
+		Chantier.progress(chantierId, io.read)
+	)
+	if gift == nil then
+		return nil, why
+	end
+	if not io.take(gift.source, gift.ops) then
+		return nil, "not_enough"
+	end
+	return gift, nil
+end
+
+-- Les dons proposés au joueur : chaque objet du sac qui sert encore, avec la quantité qu'un appui donnerait.
+function Chantier.offers(
+	chantierId: string,
+	progress: Progress,
+	bags: { [string]: { [string]: number } }
+): { { need: string, item: string, amount: number } }
+	local out = {}
+	local chantier = byId[chantierId]
+	if chantier == nil then
+		return out
+	end
+	for _, entry in chantier.needs do
+		local ids = {}
+		local bag: { [string]: number } = bags[entry.source] or {}
+		for id, count in bag do
+			if count >= 1 and accepts(entry, id) then
+				table.insert(ids, id)
+			end
+		end
+		table.sort(ids)
+		for _, id in ids do
+			local held = math.floor(bag[id])
+			local amount = acceptable(entry, progress, math.min(held, ChantierData.MAX_PER_GIFT))
+			if amount >= 1 then
+				table.insert(out, { need = entry.key, item = id, amount = amount })
+			end
+		end
+	end
+	return out
+end
+
 -- La plaque : les plus généreux d'abord, puis tous les autres, sans en oublier.
 function Chantier.plaque(
 	points: { [string]: number }

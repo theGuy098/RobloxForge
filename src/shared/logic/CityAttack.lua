@@ -169,6 +169,15 @@ function CityAttack.tick(battle: Battle, dt: number, players: number)
 	end
 end
 
+-- Un monstre de l'assaut est tombé : la pression baisse d'autant (voir AssautVagues.points).
+function CityAttack.slay(battle: Battle, points: number)
+	if not CityAttack.over(battle) and points > 0 and points < math.huge then
+		-- Les restes d'arrondi ne doivent pas garder une porte sous pression.
+		local left = battle.monsters - points
+		battle.monsters = if left > 1e-6 then left else 0
+	end
+end
+
 -- Un geste d'un joueur. Faux s'il est refusé (rôle inconnu, trop tôt, rien à faire, bataille finie).
 function CityAttack.act(battle: Battle, userId: string, role: string): boolean
 	if CityAttack.over(battle) or table.find(CityAttackData.ROLES, role) == nil then
