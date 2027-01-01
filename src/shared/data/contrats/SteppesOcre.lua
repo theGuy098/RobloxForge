@@ -1,0 +1,182 @@
+--!nocheck
+-- Contrats de la Tour : Steppes d'Ocre. Format : voir Catalogue.lua.
+
+local region: any = {
+	region = "steppes_d_ocre",
+	base = "selvent",
+	recolte = "recolteRegions",
+	lots = {
+		salines = {
+			fr = "bois des salines",
+			en = "saltland timber",
+			"bois_bois_de_chene_des_salines",
+			"bois_bois_de_frene_des_salines",
+			"bois_bois_de_orme_des_salines",
+		},
+		remedes = {
+			fr = "herbes des salines",
+			en = "saltland herbs",
+			"herbe_menthe_des_salines",
+			"herbe_arnica_des_salines",
+		},
+		grain = { fr = "grain", en = "grain", "cereale_seigle", "cereale_mais" },
+		roc = {
+			fr = "pierre de taille",
+			en = "building stone",
+			"pierre_bloc_de_gres",
+			"pierre_bloc_de_schiste",
+			"pierre_bloc_de_silex",
+		},
+		argent = {
+			fr = "minerais clairs",
+			en = "pale ores",
+			"minerai_minerai_de_argent",
+			"minerai_minerai_de_nickel",
+		},
+	},
+	{
+		"recolte",
+		47,
+		"salines",
+		q = { "Le constructeur de chariots", "The wagon builder" },
+		fr = { "Un essieu cassé immobilise le convoi du sel.", "Il me faut du bois dense." },
+		en = { "A broken axle has stranded the salt train.", "I need dense timber." },
+	},
+	{
+		"recolte",
+		55,
+		"remedes",
+		q = { "La rebouteuse", "The bonesetter" },
+		fr = { "La saison des chutes de cheval commence.", "Je prépare les compresses d'avance." },
+		en = { "The season for falling off horses is starting.", "I am making poultices ahead." },
+	},
+	{
+		"recolte",
+		63,
+		"grain",
+		q = { "Le meunier de la digue", "The dyke miller" },
+		fr = { "Les meules tournent à vide depuis deux jours.", "Le pain de la ville en dépend." },
+		en = { "The millstones have turned empty for two days.", "The town's bread depends on it." },
+	},
+	{
+		"recolte",
+		70,
+		"roc",
+		q = { "La maîtresse maçonne", "The master mason" },
+		fr = {
+			"Le pont du couchant avale de la pierre.",
+			"Les tailleurs attendent, bras croisés.",
+		},
+		en = { "The western bridge swallows stone.", "The cutters stand with folded arms." },
+	},
+	{
+		"recolte",
+		72,
+		"argent",
+		q = { "L'orfèvre ambulant", "The travelling silversmith" },
+		fr = { "Une noce veut ses boucles de harnais.", "J'ai le feu, pas le métal." },
+		en = { "A wedding wants harness buckles.", "I have the fire, not the metal." },
+	},
+	{
+		"livraison",
+		49,
+		{ "selvent", "arbre_aux_rubans" },
+		q = { "La conteuse", "The storyteller" },
+		fr = {
+			"Porter des rubans neufs à l'Arbre aux Rubans.",
+			"Une promesse se tient, même de loin.",
+		},
+		en = { "Take fresh ribbons to the Ribbon Tree.", "A promise holds, even from afar." },
+	},
+	{
+		"livraison",
+		61,
+		{ "selvent", "salines_hautes" },
+		q = { "Le peseur de sel", "The salt weigher" },
+		fr = { "Porter les poids neufs aux Salines hautes.", "Les anciens trichaient d'une once." },
+		en = {
+			"Deliver the new weights to the High Saltpans.",
+			"The old ones cheated by an ounce.",
+		},
+	},
+	{
+		"exploration",
+		52,
+		{ "dix_mille_lances" },
+		q = { "L'antiquaire", "The antiquary" },
+		fr = {
+			"Aller voir le Champ des Dix Mille Lances.",
+			"Rapporter ce que le vent y a découvert.",
+		},
+		en = { "Visit the Field of Ten Thousand Lances.", "Report what the wind has uncovered." },
+	},
+	{
+		"exploration",
+		68,
+		{ "pont_du_couchant", "salines_hautes" },
+		q = { "La maîtresse de caravane", "The caravan master" },
+		fr = { "Reconnaître le pont puis les salines.", "Je choisis ma route d'automne." },
+		en = { "Scout the bridge, then the saltpans.", "I am choosing my autumn route." },
+	},
+	{
+		"chasse",
+		59,
+		"pillard_des_salines",
+		donjon = "kourgane_du_premier_khan",
+		q = { "L'intendant", "The steward" },
+		fr = { "Des pillards fouillent les tertres.", "Ce qu'ils déterrent ne leur revient pas." },
+		en = { "Looters are digging through the mounds.", "What they unearth is not theirs." },
+	},
+	{
+		"chasse",
+		64,
+		"corbeau_des_sables",
+		donjon = "kourgane_du_premier_khan",
+		q = { "La gardienne des stèles", "The warden of the stones" },
+		fr = {
+			"Des corbeaux nichent dans la kourgane et crient toute la nuit.",
+			"Les chevaux du camp ne dorment plus.",
+		},
+		en = { "Crows nest in the kurgan and shriek all night.", "The camp horses cannot sleep." },
+	},
+	{
+		"chasse",
+		71,
+		"yack_blanc",
+		donjon = "kourgane_du_premier_khan",
+		debout = true,
+		q = { "Le maréchal-ferrant", "The farrier" },
+		fr = {
+			"Des yacks enragés tiennent les écuries souterraines.",
+			"Personne ne peut y descendre ferrer.",
+		},
+		en = {
+			"Raging yaks hold the underground stables.",
+			"No one can get down to shoe anything.",
+		},
+	},
+	{
+		"donjon",
+		66,
+		"kourgane_du_premier_khan",
+		q = { "L'arpenteuse", "The surveyor" },
+		fr = {
+			"Traverser la Kourgane du Premier Khan.",
+			"Je dois savoir si la voûte tient encore.",
+		},
+		en = { "Cross the Kurgan of the First Khan.", "I must know whether the vault still holds." },
+	},
+	{
+		"boss",
+		73,
+		"kourgane_du_premier_khan",
+		q = { "Le chef des cavaliers", "The riders' chief" },
+		fr = {
+			"Le gardien du dernier tertre s'est réveillé de mauvaise humeur.",
+			"Le calmer par la force.",
+		},
+		en = { "The keeper of the last mound woke in a foul mood.", "Calm it the hard way." },
+	},
+}
+
+return region

@@ -25,6 +25,9 @@ local AudioEvents = require(Shared.logic.AudioEvents)
 local WorldPlaces = require(Shared.logic.WorldPlaces)
 local RemoteClient = require(script.Parent.RemoteClient)
 local State = require(script.Parent.State)
+local AmbianceRegions = require(Shared.logic.AmbianceRegions)
+local AmbianceRegionsData = require(Shared.data.AmbianceRegionsData)
+local AmbianceRegionsSense = require(script.Parent.AmbianceRegionsSense)
 local WorldMode = require(script.Parent.Parent.ui.WorldMode)
 
 local TICK = 0.1
@@ -601,9 +604,96 @@ local function menuOpen(playerGui: Instance): boolean
 	return menu ~= nil and menu:IsA("ScreenGui") and menu.Enabled
 end
 
+-- Couches dont AudioBaladeController joue déjà un vrai fichier : on ne les double pas.
+local function covered(name: string): boolean
+	if (ServerConfig.features :: any).audioBalade ~= true then
+		return false
+	end
+	local family = AmbianceRegionsData.layers[name].family
+	local file = if family == "vent"
+		then "amb_vent_herbe"
+		elseif name == "eau" then "amb_riviere_pres"
+		else nil
+	return file ~= nil and AudioAssets.asset(file) ~= nil
+end
+
+-- Drapeau `ambianceRegions` : couches par région, à la place des boucles et des sons ponctuels ci-dessous.
+local function regionalAmbience(): (boolean) -> ()
+	local tracks: { [string]: Track } = {}
+	for name, layer in AmbianceRegionsData.layers do
+		if layer.kind == "boucle" then
+			tracks[name] = track(layer.parts[1] :: any)
+		end
+	end
+	local levels: { [string]: number } = {}
+	local targets: { [string]: number } = {}
+	local nextScatter: { [string]: number } = {}
+	local firePosition: Vector3? = nil
+	local water: number? = nil
+	local fire: number? = nil
+	local sinceSense = SENSE_EVERY
+
+	return function(menu: boolean)
+		local place = AmbianceRegionsSense.read()
+		local root = localRoot()
+		sinceSense += TICK
+		if root and sinceSense >= SENSE_EVERY then
+			sinceSense = 0
+			fire, firePosition = nearestFire(root.Position)
+			water = nearestWater(root.Position, WorldMode.isContinent())
+		end
+		local weather, intensity = AmbianceRegionsSense.weather()
+		targets = if menu
+			then {}
+			else AmbianceRegions.levels({
+				region = place.region,
+				town = place.town,
+				night = SfxData.isNight(Lighting.ClockTime),
+				weather = weather,
+				intensity = intensity,
+				combat = place.combat,
+				indoors = place.indoors,
+				dungeon = place.dungeon,
+				water = water,
+				fire = fire,
+			}, mobile)
+		levels = AmbianceRegions.advance(levels, targets, TICK, place.combat, mobile)
+
+		local effects = setting("VolumeEffets")
+		for name, entry in tracks do
+			local level = if covered(name) then 0 else levels[name] or 0
+			entry.audio.Volume = entry.volume * level * effects
+			local audible = level > 0 and effects > 0
+			if audible and not entry.audio.IsPlaying then
+				entry.audio:Play()
+			elseif not audible and entry.audio.IsPlaying then
+				entry.audio:Stop()
+			end
+		end
+
+		local now = os.clock()
+		for name, level in levels do
+			local layer = AmbianceRegionsData.layers[name]
+			if
+				layer.kind == "ponctuel"
+				and level > 0.05
+				and targets[name] ~= nil
+				and now >= (nextScatter[name] or 0)
+			then
+				local min, max = layer.min or 1, layer.max or 2
+				nextScatter[name] = now + min + math.random() * (max - min)
+				local part = layer.parts[math.random(#layer.parts)]
+				local at = if name == "feu" then firePosition else nil
+				playNow(part :: any, at, false, level, true)
+			end
+		end
+	end
+end
+
 local function runAmbience(playerGui: Instance)
+	local regional = if AmbianceRegionsSense.enabled() then regionalAmbience() else nil
 	local loops: { [string]: Track } = {}
-	for name, part in SfxData.loops do
+	for name, part in (if regional then {} else SfxData.loops) :: typeof(SfxData.loops) do
 		loops[name] = track(part)
 	end
 	local music: { [string]: Track } = {}
@@ -618,7 +708,7 @@ local function runAmbience(playerGui: Instance)
 
 	while running do
 		sinceSense += TICK
-		if sinceSense >= SENSE_EVERY then
+		if regional == nil and sinceSense >= SENSE_EVERY then
 			sinceSense = 0
 			local root = localRoot()
 			if root then
@@ -635,6 +725,9 @@ local function runAmbience(playerGui: Instance)
 		end
 
 		local menu = menuOpen(playerGui)
+		if regional then
+			regional(menu)
+		end
 		local effects = setting("VolumeEffets")
 		for name, target in targets do
 			levels[name] = SfxData.fade(

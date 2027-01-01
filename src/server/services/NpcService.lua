@@ -51,6 +51,7 @@ local DataService = require(script.Parent.Parent.persistence.DataService)
 local SafeTeleport = require(script.Parent.SafeTeleport)
 local GameEvents = require(script.Parent.GameEvents)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 local sideQuests = SideQuests.new(SideQuestData)
 -- Villes du monde chargé : le continent au départ, remplacé par celles du monde local si c'est lui qui est chargé
@@ -1171,9 +1172,11 @@ local function discoverPlaces()
 				notice(player, Strings.get("place_discovered", placeName(id)))
 				DestinyService.action(player, "discover")
 				pcall(GameEvents.emit, player, "townVisited", { target = id })
+				pcall(SuccesEnvois.envoyer, player, "poiReached")
 				AuditLog.record("place_discovered", { userId = player.UserId, place = id })
 			end
 			noticeArrivals(player, root.Position, found)
+			pcall(SuccesEnvois.marche, player, root.Position.X, root.Position.Z)
 		end
 	end
 end
@@ -1361,9 +1364,18 @@ function NpcService.placesOf(player: Player): { [string]: boolean }
 	return whereabouts[player] or {}
 end
 
--- Ajoute des repères dont l'arrivée est signalée : { id, x, z, radius }. Un identifiant déjà suivi est ignoré.
+-- Ajoute des repères dont l'arrivée est signalée : { id, x, z, radius }. Un identifiant déjà suivi est ignoré, sauf
+-- une ville de l'ancien continent quand celui-ci n'est pas là : Auréval n'est plus au même endroit.
 function NpcService.watchPlaces(list: { any })
+	local former = Workspace:FindFirstChild("World") ~= nil
 	for _, place in list do
+		if not former then
+			for index = #watched, 1, -1 do
+				if watched[index].id == place.id and not watched[index].mark then
+					table.remove(watched, index)
+				end
+			end
+		end
 		local known = false
 		for _, existing in watched do
 			known = known or existing.id == place.id

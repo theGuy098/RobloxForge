@@ -19,6 +19,9 @@ local AudioAssets = require(Shared.data.AudioAssets)
 local AudioEvents = require(Shared.logic.AudioEvents)
 local SfxData = require(Shared.data.SfxData)
 local Wind = require(Shared.logic.Wind)
+local AmbianceRegions = require(Shared.logic.AmbianceRegions)
+local AmbianceRegionsData = require(Shared.data.AmbianceRegionsData)
+local AmbianceRegionsSense = require(script.Parent.AmbianceRegionsSense)
 
 local AudioBaladeController = {}
 
@@ -163,9 +166,30 @@ local function loop()
 				gust = gust,
 			}, mobile)
 		end
+		local goals = targets
+		if AmbianceRegionsSense.enabled() then
+			-- Drapeau `ambianceRegions` : vent et grillons suivent la région ; moins de boucles en même temps.
+			local place = AmbianceRegionsSense.read()
+			local weather = AmbianceRegionsSense.weather()
+			local context = {
+				region = place.region,
+				town = place.town,
+				night = AudioAmbiance.isNight(Lighting.ClockTime),
+				weather = weather,
+				combat = place.combat,
+				indoors = place.indoors,
+				dungeon = place.dungeon,
+			}
+			local scaled: { [string]: number } = {}
+			for name, level in targets do
+				scaled[name] = level * AmbianceRegions.baladeGain(context, name)
+			end
+			local max = AmbianceRegionsData.maxLayers
+			goals = AudioAmbiance.budget(scaled, if mobile then max.mobile else max.pc)
+		end
 		local effects = effectsVolume()
 		for name, layer in layers do
-			layer.level = AudioAmbiance.fade(layer.level, targets[name] or 0, TICK)
+			layer.level = AudioAmbiance.fade(layer.level, goals[name] or 0, TICK)
 			local volume = layer.level * AudioAmbianceData.layers[name].volume * effects
 			layer.player.Volume = volume
 			local audible = volume > MIN_VOLUME

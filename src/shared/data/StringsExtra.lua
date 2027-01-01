@@ -39,6 +39,7 @@ local packs: { [string]: Pack } = {
 	Forge = optional("Forge", "forgeGestes"),
 	Arbre = optional("Arbre", "arbreMarque"),
 	RetoursCombat = optional("RetoursCombat", "retoursCombat"),
+	ContratsRegions = optional("ContratsRegions", "contratsRegions"),
 	DonjonsSuite = optional("DonjonsSuite", "donjonsChapitres"),
 	DonjonsFin = optional("DonjonsFin", "donjonsFin"),
 	QueteRare = optional("QueteRare", "quetesRares"),
