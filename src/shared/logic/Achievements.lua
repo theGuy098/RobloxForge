@@ -42,6 +42,66 @@ export type Progress = {
 -- Au-delà, le montant est ramené à ce plafond (la progression reste donc plausible).
 Achievements.DEFAULT_MAX_PER_EVENT = 10000
 
+-- Métriques qui annoncent la valeur ATTEINTE (niveau de forge, armes possédées...) et non un ajout : la
+-- progression garde la plus haute valeur reçue.
+Achievements.HIGH_WATER = {
+	forge_level_reached = true,
+	skill_level_reached = true,
+	cities_allied = true,
+	weapons_owned = true,
+	armor_pieces_worn = true,
+} :: { [string]: boolean }
+
+-- « Entrée dans une région » : la découverte de la région, et la première fois seulement, un pas de plus pour
+-- « Terres connues » (le compte des régions).
+local ZONE_ENTERED = "zone_entered"
+local DISCOVERY_FAMILY = "zone_discovered"
+local DISCOVERY_TOTAL = "zones_discovered"
+
+-- Copie des définitions avec le nom et la description dans la langue affichée (data/textes/Succes). Sans texte
+-- pour une clé, celui des données reste. `translate` et `has` : Strings.get et Strings.has.
+function Achievements.localize(
+	definitions: { any },
+	translate: (string) -> string,
+	has: (string) -> boolean
+): { any }
+	local out = {}
+	for i, def in definitions do
+		local copy = table.clone(def)
+		for field, suffix in { name = "nom", description = "desc" } do
+			local key = `succes_{def.id}_{suffix}`
+			if has(key) then
+				copy[field] = translate(key)
+			end
+		end
+		out[i] = copy
+	end
+	return out
+end
+
+-- Succès que ces faits ne feront jamais avancer. `signals` : { stat, key? } que le jeu sait produire ; une
+-- entrée `key = "*"` vaut pour toutes les clés.
+function Achievements.unwinnable(data: any, signals: { any }): { string }
+	local metrics: { [string]: boolean } = {}
+	for _, signal in signals do
+		local key = signal.key
+		metrics[if key then `{signal.stat}:{key}` else signal.stat] = true
+	end
+	local out: { string } = {}
+	for _, def in data.achievements do
+		local metric: string = def.metric
+		local family = string.match(metric, "^([%w_]+):")
+		local reachable = metrics[metric] or (family ~= nil and metrics[family .. ":*"])
+		if not reachable and (family == DISCOVERY_FAMILY or metric == DISCOVERY_TOTAL) then
+			reachable = metrics[ZONE_ENTERED .. ":*"]
+		end
+		if not reachable then
+			table.insert(out, def.id)
+		end
+	end
+	return out
+end
+
 -- Entier fini et non négatif. Les flottants arrondis (1.0) passent, les NaN et l'infini non.
 local function isCount(value: any): boolean
 	return type(value) == "number"
@@ -122,6 +182,20 @@ function Achievements:record(metric: string, amount: any, key: string?): ({ Unlo
 		return {}, nil
 	end
 	local value = math.min(amount :: number, self._maxPerEvent)
+	if metric == ZONE_ENTERED then
+		local index = self._indicesByMetric[`{DISCOVERY_FAMILY}:{key}`]
+		if index == nil then
+			return {}, "unknown_metric"
+		end
+		if self._values[index[1]] > 0 then
+			return {}, nil
+		end
+		local unlocks = self:record(DISCOVERY_FAMILY, 1, key)
+		for _, unlock in (self:record(DISCOVERY_TOTAL, 1)) do
+			table.insert(unlocks, unlock)
+		end
+		return unlocks, nil
+	end
 
 	local fullMetric = metric
 	if key ~= nil then
@@ -139,7 +213,10 @@ function Achievements:record(metric: string, amount: any, key: string?): ({ Unlo
 	for _, i in indices do
 		local def = self._definitions[i]
 		local before = self._values[i]
-		local after = math.min(before + value, self._caps[i])
+		local raised = if Achievements.HIGH_WATER[metric]
+			then math.max(before, value)
+			else before + value
+		local after = math.min(raised, self._caps[i])
 		self._values[i] = after
 		-- Un palier est franchi quand la progression passe de sous la cible à au-dessus : il ne peut
 		-- donc être annoncé qu'une seule fois, même si la même métrique est enregistrée à nouveau.
