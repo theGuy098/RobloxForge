@@ -7,6 +7,9 @@ local Noms = require("./Noms")
 local Matieres = require("./NomsMatieres")
 local Armures = require("./NomsArmures")
 local Gens = require("./NomsGens")
+local Gabarits = require("./NomsGabarits")
+local Repliques = require("./NomsRepliques")
+local Habitants = require("../textes/Habitants")
 
 local Tables = {}
 
@@ -17,7 +20,28 @@ local FAMILLES: { { [string]: string } } = {
 	require("./NomsDivers"),
 	require("./NomsButins"),
 	require("./NomsQuetes"),
+	require("./NomsDialogues"),
+	Repliques,
 }
+
+-- Les habitants du Val d'Aube ont déjà leurs deux langues (textes/Habitants).
+local habitants: { [string]: string } = {}
+for _, voix in Habitants.voix :: { [string]: any } do
+	habitants[voix.fr.nom] = voix.en.nom
+	habitants[voix.fr.sur] = voix.en.sur
+	habitants[voix.fr.apres] = voix.en.apres
+	for rang, phrase in voix.fr.dit do
+		habitants[phrase] = voix.en.dit[rang]
+	end
+end
+table.insert(FAMILLES, habitants)
+
+-- Les répliques à trous (« Dehors, le danger a un nom : %s. ») sont reconnues comme des gabarits.
+for francais, anglais in Repliques :: { [string]: string } do
+	if string.find(francais, "%%[sd]") then
+		Gabarits.ajouter(francais, anglais)
+	end
+end
 
 -- Traduction pure (sans drapeau ni langue) : nil si le nom n'est pas connu.
 function Tables.en(francais: string): string?
@@ -32,6 +56,24 @@ function Tables.en(francais: string): string?
 		or Matieres.traduire(francais)
 	if compose then
 		return compose
+	end
+	local gabarit = Gabarits.traduire(francais, Tables.en)
+	if gabarit then
+		return gabarit
+	end
+	-- Deux morceaux connus collés par le jeu (salut et humeur, remerciement et récompense).
+	local debut = 1
+	while true do
+		local fin = string.find(francais, "[%.%?!] ", debut)
+		if fin == nil then
+			break
+		end
+		local tete = Tables.en(string.sub(francais, 1, fin))
+		local suite = tete and Tables.en(string.sub(francais, fin + 2))
+		if tete and suite then
+			return `{tete} {suite}`
+		end
+		debut = fin + 1
 	end
 	-- « <titre d'ultime> : <arme> ».
 	local titre, arme = string.match(francais, "^(.-) : (.+)$")
@@ -49,6 +91,7 @@ function Tables.start()
 	local Invites = game:GetService("ProximityPromptService")
 	Invites.PromptShown:Connect(function(invite: ProximityPrompt)
 		invite.ObjectText = Noms.dire(invite.ObjectText)
+		invite.ActionText = Noms.dire(invite.ActionText)
 	end)
 	local function etiquette(objet: Instance)
 		if

@@ -49,6 +49,21 @@ local ROLES = {
 	["Roulotte de Tam"] = "Tam's Wagon",
 	["Veilleur d'Aube"] = "Dawn Watchman",
 	["Apprentie boulangère"] = "Apprentice Baker",
+	["Apprenti charpentier"] = "Apprentice Carpenter",
+	["Éleveur"] = "Breeder",
+	["Garçon d'auberge"] = "Inn Boy",
+	["Ménestrel"] = "Minstrel",
+	["Fromager"] = "Cheesemaker",
+	["Maraîcher"] = "Market Gardener",
+	["Fermière"] = "Farmer",
+	["Bouvier"] = "Drover",
+	["Messager"] = "Messenger",
+	["Maître d'école"] = "Schoolmaster",
+	["Veuve"] = "Widow",
+	["Vieux soldat"] = "Old Soldier",
+	["Sage-femme"] = "Midwife",
+	["Tanneur"] = "Tanner",
+	["Puisatier"] = "Well Digger",
 }
 
 -- Quêtes d'habitants : « <motif> : <cible> » et « <bien> pour <ville> ».

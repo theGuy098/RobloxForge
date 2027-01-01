@@ -26,5 +26,12 @@ Les noms de matières de ces pages passent déjà par `ItemIcon.materialName`.
 ## Dans Studio (profil tranche, langue anglaise)
 Sac, butin, compétences, barre de boss, invite et étiquette d'un habitant, repère de quête. L'anglais est plus long par endroits : vérifier les boutons.
 
-## Reste en français (non fait)
-Récit d'objets (`ItemLore`, `MaterialLore1-3`), répliques des habitants (`NpcLines`, `NpcData`, `DialogueTrees`), quêtes d'habitants (`SideQuestData` : seuls les titres passent ; textes de `NpcRoster`), butins propres aux créatures de six régions (`MaterialDropRows`), succès (`AchievementData`), annonces de boss (`BossPhaseData`, `CinematicData`), textes écrits par le serveur avec un nom dedans.
+## Deuxième livraison (rien à ajouter dans les fichiers réservés)
+Traduit, sous `nomsAnglais` : répliques composées des habitants (`NomsRepliques` : lignes communes, Brèchemoulin, Hautépine), habitants écrits et arbres de dialogue (`NomsDialogues`), Val d'Aube (repris de `textes/Habitants`), titres et remerciements des quêtes d'habitants, textes composés par le serveur et invites (`NomsGabarits`). Appels ajoutés : `DialogueController`, `DialoguePanel`. Tables côté client : le français source est déjà dans `shared/`.
+Non affichés dans `tranche`, donc non traduits : le texte long des quêtes d'habitants (titre, objectif et remerciement seulement), les annonces et noms d'attaques de `BossPhaseData`. La Cave a déjà ses annonces en deux langues (`textes/Donjon`).
+
+## Reste en français
+- Répliques de lieu et de région des autres villes que Brèchemoulin et Hautépine (`NpcLines.places`, `regions`).
+- Récit d'objets (`ItemLore`, `MaterialLore1-3`), butins propres aux créatures de six régions (`MaterialDropRows`), `CinematicData`.
+- Messages composés par d'autres services que les quêtes et les trajets : non inventoriés.
+- Succès et fiche du personnage : autre session.
