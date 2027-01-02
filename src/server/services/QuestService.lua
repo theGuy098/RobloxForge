@@ -72,6 +72,8 @@ type StoryView = {
 	entries: (player: Player, data: any) -> { any },
 	quest: (player: Player, data: any) -> any,
 	target: (player: Player, data: any) -> Guide.Point?,
+	-- Quête secondaire tenue par l'histoire (quêtes des régions).
+	sideTarget: ((player: Player, data: any, id: string) -> Guide.Point?)?,
 }
 local story: StoryView? = nil
 
@@ -433,7 +435,8 @@ local function linkedTarget(
 	if linked.source == "side" then
 		local quest = SideQuestData.byId[linked.id]
 		if quest == nil then
-			return nil
+			local other = if story ~= nil then story.sideTarget else nil
+			return if other ~= nil then other(player, data, linked.id) else nil
 		end
 		local status = if linked.ready then "ready" else linked.status
 		return QuestGuide.sideTarget(quest, status, level, campCache, lookup)

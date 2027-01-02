@@ -3,7 +3,7 @@
  "morphotype": "Quadrupede",
  "rang": "commun",
  "hauteur": 6.55,
- "triangles": 3833,
+ "triangles": 3849,
  "repere": "jeu : X droite du monstre, Y haut, avant -Z, studs, origine Racine au sol. GLB : meme modele tourne de 180 degres autour de Y (norme glTF, avant +Z). Motor6D : C0 = CFrame.new(c0), C1 = identite.",
  "articulations": [
   {"nom": "Racine", "parent": null, "pivot": [0.0, 0.0, 0.0], "c0": [0, 0, 0]},
@@ -29,8 +29,8 @@
   {"nom": "PatteAvD", "parent": "CoudeAvD", "pivot": [0.5942, 0.5985, -0.8318], "c0": [0.0, -0.9296, 0.0479]}
  ],
  "pieces": [
-  {"nom": "Monstre_jument_des_plaines__Bassin__peau", "articulation": "Bassin", "role": "peau", "triangles": 118, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [0.0, 3.5994, 2.0839], "taille": [1.5717, 1.6672, 1.6803]},
-  {"nom": "Monstre_jument_des_plaines__Colonne__peau", "articulation": "Colonne", "role": "peau", "triangles": 1004, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [0.0, 3.4408, 0.5311], "taille": [2.2117, 2.7738, 2.515]},
+  {"nom": "Monstre_jument_des_plaines__Bassin__peau", "articulation": "Bassin", "role": "peau", "triangles": 130, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [0.0, 3.5994, 1.9757], "taille": [1.5717, 1.6672, 1.8967]},
+  {"nom": "Monstre_jument_des_plaines__Colonne__peau", "articulation": "Colonne", "role": "peau", "triangles": 1020, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [0.0, 3.6127, 0.5663], "taille": [2.3941, 2.43, 2.724]},
   {"nom": "Monstre_jument_des_plaines__Cou__peau", "articulation": "Cou", "role": "peau", "triangles": 404, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [-0.0335, 4.5615, -1.372], "taille": [1.0254, 2.8026, 2.2837]},
   {"nom": "Monstre_jument_des_plaines__CoudeAvD__peau", "articulation": "CoudeAvD", "role": "peau", "triangles": 92, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [0.5942, 1.1879, -0.8784], "taille": [0.3321, 1.1405, 0.375]},
   {"nom": "Monstre_jument_des_plaines__CoudeAvG__peau", "articulation": "CoudeAvG", "role": "peau", "triangles": 92, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [-0.5942, 1.1879, -0.8784], "taille": [0.3321, 1.1405, 0.375]},
@@ -38,18 +38,19 @@
   {"nom": "Monstre_jument_des_plaines__EpauleAvG__peau", "articulation": "EpauleAvG", "role": "peau", "triangles": 108, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [-0.4981, 2.9149, -1.0494], "taille": [0.5761, 2.6005, 1.105]},
   {"nom": "Monstre_jument_des_plaines__GenouArD__peau", "articulation": "GenouArD", "role": "peau", "triangles": 92, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [0.6517, 2.1419, 1.8915], "taille": [0.4729, 1.2643, 1.394]},
   {"nom": "Monstre_jument_des_plaines__GenouArG__peau", "articulation": "GenouArG", "role": "peau", "triangles": 92, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [-0.6517, 2.1419, 1.8915], "taille": [0.4729, 1.2643, 1.394]},
-  {"nom": "Monstre_jument_des_plaines__HancheArD__peau", "articulation": "HancheArD", "role": "peau", "triangles": 104, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [0.606, 3.2866, 1.8417], "taille": [0.6624, 1.898, 1.4613]},
-  {"nom": "Monstre_jument_des_plaines__HancheArG__peau", "articulation": "HancheArG", "role": "peau", "triangles": 104, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [-0.606, 3.2866, 1.8417], "taille": [0.6624, 1.898, 1.4613]},
+  {"nom": "Monstre_jument_des_plaines__HancheArD__peau", "articulation": "HancheArD", "role": "peau", "triangles": 92, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [0.5979, 3.2861, 1.8428], "taille": [0.6784, 1.9006, 1.4757]},
+  {"nom": "Monstre_jument_des_plaines__HancheArG__peau", "articulation": "HancheArG", "role": "peau", "triangles": 92, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [-0.5979, 3.2861, 1.8428], "taille": [0.6784, 1.9006, 1.4757]},
   {"nom": "Monstre_jument_des_plaines__Machoire__peau", "articulation": "Machoire", "role": "peau", "triangles": 60, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [0.0, 5.0305, -2.7879], "taille": [0.3642, 0.8392, 0.9746]},
   {"nom": "Monstre_jument_des_plaines__PatteArD__peau", "articulation": "PatteArD", "role": "peau", "triangles": 152, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [0.6339, 0.9366, 2.237], "taille": [0.4208, 1.8732, 0.7761]},
   {"nom": "Monstre_jument_des_plaines__PatteArG__peau", "articulation": "PatteArG", "role": "peau", "triangles": 152, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [-0.6339, 0.9366, 2.237], "taille": [0.4208, 1.8732, 0.7761]},
   {"nom": "Monstre_jument_des_plaines__PatteAvD__peau", "articulation": "PatteAvD", "role": "peau", "triangles": 60, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [0.6052, 0.3472, -0.9591], "taille": [0.4208, 0.6943, 0.575]},
   {"nom": "Monstre_jument_des_plaines__PatteAvG__peau", "articulation": "PatteAvG", "role": "peau", "triangles": 60, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [-0.6052, 0.3472, -0.9591], "taille": [0.4208, 0.6943, 0.575]},
-  {"nom": "Monstre_jument_des_plaines__Poitrine__peau", "articulation": "Poitrine", "role": "peau", "triangles": 241, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [0.0, 3.4342, -1.0124], "taille": [1.4987, 2.0094, 1.7084]},
+  {"nom": "Monstre_jument_des_plaines__Poitrine__peau", "articulation": "Poitrine", "role": "peau", "triangles": 253, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [0.0, 3.4342, -0.9576], "taille": [1.4987, 2.0094, 1.8179]},
   {"nom": "Monstre_jument_des_plaines__Queue1__peau", "articulation": "Queue1", "role": "peau", "triangles": 52, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [-0.0133, 3.572, 2.8997], "taille": [0.5101, 1.1001, 0.9006]},
   {"nom": "Monstre_jument_des_plaines__Queue2__peau", "articulation": "Queue2", "role": "peau", "triangles": 110, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [0.0, 2.3684, 3.2111], "taille": [0.8206, 2.1981, 0.5777]},
   {"nom": "Monstre_jument_des_plaines__Tete__peau", "articulation": "Tete", "role": "peau", "triangles": 628, "materiau": "SmoothPlastic", "texture": "jument_des_plaines.png", "centre": [0.0, 5.5718, -2.7658], "taille": [0.7167, 1.9564, 1.4683]}
  ],
  "cavalier": {"articulation": "Colonne", "assise": [0.0, 4.4788, 0.0576], "c0": [0.0, 0.8135, -0.5961], "note": "dessus du siège, repère du jeu ; y poser le bas du LowerTorso d'un avatar R15 de 5 studs, assis, jambes de part et d'autre"},
+ "harnais": {"pied": [0.8913, 2.5477, -0.3449], "mors": [0.2252, 5.0606, -2.952]},
  "garrot": 4.442
 }

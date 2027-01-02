@@ -39,8 +39,8 @@ def modele(m):
     enc = courbe([((0, -1.15, 3.42), .46, .84), ((0, -1.62, 3.98), .36, .66), ((0, -2.05, 4.58), .28, .50), ((0, -2.32, 5.08), .25, .38)], k=2)
     with m.art("Cou"):
         L(m, enc, lambda f: "farine" if f.h < -.9 else "robe", n=10)
-        for k in range(9):
-            t = k / 8
+        for k in range(8):
+            t = k / 7
             p = V((0, -1.02, 4.18)).lerp(V((0, -2.10, 5.38)), t) + V((0, .10, .02)) * math.sin(t * math.pi)
             meche(m, "crin", p, (0, .62 - .25 * t, .75), .40 - .06 * t, .10, .17, cote=(1, 0, 0), n=4)
 
@@ -62,6 +62,7 @@ def modele(m):
         tube(m, "cuir_fonce", [H(1.03, .27, 0), H(1.03, .19, .18), H(1.03, -.02, .245), H(1.0, -.20, .18), H(1.0, -.36, 0), H(1.0, -.20, -.18), H(1.03, -.02, -.245), H(1.03, .19, -.18), H(1.03, .27, 0)], .036, n=3, cote=tuple(H.d))
         with m.miroir():
             revolution(m, "fer", [(0, -.03), (.07, -.02), (.07, .02), (0, .04)], n=6, axe=(1, 0, 0), centre=tuple(H(1.03, -.05, .265)))
+    m.pivot("Mors", tuple(H(1.03, -.05, .265)))
     with m.art("Machoire"):
         L(m, [(H(.55, -.24), .18, .16), (H(.95, -.24), .14, .11), (H(1.30, -.20), .15, .10), (H(1.52, -.17), .12, .08)], lambda f: "farine" if f.t > .4 else "robe", n=8)
 
@@ -75,7 +76,7 @@ def modele(m):
 
     with m.art("Colonne"):
         S = dict(cuir="cuir", fonce="cuir_fonce", tapis="laine", lisere="lisere", metal="fer")
-        selle(m, TR, -.88, .22, 40, S, hauteurs=(.30, .17, .30), etriers=1.95, quartier=(22, 50))
+        selle(m, TR, -.88, .22, 40, S, hauteurs=(.30, .17, .30), etriers=True, quartier=(22, 50))
         bat(m)
     with m.art("Poitrine"):
         poitrail(m, TR, "robe", "cuir_fonce", -.94, 3.05, -1.98, k=.92)

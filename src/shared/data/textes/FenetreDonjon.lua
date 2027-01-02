@@ -22,7 +22,7 @@ return {
 		fdonjon_niveau = "Recommended level %d",
 		fdonjon_groupe = "%d to %d players",
 		fdonjon_groupe_toi = "your party: %d",
-		fdonjon_recompenses = "Rewards: experience, coins, %s",
+		fdonjon_recompenses = "Rewards: experience, Écus, %s",
 		fdonjon_entrer = "Enter",
 		fdonjon_entree = "Going down...",
 		fdonjon_niveau_requis = "Level %d needed to open",

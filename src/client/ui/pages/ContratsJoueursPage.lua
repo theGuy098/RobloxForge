@@ -299,7 +299,7 @@ local function buildList(content: ScrollingFrame)
 	fiches.new = function()
 		return {
 			title = T("contratj_nouveau"),
-			notes = { T("contratj_nouveau_note"), T("contratj_aide") },
+			notes = { T("contratj_nouveau_note") },
 			action = { caption = T("contratj_nouveau"), run = openForm },
 		}
 	end

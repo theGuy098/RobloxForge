@@ -22,9 +22,11 @@ BoutiqueLoueePage.id = "boutiques"
 BoutiqueLoueePage.titleKey = "boutique_titre"
 
 local HEIGHT = Theme.touchSize
+local BACK_WIDTH = 110
 
 local view: any = nil
 local message = ""
+local succeeded = false -- le message confirme, il n'avertit pas
 -- nil : la liste ; "depot" ; ou l'identifiant d'un étal.
 local selected: string? = nil
 local picked: any = nil -- objet du sac choisi pour la vente
@@ -74,19 +76,33 @@ local function refresh()
 	end
 end
 
-local function receive(reply: any)
+local function receive(reply: any, done: string?)
+	succeeded = false
 	if type(reply) ~= "table" then
 		message = T("boutique_err_generic")
 		return
 	end
 	view = reply.vue or view
 	if reply.ok then
-		message = ""
+		message = if done then T(done) else ""
+		succeeded = true
 	else
 		local key = "boutique_err_" .. tostring(reply.reason)
 		message = T(if Textes.fr[key] ~= nil then key else "boutique_err_generic")
 	end
 end
+
+-- Ce que la page dit quand le geste a réussi.
+local DONE: { [string]: string } = {
+	BoutiqueLouer = "boutique_fait_loue",
+	BoutiquePayer = "boutique_fait_paye",
+	BoutiqueDeposer = "boutique_fait_depose",
+	BoutiqueRetirer = "boutique_fait_retire",
+	BoutiqueAcheter = "boutique_fait_achete",
+	BoutiqueFermer = "boutique_fait_ferme",
+	BoutiqueRenommer = "boutique_fait_renomme",
+	BoutiqueReprendre = "boutique_fait_repris",
+}
 
 local function send(remote: string, ...: any)
 	if waiting then
@@ -97,7 +113,7 @@ local function send(remote: string, ...: any)
 	task.spawn(function()
 		local ok, reply = RemoteClient.invoke(remote, table.unpack(args, 1, args.n))
 		waiting = false
-		receive(if ok then reply else nil)
+		receive(if ok then reply else nil, DONE[remote])
 		refresh()
 	end)
 end
@@ -399,15 +415,16 @@ function BoutiqueLoueePage.build(content: ScrollingFrame)
 		return
 	end
 	if message ~= "" then
-		text(content, 0, message, 15, Theme.colors.warn)
+		text(content, 0, message, 15, if succeeded then Theme.colors.good else Theme.colors.warn)
 	end
 	if PageListe.twoStep(PageManager.contentWidth()) then
 		if selected == nil then
 			list(column(content, 1, 1))
 		else
-			button(content, 1, T("boutique_retour"), true, function()
+			local back = button(content, 1, T("boutique_retour"), true, function()
 				go(nil)
 			end)
+			back.Size = UDim2.fromOffset(BACK_WIDTH, HEIGHT)
 			sheet(column(content, 2, 1))
 		end
 		return

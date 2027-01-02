@@ -48,6 +48,7 @@ local packs: { [string]: Pack } = {
 	Etage = optional("Etage", "etageGuilde"),
 	ProjetsGuilde = optional("ProjetsGuilde", "projetsGuilde"),
 	Courrier = optional("Courrier", "courrier"),
+	BossDeMonde = optional("BossDeMonde", "bossDeMonde"),
 	Eveil = optional("Eveil", "eveil"),
 	ChefsOeuvre = optional("ChefsOeuvre", "chefsOeuvre"),
 	Hospice = optional("Hospice", "hospice"),

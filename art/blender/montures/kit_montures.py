@@ -28,10 +28,11 @@ def main():
     dire = kit.Rapport()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mod = importlib.import_module(ident)
+    mod.MATIERES["joint"] = {**mod.MATIERES["robe"], "ombre": 0, "arete": 0}      # replis du dos : couleur de la robe, sans ombre peinte
     morphos = json.load(open(os.path.join(RACINE, "tools", "monstres", "squelettes.json"), encoding="utf-8"))
     m, S, sq, msg = sculpture.construire(mod, morphos)
     for g, t in msg:
-        if "Assise" not in t:
+        if not any(x in t for x in ("Assise", "Garrot", "Etrier", "Mors")):
             dire(g, t)
     pieces = kit.controle_modele(mod, S, m, sq, dire)
     os.makedirs(os.path.join(ESSAIS, ident), exist_ok=True)
@@ -57,6 +58,7 @@ def main():
     p = kit_export.vers_jeu(m.pivots["Assise"])
     rig["cavalier"] = {"articulation": "Colonne", "assise": p, "c0": [round(u - v, 4) for u, v in zip(p, pivots["Colonne"])],
                        "note": "dessus du siège, repère du jeu ; y poser le bas du LowerTorso d'un avatar R15 de 5 studs, assis, jambes de part et d'autre"}
+    rig["harnais"] = {n: [round(abs(v), 4) if k == 0 else v for k, v in enumerate(kit_export.vers_jeu(m.pivots[q]))] for n, q in (("pied", "Etrier"), ("mors", "Mors"))}   # côté droit, repère du jeu ; pied : dessus de la planche
     rig["garrot"] = round(float(m.pivots["Garrot"].z), 3)
     kit_export.ecrire(os.path.join(dst, "rig.json"), rig)
     for f in (f"{ident}.glb", f"{ident}.png"):

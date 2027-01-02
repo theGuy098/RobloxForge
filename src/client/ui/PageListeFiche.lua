@@ -322,7 +322,8 @@ local function sheet(frame: Frame, fiche: Fiche, view: View, back: (() -> ())?)
 		Theme.listLayout(host, Theme.gap)
 		fiche.more(host)
 	else
-		local head = holder(scroll, UDim2.new(1, 0, 0, FICHE_ICON + 4))
+		-- Sans image, le titre ne réserve pas la place d'une image.
+		local head = holder(scroll, UDim2.new(1, 0, 0, if fiche.icon then FICHE_ICON + 4 else 0))
 		head.AutomaticSize = Enum.AutomaticSize.Y
 		head.LayoutOrder = 1
 		local left = 0

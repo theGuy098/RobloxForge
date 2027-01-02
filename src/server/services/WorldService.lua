@@ -11,6 +11,8 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local BalanceTuningApply = require(Shared.logic.BalanceTuningApply)
 local Bestiary = require(Shared.data.Bestiary)
+local Retires = require(Shared.data.monstres.retires)
+local BossDeMondeData = require(Shared.data.BossDeMondeData)
 local BossRespawn = require(Shared.data.donjons.Reapparition)
 local BossScaling = require(Shared.logic.BossScaling)
 local CarteRelief = require(Shared.logic.CarteRelief)
@@ -39,6 +41,7 @@ local MonsterService = require(script.Parent.MonsterService)
 local GameEvents = require(script.Parent.GameEvents)
 local ProgressionService = require(script.Parent.ProgressionService)
 local SuccesEnvois = require(script.Parent.SuccesEnvois)
+local BossDeMonde = require(script.Parent.BossDeMonde)
 local BossMondeCombat = require(script.Parent.BossMondeCombat)
 
 type Monster = MonsterService.Monster
@@ -547,11 +550,13 @@ local function fillCell(folder: Instance, params: RaycastParams, cx: number, cz:
 			end
 		end
 	end
-	if seed % BOSS_ONE_IN == 0 then
+	local bosses = if seed % BOSS_ONE_IN == 0
+		then BossDeMonde.filtre(spawning.bosses(zone.id))
+		else {}
+	if #bosses > 0 then
 		if os.clock() < (bossDownUntil[key] or 0) then
 			return
 		end
-		local bosses = spawning.bosses(zone.id)
 		table.insert(spawns, bosses[1 + seed % #bosses])
 	else
 		for i = 1, dice:NextInteger(2, 4) do
@@ -1069,8 +1074,18 @@ local function kill(monster: Monster, player: Player)
 	-- L'attribut couvre aussi le boss d'un camp, dont le corps garde les règles d'un monstre ordinaire.
 	local isBoss = monster.part:GetAttribute("Boss") == true
 	local winners = winnersOf(monster, player)
+	-- Boss de monde : une seule paie par joueur et par apparition.
+	local mondial = BossDeMonde.estMondial(monster)
+	if mondial then
+		winners = BossDeMonde.primes(monster, winners)
+	end
 	for _, winner in winners do
-		payKill(monster, winner.player, winner.share, rare)
+		payKill(
+			monster,
+			winner.player,
+			winner.share * (if mondial then BossDeMondeData.recompense else 1),
+			rare
+		)
 	end
 	-- Le fait dit quoi (espèce) et où (zone de chasse, région) : un objectif « abattre » peut viser l'un des trois.
 	-- Monde local : les zones du bestiaire n'y sont pas ; GameEvents déduit la zone de la position et du camp.
@@ -1120,9 +1135,11 @@ local function kill(monster: Monster, player: Player)
 	if monster.body.boss then
 		-- Annonce du boss de monde : une seule fois par mort.
 		pcall(GameEvents.emit, player, "kill", { target = monster.vfxId })
-		local reward = LootService.bossReward(monster.vfxId, monster.level)
-		pcall(SuccesEnvois.butinDe, reward, monster.vfxId)
-		LootService.sharedDrop(winners, "boss", reward)
+		if #winners > 0 then
+			local reward = LootService.bossReward(monster.vfxId, monster.level)
+			pcall(SuccesEnvois.butinDe, reward, monster.vfxId)
+			LootService.sharedDrop(winners, "boss", reward)
+		end
 	elseif type(wildlife) == "string" then
 		pcall(SuccesEnvois.envoyer, player, "wildlifeSeen")
 		LootService.wildlifeDrop(player, wildlife, monster.level)
@@ -1163,6 +1180,11 @@ local function kill(monster: Monster, player: Player)
 	local gui = monster.part:FindFirstChildOfClass("BillboardGui")
 	if gui then
 		gui.Enabled = false
+	end
+	-- Un boss de monde ne repousse pas : il revient à son heure.
+	if mondial then
+		BossDeMonde.mort(monster)
+		return
 	end
 	local respawn = if rare and not BossMondeCombat.pilote(monster)
 		then CreaturesRares.RESPAWN_SECONDS
@@ -1320,6 +1342,55 @@ local function setupGardien(folder: Instance)
 	table.insert(monsters, monster)
 end
 
+local function solAt(x: number, z: number): Vector3?
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Include
+	params.FilterDescendantsInstances = { Workspace.Terrain }
+	local hit = Workspace:Raycast(Vector3.new(x, 3000, z), Vector3.new(0, -3400, 0), params)
+	if hit ~= nil then
+		return hit.Position
+	end
+	local relief = CarteRelief.new((require :: any)(Shared.data.carte))
+	return Vector3.new(x, relief.height(x, z), z)
+end
+
+-- Boss de monde (services/BossDeMonde) : corps de l'espèce du bestiaire, vie et attaques de sa fiche.
+local function poseMondial(folder: Instance, id: string, fiche: any, x: number, z: number): Monster?
+	local species = spawning.species(id)
+	local sol = solAt(x, z)
+	if species == nil or sol == nil then
+		return nil
+	end
+	local corps = id
+	if Retires.retiree(id) then
+		corps = BossDeMondeData.corps[id]
+		if corps == nil or Retires.retiree(corps) then
+			return nil
+		end
+	end
+	local body: any = table.clone(species :: any)
+	body.name = Strings.get(fiche.nameKey)
+	if corps ~= id then
+		body.id, body.variantOf = corps, corps
+	end
+	local monster = makeWild({ species = body, boss = true }, fiche.niveau, sol, 0)
+	-- Son butin, son fait « bossKilled » et son annonce portent son nom, pas celui du corps.
+	monster.vfxId = id
+	monster.health = math.floor(
+		ProgressionService.referenceDamage(fiche.niveau)
+				/ CombatConfig.attackCooldown
+				* fiche.healthSeconds
+			+ 0.5
+	)
+	monster.maxHealth = monster.health
+	BossMondeCombat.adopte(monster, fiche)
+	refreshLabel(monster)
+	monster.part.Parent = folder
+	table.insert(monsters, monster)
+	BossMondeCombat.demarre(healed)
+	return monster
+end
+
 function WorldService.start(world: Instance)
 	local folder = Instance.new("Folder")
 	folder.Name = "Greybox"
@@ -1386,6 +1457,15 @@ function WorldService.start(world: Instance)
 		end
 	end)
 	BossMondeCombat.demarre(healed)
+	BossDeMonde.demarre({
+		pose = function(id: string, fiche: any, x: number, z: number): any
+			return poseMondial(folder, id, fiche, x, z)
+		end,
+		retire = function(monster: any)
+			clearFight(monster)
+			WorldService.removeMonster(monster)
+		end,
+	})
 	CombatService.registerFoes(foes)
 	AuditLog.record("world_ready", { monsters = #monsters })
 end

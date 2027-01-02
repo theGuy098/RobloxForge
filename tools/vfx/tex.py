@@ -296,6 +296,68 @@ def beam_core(n=512):
     pulse = 0.82 + 0.18 * np.sin(x * 24)
     return to_rgba(np.clip(prof * pulse, 0, 1))
 
+# ------------------------------------------------------------------ météo et éclats d'armures
+def _poly(x, y, points, bord=0.03):
+    """Forme pleine à bords doux d'un polygone convexe (points dans le sens trigonométrique, y vers le bas)."""
+    d = np.full(x.shape, -1e9, np.float32)
+    for (ax, ay), (bx, by) in zip(points, points[1:] + points[:1]):
+        nx, ny = by - ay, ax - bx
+        norme = np.hypot(nx, ny)
+        d = np.maximum(d, ((x - ax) * nx + (y - ay) * ny) / norme)
+    return 1 - smooth(-bord, bord, d)
+
+def shard_single(n=256):
+    """Un seul éclat pointu, une face plus claire : glace, pierre, métal."""
+    x, y = grid(n)
+    gauche = _poly(x, y, [(0.06, -0.9), (0.02, 0.85), (-0.3, 0.32), (-0.22, -0.3)])
+    droite = _poly(x, y, [(0.06, -0.9), (0.34, -0.06), (0.22, 0.5), (0.02, 0.85)])
+    return to_rgba(np.clip(np.maximum(gauche, 0.62 * droite), 0, 1))
+
+def leaf(n=256):
+    x, y = grid(n)
+    demi = 0.44 * np.clip(1 - (x / 0.86) ** 2, 0, 1) ** 0.9 * (1 - 0.25 * x)
+    corps = smooth(-0.025, 0.025, demi - np.abs(y)) * (np.abs(x) < 0.86)
+    nervure = np.exp(-np.abs(y) * 60) * 0.45
+    tige = np.exp(-np.abs(y) * 40) * ((x > -0.98) & (x <= -0.82))
+    return to_rgba(np.clip(corps * (0.9 - nervure) + tige * 0.9, 0, 1))
+
+def feather(n=256):
+    x, y = grid(n)
+    axe = y - 0.12 * x * x
+    demi = 0.3 * np.clip(1 - ((x - 0.05) / 0.85) ** 2, 0, 1) ** 0.7
+    barbes = 0.6 + 0.4 * smooth(-0.3, 0.5, np.sin((x - np.abs(axe) * 1.4) * 38))
+    corps = smooth(-0.04, 0.04, demi - np.abs(axe)) * barbes * (demi > 0)
+    tige = np.exp(-np.abs(axe) * 55) * ((x > -0.97) & (x < 0.8))
+    return to_rgba(np.clip(corps * 0.85 + tige, 0, 1))
+
+def frost_flake(n=256):
+    """Flocon à six branches : neige et givre."""
+    x, y = grid(n); r = np.hypot(x, y); th = np.arctan2(y, x)
+    a = (th + np.pi / 6) % (np.pi / 3) - np.pi / 6  # replié sur une branche
+    u, v = r * np.cos(a), np.abs(r * np.sin(a))
+    branche = (1 - smooth(0.03, 0.065, v)) * (1 - smooth(0.82, 0.9, u))
+    for depart, longueur in ((0.34, 0.24), (0.58, 0.18)):
+        w = u - depart - v * 0.75  # petite branche en biais
+        branche = np.maximum(branche, (1 - smooth(0.025, 0.055, np.abs(w))) * (1 - smooth(longueur * 0.8, longueur, v)))
+    coeur = 1 - smooth(0.1, 0.16, r)
+    return to_rgba(np.clip(branche + coeur + 0.25 * np.exp(-r * 5), 0, 1))
+
+def rain_drop(n=256):
+    """Goutte de pluie qui file : trait vertical fin, plus dense en bas."""
+    x, y = grid(n)
+    long = smooth(-0.95, 0.75, y) * (1 - smooth(0.8, 0.95, y))
+    return to_rgba(np.clip(np.exp(-np.abs(x) * 22) * long * 1.15, 0, 1))
+
+def ash_flake(n=256, seed=17):
+    """Flocon de cendre : petite plaque déchiquetée et trouée."""
+    x, y = grid(n); r = np.hypot(x, y)
+    bruit = fbm(n, 5, seed, 5)
+    bord = 0.55 + 0.6 * (fbm(n, 4, seed + 1, 4) - 0.5)
+    forme = smooth(-0.04, 0.04, bord - r) * (0.45 + 0.55 * smooth(0.28, 0.55, bruit))
+    return to_rgba(np.clip(forme, 0, 1))
+
+NOUVELLES = ("shard_single", "leaf", "feather", "frost_flake", "rain_drop", "ash_flake")
+
 LIBRARY = {
     "glow_soft": (glow_soft, {}), "glow_core": (glow_core, {}), "flare_star4": (flare_star, {"spikes": 4}),
     "flare_star6": (flare_star, {"spikes": 6, "sharp": 55}), "ring_sharp": (ring, {"radius": 0.86, "width": 0.05, "soft": 0.2}),
@@ -310,6 +372,8 @@ LIBRARY = {
     "vortex_ribbon": (vortex_ribbon, {}), "impact_burst_a": (impact_burst, {"seed": 3}), "impact_burst_b": (impact_burst, {"seed": 8, "rays": 9}),
     "vignette_dark": (vignette_dark, {}), "dust_puff": (dust_puff, {}), "spark_dot": (sparks_dot, {}),
     "streak_trail": (streak_trail, {}), "beam_core": (beam_core, {}),
+    "shard_single": (shard_single, {}), "leaf": (leaf, {}), "feather": (feather, {}), "frost_flake": (frost_flake, {}),
+    "rain_drop": (rain_drop, {}), "ash_flake": (ash_flake, {}),
     "smoke_flipbook_4x4": (smoke_flipbook, {}), "fire_flipbook_4x4": (fire_flipbook, {}),
 }
 

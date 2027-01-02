@@ -138,7 +138,13 @@ local function scan(now: number)
 		return
 	end
 	for _, item in greybox:GetChildren() do
-		if item:IsA("BasePart") and item:GetAttribute("Boss") == true and tracked[item] == nil then
+		-- Un boss joué par BossMondeCombat annonce déjà ses propres zones.
+		if
+			item:IsA("BasePart")
+			and item:GetAttribute("Boss") == true
+			and item:GetAttribute("BossPilote") ~= true
+			and tracked[item] == nil
+		then
 			local bossId = bossIdOf(item)
 			if bossId ~= nil then
 				trackBoss(item, bossId, now)

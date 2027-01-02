@@ -22,6 +22,9 @@ local Recit = require(script.Parent.Parent.histoire.Chapitre2Recit) :: any
 local ServerConfig = require(Shared.data.ServerConfig)
 local TravauxVal = require(Shared.data.histoire.TravauxVal)
 local TravauxVilles = require(script.Parent.Parent.histoire.TravauxVilles) :: any
+local QuetesRegions = require(script.Parent.Parent.histoire.QuetesRegions) :: any
+local RegionLogic = require(Shared.logic.QuetesRegions) :: any
+local SideQuestData = require(Shared.data.SideQuestData)
 local DialogueTree = require(Shared.logic.DialogueTree)
 local Locale = require(Shared.logic.Locale)
 local Strings = require(Shared.data.Strings)
@@ -60,6 +63,21 @@ local ENTRANCE_RETRY = 5
 -- Un progrès peut en ouvrir un autre aussitôt (arrivée déjà faite) : borne de sécurité.
 local MAX_CHAIN = 8
 
+-- Drapeau `quetesRegions` : les quêtes secondaires des régions des chapitres 4 à 8. Textes au serveur.
+local regions: any = nil
+if (ServerConfig.features :: any).quetesRegions == true then
+	regions = RegionLogic.assembler(
+		QuetesRegions,
+		ServerConfig.features,
+		RegionLogic.recompense(SideQuestData.quests)
+	)
+	for lang, texts in regions.textes do
+		for key, value in texts do
+			Recit.textes[lang][key] = value
+		end
+	end
+end
+
 -- Fait émis quand le joueur touche un point, selon l'objectif.
 local GESTURE_FACT = {
 	interact = "objectUsed",
@@ -84,6 +102,10 @@ if villes then
 	end
 	Recit.textes.fr.hist_conduit = TravauxVilles.conduit.fr
 	Recit.textes.en.hist_conduit = TravauxVilles.conduit.en
+end
+-- Drapeau `rythmeHistoire` : chapitres 4 à 8, quêtes plus généreuses ou niveaux plus bas (histoire/Rythme).
+if (ServerConfig.features :: any).rythmeHistoire == true then
+	story = (require :: any)(script.Parent.Parent.histoire.Rythme).appliquer(story)
 end
 local started = false
 -- Dernier point envoyé à chaque joueur, pour ne pousser qu'un changement.
@@ -187,6 +209,23 @@ end
 local function pushPoint(player: Player, now: any)
 	local id, point, x, z = gesturePoint(player, now)
 	local root = rootOf(player)
+	-- Loin du point de l'histoire : le point de quête de région le plus proche, s'il y en a un.
+	local data = if regions ~= nil then DataService.get(player) else nil
+	if
+		data ~= nil
+		and root ~= nil
+		and (x == nil or z == nil or flatDistance(root.Position, x, z) > SHOW_DISTANCE)
+	then
+		local best = SHOW_DISTANCE
+		for _, entry in RegionLogic.points(regions, data) do
+			local spot = regions.points[entry.id]
+			local distance = flatDistance(root.Position, spot.x, spot.z)
+			if not entry.escorte and distance <= best then
+				best = distance
+				id, point, x, z = entry.id, spot, spot.x, spot.z
+			end
+		end
+	end
 	local near = id ~= nil
 		and root ~= nil
 		and x ~= nil
@@ -373,11 +412,41 @@ local function deliver(player: Player, npcId: string)
 	end
 end
 
+-- Une quête de région vient de finir : récompense, comme une quête secondaire.
+local function regionDone(player: Player, quete: any)
+	AuditLog.record("region_quest_done", { userId = player.UserId, quest = quete.id })
+	QuestService.reward(player, quete.reward)
+	pcall(GameEvents.emit, player, "questCompleted", { kind = "side" })
+end
+
+local function regionRefresh(player: Player)
+	local data = DataService.get(player)
+	if data ~= nil then
+		QuestService.refresh(player)
+		pushPoint(player, (currentOf(player, data)))
+	end
+end
+
+local function regionStep(player: Player, quete: any)
+	local data = DataService.get(player)
+	if data ~= nil and RegionLogic.avancer(quete, data, 1) then
+		regionDone(player, quete)
+	end
+	regionRefresh(player)
+end
+
 -- Fait de jeu reçu de GameEvents (noms et charges : GameEventMap). Un nom sans rapport ne fait rien.
 function StoryService.receive(player: Player, eventName: string, payload: any)
 	local event = if started then StoryFlow.eventFrom(eventName, payload) else nil
 	if event == nil then
 		return
+	end
+	local data = if regions ~= nil then DataService.get(player) else nil
+	if data ~= nil and (event.type == "gather" or event.type == "forge") then
+		for _, quete in RegionLogic.fait(regions, data, event.type, event.kind, event.amount) do
+			regionDone(player, quete)
+		end
+		regionRefresh(player)
 	end
 	progress(player, event, 0)
 	if event.type == "talk" and event.target ~= nil then
@@ -401,6 +470,50 @@ local function onNpcOpened(player: Player, npcId: string): boolean
 	end)
 end
 
+-- Point d'une quête de région touché : même contrôle de distance que l'histoire.
+local function regionInteract(player: Player, data: any, root: BasePart, pointId: string)
+	for _, entry in RegionLogic.points(regions, data) do
+		if entry.id ~= pointId or entry.escorte then
+			continue
+		end
+		local spot = regions.points[pointId]
+		local at = root.Position
+		local ground = groundAt(spot.x, spot.z, at)
+		if
+			flatDistance(at, spot.x, spot.z) > Lieux.reach + TOLERANCE
+			or math.abs(at.Y - ground) > HEIGHT_TOLERANCE
+		then
+			return
+		end
+		if entry.scene == nil then
+			regionStep(player, entry.quete)
+			return
+		end
+		local position = Vector3.new(spot.x, ground + 2, spot.z)
+		DialogueService.play(player, {
+			tree = Recit.scene(regions.scenes[entry.scene], langueDe(player)),
+			at = function(): Vector3?
+				return position
+			end,
+			onEnd = function(completed: boolean)
+				if not completed then
+					return
+				end
+				if not entry.offre then
+					regionStep(player, entry.quete)
+					return
+				end
+				local saved = DataService.get(player)
+				if saved ~= nil then
+					RegionLogic.accepter(entry.quete, saved, SideQuestData.maxActive)
+					regionRefresh(player)
+				end
+			end,
+		})
+		return
+	end
+end
+
 -- Le joueur touche un point du monde : accepté seulement si c'est celui de son objectif, et à portée.
 local function onInteract(player: Player, pointId: string)
 	local data = DataService.get(player)
@@ -410,6 +523,10 @@ local function onInteract(player: Player, pointId: string)
 	end
 	local now = currentOf(player, data)
 	local id, point, x, z = gesturePoint(player, now)
+	if regions ~= nil and id ~= pointId then
+		regionInteract(player, data, root, pointId)
+		return
+	end
 	if id == nil or id ~= pointId or x == nil or z == nil then
 		return -- point d'un objectif déjà fini (double appui) : rien à signaler
 	end
@@ -446,6 +563,19 @@ local function watch(player: Player)
 	local data = DataService.get(player)
 	if data == nil then
 		return
+	end
+	local walker = if regions ~= nil then rootOf(player) else nil
+	if walker ~= nil then
+		for _, entry in RegionLogic.points(regions, data) do
+			local spot = regions.points[entry.id]
+			if
+				entry.escorte
+				and flatDistance(walker.Position, spot.x, spot.z) <= Lieux.escortReach
+			then
+				regionStep(player, entry.quete)
+				break
+			end
+		end
 	end
 	-- Ce qui change sans évènement : niveau atteint, livre de classe ouvert, embranchement fermé.
 	if progress(player, nil, 0) then
@@ -776,11 +906,48 @@ function StoryService.start()
 		end
 	)
 	QuestService.useStory({
+		sideTarget = function(_player: Player, data: any, id: string): any
+			local quete = if regions ~= nil then regions.byId[id] else nil
+			if quete == nil then
+				return nil
+			end
+			local step, _, count = RegionLogic.etape(quete, data)
+			local at = if step ~= nil and step.path ~= nil
+				then regions.points[step.path[count + 1]]
+				else nil
+			return if at ~= nil then { x = at.x, z = at.z } else nil
+		end,
 		entries = function(player: Player, data: any): { any }
 			local _, state, context = currentOf(player, data)
-			return StoryFlow.journalEntries(story, state, context, function(key: string): string
-				return texte(key)
-			end)
+			local entries = StoryFlow.journalEntries(
+				story,
+				state,
+				context,
+				function(key: string): string
+					return texte(key)
+				end
+			)
+			if regions ~= nil then
+				local langue = Recit.textes[langueDe(player)]
+				for _, quete in regions.quetes do
+					local step, _, count = RegionLogic.etape(quete, data)
+					if step ~= nil then
+						table.insert(entries, {
+							id = quete.id,
+							source = "side",
+							title = langue[quete.titre],
+							label = langue[quete.but],
+							level = quete.level,
+							status = "active",
+							count = count,
+							required = if step.path ~= nil then #step.path else step.count,
+							xp = quete.reward.xp,
+							ecus = quete.reward.ecus,
+						})
+					end
+				end
+			end
+			return entries
 		end,
 		quest = questView,
 		target = targetOf,

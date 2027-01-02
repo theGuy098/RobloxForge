@@ -24,6 +24,7 @@ local TABS = { "membres", "coffre", "guilde" }
 local view: any = nil
 local message = ""
 local failed = false
+local succeeded = false -- le message confirme, il n'avertit pas
 local tab = "membres"
 local selected: any = nil -- membre ouvert
 local armed = "" -- geste qui attend un second toucher
@@ -59,11 +60,12 @@ end
 
 local function receive(answer: any, done: string?)
 	if type(answer) ~= "table" then
-		failed, message = true, T("indisponible")
+		failed, message, succeeded = true, T("indisponible"), false
 		return
 	end
 	view = answer.vue or view
 	failed = view == nil
+	succeeded = answer.ok == true
 	if answer.ok then
 		message = done or ""
 	else
@@ -375,7 +377,7 @@ function GuildeJoueursPage.build(content: ScrollingFrame)
 		return
 	end
 	if message ~= "" then
-		out.text(message, Theme.colors.warn)
+		out.text(message, if succeeded then Theme.colors.good else Theme.colors.warn)
 	end
 	if not view.enGuilde then
 		outside(out)

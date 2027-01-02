@@ -76,6 +76,7 @@ def modele(m):
             L(m, [((.74, -1.60, 7.34), .11, .11), ((.86, -1.545, 7.48), .155, .15), ((.98, -1.50, 7.62), .10, .10)], "mousse", n=5)
             for p, d, lg in (((.92, -1.52, 7.56), (.7, .6, .2), .42), ((.88, -1.58, 7.50), (.5, -.3, -.8), .40), ((1.22, -1.60, 8.18), (1, -.2, .1), .36), ((.36, -1.86, 6.86), (.2, .8, .3), .36)):
                 feuille(m, p, d, lg)
+    m.pivot("Mors", tuple(H(.95, -.05, .20)))
     with m.art("Machoire"):
         L(m, [(H(.42, -.20), .19, .14), (H(.80, -.18), .125, .09), (H(1.20, -.13), .09, .06)], "creme", n=7)
 
@@ -85,7 +86,7 @@ def modele(m):
         L(m, [((0, 2.42, 4.26), .17, .12), ((0, 2.66, 3.96), .19, .12), ((0, 2.70, 3.52), 0, 0)], lambda f: "dos" if f.h > .3 else "creme", n=6, fin="pointe")
 
     # mouchetures sur la croupe et les flancs
-    for k in range(18):
+    for k in range(14):
         y = .72 + hasard(k, 7) * 1.05
         a = 28 + hasard(k, 3) * 46
         p = V((0, y, 3.9)) + V((math.cos(math.radians(a)), 0, math.sin(math.radians(a)))) * 3
@@ -108,9 +109,9 @@ def modele(m):
 
     with m.art("Colonne"):
         S = dict(cuir="cuir", fonce="cuir_fonce", tapis="etoffe", lisere="lisere", metal="or")
-        selle(m, TR, -.88, .34, 40, S, hauteurs=(.40, .18, .46), etriers=2.40, quartier=(16, 50))
+        selle(m, TR, -.88, .34, 40, S, hauteurs=(.40, .18, .46), etriers=True, quartier=(16, 50))
         with m.miroir():
-            for y, a in ((-.95, 38), (-.95, 20), (.50, 34), (.52, 16)):
+            for y, a in ((-.95, 30), (.51, 26)):
                 feuille(m, TR.pt(y, a, .10), (.25, -.3 if y < 0 else .3, -.9), .42, n=(1, 0, .3))
     with m.art("Poitrine"):                                       # guirlande de lierre au poitrail
         poitrail(m, TR, "robe", "cuir_fonce", -.94, 3.68, -1.98, k=.9)

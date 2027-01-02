@@ -28,6 +28,7 @@ local selected: string = ChantierData.list[1].id
 local state: any = nil
 local failed = false
 local message = ""
+local thanked = false -- le message est un remerciement, pas un refus
 local armed = ""
 local waiting = false
 local names: { [string]: string } = {}
@@ -103,6 +104,7 @@ local function send(remote: string, ...: any)
 	task.spawn(function()
 		local ok, reply = RemoteClient.invoke(remote, table.unpack(args, 1, args.n))
 		waiting = false
+		thanked = ok and type(reply) == "table" and reply.ok == true
 		if not ok or type(reply) ~= "table" then
 			message = T("chantier_refus_autre")
 		elseif not reply.ok then
@@ -225,7 +227,7 @@ function ChantierPage.build(content: ScrollingFrame)
 	setTotal(progress.fraction)
 	add(total)
 	if message ~= "" then
-		say(message, Theme.colors.warn)
+		say(message, if thanked then Theme.colors.good else Theme.colors.warn)
 	end
 	if mine.open == false then
 		say(T("chantier_ferme"), Theme.colors.bad)

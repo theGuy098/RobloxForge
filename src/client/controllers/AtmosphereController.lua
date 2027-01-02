@@ -37,6 +37,7 @@ local Weather = require(Shared.logic.Weather)
 local ServerConfig = require(Shared.data.ServerConfig)
 local WorldPlaces = require(Shared.logic.WorldPlaces)
 local WeatherData = require(Shared.data.WeatherData)
+local VfxTexture = require(Shared.logic.VfxTexture)
 local VfxPool = require(script.Parent.VfxPool)
 local LightQualityController = require(script.Parent.LightQualityController)
 local ForestGlowsController = require(script.Parent.ForestGlowsController)
@@ -242,6 +243,9 @@ local function setParticles(kind: string?, intensity: number)
 	end
 	local preset = WeatherData.particles[kind]
 	local particles = ensureEmitter()
+	-- La texture dessinée dès qu'elle a son numéro, sinon les étincelles du moteur comme avant.
+	particles.Texture =
+		VfxTexture.forSlot("weather", kind, "rbxasset://textures/particles/sparkles_main.dds")
 	particles.Rate = rateFor(kind, intensity)
 	particles.Lifetime = NumberRange.new(preset.lifeMin, preset.lifeMax)
 	particles.Speed = NumberRange.new(preset.speedMin, preset.speedMax)

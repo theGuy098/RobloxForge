@@ -28,7 +28,7 @@ et la page n'est pas chargée.
 ## Choix à dire au créateur
 - « Revendre ce qu'on a vu » = le raconter à un informateur, pas le vendre à un autre joueur.
 - Le grand monstre n'est pas racheté comme témoignage (il n'a pas de corps posé dans le monde à ce jour).
-- La vente du grand monstre suit le planning des annonces : à laisser éteinte tant qu'il ne se combat pas.
+- La vente du grand monstre suit le planning des annonces ; son corps est posé par `bossDeMonde` (note boss_de_monde.md).
 
 ## Vérifications
 `lune run tools/lune/run_tests MarcheInfos` (9/9) ; `controler_informateur 640x360 fr|en` (0 faute).

@@ -88,6 +88,7 @@ local function emblem(known: boolean)
 		Theme.stroke(tile, Theme.colors.trim, 2)
 		local mark = Theme.label(tile, if known then "!" else "?", math.floor(size * 0.6))
 		mark.TextSize = math.floor(size * 0.6)
+		mark.TextColor3 = Theme.textOn(tile.BackgroundColor3)
 		mark.AutomaticSize = Enum.AutomaticSize.None
 		mark.Size = UDim2.fromScale(1, 1)
 		mark.Font = Theme.fonts.title

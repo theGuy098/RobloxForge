@@ -6,7 +6,7 @@ local Data = Loader.load("data", "VfxTextures")
 local Logic = Loader.load("logic", "VfxTexture")
 local Themes = Loader.load("data", "combat/Themes")
 
-local COUNT = 31
+local COUNT = 37
 local ENGINE_PREFIX = "rbxasset://textures/particles/"
 local MAX_MOBILE = 512
 local FLIPBOOKS = { "fire_flipbook_4x4", "smoke_flipbook_4x4" }
@@ -54,7 +54,7 @@ end
 
 return function()
 	describe("entrées de textures", function()
-		it("décrit les 31 textures, chacune avec un repli du moteur et un usage", function()
+		it("décrit les 37 textures, chacune avec un repli du moteur et un usage", function()
 			local count = 0
 			for key, entry in Data.entries do
 				count += 1
@@ -127,7 +127,7 @@ return function()
 			end
 		end)
 
-		it("emploie ou justifie chacune des 31 textures", function()
+		it("emploie ou justifie chacune des 37 textures", function()
 			local used = {}
 			for _, use in sites() do
 				used[Data.uses[use.site][use.slot]] = true

@@ -66,6 +66,7 @@ def modele(m):
             tube(m, "cuir_fonce", [H(.02, .22, .23), H(.13, .34, .0)], .034, n=3)
             revolution(m, "laiton", [(0, -.03), (.075, -.02), (.075, .02), (0, .04)], n=6, axe=(1, 0, 0), centre=tuple(H(1.10, -.06, .235)))
         tube(m, "cuir_fonce", [H(1.10, .245, 0), H(1.10, .17, .165), H(1.10, -.02, .225), H(1.08, -.20, .17), H(1.08, -.36, 0), H(1.08, -.20, -.17), H(1.10, -.02, -.225), H(1.10, .17, -.165), H(1.10, .245, 0)], .036, n=3, cote=tuple(H.d))
+    m.pivot("Mors", tuple(H(1.10, -.06, .235)))
     with m.art("Machoire"):
         L(m, [(H(.52, -.26), .19, .19), (H(.90, -.24), .135, .11), (H(1.30, -.18), .13, .09), (H(1.60, -.15), .11, .07)], lambda f: "blanc" if f.t > .6 else "robe", n=8)
 
@@ -79,7 +80,7 @@ def modele(m):
 
     with m.art("Colonne"):
         S = dict(cuir="cuir", fonce="cuir_fonce", tapis="laine", lisere="lisere", metal="laiton")
-        selle(m, TR, -.98, .42, 40, S, hauteurs=(.40, .19, .46), etriers=2.10, quartier=(16, 50))
+        selle(m, TR, -.98, .42, 40, S, hauteurs=(.40, .19, .46), etriers=True, quartier=(16, 50))
         with m.miroir():                                          # sacoches de selle, à l'arrière du siège
             a, b = TR.pt(.66, 52, .10), TR.pt(.66, 8, .14)
             c, d = a.lerp(b, .22) + V((.05, 0, 0)), a.lerp(b, .95) + V((.10, 0, 0))
