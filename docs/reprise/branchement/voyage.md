@@ -12,7 +12,7 @@ startFeature("voyage", "VoyageService", function()
 end)
 ```
 
-Rien côté `init.client` : `CarteController` démarre `VoyageController`.
+Côté `init.client` : bloc `startOptional("voyage", …)`, qui charge aussi `CarteTrajet` (sinon la balade emporterait le récit).
 
 **Ce que ça fait** : les 14 villes se touchent sur la carte (fiche : distance par la route, durée à pied et à monture, niveau conseillé, services allumés, faction) ; « Mon but » si une quête a un lieu ; « Y aller » pose des chevrons au sol le long des routes (visibles par ce joueur seul), un panneau en haut (il remplace le guide de quête le temps du trajet) ; en selle, « Suivre » mène la monture et s'arrête : blessure, combat, monstre à 45 studs, doigt sur le bâton, descente, passage bloqué. Brouillard autour du non découvert ; une ville inconnue ne montre que le trajet et le niveau.
 

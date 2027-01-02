@@ -22,7 +22,7 @@ local PageManager = require(script.Parent.PageManager)
 local Theme = require(script.Parent.Theme)
 -- Drapeau `voyage`, éteint : rien n'est chargé et la carte reste telle quelle.
 local Trajet: any = if (ServerConfig.features :: any).voyage == true
-	then (require :: any)(script.Parent.CarteTrajet)
+	then (require :: any)((script.Parent :: any)["CarteTrajet"]) -- envoyé par le bloc « voyage » d'init.client
 	else nil
 
 type Lieu = CarteVoyage.Lieu

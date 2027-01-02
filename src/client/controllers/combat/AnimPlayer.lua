@@ -13,6 +13,11 @@ local AnimDef = require(Shared.logic.combat.AnimDef)
 local Moveset = require(Shared.logic.combat.Moveset)
 local Balance = require(Shared.data.combat.Balance)
 local Rig = require(Shared.data.combat.Rig)
+local ServerConfig = require(Shared.data.ServerConfig)
+-- Drapeau `animDeplacement` : nage, escalade, air, blessure et allure de l'arme à la place des poses de Roblox.
+local Corps = if (ServerConfig.features :: any).animDeplacement == true
+	then require(script.Parent.DeplacementCorps)
+	else nil
 
 export type PlayOptions = {
 	speed: number?,
@@ -53,6 +58,10 @@ type Actor = {
 	freeze: number, -- hitstop restant (s)
 	weight: number, -- poids global de la posture (fondu à l'équipement)
 	sheathed: boolean, -- arme au dos : la posture rend la main à l'Animator
+	-- Dernier Transform auquel on a ajouté une rotation, et sa valeur d'avant : si l'Animator n'a pas réécrit
+	-- l'articulation entre-temps, on repart d'ici au lieu d'ajouter deux fois.
+	ecrit: { [string]: CFrame },
+	brut: { [string]: CFrame },
 }
 
 local AnimPlayer = {}
@@ -115,6 +124,8 @@ local function actorFor(character: Model): Actor?
 		freeze = 0,
 		weight = 0,
 		sheathed = false,
+		ecrit = {},
+		brut = {},
 	}
 	actors[character] = actor
 	return actor
@@ -274,31 +285,55 @@ function AnimPlayer.set(character: Model): Moveset.Set?
 	return actor and actor.set
 end
 
+-- États où Roblox tient tout le corps. Aucune de nos poses n'y convenait (une garde debout dans l'eau) : on y coupait
+-- l'action et on rendait la main. Avec `animDeplacement`, l'eau et la paroi ont leurs poses : seules la mort et le
+-- siège restent fermés. Dans l'eau un coup garde ses bras ; sur une paroi les mains sont prises, il reste coupé.
 local BLOCKED = {
 	[Enum.HumanoidStateType.Dead] = true,
 	[Enum.HumanoidStateType.Seated] = true,
 	[Enum.HumanoidStateType.Swimming] = true,
 	[Enum.HumanoidStateType.Climbing] = true,
 }
+local FERME = {
+	[Enum.HumanoidStateType.Dead] = true,
+	[Enum.HumanoidStateType.Seated] = true,
+}
 local AIRBORNE = {
 	[Enum.HumanoidStateType.Freefall] = true,
 	[Enum.HumanoidStateType.Jumping] = true,
 }
 
-local function update(actor: Actor, dt: number)
+local function update(actor: Actor, dt: number, loin: boolean?)
 	local humanoid = actor.humanoid
 	local state = humanoid:GetState()
 	local set = actor.set
 	local action = actor.action
 	-- Le geste de la mort (GesteVieController) est le seul à jouer sur un corps tombé.
 	local gisant = action ~= nil and action.tag == "vie_mort"
-	if (BLOCKED[state] or humanoid.Health <= 0) and not gisant then
+	local dep = nil
+	if Corps ~= nil and humanoid.Health > 0 and not FERME[state] then
+		if state == Enum.HumanoidStateType.Climbing and action ~= nil then
+			startFade(actor, 0.12)
+			finish(actor, true)
+			action = actor.action
+		end
+		dep = Corps.avancer({
+			humanoid = humanoid,
+			root = actor.root,
+			joints = actor.joints,
+			category = actor.category,
+			arme = set ~= nil and not actor.sheathed,
+			action = action ~= nil,
+			loin = loin == true,
+		}, state, dt)
+	end
+	if (BLOCKED[state] or humanoid.Health <= 0) and not gisant and dep == nil then
 		finish(actor, true)
 		actor.weight = 0
 		table.clear(actor.shown)
 		return
 	end
-	if not set and not action and not actor.from then
+	if not set and not action and not actor.from and dep == nil then
 		return
 	end
 
@@ -372,6 +407,11 @@ local function update(actor: Actor, dt: number)
 			break
 		end
 		local walking: CFrame = joint.Transform -- pose de l'Animator (locomotion)
+		local ajout = if dep ~= nil then dep.ajout[name] else nil
+		local brut: any = actor.brut[name]
+		if ajout ~= nil and brut ~= nil and walking == actor.ecrit[name] then
+			walking = brut
+		end
 		local target: CFrame? = nil
 		if posed and posed[name] then
 			target = toCFrame(posed[name], scale)
@@ -381,15 +421,26 @@ local function update(actor: Actor, dt: number)
 				target = toCFrame(stance[name], scale):Lerp(toCFrame(overlay[name], scale), move)
 			end
 		end
+		local place = if dep ~= nil then dep.pose[name] else nil
+		if dep ~= nil and place ~= nil then
+			local part = dep.part[name]
+			walking = walking:Lerp(place, part)
+			target = if target ~= nil then target:Lerp(place, part) else walking
+		end
 		if not target then
 			-- Rien à montrer (arme rangée ou retirée) : on rend la main à l'Animator en fondu.
 			local last = actor.from and actor.from[name]
 			if last and fade < 1 and not throttled then
 				local blended = last:Lerp(walking, fade)
 				actor.shown[name] = blended
-				joint.Transform = blended
+				joint.Transform = if ajout ~= nil then blended * ajout else blended
 			else
 				actor.shown[name] = nil
+				if ajout ~= nil then
+					local somme = walking * ajout
+					actor.brut[name], actor.ecrit[name] = walking, somme
+					joint.Transform = somme
+				end
 			end
 			continue
 		end
@@ -411,7 +462,7 @@ local function update(actor: Actor, dt: number)
 			target = walking:Lerp(target, fade)
 		end
 		actor.shown[name] = target
-		joint.Transform = target
+		joint.Transform = if ajout ~= nil then target * ajout else target
 	end
 	if fade >= 1 then
 		actor.from = nil
@@ -444,7 +495,7 @@ function AnimPlayer.start()
 				end
 				if distance > FAR then
 					if frame % 2 == 0 then
-						update(actor, dt * 2)
+						update(actor, dt * 2, true)
 					else
 						-- Sans mise à jour, on réécrit la dernière pose pour éviter le clignotement.
 						for name, joint in actor.joints do

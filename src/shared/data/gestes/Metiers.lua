@@ -251,6 +251,199 @@ do
 	}
 end
 
+-- MATIÈRES. Un atelier devant soi (plan de travail à 2,75 studs du sol).
+-- RABOTER une planche : deux poussées longues, les jambes donnent la force, le rabot revient levé.
+do
+	local function rabot(t: number, z: number, y: number, ease: { string }, lean: number): any
+		return {
+			t = t,
+			ease = ease,
+			hips = { y = -0.3, z = (z + 1.3) * 0.45, lean = 4 },
+			chest = { lean = lean },
+			head = { lean = 16 },
+			R = {
+				world = { 0.3, y, z + 0.24 },
+				f = { -0.25, -0.35, -0.9 },
+				p = { -0.25, -0.9, 0.35 },
+			},
+			L = {
+				world = { -0.16, y + 0.06, z - 0.3 },
+				f = { 0.45, -0.4, -0.8 },
+				p = { 0.1, -0.9, 0.4 },
+			},
+			feet = { R = { 0.56, 0.62, -18, 0, 0 }, L = { -0.52, -0.5, 8, 0, 0 } },
+		}
+	end
+	gestes.raboter = {
+		id = "raboter",
+		duree = 2.0,
+		impact = 0.34,
+		autres = { 1.0 },
+		objets = { "rabot" },
+		decor = { "plan" },
+		keys = {
+			{ t = 0 },
+			rabot(0.3, -1.05, 3.22, SORTIE, 12),
+			rabot(0.66, -1.72, 3.22, CHUTE, 30),
+			rabot(0.96, -1.05, 3.5, DOUX, 12),
+			rabot(1.06, -1.05, 3.22, DOUX, 14),
+			rabot(1.42, -1.72, 3.22, CHUTE, 30),
+			{
+				t = 1.7,
+				ease = SORTIE,
+				hips = { y = -0.12, z = -0.04, lean = 2 },
+				chest = { lean = 10 },
+				head = { lean = 8 },
+				R = { 0.85, -1.35, -0.75, f = { 0, -0.6, -0.8 }, p = { -0.8, -0.5, 0.35 } },
+				L = { -0.85, -1.35, -0.75, f = { 0, -0.6, -0.8 }, p = { 0.8, -0.5, 0.35 } },
+			},
+			repos(2.0),
+		},
+	}
+end
+
+-- COULER un lingot : le creuset porté à bout de bras, versé lentement, le visage détourné de la chaleur.
+do
+	local function creuset(y: number, z: number, verse: number): (any, any)
+		return { 0.5, y, z, f = { -0.35, -verse, -0.95 }, p = { -0.95, 0.1, 0.3 } }, {
+			-0.5,
+			y,
+			z,
+			f = { 0.35, -verse, -0.95 },
+			p = { 0.95, 0.1, 0.3 },
+		}
+	end
+	local r1, l1 = creuset(-0.85, -0.9, -0.1)
+	local r2, l2 = creuset(-0.35, -1.25, 0)
+	local r3, l3 = creuset(-0.28, -1.3, 0.75)
+	local r4, l4 = creuset(-0.6, -1.15, -0.1)
+	gestes.couler = {
+		id = "couler",
+		duree = 2.3,
+		impact = 0.95,
+		objets = { "creuset" },
+		decor = { "plan" },
+		keys = {
+			{ t = 0 },
+			{
+				t = 0.25,
+				ease = SORTIE,
+				hips = { y = -0.3, lean = 4 },
+				chest = { lean = 14 },
+				head = { lean = 16 },
+				R = r1,
+				L = l1,
+				feet = APPUIS,
+			},
+			{
+				t = 0.6,
+				ease = DOUX,
+				hips = { y = -0.12, z = 0.1, lean = 0 },
+				chest = { lean = -4 },
+				head = { lean = 10 },
+				R = r2,
+				L = l2,
+			},
+			{
+				t = 0.95,
+				ease = DOUX,
+				chest = { lean = 4, yaw = -4 },
+				head = { lean = 12, yaw = 16, tilt = -5 },
+				R = r3,
+				L = l3,
+			},
+			{ t = 1.5, ease = DOUX, chest = { lean = 7 }, head = { lean = 16, yaw = 12 } },
+			{
+				t = 1.8,
+				ease = SORTIE,
+				hips = { y = -0.16 },
+				chest = { lean = 4, yaw = 0 },
+				head = { lean = 8, yaw = 0, tilt = 0 },
+				R = r4,
+				L = l4,
+			},
+			repos(2.3),
+		},
+	}
+end
+
+-- TISSER : la navette passe d'une main à l'autre, deux fois, puis les deux mains tassent vers soi.
+do
+	local function fil(t: number, d: number, g: number, ease: { string }, yaw: number): any
+		return {
+			t = t,
+			ease = ease,
+			hips = { y = -0.1, x = yaw * 0.006 },
+			chest = { lean = 12, yaw = yaw },
+			head = { lean = 16, yaw = -yaw * 1.4 },
+			R = { d, -0.62, -1.2, f = { -0.75, 0, -0.65 }, p = { -0.3, -0.85, 0.4 } },
+			L = { g, -0.62, -1.2, f = { 0.75, 0, -0.65 }, p = { 0.3, -0.85, 0.4 } },
+			feet = APPUIS,
+		}
+	end
+	gestes.tisser = {
+		id = "tisser",
+		duree = 2.0,
+		impact = 0.46,
+		autres = { 0.82, 1.36 },
+		objets = { "navette" },
+		keys = {
+			{ t = 0 },
+			fil(0.24, 1.25, -0.3, SORTIE, -10),
+			fil(0.46, 0.14, -0.14, CHUTE, 0),
+			fil(0.62, 0.3, -1.25, SORTIE, 10),
+			fil(0.82, 0.14, -0.14, CHUTE, 0),
+			{
+				t = 1.1,
+				ease = SORTIE,
+				chest = { lean = 18, yaw = 0 },
+				R = { 0.5, -0.25, -1.45, f = { 0, 0.55, -0.85 }, p = { 0, -0.85, -0.55 } },
+				L = { -0.5, -0.25, -1.45, f = { 0, 0.55, -0.85 }, p = { 0, -0.85, -0.55 } },
+			},
+			{
+				t = 1.36,
+				ease = CHUTE,
+				hips = { z = 0.1 },
+				chest = { lean = 3 },
+				R = { 0.5, -0.75, -0.92, f = { 0, 0.25, -0.95 }, p = { 0, -0.95, -0.25 } },
+				L = { -0.5, -0.75, -0.92, f = { 0, 0.25, -0.95 }, p = { 0, -0.95, -0.25 } },
+			},
+			repos(2.0),
+		},
+	}
+end
+
+-- TANNER : on tend la peau sur le chevalet et on racle vers le bas, de tout son poids.
+do
+	local function racle(t: number, y: number, z: number, lean: number, ease: { string }): any
+		return {
+			t = t,
+			ease = ease,
+			hips = { y = -0.16 - lean * 0.006, lean = 4, z = 0.08 },
+			chest = { lean = lean },
+			head = { lean = 12 },
+			R = { world = { 0.55, y, z }, f = { 0, -0.55, -0.85 }, p = { 0, -0.85, 0.55 } },
+			L = { world = { -0.55, y, z }, f = { 0, -0.55, -0.85 }, p = { 0, -0.85, 0.55 } },
+			feet = { R = { 0.56, 0.5, -16, 0, 0 }, L = { -0.52, -0.4, 8, 0, 0 } },
+		}
+	end
+	gestes.tanner = {
+		id = "tanner",
+		duree = 1.9,
+		impact = 0.42,
+		autres = { 1.0 },
+		objets = { "racloir" },
+		keys = {
+			{ t = 0 },
+			racle(0.3, 3.75, -1.3, 10, SORTIE),
+			racle(0.62, 2.35, -1.62, 32, CHUTE),
+			racle(0.9, 3.7, -1.25, 10, DOUX),
+			racle(1.22, 2.35, -1.62, 32, CHUTE),
+			repos(1.9),
+		},
+	}
+end
+
 -- PARLER : trois temps. On salue, on écoute appuyé sur une jambe, on répond d'une main ouverte.
 do
 	local ecoute = {

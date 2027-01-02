@@ -10,6 +10,9 @@ local FERME = { 90, 90.1 } -- rien ne s'ouvre
 local TOUR = { 0, 0, 90 } -- cylindre debout
 local AVANT = { 0, 90, 0 } -- cylindre couché le long de z
 
+-- Creuset droit, puis penché pour verser (repère « mid »).
+local BAS, VERSE = { 40, 0, 0 }, { -45, 0, 0 }
+
 -- Des pièces de formes différentes dans une même liste.
 local function pieces(...: any): { any }
 	return { ... }
@@ -409,6 +412,86 @@ Objets.objets = {
 			{ size = { 0.18, 0.08, 0.22 }, color = "wood", pivot = { 0, 0, -0.52 } },
 			{ size = { 0.13, 0.06, 0.15 }, color = "beer", pivot = { 0, 0.04, -0.52 } },
 			{ size = { 0.09, 0.09, 0.12 }, color = "woodDark", pivot = { 0, 0, 0.18 } }
+		),
+	},
+	-- Matières. « mid » : x va de la main gauche à la droite.
+	rabot = {
+		appear = 0.14,
+		gone = 1.7,
+		open = FERME,
+		stations = { { t = 0, on = "R", at = { -0.4, -0.15, 0 } } },
+		parts = pieces(
+			{ size = { 0.34, 1.25, 0.42 }, color = "leather" },
+			{ size = { 0.06, 1.15, 0.36 }, color = "iron", pivot = { -0.2, 0, 0 } },
+			{ size = { 0.3, 0.16, 0.16 }, color = "woodDark", pivot = { 0.26, -0.48, 0 } },
+			{ size = { 0.3, 0.06, 0.26 }, color = "brass", pivot = { 0.12, -0.14, 0 } }
+		),
+	},
+	creuset = {
+		appear = 0.2,
+		gone = 1.75,
+		open = { 0.68, 0.95 },
+		stations = { { t = 0, on = "mid", at = { 0, -0.1, -0.1 } } },
+		parts = pieces(
+			{ size = { 0.9, 0.09, 0.09 }, color = "iron", along = 0, stretch = 1.05 },
+			{ size = { 0.58, 0.64, 0.58 }, color = "iron", rot = BAS, openRot = VERSE },
+			{
+				size = { 0.64, 0.08, 0.64 },
+				color = "woodDark",
+				at = { 0, 0.3, 0 },
+				rot = BAS,
+				openRot = VERSE,
+			},
+			{
+				size = { 0.46, 0.06, 0.46 },
+				color = "ironHot",
+				at = { 0, 0.34, 0 },
+				rot = BAS,
+				openRot = VERSE,
+				glow = true,
+			},
+			-- Le filet de métal, qui s'allonge quand le creuset penche.
+			{
+				size = { 0.02, 0.02, 0.02 },
+				openSize = { 0.1, 0.9, 0.1 },
+				color = "ironHot",
+				at = { 0, 0, 0 },
+				openAt = { 0, -0.62, -0.52 },
+				rot = BAS,
+				openRot = BAS,
+				glow = true,
+			}
+		),
+	},
+	navette = {
+		appear = 0.16,
+		gone = 1.0,
+		open = FERME,
+		-- Dans la main droite, lancée à la gauche, puis rendue.
+		stations = {
+			{ t = 0, on = "R", at = { 0, -0.3, 0 } },
+			{ t = 0.46, on = "R", at = { 0, -0.3, 0 } },
+			{ t = 0.5, on = "L", at = { 0, -0.3, 0 } },
+			{ t = 0.82, on = "L", at = { 0, -0.3, 0 } },
+			{ t = 0.86, on = "R", at = { 0, -0.3, 0 } },
+		},
+		parts = pieces(
+			{ size = { 0.16, 0.7, 0.24 }, color = "wood" },
+			{ size = { 0.2, 0.34, 0.16 }, color = "cloth" },
+			{ size = { 0.1, 0.14, 0.12 }, color = "brass", pivot = { 0, 0.4, 0 } },
+			{ size = { 0.1, 0.14, 0.12 }, color = "brass", pivot = { 0, -0.4, 0 } }
+		),
+	},
+	racloir = {
+		appear = 0.14,
+		gone = 1.6,
+		open = FERME,
+		stations = { { t = 0, on = "mid" } },
+		parts = pieces(
+			{ size = { 0.86, 0.1, 0.44 }, color = "iron", along = 0 },
+			{ size = { 0.86, 0.14, 0.08 }, color = "brass", pivot = { 0, 0.02, 0.22 } },
+			{ size = { 0.62, 0.17, 0.17 }, color = "wood", along = 0.5 },
+			{ size = { 0.62, 0.17, 0.17 }, color = "wood", along = -0.5 }
 		),
 	},
 	canne_lachee = {

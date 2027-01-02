@@ -40,12 +40,14 @@ end
 
 local memoire = {}
 local sac: any = nil
+local dernier: any = nil
 
 local function surSac(etat: any)
 	if type(etat) ~= "table" then
 		return
 	end
-	local avant = sac
+	local avant, precedent = sac, dernier
+	dernier = etat
 	sac = etat.consumables
 	-- Même lecture que les sons : un achat ou une vente n'est pas un geste.
 	local nom = AudioEvents.reaction("CraftingChanged", etat, memoire)
@@ -64,6 +66,11 @@ local function surSac(etat: any)
 			GestesMetiers.sonner("melanger", nom)
 		else
 			SfxController.action(nom, nil, true)
+		end
+	elseif nom == nil then
+		local travail = GesteMetier.fabrique(precedent, etat)
+		if travail ~= nil then
+			GestesMetiers.sonner(travail.geste, travail.son)
 		end
 	end
 end

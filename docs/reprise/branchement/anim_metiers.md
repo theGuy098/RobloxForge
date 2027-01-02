@@ -23,8 +23,8 @@
 | Parler à un habitant | **rien** : corps immobile | `saluer_pnj`, `ecouter` (boucle), `repondre` à chaque réplique |
 | Grosse chute | **rien** | `reception` (dès 14 studs environ), `relever_chute` (dès 30 : genou et main à terre) |
 | S'asseoir, se relever, saluer à la demande | roue des émotes, geste propre | inchangé |
-| Nage, escalade | générique Roblox ; `AnimPlayer` s'y interdit toute pose | **reste à faire** |
-| Blessé (vie basse), fabrication de matières (planche, tissu, lingot) | **rien** | **reste à faire** |
+| Planche, lingot, tissu, cuir | **rien** | `raboter`, `couler`, `tisser`, `tanner`, son au choc |
+| Nage, escalade, blessé | générique Roblox | voir `anim_deplacement.md` |
 
 ## Fichiers
 - Poses : `src/shared/data/gestes/Metiers.lua` ; objets (fiole, pain, bol, canne) dans `Objets.lua`.
@@ -36,7 +36,8 @@
 - Le soin et l'objet fabriqué restent à l'instant du serveur ; la gorgée s'entend 0,46 s après.
 - Marcher coupe le geste et son bruit s'il n'est pas encore tombé. En combat ou en marche : version courte, bras seuls, sans objet en main.
 - La chute ne joue ni en courant ni en combat : le joueur n'est jamais retenu.
-- La fiole et le pain sont en pièces simples, sans modèle 3D (ajoutés aux exceptions de `ObjetsTenus.spec`).
+- Matières : reconnues dans le sac (une matière ouvragée de plus, une autre de moins, écus inchangés). Les sons sont empruntés à la forge, à la cuisine et à la récolte.
+- La fiole, le pain, le rabot, le creuset, la navette et le racloir sont en pièces simples, sans modèle 3D (ajoutés aux exceptions de `ObjetsTenus.spec`).
 - Les voisins voient ces gestes si `emotes` est allumé, comme ceux de `gestesVie`.
 
 ## Tests et planches

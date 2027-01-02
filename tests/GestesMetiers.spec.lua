@@ -138,6 +138,41 @@ return function()
 			expect(m.geste.actuel()).to.equal("manger_pain")
 		end)
 
+		it(
+			"planche, lingot, tissu, cuir : chacun son geste ; récolter ou vendre n'en fait pas",
+			function()
+				local function etat(m, matieres, ecus)
+					m.w.envoie(
+						"CraftingChanged",
+						{ consumables = {}, materials = matieres, ecus = ecus or 10 }
+					)
+					m.w.avance(0.05)
+				end
+				for sortie, geste in
+					{
+						planche_cendre = "raboter",
+						lingot_fer = "couler",
+						tissu_lin = "tisser",
+						cuir_tanne = "tanner",
+					}
+				do
+					local m = monter()
+					etat(m, { { id = "brut", count = 4 } })
+					etat(m, { { id = "brut", count = 5 } })
+					expect(m.geste.actuel()).to.equal(nil)
+					etat(m, { { id = "brut", count = 3 }, { id = sortie, count = 1 } })
+					expect(m.geste.actuel()).to.equal(geste)
+					expect(#m.sons).to.equal(0)
+					m.w.avance(1)
+					assert(#m.sons >= 1, sortie .. " : muet")
+					m.w.avance(2.5)
+					etat(m, { { id = "brut", count = 3 } }, 60)
+					expect(m.geste.actuel()).to.equal(nil)
+					assert(#m.w.errors == 0, m.w.errors[1])
+				end
+			end
+		)
+
 		it("corps occupé : pas de geste, mais le bruit part tout de suite", function()
 			local m = monter()
 			m.sac({ { id = "potion_soin", count = 2 } })

@@ -53,6 +53,10 @@ return function()
 		fiole = A_MODELER,
 		fiole_melange = A_MODELER,
 		pain = A_MODELER,
+		rabot = A_MODELER,
+		creuset = A_MODELER,
+		navette = A_MODELER,
+		racloir = A_MODELER,
 	}
 
 	-- Mots de tous les jours, qui ne disent rien du récit dans un nom d'outil.

@@ -21,10 +21,6 @@ function CarteController.start()
 	end
 	lance = true
 	CartePageMini.start()
-	local shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
-	if (require(shared.data.ServerConfig).features :: any).voyage == true then
-		require(script.Parent.VoyageController).start()
-	end
 	CartePage.chercherLieux()
 	UserInputService.InputBegan:Connect(function(entree: InputObject, pris: boolean)
 		if pris or entree.KeyCode ~= TOUCHE or UserInputService:GetFocusedTextBox() ~= nil then

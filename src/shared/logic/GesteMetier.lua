@@ -60,6 +60,33 @@ function GesteMetier.pourConsommable(id: string): string
 	return if string.sub(id, 1, 5) == "pain_" then "manger_pain" else "manger_plat"
 end
 
+-- Matière travaillée : préfixe de la sortie -> geste et bruit (sons déjà au jeu).
+GesteMetier.matieres = {
+	planche = { geste = "raboter", son = "forge.polissage" },
+	lingot = { geste = "couler", son = "cuisine.griller" },
+	tissu = { geste = "tisser", son = "recolte.cueillir" },
+	cuir = { geste = "tanner", son = "forge.polissage" },
+} :: { [string]: { geste: string, son: string } }
+
+-- Une matière ouvragée de plus et une autre de moins, sans échange d'écus : elle vient d'être fabriquée.
+function GesteMetier.fabrique(avant: any, apres: any): { geste: string, son: string }?
+	if type(avant) ~= "table" or type(apres) ~= "table" or avant.ecus ~= apres.ecus then
+		return nil
+	end
+	local a, b = stock(avant.materials), stock(apres.materials)
+	local choix, prise = nil, false
+	for id, nombre in b do
+		local travail = GesteMetier.matieres[string.match(id, "^%a+") or ""]
+		if travail ~= nil and nombre > (a[id] or 0) then
+			choix = travail
+		end
+	end
+	for id, nombre in a do
+		prise = prise or nombre > (b[id] or 0)
+	end
+	return if prise then choix else nil
+end
+
 -- `vitesse` : vitesse vers le bas juste avant de toucher le sol.
 function GesteMetier.pourChute(vitesse: number): string?
 	if vitesse >= GesteMetier.CHUTE.relever then
