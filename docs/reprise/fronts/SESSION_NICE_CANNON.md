@@ -31,27 +31,38 @@ Rien n'est vu dans Studio : tout est essayé hors du jeu. Tous les drapeaux ci-d
 | Plafonds des dépôts et des écus, champs neufs sauvegardés | aucun | `plafonds.md`, `profil_champs_neufs.md` |
 | Croquevase, Selvent, Cantelame, Vigile, Dernier-Feu prêtes à poser | aucun | `croquevase.md`, `*_pose.md` |
 | Guide d'essai dans Studio, groupe par groupe | `tranche` | `../ESSAI_STUDIO.md` |
+| Projets, boss de guilde ; courrier des ventes ; succès reliés au jeu | `projetsGuilde`, `courrier`, `rewards` | `projets_guilde.md`, `courrier.md` |
+| Écurie, bouton de monture | `mounts` | `cavalier.md` |
+| Un geste par attaque de monstre et de boss ; gestes de métiers | `animAttaques`, `animMetiers` | `anim_attaques.md`, `anim_metiers.md` |
+| Premiers pas ; petits travaux du Val (plus de chasse imposée au prologue) | `premiersPas`, `travauxVal` | `premiers_pas.md`, `travaux_val.md` |
+| Une faction par ville : trésor, hiérarchie, étage | `factionsVilles` | `factions_villes.md` |
+| Hôtel des ventes aux enchères | `encheres` | `encheres.md` |
+| Daltonisme et taille du texte ; son vivant | `confortLecture`, `sonVivant` | `confort_lecture.md`, `son_vivant.md` |
+| Deux grands rôles en 3D, à envoyer | `grandsRoles` | `personnages_3d.md` |
+| Cruxmont, Feuillancre, Brasillon, Anse-aux-Mouettes, 19 routes prêtes à poser | aucun | `*_pose.md`, `routes.md` |
+| Essai de tous les drapeaux ensemble ; garde-fou des fichiers oubliés | aucun | `tout_ensemble.md` |
 
-## En cours (1er janvier 2027, soir)
+## En cours (2 janvier 2027, 5 h)
 | Front | Drapeau |
 |---|---|
-| Attaques des monstres et des boss ; service des grands boss | `animAttaques` ; `bossPhasesNouveaux` |
-| Montures 3D suivantes ; écurie et bouton téléphone | `mounts` |
-| Projets et boss de guilde ; courrier des ventes | `projetsGuilde` ; `courrier` |
-| Succès reliés au jeu ; plafond d'écus partout | `rewards` ; aucun |
-| Confort de lecture (daltonisme, taille du texte) | `confortLecture` |
-| Magasins de données à part pour les essais | aucun |
-| Grands rôles des chapitres 4 à 8 en 3D | à venir |
-| Feuillancre, Cruxmont, Brasillon, Port-de-Mareval prêtes à poser ; bord des routes | aucun |
 | Chambre du joueur, puis maison, dans une place à part | `chambre` |
-| Factions des villes : étage, richesse, puissance, hiérarchie | `factionsVilles` |
-| Gestes de métiers et de vie | `animMetiers` |
+| Fêtes de saison ; lieux à découvrir | `fetesSaison` ; `decouvertes` |
+| Nage, escalade, blessé | `animDeplacement` |
+| Maîtrise d'arme ; éveil du niveau 100 | `maitriseArmes` ; `eveil` |
+| Travaux des villes, chapitres 1 à 8 | `travauxVilles` |
+| Carte, itinéraire, voyage à monture | `voyage` |
+| Gestes propres aux grands boss | `animAttaques` |
+| Montures 3D suivantes ; grands rôles, lot 2 | `mounts` ; `grandsRoles` |
+| Auréval ; Brèche-Moulin ; entrées des donjons ; petits lieux des routes ; versions lointaines des villes | `villesLointaines` |
+| Revue des pages au téléphone ; coût sur téléphone ; sons à fabriquer | aucun |
 
 ## Libre
-9e entrée de roue ; textures d'effets sans numéro ; éclats de Fêlure comptés dans la sauvegarde ; Anse-aux-Mouettes ; pièces mobiles d'armes.
+9e entrée de roue ; textures d'effets sans numéro ; pièces mobiles d'armes ; réserve interdite et gravure ; hospice et Salle des Chroniques ; marché des informations ; guerres entre factions (plus tard, dit le créateur).
 
 ## À demander au créateur
 1. Fins des huit donjons et prix (étals, contrats, guilde) : inventés faute de chiffres dans le plan.
-2. Créer la deuxième place Roblox pour les chambres (à faire par lui, quand le code sera prêt).
+2. Écus : la simulation donne 2 à 8 fois plus que prévu, surtout par les coffres. Proposé, pas appliqué : coffres divisés par 3, cadeau du jour de 40 à 250 (`branchement/equilibre_ecus.md`).
+3. Montures : mule après le prologue, étalon au chapitre 4, jument 1 200 et chameau 900 écus. D'accord ?
+4. Créer la deuxième place Roblox pour les chambres (à faire par lui, quand le code sera prêt).
 
 Réponses du 1er janvier au soir (guildes, factions des villes, chambre, chapitre 6, prison, fichiers publics) : `../02_REGLES.md`.
