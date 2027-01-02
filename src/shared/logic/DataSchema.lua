@@ -208,6 +208,8 @@ export type PlayerData = {
 	felure: any?,
 	-- Maîtrise d'arme par famille : { [famille] = { level, xp, trainee? } } (logic/MaitriseArmes).
 	maitriseArmes: any?,
+	-- Livres pris à la Réserve et livres gravés (logic/ReserveGravure), facultatif.
+	reserveGravure: any?,
 	-- Fêtes de saison (logic/Fetes) et lieux trouvés (logic/Decouvertes) : facultatifs, jamais refusés.
 	fetes: any?,
 	decouvertes: any?,
@@ -1242,17 +1244,32 @@ function DataSchema.mountsValid(value: any): boolean
 	return true
 end
 
--- Une famille d'arme. Une famille ou une traînée inconnue d'un serveur plus ancien est gardée.
-function DataSchema.weaponMasteryEntry(entry: any): boolean
-	return type(entry) == "table"
-		and type(entry.level) == "number"
-		and entry.level % 1 == 0
-		and entry.level >= 1
-		and entry.level <= DataSchema.LIMITS.masteryLevel
-		and type(entry.xp) == "number"
-		and entry.xp >= 0
-		and entry.xp <= DataSchema.LIMITS.counter
-		and (entry.trainee == nil or (type(entry.trainee) == "string" and #entry.trainee <= 32))
+-- Réserve et gravure : { obtenus = { [classe] = true }, livres = { [livre] = formule } }, 100 entrées au plus.
+function DataSchema.reserveGravureValid(value: any): boolean
+	if type(value) ~= "table" then
+		return false
+	end
+	local function map(set: any, okValue: (any) -> boolean): boolean
+		if set == nil then
+			return true
+		end
+		if type(set) ~= "table" then
+			return false
+		end
+		local count = 0
+		for id, entry in set do
+			count += 1
+			if type(id) ~= "string" or #id > 64 or count > 100 or not okValue(entry) then
+				return false
+			end
+		end
+		return true
+	end
+	return map(value.obtenus, function(flag)
+		return flag == true
+	end) and map(value.livres, function(formula)
+		return type(formula) == "string" and #formula >= 1 and #formula <= 64
+	end)
 end
 
 -- Maîtrise d'arme : au plus 64 familles, chacune lisible.
@@ -1897,6 +1914,9 @@ function DataSchema.new(defaults: Defaults): Schema
 		end
 		if d.maitriseArmes ~= nil and not DataSchema.weaponMasteryValid(d.maitriseArmes) then
 			return false, "invalid maitriseArmes"
+		end
+		if d.reserveGravure ~= nil and not DataSchema.reserveGravureValid(d.reserveGravure) then
+			return false, "invalid reserveGravure"
 		end
 		return true, nil
 	end

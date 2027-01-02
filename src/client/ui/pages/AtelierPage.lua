@@ -176,6 +176,8 @@ local function historyLines(item: any): { string }
 			local args = table.clone(line.args)
 			if line.code == "boss" and args[1] and Strings.has("monster_" .. args[1]) then
 				args[1] = Strings.get("monster_" .. args[1])
+			elseif line.code == "grave" and args[1] and Strings.has("gravure_" .. args[1]) then
+				args[1] = Strings.get("gravure_" .. args[1])
 			end
 			table.insert(lines, T("atelier_histoire_" .. line.code, table.unpack(args)))
 		end

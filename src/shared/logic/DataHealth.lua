@@ -21,6 +21,10 @@ local RiftData = (require :: any)(
 	if game ~= nil then script.Parent.Parent.data.RiftData else "../data/RiftData"
 )
 
+local ReserveGravure = (require :: any)(
+	if game ~= nil then script.Parent.ReserveGravure else "./ReserveGravure"
+)
+
 -- Une anomalie détectée. `fixed` indique si la réparation l'a corrigée.
 type Entry = { message: string, fixed: boolean }
 
@@ -1779,6 +1783,17 @@ local function checkWeaponMastery(entries: { Entry }, data: any)
 	note(entries, "maitriseArmes : forme illisible, familles lisibles gardées", true)
 end
 
+-- Réserve et gravure : on garde les entrées lisibles (un livre pris ne se reprend pas).
+local function checkReserveGravure(entries: { Entry }, data: any)
+	local value = data.reserveGravure
+	if value == nil or DataSchema.reserveGravureValid(value) then
+		return
+	end
+	local obtenus, livres = ReserveGravure.entries(value)
+	data.reserveGravure = { obtenus = obtenus, livres = livres }
+	note(entries, "reserveGravure : forme illisible, entrées lisibles gardées", true)
+end
+
 -- Compteur d'éclats de la Fêlure : jamais refusé. Ouverture lisible mais nombre illisible : compté comme plein.
 local function checkRiftShards(entries: { Entry }, data: any)
 	local value = data.felure
@@ -1812,6 +1827,7 @@ local function scan(data: any, rules: PointRules?): (any, { Entry })
 	checkProfile(entries, copy)
 	checkMounts(entries, copy)
 	checkWeaponMastery(entries, copy)
+	checkReserveGravure(entries, copy)
 	checkRiftShards(entries, copy)
 	if rules ~= nil then
 		checkPoints(entries, copy, rules)

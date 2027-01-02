@@ -123,6 +123,9 @@ local OPTIONAL_PAGES: { [string]: () -> any } = {
 	maitriseArmes = function()
 		return require(script.Parent.pages.MaitriseArmesPage)
 	end,
+	reserveGravure = function()
+		return require(script.Parent.pages.ReserveGravurePage)
+	end,
 	bannieres = function()
 		return require(script.Parent.pages.BannierePage)
 	end,
