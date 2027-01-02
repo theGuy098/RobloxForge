@@ -415,10 +415,18 @@ local function gearEntries(
 			end
 			return {
 				title = name,
-				subtitle = `{Strings.get("item_rarity_" .. item.rarity)} · {Strings.get(
-					"interfaces_objet_niveau",
-					item.itemLevel
-				)}`,
+				-- Chef-d'œuvre : le rang (et le numéro de série) en tête de fiche, sans avoir à défiler.
+				subtitle = if item.chef == nil
+					then `{Strings.get("item_rarity_" .. item.rarity)} · {Strings.get(
+						"interfaces_objet_niveau",
+						item.itemLevel
+					)}`
+					elseif (item.serie or 0) > 0 then Strings.get(
+						"chef_sac_serie",
+						item.chef,
+						item.serie
+					)
+					else Strings.get("chef_sac_rang", item.chef),
 				icon = icon,
 				verdict = if entry.worn
 					then { text = text("pageunique_porte"), tone = "neutre" }

@@ -12,12 +12,19 @@ return function()
 	local CombatConfig = (require :: any)("../src/shared/data/CombatConfig")
 	local Bestiary = (require :: any)("../src/shared/data/Bestiary")
 	local Retires = (require :: any)("../src/shared/data/monstres/retires")
+	local Rares = (require :: any)("../src/shared/data/monstres/creatures_rares")
+	local Assets = (require :: any)("../src/shared/data/monstres/rigs_fiches_assets")
+	local Materiaux = (require :: any)("../src/shared/data/MaterialData")
 	local Flow = (require :: any)("../src/shared/logic/WorldEventFlow")
 	local Region = (require :: any)("../src/shared/logic/Region")
 	local RegionMap = (require :: any)("../src/shared/data/RegionMap")
 	local CarteRelief = (require :: any)("../src/shared/logic/CarteRelief")
 
 	local CRABE = "vieux_crabe_roi"
+	local PERIODE = Data.horaires[1].period
+	local DungeonBoss = (require :: any)("./support/Loader").load("logic", "DungeonBoss")
+	local Telegraph = (require :: any)("./support/Loader").load("logic", "Telegraph")
+	local Schedule = (require :: any)("../src/shared/logic/WorldBossSchedule")
 	local LIEU = Data.lieux[CRABE]
 	local PV =
 		math.floor(100 / CombatConfig.attackCooldown * Data.fiches[CRABE].healthSeconds + 0.5)
@@ -93,8 +100,8 @@ return function()
 			return monde.unix
 		end
 		-- Le début de la prochaine fenêtre du crabe.
-		local jour = math.floor(monde.unix / 86400) + 1
-		monde.unix = jour * 86400 + Flow.bosses[1].offset - 30
+		local tour = math.floor(monde.unix / PERIODE) + 1
+		monde.unix = tour * PERIODE + Data.horaires[1].offset - 30
 		monde.workspace.Raycast = function(_, origin, direction)
 			if direction.Y < -100 and origin.Y > 0 and origin.Y + direction.Y <= 0 then
 				return { Position = Faux.Vector3.new(origin.X, 0, origin.Z), Material = "Rock" }
@@ -139,6 +146,297 @@ return function()
 		return monde, outils
 	end
 
+	-- Combat simulé (même joueur moyen que tests/BossNouveaux) : les morts reviennent au bout de RETOUR secondes.
+	local STEP = 0.1
+	local DPS = 100
+	local UPTIME = 0.6 -- part du temps où l'on frappe vraiment
+	local WALK = 16 -- studs par seconde
+	local REACTION = 0.35 -- secondes pour voir la zone
+	local REGEN = 0.01
+	local POTION = { heal = 0.35, cooldown = 10, count = 4 }
+	local RETOUR = 20 -- secondes avant qu'un joueur tombé revienne, en groupe
+	local MOYEN = { dodge = 0.7, parry = 0.1 }
+
+	local function hasard(seed)
+		local state = seed % 2147483646 + 1
+		return function()
+			state = (state * 48271) % 2147483647
+			return state / 2147483647
+		end
+	end
+
+	local function dedans(zones, point)
+		for _, zone in zones do
+			if Telegraph.contains(zone.shape, point) then
+				return true
+			end
+		end
+		return false
+	end
+
+	-- Zones d'une annonce rangées par instant d'impact.
+	local function vagues(zones)
+		local parInstant, liste = {}, {}
+		for _, zone in zones do
+			local at = zone.startedAt + zone.windup
+			local cle = math.floor(at * 100 + 0.5)
+			if parInstant[cle] == nil then
+				parInstant[cle] = { at = at, zones = {} }
+				table.insert(liste, parInstant[cle])
+			end
+			table.insert(parInstant[cle].zones, zone)
+		end
+		table.sort(liste, function(a, b)
+			return a.at < b.at
+		end)
+		return liste
+	end
+
+	-- Le point sûr le plus proche, à portée de marche.
+	local function refuge(from, zones, portee)
+		if not dedans(zones, from) then
+			return { x = from.x, z = from.z }
+		end
+		for rayon = 1, math.floor(portee) do
+			for pas = 0, 23 do
+				local angle = pas * math.pi / 12
+				local point = {
+					x = from.x + math.cos(angle) * rayon,
+					z = from.z + math.sin(angle) * rayon,
+				}
+				if not dedans(zones, point) then
+					return point
+				end
+			end
+		end
+		return nil
+	end
+
+	local function combat(def, joueurs, skill, seed)
+		local rng = hasard(seed)
+		local now = 1000
+		local fight = DungeonBoss.new(def, {
+			players = joueurs,
+			health = def.healthSeconds * DPS,
+			damage = 1,
+			x = 0,
+			z = 0,
+		}, now)
+		DungeonBoss.wake(fight, now)
+		local bots = {}
+		for id = 1, joueurs do
+			bots[id] = {
+				userId = id,
+				x = (id - (joueurs + 1) / 2) * 7,
+				z = -18,
+				hp = 1,
+				potions = POTION.count,
+				potionAt = 0,
+				moves = {},
+			}
+		end
+		local bilan = { victoire = false, recu = 0, morts = 0, phases = 1 }
+		local debut = now
+		local lire
+
+		-- Après un long écart, le joueur se rapproche pour frapper.
+		local function replacer(bot)
+			local dx, dz = fight.x - bot.x, fight.z - bot.z
+			local d = math.sqrt(dx * dx + dz * dz)
+			if d > 20 then
+				local pas = math.min(d - 16, WALK * STEP)
+				bot.x += dx / d * pas
+				bot.z += dz / d * pas
+			end
+		end
+
+		lire = function(events)
+			for _, event in events do
+				if event.kind == "annonce" then
+					for _, bot in bots do
+						local ici = { x = bot.x, z = bot.z }
+						local avant = now + REACTION
+						bot.moves = {}
+						for _, vague in vagues(event.zones) do
+							if rng() < skill.dodge then
+								local point = refuge(ici, vague.zones, WALK * (vague.at - avant))
+								if point ~= nil then
+									table.insert(
+										bot.moves,
+										{ at = avant, x = point.x, z = point.z }
+									)
+									ici = point
+								end
+							end
+							avant = vague.at + STEP
+						end
+					end
+				elseif event.kind == "coup" then
+					for _, userId in event.hits do
+						local bot = bots[userId]
+						if bot.hp <= 0 then
+							continue
+						end
+						if event.parry and rng() < skill.parry then
+							lire(DungeonBoss.stagger(fight, now))
+						else
+							bot.hp -= event.damage
+							bilan.recu += event.damage
+							if bot.hp <= 0 then
+								bilan.morts += 1
+								bot.backAt = now + RETOUR
+								bot.moves = {}
+							end
+						end
+					end
+				elseif event.kind == "phase" then
+					bilan.phases = math.max(bilan.phases, event.phase)
+				elseif event.kind == "calme" then
+					bilan.victoire = true
+				end
+			end
+		end
+
+		while not bilan.victoire and now - debut < 900 do
+			now += STEP
+			local debout = {}
+			for _, bot in bots do
+				if bot.hp <= 0 and joueurs > 1 and now >= bot.backAt then
+					bot.hp, bot.x, bot.z = 1, fight.x, fight.z - 20
+				end
+				if bot.hp > 0 then
+					while bot.moves[1] ~= nil and now >= bot.moves[1].at do
+						local move = table.remove(bot.moves, 1)
+						bot.x, bot.z = move.x, move.z
+					end
+					if #fight.zones == 0 then
+						replacer(bot)
+					end
+					bot.hp = math.min(1, bot.hp + REGEN * STEP)
+					if bot.hp < 0.45 and bot.potions > 0 and now >= bot.potionAt then
+						bot.potions -= 1
+						bot.potionAt = now + POTION.cooldown
+						bot.hp += POTION.heal
+					end
+					table.insert(debout, bot)
+				end
+			end
+			if #debout == 0 then
+				break
+			end
+			lire(DungeonBoss.tick(fight, now, debout))
+			for _, bot in debout do
+				if bot.hp > 0 then
+					local _, events = DungeonBoss.hurt(fight, DPS * UPTIME * STEP, now)
+					lire(events)
+				end
+			end
+		end
+		bilan.secondes = now - debut
+		return bilan
+	end
+
+	-- Les zones d'une attaque, boss en (0,0) tourné vers +z, joueur visé à 20 studs devant lui.
+	local function plan(def, skill)
+		local fight =
+			DungeonBoss.new(def, { players = 1, health = 100, damage = 1, x = 0, z = 0 }, 0)
+		DungeonBoss.wake(fight, 0)
+		fight.dirX, fight.dirZ = 0, 1
+		fight.readyAt = 0
+		fight.def = table.clone(def)
+		fight.machine.currentAttacks = function()
+			return { skill.id }
+		end
+		for _, event in DungeonBoss.tick(fight, 0.1, { { userId = 1, x = 0, z = 20 } }) do
+			if event.kind == "annonce" then
+				return vagues(event.zones)
+			end
+		end
+		error("aucune annonce pour " .. def.id .. " " .. skill.id)
+	end
+
+	describe("BossDeMonde : horaires et durée", function()
+		it("ne fait jamais se recouvrir deux boss, et éteint garde les trois anciens", function()
+			expect(#Data.horaires).to.equal(7)
+			expect(#Schedule.conflicts(Data.horaires)).to.equal(0)
+			expect(#Flow.bosses).to.equal(3)
+			expect(Data.annonces({})).to.equal(nil)
+		end)
+
+		it("laisse toujours une issue, et ne tue pas d'un coup", function()
+			for _, def in Data.horaires do
+				local fiche = Data.fiches[def.id]
+				for id, skill in fiche.skills do
+					local liste = plan(fiche, skill)
+					for x = -30, 30, 10 do
+						for z = -20, 45, 10 do
+							local ici, avant, total = { x = x, z = z }, REACTION, 0
+							for _, vague in liste do
+								local point = refuge(ici, vague.zones, WALK * (vague.at - avant))
+								assert(point, `{def.id} {id} : pas d'issue depuis ({x}, {z})`)
+								ici, avant = point, vague.at + STEP
+								if dedans(vague.zones, { x = x, z = z }) then
+									total += skill.damage * 1.45 * 1.15
+								end
+							end
+							assert(total < 0.95, `{def.id} {id} : mortel sans bouger en ({x}, {z})`)
+						end
+					end
+				end
+			end
+		end)
+
+		it("ne demande que des gestes que son corps sait jouer", function()
+			local dossier = "../src/shared/logic/monstres/poses/attaques/"
+			local familles = {
+				Bipede = (require :: any)(dossier .. "Bipede"),
+				Volant = (require :: any)(dossier .. "Volant"),
+				Flottant = (require :: any)(dossier .. "Flottant"),
+			}
+			local rigs = (require :: any)("../src/shared/data/monstres/rigs_fiches")
+			for id, emprunt in Data.modeles do
+				local rig = rigs[emprunt.modele]
+				local famille = familles[rig and rig.morphotype] or familles.Bipede
+				for nom, skill in Data.fiches[id].skills do
+					assert(famille[skill.gesture], `{id} {nom} : geste {skill.gesture} inconnu`)
+				end
+			end
+		end)
+
+		it("dure de 4 à 8 minutes à 3, 6 et 12, et se gagne à trois", function()
+			for _, def in Data.horaires do
+				local fiche = Data.fiches[def.id]
+				local ligne = "    " .. def.id
+				for _, joueurs in { 3, 6, 12 } do
+					local gagnes, durees = 0, {}
+					for essai = 1, 4 do
+						local bilan = combat(fiche, joueurs, MOYEN, essai * 7919 + joueurs)
+						if bilan.victoire then
+							gagnes += 1
+							table.insert(durees, bilan.secondes)
+						end
+					end
+					table.sort(durees)
+					local mediane = durees[math.ceil(#durees / 2)] or 0
+					ligne ..= string.format(
+						" | %d : %d %%, %d s",
+						joueurs,
+						gagnes / 4 * 100,
+						mediane
+					)
+					if joueurs > 1 then
+						assert(gagnes >= 3, `{def.id} à {joueurs} : trop dur`)
+						assert(
+							mediane >= 240 and mediane <= 480,
+							`{def.id} à {joueurs} : {mediane} s`
+						)
+					end
+				end
+				print(ligne)
+			end
+		end)
+	end)
+
 	describe("BossDeMonde : données", function()
 		it("a une fiche, un lieu et des textes pour chaque boss annoncé", function()
 			local especes = {}
@@ -147,12 +445,25 @@ return function()
 					especes[boss.id] = true
 				end
 			end
-			for _, def in Flow.bosses do
+			for _, def in Data.horaires do
 				local fiche, lieu = Data.fiches[def.id], Data.lieux[def.id]
 				assert(fiche ~= nil and lieu ~= nil, def.id)
-				assert(especes[def.id], def.id)
-				local corps = if Retires.retiree(def.id) then Data.corps[def.id] else def.id
-				assert(corps ~= nil and not Retires.retiree(corps), def.id)
+				local emprunt = Data.modeles[def.id]
+				local corps = def.id
+				if emprunt ~= nil then
+					corps = emprunt.modele
+					assert(Rares.byKey[Rares.nameKey(corps)] and Assets[corps], def.id)
+					assert(Data.butin[def.id], def.id)
+					for _, drop in Data.butin[def.id] do
+						assert(Materiaux.byId[drop.id], drop.id)
+					end
+				else
+					assert(especes[def.id], def.id)
+					if Retires.retiree(def.id) then
+						corps = Data.corps[def.id]
+					end
+					assert(corps ~= nil and not Retires.retiree(corps), def.id)
+				end
 				assert(Textes.fr[fiche.nameKey] or def.id == CRABE, def.id)
 				for _, skill in fiche.skills do
 					assert(Textes.en[skill.name], skill.name)
@@ -172,8 +483,8 @@ return function()
 				if type(valeur.x) == "number" and type(valeur.z) == "number" then
 					table.insert(points, valeur)
 				end
-				for _, dedans in valeur do
-					parcourir(dedans)
+				for _, contenu in valeur do
+					parcourir(contenu)
 				end
 			end
 			for numero = 2, 8 do
@@ -232,7 +543,9 @@ return function()
 			avecDrapeaux(true, function()
 				local monde, outils = monter()
 				local cerf = Data.lieux.cerf_blanc_des_brumes
-				monde.unix = math.floor(monde.unix / 86400) * 86400 + Flow.bosses[3].offset + 5
+				monde.unix = math.floor(monde.unix / PERIODE) * PERIODE
+					+ Data.horaires[5].offset
+					+ 5
 				monde.avance(6, 1)
 				local part = outils.cibles(cerf.x, cerf.z)[1].part
 				assert(not Retires.retiree(part:GetAttribute("Species")), "corps interdit")
@@ -249,7 +562,7 @@ return function()
 				monde.avance(40, 1)
 				local a, b, c = outils.joueur(1), outils.joueur(2), outils.joueur(3)
 				-- Le troisième a déjà été payé pour cette apparition sur un autre serveur.
-				local debut = math.floor(monde.unix / 86400) * 86400 + Flow.bosses[1].offset
+				local debut = math.floor(monde.unix / PERIODE) * PERIODE + Data.horaires[1].offset
 				monde.profils[c].bossDeMonde = { [CRABE] = debut }
 				for _, player in { a, b, c } do
 					outils.boss().damage(10, player)

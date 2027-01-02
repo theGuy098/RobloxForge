@@ -458,6 +458,27 @@ local function trade(
 		end
 		settle(affected, playerId)
 		pcall(SuccesEnvois.ventes, result.fills, sessions)
+		if (ServerConfig.features :: any).experienceMetiers == true then
+			local hub = (require :: any)(script.Parent.GameEvents)
+			for _, fill in result.fills do
+				local seller, buyer = sessions[fill.sellerId], sessions[fill.buyerId]
+				if fill.sellerId ~= fill.buyerId then
+					if buyer then
+						pcall(hub.emit, buyer, "tradeBought", {
+							seller = fill.sellerId,
+							item = fill.itemKey,
+						})
+					end
+					if seller then
+						pcall(hub.emit, seller, "tradeSold", {
+							buyer = fill.buyerId,
+							item = fill.itemKey,
+							value = fill.quantity * fill.unitPrice,
+						})
+					end
+				end
+			end
+		end
 		if CourrierService ~= nil then
 			for _, note in Courrier.ventesHalles(result.fills, playerId, cityId, sold, now) do
 				local other = sessions[note.pour]

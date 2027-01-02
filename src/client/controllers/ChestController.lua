@@ -4,7 +4,6 @@
 
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -133,17 +132,14 @@ function ChestController.start()
 		onAdded(model)
 	end
 	-- Les coffres rouverts quand le délai personnel expire.
-	local last = 0
-	table.insert(
-		connections,
-		RunService.Heartbeat:Connect(function()
-			local now = os.clock()
-			if now - last > 5 then
-				last = now
-				refreshAll()
-			end
-		end)
-	)
+	-- Une boucle lente suffit : pas besoin d'être réveillé à chaque image. Elle s'arrête avec les abonnements.
+	local alive = connections[1]
+	task.spawn(function()
+		while alive.Connected do
+			refreshAll()
+			task.wait(5)
+		end
+	end)
 end
 
 -- Arrête le suivi des coffres et libère les connexions (définitif jusqu'au prochain start()).

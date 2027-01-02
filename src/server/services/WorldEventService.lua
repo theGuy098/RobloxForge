@@ -8,6 +8,8 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local BossDeMondeData = require(Shared.data.BossDeMondeData)
+local ServerConfig = require(Shared.data.ServerConfig)
 local WorldEventFlow = require(Shared.logic.WorldEventFlow)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
@@ -28,7 +30,11 @@ local lastKey: string? = nil
 local killedAt: { [string]: number } = {}
 
 local function snapshotNow(): WorldEventFlow.Snapshot
-	return WorldEventFlow.snapshot(WorldEventService.clock(), nil, killedAt)
+	return WorldEventFlow.snapshot(
+		WorldEventService.clock(),
+		BossDeMondeData.annonces(ServerConfig.features),
+		killedAt
+	)
 end
 
 local function sendTo(player: Player, snapshot: WorldEventFlow.Snapshot)

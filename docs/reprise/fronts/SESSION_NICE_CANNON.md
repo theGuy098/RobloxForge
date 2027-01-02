@@ -46,31 +46,41 @@ Rien n'est vu dans Studio : tout est essayé hors du jeu. Tous les drapeaux ci-d
 | Auréval (7 quartiers neufs), Mareval, 306 petits lieux des routes prêts à poser | aucun | `aureval_pose.md`, `mareval_pose.md`, `lieux_routes.md` |
 | 18 sons de moments ; liste unique d'envoi | `sonVivant` | `art/export/audio/a_envoyer_sons.txt` |
 | Essai de tous les drapeaux ensemble ; garde-fou des fichiers oubliés | aucun | `tout_ensemble.md` |
+| Chambre du joueur, puis maison (seconde place à créer) ; vie des fêtes | `chambre` ; `fetesSaison` | `chambre.md`, `fetes_saison.md` |
+| Carte, itinéraire, voyage à monture ; nage, escalade, blessé | `voyage` ; `animDeplacement` | `voyage.md`, `anim_deplacement.md` |
+| Éveil du niveau 100 ; chefs-d'œuvre et séries de 100 | `eveil` ; `chefsOeuvre` | `eveil.md`, `chefs_oeuvre.md` |
+| Hospice ; Salle des Chroniques (premiers, records) ; classes traduites en anglais | `hospice` ; `chroniques` | du même nom |
+| Petits lieux des routes qui servent ; informateurs en ville | `lieuxVivants` ; `marcheInfos` | `lieux_vivants.md`, `marche_infos.md` |
+| Travaux des villes ; quêtes secondaires des chapitres 4 à 8 | `travauxVilles` ; `quetesRegions` | du même nom |
+| Rythme de l'histoire ; expérience des métiers | `rythmeHistoire` ; `experienceMetiers` | `rythme_histoire.md`, `experience_metiers.md` |
+| Ressenti des coups | `ressentiCombat` | `ressenti_combat.md` |
+| Sept boss de monde avec un corps, à heure fixe | `bossDeMonde` (avec `bossTelegraph`, `terrainContinent`) | `boss_de_monde.md` |
+| Neuf montures 3D ; quatre grands rôles de plus, à envoyer | `mounts` ; `grandsRoles` | `montures3d.md`, `personnages_3d.md` |
+| Brèche-Moulin et dix entrées de donjons prêtes à poser ; ordre de pose | aucun | `brm_pose.md`, `entrees_donjons.md`, `../POSE_DES_VILLES.md` |
+| Revue des pages au téléphone ; six textures d'effets | aucun | `revue_pages.md` |
 
-## En cours (2 janvier 2027, 5 h)
+## En cours (2 janvier 2027, 15 h)
 | Front | Drapeau |
 |---|---|
-| Chambre du joueur, puis maison, dans une place à part | `chambre` |
-| Vie des fêtes (décor, marchand, moment commun) | `fetesSaison` |
-| Hospice ; Salle des Chroniques ; noms anglais oubliés | `hospice` ; `chroniques` |
-| Ressenti des coups ; envoi des sons en une commande | `ressentiCombat` |
-| Tour de la Guilde légère | aucun |
-| Nage, escalade, blessé | `animDeplacement` |
-| Éveil du niveau 100 | `eveil` |
-| Travaux des villes, chapitres 1 à 8 | `travauxVilles` |
-| Carte, itinéraire, voyage à monture | `voyage` |
-| Gestes propres aux grands boss | `animAttaques` |
-| Montures 3D suivantes ; grands rôles, lot 2 | `mounts` ; `grandsRoles` |
-| Brèche-Moulin ; entrées des donjons ; versions lointaines des villes | `villesLointaines` |
-| Revue des pages au téléphone ; coût sur téléphone ; sons à fabriquer | aucun |
+| Étages de guilde et de bannière dans la seconde place ; activités de la chambre | `etageGuilde`, `factionsVilles`, `chambre` |
+| Factions vivantes, sans guerres | `factionsVivantes` |
+| Habitants ordinaires des villes 4 à 8 | `habitantsVilles` |
+| Menu rangé ; pièces mobiles des armes | `menuRange` ; `piecesArmes` |
+| Gestes propres aux grands boss ; grands rôles, lot 3 | `animAttaques` ; `grandsRoles` |
+| Petits modèles des systèmes neufs ; Tour de la Guilde légère | aucun |
+| Hautépine sans toucher au sol ; contrôle avant pose ; collisions des villes ; suite des entrées | aucun |
+| Envoi de tous les modèles, sons et images en une commande | aucun |
+| Histoire jouée tout allumé ; coût du serveur à 30 joueurs ; équilibrage des boss ; revue anti-triche ; pages neuves | aucun |
 
 ## Libre
-9e entrée de roue ; textures d'effets sans numéro ; pièces mobiles d'armes ; marché des informations ; guerres entre factions (plus tard, dit le créateur).
+Grande Bibliothèque légère ; guerres entre factions (plus tard, dit le créateur).
 
 ## À demander au créateur
 1. Fins des huit donjons et prix (étals, contrats, guilde) : inventés faute de chiffres dans le plan.
 2. Écus : la simulation donne 2 à 8 fois plus que prévu, surtout par les coffres. Proposé, pas appliqué : coffres divisés par 3, cadeau du jour de 40 à 250 (`branchement/equilibre_ecus.md`).
 3. Montures : mule après le prologue, étalon au chapitre 4, jument 1 200 et chameau 900 écus. D'accord ?
-4. Créer la deuxième place Roblox pour les chambres (à faire par lui, quand le code sera prêt).
+4. Rythme des chapitres 4 à 8 : environ 200 h d'attente aujourd'hui. Recommandé : quêtes plus généreuses, histoire complète en 70 h environ au lieu de 220 h (`branchement/rythme_histoire.md`).
+5. Frapper en nageant : permis ou non ? Noms des classes traduits en anglais : d'accord ? Noms des 7 quartiers d'Auréval.
+6. Créer la seconde place Roblox (chambre, guildes, factions) et donner son numéro.
 
 Réponses du 1er janvier au soir (guildes, factions des villes, chambre, chapitre 6, prison, fichiers publics) : `../02_REGLES.md`.

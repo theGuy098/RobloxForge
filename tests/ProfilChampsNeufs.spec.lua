@@ -536,4 +536,299 @@ return function()
 		expect(Contrat.rules.maxPending <= L.pendingOps).to.equal(true)
 		expect(GuildeData.maxPending <= L.pendingOps).to.equal(true)
 	end)
+
+	-- Champs des nouveaux systèmes (logic/ProfilFacultatif) et profil très avancé.
+	describe("nouveaux systèmes", function()
+		local Facultatif = Loader.load("logic", "ProfilFacultatif")
+		local ServerConfig = Loader.load("data", "ServerConfig")
+		local Chambre = Loader.load("logic", "Chambre")
+		local MarcheInfos = Loader.load("logic", "MarcheInfos")
+		local Courrier = Loader.load("logic", "Courrier")
+		local Decouvertes = Loader.load("logic", "Decouvertes")
+		local DecouvertesData = Loader.load("data", "DecouvertesData")
+		local Fetes = Loader.load("logic", "Fetes")
+		local FetesVie = Loader.load("logic", "FetesVie")
+		local SeasonEvents = Loader.load("logic", "SeasonEvents")
+		local Metiers = Loader.load("logic", "ExperienceMetiers")
+		local Outbox = Loader.load("logic", "MarketOutbox")
+		local RULES =
+			{ maxPending = 5, maxQuantity = 100, maxUnitPrice = 1000, maxOrderValue = 100000 }
+
+		local EXTRA = {
+			"hospice",
+			"mounts",
+			"maitriseArmes",
+			"reserveGravure",
+			"felure",
+			"discovered",
+		}
+		for _, name in Facultatif.CHAMPS do
+			table.insert(EXTRA, name)
+		end
+
+		local function tousDrapeaux(value, run)
+			local avant = table.clone(ServerConfig.features)
+			for name in avant do
+				ServerConfig.features[name] = value
+			end
+			local ok, err = pcall(run)
+			for name, old in avant do
+				ServerConfig.features[name] = old
+			end
+			assert(ok, tostring(err))
+		end
+
+		-- Tout rempli, par la vraie logique quand elle est pure.
+		local function avance(objets)
+			local data = rich()
+			for i = 1, objets do
+				data.items["o" .. i] = {
+					defId = WEAPON.id,
+					itemLevel = 200,
+					rarity = "legendaire",
+					power = 5000,
+					damaged = false,
+					smithName = "Forgeron des Cimes",
+					givenName = "Longue nuit d'hiver",
+					history = { "forge|2027|Val", "repare|2027|Val", "boss|2027|Nord" },
+					chef = i,
+					serie = 100,
+				}
+			end
+			data.level = 1
+			Chambre.ensure(data).jardin = 21000
+			for i = 1, 50 do
+				Chambre.setRight(data, 1000000000 + i, 3)
+				Chambre.rate(data, 1000000000 + i, 5, NOW)
+			end
+			Chambre.setWord(data, 1)
+			local book = MarcheInfos.carnet(data, NOW)
+			book.infos.tempete = { cause = "tempete", region = "mer_de_sable", fin = NOW + 60 }
+			for i = 1, 40 do
+				book.vus["faille" .. i] = { region = "nord", fin = NOW + 3600, vendu = true }
+				Courrier.ajouter(data, {
+					at = NOW,
+					genre = "vente",
+					lieu = "halles",
+					ville = "val_daube",
+					objet = "item:u" .. i,
+					detail = { defId = WEAPON.id, itemLevel = 10 },
+					q = 1,
+					ecus = 500,
+				})
+			end
+			for _, lieu in DecouvertesData.lieux do
+				Decouvertes.noter(data, lieu)
+				book.vendus[lieu.id] = true
+			end
+			for _, event in SeasonEvents.active(NOW) do
+				Fetes.compter(data, NOW, "peche", true)
+				FetesVie.offrir(data, event.id)
+			end
+			data.fetes = data.fetes or {}
+			data.fetes.garde = { possede = { a = true }, porte = "a", moments = { ete = 20000 } }
+			data.fetes.ete =
+				{ an = 2027, faits = { peche = 3 }, paye = { peche = true }, tout = true }
+			data.bossDeMonde = { cerf = NOW, phenix = NOW }
+			data.sideQuests = { active = { q1 = 203 }, done = { q2 = true } }
+			data.eveil =
+				{ essais = { feu = { kills = 500, clears = 3 } }, voies = { feu = "braise" } }
+			data.chefsOeuvre = objets
+			for i = 1, 6 do
+				Metiers.appliquer(data, "tradeSold", {
+					buyer = "b" .. i,
+					item = "material:fer_brut",
+					value = 100,
+				}, 21000, "moi")
+			end
+			data.hospice = { blessure = NOW + 60, jour = 21000, aides = 4, total = 90 }
+			data.mounts = { owned = { mule = true }, chosen = "mule" }
+			data.discovered = { val_daube = true }
+			for _, request in
+				{
+					{ kind = "sell", itemKey = "item:u2", quantity = 1, unitPrice = 50, fee = 1 },
+					{
+						kind = "buyOrder",
+						itemKey = "material:fer_brut",
+						quantity = 5,
+						unitPrice = 5,
+					},
+				}
+			do
+				request.town, request.shard = "val_daube", 1
+				assert(Outbox.begin(data, "123", request, RULES, NOW))
+			end
+			return data
+		end
+
+		local function charge(data)
+			local repaired, repairs = DataHealth.repair(schema.migrate(data, NOW), PlayerDefaults)
+			local ok, reason = schema.validate(repaired)
+			assert(ok, "refusé : " .. tostring(reason))
+			return repaired, repairs
+		end
+
+		it("ce que la logique écrit est sain", function()
+			local data = avance(5)
+			for _, name in Facultatif.CHAMPS do
+				expect(data[name]).to.be.ok()
+				assert(Facultatif.sain(name, data[name]), "jugé abîmé : " .. name)
+			end
+			local _, repairs = charge(data)
+			assert(#repairs == 0, table.concat(repairs, " ; "))
+		end)
+
+		it("tout allumé, tout éteint, rallumé : rien de perdu, aucun refus", function()
+			local original = avance(20)
+			local data = copy(original)
+			for _, value in { true, false, true } do
+				tousDrapeaux(value, function()
+					local loaded, repairs = charge(data)
+					assert(#repairs == 0, table.concat(repairs, " ; "))
+					if game == nil then
+						local serde = (require :: any)("@lune/serde")
+						loaded = serde.decode("json", serde.encode("json", loaded))
+					end
+					data = loaded
+				end)
+			end
+			for _, name in EXTRA do
+				assert(same(data[name], original[name]), "changé : " .. name)
+			end
+			assert(same(data.items, original.items), "objets changés")
+		end)
+
+		it("champ abîmé : réparé seul, le reste intact, réparation stable", function()
+			for _, name in Facultatif.CHAMPS do
+				for _, bad in { "x", -1, 0 / 0, { [1] = false, zz = function() end } } do
+					local data = avance(2)
+					local before = copy(data)
+					data[name] = bad
+					local repaired = charge(data)
+					assert(Facultatif.sain(name, repaired[name]), "instable : " .. name)
+					for _, other in EXTRA do
+						if other ~= name then
+							assert(
+								same(repaired[other], before[other]),
+								name .. " a touché " .. other
+							)
+						end
+					end
+					assert(same(repaired.items, before.items), name .. " a touché les objets")
+				end
+			end
+		end)
+
+		it("une entrée abîmée ne fait pas perdre les autres", function()
+			local data = avance(2)
+			data.chambre.carton.lit = "beaucoup"
+			data.courrier.lignes[3] = 7
+			data.decouvertes[5] = true
+			data.items.o1.chef = 2.5
+			data.items.o2.serie = -4
+			data.chambre.notes["1000000001"] = 5
+			data.eveil.essais.eau = "non"
+			local repaired = charge(data)
+			expect(repaired.chambre.carton.coffre).to.equal(1)
+			expect(repaired.chambre.carton.lit).to.equal(nil)
+			expect(select(2, Chambre.average(repaired))).to.equal(49)
+			expect(#repaired.courrier.lignes).to.equal(29)
+			expect(repaired.items.o1.chef).to.equal(2)
+			expect(repaired.items.o2.serie).to.equal(0)
+			expect(repaired.eveil.essais.feu.kills).to.equal(500)
+			expect(next(repaired.decouvertes)).to.be.ok()
+		end)
+
+		it(
+			"envoi du marché illisible : gardé de côté, ni perdu, ni doublé, numéro jamais repris",
+			function()
+				local data = avance(0)
+				local ecus, ferBrut = data.ecus, data.materials.fer_brut
+				local state = data.marketOutbox
+				state.ops["123:1"].escrow.goods["item:u2"] = "un"
+				state.ops["123:9"] = "coupé"
+				local broken = copy(state.ops["123:1"])
+				local sound = copy(state.ops["123:2"])
+				local repaired = charge(data)
+				local out = repaired.marketOutbox
+				expect(out.ops["123:1"]).to.equal(nil)
+				assert(same(out.ops["123:2"], sound), "envoi sain changé")
+				assert(same(out.garde["123:1"], broken), "envoi abîmé perdu")
+				expect(out.garde["123:9"]).to.equal("coupé")
+				-- Rien n'est rendu au sac : le marché a peut-être déjà l'envoi.
+				expect(repaired.ecus).to.equal(ecus)
+				expect(repaired.materials.fer_brut).to.equal(ferBrut)
+				expect(repaired.items.u2).to.equal(nil)
+				expect(#Outbox.pending(repaired)).to.equal(1)
+				expect(Outbox.floor(repaired)).to.equal(1)
+				expect(out.seq).to.equal(9)
+				local again, repairs = charge(repaired)
+				expect(#repairs).to.equal(0)
+				assert(same(again.marketOutbox, out), "réparation instable")
+
+				again.marketOutbox.seq = "x"
+				local later = charge(again)
+				expect(later.marketOutbox.seq > 9).to.equal(true)
+			end
+		)
+
+		it("champ du marché entièrement illisible : gardé tel quel", function()
+			local data = rich()
+			data.marketOutbox = "123:1|sell|500"
+			local repaired = charge(data)
+			expect(repaired.marketOutbox.garde.champ).to.equal("123:1|sell|500")
+			expect(repaired.marketOutbox.seq >= 1000000).to.equal(true)
+		end)
+
+		it("découvertes illisibles : rien ne se redécouvre", function()
+			local data = rich()
+			data.decouvertes = 3
+			local repaired = charge(data)
+			for _, lieu in DecouvertesData.lieux do
+				expect(Decouvertes.noter(repaired, lieu)).to.equal(nil)
+			end
+		end)
+
+		it("borne les tailles", function()
+			local many, huge = {}, string.rep("x", 100000)
+			for i = 1, 5000 do
+				many["k" .. i] = true
+			end
+			local worst = {
+				bossDeMonde = many,
+				marcheInfos = { vendus = many, vus = many, infos = many, gros = huge },
+				chambre = { carton = many },
+				sideQuests = { active = many, done = many },
+				courrier = { lignes = table.create(500, { genre = huge }), vus = many },
+				fetes = many,
+				decouvertes = many,
+				experienceMetiers = { acheteurs = many },
+				eveil = { essais = many, voies = many },
+			}
+			local total = 0
+			for name, value in worst do
+				total += DataSchema.jsonSize(Facultatif.nettoyer(name, value)) or 0
+			end
+			assert(total < 300000, "champs neufs au pire : " .. total)
+		end)
+
+		it("profil très avancé, tout rempli : loin des 4 Mo", function()
+			if game ~= nil then
+				return
+			end
+			local serde = (require :: any)("@lune/serde")
+			for _, objets in { 500, 2000 } do
+				local data = avance(objets)
+				local bytes = #serde.encode("json", data)
+				local extra = 0
+				for _, name in EXTRA do
+					if data[name] ~= nil then
+						extra += #serde.encode("json", data[name])
+					end
+				end
+				print(`profil avancé, {objets} objets : {bytes} octets, dont champs neufs {extra}`)
+				expect(bytes < STORE_LIMIT / 2).to.equal(true)
+			end
+		end)
+	end)
 end

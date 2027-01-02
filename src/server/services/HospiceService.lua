@@ -120,6 +120,10 @@ local function help(player: Player, answer: string): any
 	if reason == nil then
 		patient.need = Data.needs[random:NextInteger(1, #Data.needs)]
 		patient.readyAt = now + Data.helpCooldownSeconds
+		if (ServerConfig.features :: any).experienceMetiers == true then
+			local hub = (require :: any)(script.Parent.GameEvents)
+			pcall(hub.emit, player, "patientHelped")
+		end
 	elseif reason == "mauvais" then
 		patient.readyAt = now + 2
 	end

@@ -13,7 +13,26 @@ local Progression = require("../src/shared/logic/Progression")
 local ProgressionData = require("../src/shared/data/ProgressionData")
 local SideQuestData = require("../src/shared/data/SideQuestData")
 
+local RegionLogic = require("../src/shared/logic/QuetesRegions")
+local Regions = require("../src/server/histoire/QuetesRegions")
+local Metiers = require("../src/shared/data/ExperienceMetiersData")
+
 local progression = Progression.new(ProgressionData.xp)
+-- Quêtes de région (drapeau `quetesRegions`) : payées comme le serveur, environ 6 minutes chacune.
+local payer = RegionLogic.recompense(SideQuestData.quests)
+local AVEC_REGIONS = table.clone(SideQuestData.quests)
+for _, q in Regions.quetes do
+	table.insert(
+		AVEC_REGIONS,
+		{ id = q.id, level = q.level, reward = payer(q.level), kind = "region" }
+	)
+end
+-- Métiers faits en passant (drapeau `experienceMetiers`) : la moitié du plafond du jour, pour 2 h de jeu. Les
+-- métiers faits À LA PLACE de la chasse ne changent rien : ils rapportent au plus autant qu'elle.
+local PASSANT = 0
+for _, source in Metiers.sources do
+	PASSANT += source.minutes * source.parJour / 2 / 120
+end
 local TOUT =
 	{ peche = true, cuisine = true, recolte = true, guilde = true, dungeons = true, mounts = true }
 local OBJECTIF_MIN = 4
@@ -23,7 +42,7 @@ local ORDRE = { "c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8" }
 
 local base = TravauxVal.inserer(Joueur.Recit, TOUT, Villes.pour(TOUT))
 
-local function run(story: any, normal: boolean, source: any)
+local function run(story: any, normal: boolean, source: any, quetes: any, passant: number)
 	local level, xp = 1, 0
 	local heures: { [string]: number } = {}
 	local impose: { [string]: number } = {}
@@ -36,7 +55,7 @@ local function run(story: any, normal: boolean, source: any)
 	-- Quand un verrou le bloque : quêtes secondaires à sa portée, une seule fois chacune. Renvoie les minutes.
 	local function secondaires(target: number): number
 		local minutes = 0
-		for _, side in SideQuestData.quests do
+		for _, side in quetes do
 			if level >= target then
 				break
 			end
@@ -44,7 +63,7 @@ local function run(story: any, normal: boolean, source: any)
 			if not done[side.id] and side.level <= level and side.level >= level - 25 then
 				done[side.id] = true
 				local count = side.count or 1
-				local extra, duree = 0, 5
+				local extra, duree = 0, if side.kind == "region" then 6 else 5
 				if side.kind == "kill" then
 					extra = count * progression.monsterXp(level, side.monsterLevel or side.level)
 					duree = count / 6 + 3
@@ -92,7 +111,7 @@ local function run(story: any, normal: boolean, source: any)
 				gain(60 * progression.monsterXp(level, source.quests[index].level))
 			end
 		end
-		gain(quest.reward.xp)
+		gain(quest.reward.xp + passant * minutes * progression.xpPerMinute(level))
 		heures[chapter] = (heures[chapter] or 0) + minutes / 60
 	end
 	return { heures = heures, impose = impose, pire = pire, ecart = ecart, niveau = level }
@@ -103,7 +122,8 @@ for _, nom in noms do
 	local story = if nom == "actuel" then base else Rythme.appliquer(base, nom)
 	print(`\n== {nom}`)
 	print("chapitre | plan h | normal h (dont attente) | pressé h (dont attente)")
-	local a, b = run(story, true, base), run(story, false, base)
+	local a = run(story, true, base, SideQuestData.quests, 0)
+	local b = run(story, false, base, SideQuestData.quests, 0)
 	local total = { 0, 0, 0, 0, 0 }
 	for _, c in ORDRE do
 		local row =
@@ -124,4 +144,25 @@ for _, nom in noms do
 			a.ecart
 		)
 	)
+end
+
+print("\n== avec les nouvelles sources (total en heures : normal / pressé, dont attente)")
+print("réglage   | aujourd'hui            | + quêtes de région     | + région et métiers")
+for _, nom in noms do
+	local story = if nom == "actuel" then base else Rythme.appliquer(base, nom)
+	local cases = {}
+	for _, cas in { { SideQuestData.quests, 0 }, { AVEC_REGIONS, 0 }, { AVEC_REGIONS, PASSANT } } do
+		local textes = {}
+		for _, normal in { true, false } do
+			local r = run(story, normal, base, cas[1], cas[2])
+			local h, attente = 0, 0
+			for _, c in ORDRE do
+				h += r.heures[c] or 0
+				attente += r.impose[c] or 0
+			end
+			table.insert(textes, string.format("%.0f (%.0f)", h, attente))
+		end
+		table.insert(cases, string.format("%-22s", table.concat(textes, " / ")))
+	end
+	print(string.format("%-9s | %s", nom, table.concat(cases, " | ")))
 end

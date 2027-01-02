@@ -3,20 +3,39 @@
 -- jardin dans le champ facultatif `data.chambre`. Aucune attente : chaque action réussit d'un bloc ou ne change
 -- rien. C'est le joueur qui paie (HouseFlow : écus et matériaux du sac).
 
-local function sibling(folder: string, name: string): any
-	return (require :: any)(
-		if game ~= nil
-			then game:GetService("ReplicatedStorage")
-				:WaitForChild("Shared")
-				:WaitForChild(folder)
-				:WaitForChild(name)
-			else `../{folder}/{name}`
-	)
-end
-local ChambreData = sibling("data", "ChambreData")
-local HouseData = sibling("data", "HouseData")
-local HouseFlow = sibling("logic", "HouseFlow")
-local HousePlan = sibling("logic", "HousePlan")
+-- Chemins écrits en entier : tools/demarrage/manifeste les suit pour savoir quels modules envoyer dans la place.
+local ChambreData = (require :: any)(
+	if game ~= nil
+		then game:GetService("ReplicatedStorage")
+			:WaitForChild("Shared")
+			:WaitForChild("data")
+			:WaitForChild("ChambreData")
+		else "../data/ChambreData"
+)
+local HouseData = (require :: any)(
+	if game ~= nil
+		then game:GetService("ReplicatedStorage")
+			:WaitForChild("Shared")
+			:WaitForChild("data")
+			:WaitForChild("HouseData")
+		else "../data/HouseData"
+)
+local HouseFlow = (require :: any)(
+	if game ~= nil
+		then game:GetService("ReplicatedStorage")
+			:WaitForChild("Shared")
+			:WaitForChild("logic")
+			:WaitForChild("HouseFlow")
+		else "./HouseFlow"
+)
+local HousePlan = (require :: any)(
+	if game ~= nil
+		then game:GetService("ReplicatedStorage")
+			:WaitForChild("Shared")
+			:WaitForChild("logic")
+			:WaitForChild("HousePlan")
+		else "./HousePlan"
+)
 
 export type Action = {
 	kind: string, -- "place" | "remove" | "upgrade" | "style" | "garden"
@@ -25,6 +44,8 @@ export type Action = {
 	z: number?,
 	rot: number?,
 	value: number?,
+	cartonOnly: boolean?, -- un invité qui aménage : jamais d'achat
+	pot: boolean?, -- jardin en pot (décidé par le serveur)
 }
 
 type Layout = { tier: number, items: { any } }
@@ -77,13 +98,55 @@ function Chambre.layout(data: any): Layout?
 	return (HousePlan.decode(data.house))
 end
 
--- Les meubles qui tiennent encore dans la pièce `tier` (reposés dans l'ordre) et ceux qui retournent au carton
--- (la porte se déplace avec la pièce, les meubles de mur perdent parfois leur mur).
+-- La pièce agrandie garde les meubles posés. Un meuble qui touchait le mur de droite ou du fond le suit ; si sa
+-- place n'est plus permise (la porte se déplace), il prend la place libre la plus proche. Au carton seulement s'il
+-- n'en reste aucune.
 function Chambre.resize(layout: Layout, tier: number): (Layout, { string })
+	local old, new = HouseData.tiers[layout.tier], HouseData.tiers[tier]
 	local after = HousePlan.empty(tier) :: Layout
-	local boxed: { string } = {}
+	local late: { any } = {}
 	for _, item in layout.items do
-		local placed = HousePlan.place(after, item.id, { x = item.x, z = item.z }, item.rot)
+		local w, d = HousePlan.footprint(item.id, item.rot)
+		local x, z = item.x, item.z
+		if byId[item.id].placement == "mur" and w ~= nil and d ~= nil then
+			if x > 0 and x + w == old.width then
+				x = new.width - w
+			end
+			if z > 0 and z + d == old.depth then
+				z = new.depth - d
+			end
+		end
+		local placed = HousePlan.place(after, item.id, { x = x, z = z }, item.rot)
+		if placed ~= nil then
+			after = placed
+		else
+			table.insert(late, item)
+		end
+	end
+	local boxed: { string } = {}
+	for _, item in late do
+		local cells = {}
+		for z = 0, new.depth - 1 do
+			for x = 0, new.width - 1 do
+				table.insert(
+					cells,
+					{ x = x, z = z, far = math.abs(x - item.x) + math.abs(z - item.z) }
+				)
+			end
+		end
+		table.sort(cells, function(a, b)
+			return if a.far ~= b.far
+				then a.far < b.far
+				elseif a.z ~= b.z then a.z < b.z
+				else a.x < b.x
+		end)
+		local placed: Layout? = nil
+		for _, cell in cells do
+			placed = HousePlan.place(after, item.id, { x = cell.x, z = cell.z }, item.rot)
+			if placed ~= nil then
+				break
+			end
+		end
 		if placed ~= nil then
 			after = placed
 		else
@@ -91,6 +154,90 @@ function Chambre.resize(layout: Layout, tier: number): (Layout, { string })
 		end
 	end
 	return after, boxed
+end
+
+------------------------------------------------------------------------------------------ Visites
+
+local function state(data: any, key: string): { [string]: any }
+	local room = Chambre.ensure(data)
+	if type(room[key]) ~= "table" then
+		room[key] = {}
+	end
+	return room[key]
+end
+
+local function size(map: { [string]: any }): number
+	local count = 0
+	for _ in map do
+		count += 1
+	end
+	return count
+end
+
+-- 1 regarder, 2 utiliser, 3 aménager.
+function Chambre.right(data: any, userId: number): number
+	local room = data.chambre
+	local rights = type(room) == "table" and room.droits
+	return type(rights) == "table" and rights[tostring(userId)] or ChambreData.defaultRight
+end
+
+function Chambre.setRight(data: any, userId: number, level: number): string?
+	if level ~= 1 and level ~= 2 and level ~= 3 then
+		return "inconnu"
+	end
+	local rights = state(data, "droits")
+	local user = tostring(userId)
+	if level == ChambreData.defaultRight then
+		rights[user] = nil
+	elseif rights[user] == nil and size(rights) >= ChambreData.maxFriends then
+		return "complet"
+	else
+		rights[user] = level
+	end
+	return nil
+end
+
+-- 0 : aucun mot.
+function Chambre.setWord(data: any, word: number): string?
+	if word % 1 ~= 0 or word < 0 or word > ChambreData.words then
+		return "inconnu"
+	end
+	Chambre.ensure(data).mot = word
+	return nil
+end
+
+-- Une note par visiteur (la dernière compte) ; au-delà du plafond, la plus ancienne s'efface.
+function Chambre.rate(data: any, visitor: number, stars: number, now: number): string?
+	if stars % 1 ~= 0 or stars < 1 or stars > 5 then
+		return "inconnu"
+	end
+	local notes = state(data, "notes")
+	local user = tostring(visitor)
+	if notes[user] == nil and size(notes) >= ChambreData.maxFriends then
+		local oldest: string? = nil
+		for key, note in notes do
+			if oldest == nil or note.d < notes[oldest].d then
+				oldest = key
+			end
+		end
+		notes[oldest :: string] = nil
+	end
+	notes[user] = { s = stars, d = Chambre.day(now) }
+	return nil
+end
+
+-- (moyenne arrondie au dixième, nombre de notes)
+function Chambre.average(data: any): (number, number)
+	local room = data.chambre
+	local notes = type(room) == "table" and room.notes
+	local total, count = 0, 0
+	if type(notes) == "table" then
+		for _, note in notes do
+			total += note.s
+			count += 1
+		end
+	end
+	return if count == 0 then 0 else math.floor(total * 10 / count + 0.5) / 10, count
 end
 
 -- Prix du niveau suivant, ou nil au dernier.
@@ -159,6 +306,9 @@ function Chambre.apply(
 			data.house = HousePlan.encode(after)
 			return nil
 		end
+		if action.cartonOnly then
+			return "carton"
+		end
 		if not Chambre.affordable(data.ecus, data.materials, def.cost) or not payable(def.cost) then
 			return "moyens"
 		end
@@ -217,7 +367,7 @@ function Chambre.apply(
 		room.style = action.value
 		return nil
 	elseif action.kind == "garden" then
-		if layout.tier < ChambreData.gardenLevel then
+		if layout.tier < ChambreData.gardenLevel and not action.pot then
 			return "niveau"
 		end
 		if (room.jardin or 0) >= Chambre.day(now) then

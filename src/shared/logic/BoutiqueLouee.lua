@@ -86,6 +86,9 @@ export type Port = {
 	flush: () -> boolean,
 	-- UpdateAsync sur le document de la ville. Faux : on ne sait pas si l'écriture a eu lieu.
 	update: (town: string, transform: (raw: any) -> any) -> boolean,
+	-- Note dans la demande ce qui est proposé dans un échange. Appelé juste avant d'engager : les envois en attente
+	-- suspendent le fil, et le joueur a pu ouvrir un échange entre-temps.
+	gel: ((request: Request) -> ())?,
 }
 
 local BoutiqueLouee = {}
@@ -698,6 +701,9 @@ function BoutiqueLouee.execute(
 		elseif next(BoutiqueLouee.state(data).ops) ~= nil then
 			return false, "unavailable"
 		end
+	end
+	if port.gel ~= nil then
+		port.gel(request)
 	end
 	local op, reason = BoutiqueLouee.begin(data, player, request, port.now())
 	if op == nil then

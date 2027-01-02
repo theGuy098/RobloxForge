@@ -1,5 +1,5 @@
 --!strict
--- Les boss de monde dans le monde : à l'heure de WorldEventFlow, WorldService les pose (corps, vie, butin),
+-- Les boss de monde dans le monde : à leur heure (BossDeMondeData.horaires), WorldService les pose (corps, vie, butin),
 -- BossMondeCombat les fait jouer, et ils disparaissent à la fin de leur fenêtre ou à leur mort. Chaque joueur
 -- n'est payé qu'une fois par apparition, même en changeant de serveur (`profile.bossDeMonde`).
 -- Drapeaux `bossDeMonde`, `bossTelegraph` (les zones) et `terrainContinent` : sans les trois, rien.
@@ -10,7 +10,6 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Data = require(Shared.data.BossDeMondeData)
 local ServerConfig = require(Shared.data.ServerConfig)
 local WorldBossSchedule = require(Shared.logic.WorldBossSchedule)
-local WorldEventFlow = require(Shared.logic.WorldEventFlow)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 
 local PERIODE = 2
@@ -32,10 +31,7 @@ local presents: { [any]: Present } = {}
 local poses: { [string]: number } = {}
 
 function BossDeMonde.actif(): boolean
-	local features = ServerConfig.features :: any
-	return features.bossDeMonde == true
-		and features.bossTelegraph == true
-		and features.terrainContinent == true
+	return Data.actif(ServerConfig.features)
 end
 
 -- Allumé, ces espèces ne sortent plus au hasard dans la nature : elles n'ont que leur heure.
@@ -65,7 +61,7 @@ function BossDeMonde.battre(now: number)
 			end
 		end
 	end
-	for _, def in WorldEventFlow.bosses do
+	for _, def in Data.horaires do
 		local open = WorldBossSchedule.active(now, def :: any)
 		local fiche, lieu = Data.fiches[def.id], Data.lieux[def.id]
 		if open ~= nil and fiche ~= nil and lieu ~= nil and poses[def.id] ~= open.startsAt then

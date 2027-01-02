@@ -38,9 +38,10 @@ local function regionOfZone(zone: string): string
 end
 
 -- Le boss ouvert (et pas encore abattu), sinon le prochain à revenir.
-function MarcheInfos.boss(now: number, lastKill: ((string) -> number?)?): Info?
+function MarcheInfos.boss(now: number, lastKill: ((string) -> number?)?, defs: { any }?): Info?
 	local best: Info? = nil
-	for _, def in WorldEventFlow.bosses do
+	local list: { any } = defs or WorldEventFlow.bosses :: any
+	for _, def in list do
 		local open = WorldBossSchedule.active(now, def)
 		local info: Info
 		local killed = if lastKill ~= nil then lastKill(def.id) else nil

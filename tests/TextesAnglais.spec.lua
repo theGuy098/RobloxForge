@@ -33,7 +33,8 @@ return function()
 		armes_titre_novice armes_titre_expert succes_bibliophile_nom succes_ascension_nom banniere_rang_notable
 		arbre_constellations arbre_genre_technique contratj_famille_essence contratj_famille_condiment
 		contratj_famille_fibre carnet_genre_secret boss_baleine_navire_etoile_constellation lot_fibres class_archer class_assassin chambre_item_table etage_item_table lot_d_grain lot_g_latex
-		lot_i_gneiss lot_i_guano lot_potions menu_crime rang_bronze hospice_titre hospice_menu fam_social]]
+		lot_i_gneiss lot_i_guano lot_potions menu_crime rang_bronze hospice_titre hospice_menu fam_social chroniques_filtre_records boss_orque_des_braises_geysers
+		boss_smilodon_des_cimes_avalanche]]
 	)
 	excepte(
 		"nom",
@@ -56,7 +57,7 @@ return function()
 		coffre_ligne coffre_un banniere_ligne_note banniere_ligne_haut banniere_visage arbre_effet
 		arbre_abr_Agilite arbre_abr_Concentration arbre_abr_Endurance arbre_abr_Intelligence contratj_minutes
 		contratj_ligne contratj_heures contratj_moins contratj_plus encheres_ligne encheres_page
-		encheres_minutes encheres_heures forge5_ligne boss_inconnu info_heures info_minutes fermer]]
+		encheres_minutes encheres_heures forge5_ligne boss_inconnu info_heures info_minutes fermer chroniques_bati_ligne]]
 	)
 
 	local function identiques()

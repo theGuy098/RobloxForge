@@ -75,10 +75,14 @@ local function spec(): PageListeFiche.Spec
 		})
 		fiches[piece.uid] = function()
 			if piece.chef then
+				local notes = { T("chef_note", piece.quality, piece.level), T("chef_effet") }
+				if (piece.serie or 0) > 0 then
+					table.insert(notes, 1, T("chef_serie", piece.serie))
+				end
 				return {
 					title = pieceName(piece),
 					subtitle = T("chef_rang", piece.chef),
-					notes = { T("chef_note", piece.quality, piece.level), T("chef_effet") },
+					notes = notes,
 				}
 			end
 			local why = if state.ecus < Data.ecus

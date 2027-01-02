@@ -242,6 +242,9 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 			history = item.history,
 			upgrade = item.upgrade,
 			storyItem = item.storyItem,
+			-- Chef-d'œuvre : rang chez l'artisan et numéro de série, absents des autres pièces.
+			chef = item.chef,
+			serie = item.serie,
 			-- Qualités d'une lame faite en cinq gestes, calculées ici : le client ne connaît pas tous les feux.
 			lame = ForgeFeux.regles.fiche(item),
 			variant = variantOf(item.defId),
@@ -529,8 +532,26 @@ function ForgeService.start()
 		function(player: Player, category: string, text: string, level: number?): any
 			local result = forgeFree(player, category, text, level)
 			-- Seules les armes comptent pour le succès « armes forgées » : les armures ont leur propre préfixe.
-			if result.ok and string.sub(category, 1, #ARMOR_PREFIX) ~= ARMOR_PREFIX then
-				pcall(GameEvents.emit, player, "weaponForged", { rarity = result.rarity })
+			local armor = string.sub(category, 1, #ARMOR_PREFIX) == ARMOR_PREFIX
+			-- Expérience des métiers : le nombre de matériaux dépensés, et les armures paient comme les armes.
+			local spent: number? = nil
+			if result.ok and (ServerConfig.features :: any).experienceMetiers == true then
+				local total = 0
+				for _, entry in Smithing.parseMaterials(text) or {} do
+					total += entry.count
+				end
+				spent = total
+				if armor then
+					pcall(GameEvents.emit, player, "armorForged", { materials = total })
+				end
+			end
+			if result.ok and not armor then
+				pcall(
+					GameEvents.emit,
+					player,
+					"weaponForged",
+					{ rarity = result.rarity, materials = spent }
+				)
 			end
 			return result
 		end

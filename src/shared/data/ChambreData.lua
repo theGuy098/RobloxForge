@@ -44,7 +44,56 @@ ChambreData.maxPlaques = 24
 -- Invité arrivé avant le propriétaire dans la seconde place : renvoyé après ce délai (s).
 ChambreData.guestWaitSeconds = 60
 -- Durée de vie d'une réservation notée (s).
-ChambreData.reservationSeconds = 6 * 3600
 ChambreData.combatSeconds = 10
+
+-- Drapeau `chambreActivites` -------------------------------------------------------------------------------------
+
+-- Les 17 meubles modelés pour la chambre (art/blender/carte/modeles_systemes.py) : CarteVisuals.meubles_chambre.<id>.
+ChambreData.models = {} :: { [string]: { folder: string, name: string } }
+for _, id in
+	{
+		"atelier_tannerie",
+		"atelier_alchimie",
+		"atelier_couture",
+		"mannequin_armure",
+		"etagere_armes",
+		"ratelier",
+		"porte_bouclier",
+		"lit_baldaquin",
+		"bibliotheque",
+		"tapis_fourrure",
+		"chandelier",
+		"plante",
+		"vitrail",
+		"horloge",
+		"trophee_boss",
+		"trophee_monstre",
+		"blason",
+	}
+do
+	ChambreData.models[id] = { folder = "meubles_chambre", name = id }
+end
+
+-- Ce qu'on fait avec un meuble posé, en plus du repos, du coffre, du repas, de la forge et des ateliers.
+ChambreData.activities = {
+	horloge = "musique",
+	bibliotheque = "souvenirs",
+	mannequin_armure = "equipement",
+	etagere_armes = "equipement",
+	ratelier = "equipement",
+	porte_bouclier = "equipement",
+	trophee_boss = "trophees",
+	trophee_monstre = "trophees",
+	blason = "trophees",
+} :: { [string]: string }
+-- Jardin en pot : même cueillette (et même compte d'une fois par jour) que le bac de la maison.
+ChambreData.pots = { plante = true, jardiniere = true } :: { [string]: boolean }
+
+-- Droits d'un invité : 1 regarder, 2 utiliser, 3 aménager (poser et ranger les meubles du carton, couleurs).
+ChambreData.defaultRight = 1
+-- Mots de bienvenue au choix (textes chambre_mot_1..n) : pas de texte libre.
+ChambreData.words = 6
+-- Droits et notes gardés au plus dans le profil.
+ChambreData.maxFriends = 50
 
 return ChambreData

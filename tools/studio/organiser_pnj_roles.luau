@@ -1,30 +1,57 @@
--- Range les pièces des grands rôles (art/export/pnj_roles/roles_01.glb) dans ServerStorage.Assets.Pnj.<categorie>.<id>,
+-- Range les pièces des grands rôles (art/export/pnj_roles/roles_01.glb, puis roles_02.glb) dans ServerStorage.Assets.Pnj.<categorie>.<id>,
 -- à côté des pièces des habitants et au même contrat (voir organiser_pnj.luau). À lancer en Edit, après l'envoi du GLB.
 -- N'écrase rien : un id déjà rangé est laissé tel quel et signalé.
+-- Un passage par lot : changer CONFIG.lot.
 --
 -- CONFIG.modelId : identifiant du modèle envoyé (à envoyer : aucun pour l'instant).
--- CONFIG.source : sinon, nom d'un modèle déjà importé dans Workspace, posé à l'origine.
+-- Sinon, modèle déjà importé dans Workspace, posé à l'origine, qui porte le nom du lot.
 local InsertService = game:GetService("InsertService")
 local ServerStorage = game:GetService("ServerStorage")
 
 local CONFIG = {
 	modelId = 0,
-	source = "roles_01",
+	lot = "roles_01",
 	fix = CFrame.identity, -- même correction d'import que dans organiser_pnj.luau
 }
 
--- id -> dossier, nombre de pièces attendu (art/export/pnj_roles/roles_01.json).
-local ATTENDU = {
-	visage_pommettes = { "faces", 8 },
-	cheveux_nattes_cerclees = { "hairs", 2 },
-	tenue_feutre_rouge = { "outfits", 31 },
-	coiffe_feutre_haute = { "hats", 6 },
-	acc_masse_rubans = { "accessories", 7 },
-	visage_veilles = { "faces", 8 },
-	tenue_laine_blanche = { "outfits", 25 },
-	coiffe_blanche_nimbe = { "hats", 4 },
-	acc_hampe_anneau = { "accessories", 4 },
+-- id -> dossier, nombre de pièces attendu (art/export/pnj_roles/<lot>.json).
+local LOTS: { [string]: { [string]: { any } } } = {
+	roles_01 = {
+		visage_pommettes = { "faces", 8 },
+		cheveux_nattes_cerclees = { "hairs", 2 },
+		tenue_feutre_rouge = { "outfits", 31 },
+		coiffe_feutre_haute = { "hats", 6 },
+		acc_masse_rubans = { "accessories", 7 },
+		visage_veilles = { "faces", 8 },
+		tenue_laine_blanche = { "outfits", 25 },
+		coiffe_blanche_nimbe = { "hats", 4 },
+		acc_hampe_anneau = { "accessories", 4 },
+	},
+	roles_02 = {
+		visage_enfant_rieur = { "faces", 8 },
+		cheveux_epis = { "hairs", 1 },
+		tenue_petit_manteau = { "outfits", 30 },
+		coiffe_oreilles_folles = { "hats", 3 },
+		acc_seau_bois = { "accessories", 3 },
+		visage_conte = { "faces", 8 },
+		cheveux_ailes = { "hairs", 3 },
+		tenue_longue_nuit = { "outfits", 25 },
+		coiffe_calotte_perles = { "hats", 4 },
+		acc_viele = { "accessories", 4 },
+		visage_grand_vent = { "faces", 8 },
+		tenue_gilet_laine = { "outfits", 27 },
+		coiffe_bord_roule = { "hats", 5 },
+		acc_selle_epaule = { "accessories", 5 },
+		visage_paix_fatiguee = { "faces", 8 },
+		cheveux_chignon_aiguilles = { "hairs", 3 },
+		tenue_chale_cendre = { "outfits", 22 },
+		acc_lanterne_felee = { "accessories", 4 },
+	},
 }
+local ATTENDU = LOTS[CONFIG.lot]
+if ATTENDU == nil then
+	return "lot inconnu : " .. CONFIG.lot
+end
 
 local assets = ServerStorage:FindFirstChild("Assets")
 local racine = assets and assets:FindFirstChild("Pnj")
@@ -36,11 +63,11 @@ local lot
 if CONFIG.modelId ~= 0 then
 	lot = InsertService:LoadAsset(CONFIG.modelId)
 else
-	local source = workspace:FindFirstChild(CONFIG.source)
+	local source = workspace:FindFirstChild(CONFIG.lot)
 	lot = source and source:Clone()
 end
 if lot == nil then
-	return "lot introuvable : renseigner CONFIG.modelId ou importer " .. CONFIG.source
+	return "lot introuvable : renseigner CONFIG.modelId ou importer " .. CONFIG.lot
 end
 
 local parId, rapport = {}, {}

@@ -32,16 +32,40 @@ return function()
 				end,
 				refresh = function() end,
 				flush = function() end,
+				entries = function()
+					return {}
+				end,
 			}
 			local filtre = { refuse = false }
 			local m = Faux.monde({})
+			local boards = { docs = {}, writes = 0, guild = nil, now = 1800000000 }
+			local store = {
+				get = function(key)
+					return true, boards.docs[key]
+				end,
+				update = function(key, transform)
+					local doc = transform(boards.docs[key])
+					if doc ~= nil then
+						boards.docs[key] = doc
+						boards.writes += 1
+					end
+					return true, boards.docs[key]
+				end,
+			}
 			m.service("ChroniquesService").start({
 				world = world,
+				store = store,
+				now = function()
+					return boards.now
+				end,
+				guild = function()
+					return boards.guild
+				end,
 				filter = function(text)
 					return if filtre.refuse then "####" else text
 				end,
 			})
-			run(m, stored, filtre)
+			run(m, stored, filtre, boards)
 		end)
 		features.chroniques = before
 		assert(ok, tostring(err))
@@ -116,6 +140,67 @@ return function()
 				local b = m.joueur(2, second, 0, 0, 0)
 				b.DisplayName = "Bo"
 				expect(m.appelle(b, "ChroniquesEtat").vue.server[1].name).to.equal("Aline")
+			end)
+		end)
+
+		it("boss : jamais rencontré, rien ne part ; vaincu, le premier est noté", function()
+			local function boss(view)
+				local found = {}
+				for _, fait in view.server do
+					if fait.kind == "boss" then
+						table.insert(found, fait)
+					end
+				end
+				return found
+			end
+			expect(#boss(Logic.view({ level = 1 }, function() end))).to.equal(0)
+			essai(function(m, stored)
+				local profile = Faux.profil(1)
+				profile.storyFlags = { boss_vieux_crabe_roi = "0" }
+				local a = m.joueur(1, profile, 0, 0, 0)
+				local seen = boss(m.appelle(a, "ChroniquesEtat").vue)
+				expect(#seen).to.equal(1)
+				expect(seen[1].name).to.equal(nil)
+				profile.storyFlags.boss_vieux_crabe_roi = "2"
+				seen = boss(m.appelle(a, "ChroniquesEtat").vue)
+				expect(seen[1].name).to.equal(a.DisplayName)
+				expect(stored.boss_vieux_crabe_roi).to.be.ok()
+			end)
+		end)
+
+		it("classements : écrits seulement quand ils changent, et pas à chaque minute", function()
+			essai(function(m, _, _, boards)
+				local profile = Faux.profil(1)
+				profile.forgeLevel, profile.forgeXp = 20, 5
+				profile.items = {
+					x = {
+						defId = "epees_001",
+						givenName = "Aube",
+						history = { "forge|1|A", "boss|2|b", "nom|3|Aube" },
+					},
+				}
+				boards.guild = { id = "g1", name = "Les Braises", xp = 900 }
+				local a = m.joueur(1, profile, 0, 0, 0)
+				local records = m.appelle(a, "ChroniquesEtat").vue.records
+				expect(records.forge.level).to.equal(20)
+				expect(records.guilde.n).to.equal("Les Braises")
+				expect(records.objet.g).to.equal("Aube")
+				local writes = boards.writes
+				expect(writes).to.equal(3)
+				m.appelle(a, "ChroniquesEtat")
+				profile.forgeXp = 50
+				m.appelle(a, "ChroniquesEtat")
+				expect(boards.writes).to.equal(writes)
+				boards.now += Data.rewriteSeconds + 1
+				m.appelle(a, "ChroniquesEtat")
+				expect(boards.writes).to.equal(writes + 1)
+				-- Un forgeron moins avancé ne touche à rien.
+				local other = Faux.profil(2)
+				other.forgeLevel = 12
+				local b = m.joueur(2, other, 0, 0, 0)
+				boards.guild = nil
+				m.appelle(b, "ChroniquesEtat")
+				expect(boards.writes).to.equal(writes + 1)
 			end)
 		end)
 	end)

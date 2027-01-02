@@ -43,15 +43,35 @@ function QuestMarker.icon(parent: Instance, size: number, zIndex: number): Frame
 	return frame
 end
 
+-- Boss de monde annoncé (drapeau bossDeMonde) : un second point, posé par le bandeau d'annonce.
+local evenement: { x: number, z: number }? = nil
+
+function QuestMarker.poserEvenement(point: { x: number, z: number }?)
+	evenement = point
+end
+
+function QuestMarker.evenement(): { x: number, z: number }?
+	return evenement
+end
+
+-- Le même losange, en rouge : distinct de la quête.
+function QuestMarker.iconeEvenement(parent: Instance, size: number, zIndex: number): Frame
+	local frame = QuestMarker.icon(parent, size, zIndex)
+	frame.Name = "EventMarker"
+	frame.BackgroundColor3 = Color3.fromRGB(220, 70, 60)
+	return frame
+end
+
 -- Place le repère dans une fenêtre ronde centrée sur le joueur. `radius` : rayon utile en pixels.
 function QuestMarker.placeRound(
 	icon: Frame,
 	px: number,
 	pz: number,
 	pxPerStud: number,
-	radius: number
+	radius: number,
+	point: { x: number, z: number }?
 )
-	local target = QuestMarker.target()
+	local target = point or QuestMarker.target()
 	icon.Visible = target ~= nil
 	if target == nil then
 		return

@@ -16,4 +16,16 @@ for _, def in Data.fiches do
 	end
 end
 
+-- Sous l'annonce : la région et la ville la plus proche.
+textes.fr.boss_monde_ou = "%s, près de %s"
+textes.en.boss_monde_ou = "%s, near %s"
+
+-- Sur téléphone, la bande ne tient que deux lignes courtes.
+textes.fr.boss_monde_bref = "%s · %d min"
+textes.en.boss_monde_bref = "%s · %d min"
+textes.fr.boss_monde_bientot = "%s : dans %d min"
+textes.en.boss_monde_bientot = "%s in %d min"
+textes.fr.boss_monde_pres = "Près de %s"
+textes.en.boss_monde_pres = "Near %s"
+
 return textes

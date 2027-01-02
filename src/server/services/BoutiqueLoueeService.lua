@@ -66,6 +66,12 @@ local function portOf(player: Player): BoutiqueLouee.Port
 			return DataService.get(player)
 		end,
 		now = os.time,
+		gel = function(request: any)
+			request.frozenEcus = TradeGel.frozenEcus(player)
+			if request.kind == "stock" then
+				request.frozenQuantity = TradeGel.frozenQuantity(player, request.itemKey)
+			end
+		end,
 		flush = function()
 			return DataService.flush(player)
 		end,
@@ -256,10 +262,6 @@ local function act(player: Player, request: any): any
 			if request.name == nil then
 				return { ok = false, reason = "filter_unavailable", vue = view(player, town) }
 			end
-		end
-		request.frozenEcus = TradeGel.frozenEcus(player)
-		if request.kind == "stock" then
-			request.frozenQuantity = TradeGel.frozenQuantity(player, request.itemKey)
 		end
 		local ok, reason = BoutiqueLouee.execute(
 			portOf(player),

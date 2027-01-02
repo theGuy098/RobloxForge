@@ -19,6 +19,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GameEventMap = require(Shared.logic.GameEventMap)
 local LocalZones = require(Shared.logic.LocalZones)
 local SuccesFaits = require(Shared.logic.SuccesFaits)
+local BossDeMondeData = require(Shared.data.BossDeMondeData)
 local WorldEventFlow = require(Shared.logic.WorldEventFlow)
 local WorldPlaces = require(Shared.logic.WorldPlaces)
 local ServerConfig = require(Shared.data.ServerConfig)
@@ -60,7 +61,9 @@ end
 -- Identifiants des boss mondiaux annoncés, lus dans le planning de WorldEventFlow (module pur, sans service).
 local function announcedBossIds(): { string }
 	local ids: { string } = {}
-	for _, def in WorldEventFlow.bosses do
+	local defs: { any } = BossDeMondeData.annonces(ServerConfig.features)
+		or WorldEventFlow.bosses :: any
+	for _, def in defs do
 		table.insert(ids, def.id)
 	end
 	return ids
@@ -206,7 +209,15 @@ function GameEvents.emit(player: Player, eventName: string, payload: any?)
 			warn("[GameEvents] éveil en erreur : " .. tostring(err))
 		end
 	end
-	local plan, reason
+	local metiers = serviceNamed("ExperienceMetiersService", "receive", "experienceMetiers")
+	if metiers ~= nil then
+		local ok, err = pcall(metiers.receive, player, eventName, payload)
+		if not ok then
+			warn("[GameEvents] expérience des métiers en erreur : " .. tostring(err))
+		end
+	end
+	local plan: GameEventMap.Plan?
+	local reason: string?
 	if SuccesFaits.NOUVEAUX[eventName] then
 		plan = { quests = {}, stats = {} }
 	else

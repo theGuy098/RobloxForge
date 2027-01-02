@@ -10,6 +10,8 @@ local Data = require(Shared.data.ChefOeuvreData)
 local MaterialData = require(Shared.data.MaterialData)
 local ServerConfig = require(Shared.data.ServerConfig)
 local Logic = require(Shared.logic.ChefOeuvre)
+local Series = require(Shared.logic.Series)
+local NomMagasin = require(script.Parent.Parent.persistence.NomMagasin)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local ForgeService = require(script.Parent.ForgeService)
 local GestureService = require(script.Parent.GestureService)
@@ -19,7 +21,58 @@ local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 local ChefOeuvreService = {}
 
 local SPARKLE = "ChefOeuvreEclat"
+local STORE_NAME = "Chefs_series_v1"
+local RETRY_SECONDS = 30
 local started = false
+local store: any = nil
+-- Dernière tentative par pièce : une panne du magasin n'est pas martelée.
+local tried: { [string]: number } = {}
+
+-- Ouvert à la première demande seulement.
+local function dataStore(): any
+	local remote: any = nil
+	return {
+		update = function(key: string, transform: (any) -> any)
+			return pcall(function()
+				remote = remote
+					or game:GetService("DataStoreService"):GetDataStore(NomMagasin(STORE_NAME))
+				return (remote:UpdateAsync(key, transform))
+			end)
+		end,
+	}
+end
+
+-- Donne leur numéro aux chefs-d'œuvre qui l'attendent. Rien n'est repayé : le numéro est lié à la pièce, le
+-- redemander (panne, réponse perdue) rend le même.
+local function number(player: Player, now: boolean?)
+	local data: any = DataService.get(player)
+	if data == nil then
+		return
+	end
+	local waiting = {}
+	for uid, item in data.items do
+		if item.chef ~= nil and item.serie == nil then
+			if now or os.clock() - (tried[uid] or -math.huge) >= RETRY_SECONDS then
+				table.insert(waiting, { uid = uid, defId = item.defId })
+			end
+		end
+	end
+	for _, piece in waiting do
+		tried[piece.uid] = os.clock()
+		local given: number? = nil
+		local ok = store.update("serie_" .. piece.defId, function(old: any)
+			local doc, n = Series.assign(old, piece.uid)
+			given = n
+			return doc
+		end)
+		-- La mise à jour a suspendu le fil : le profil et la pièce sont relus.
+		local fresh: any = DataService.get(player)
+		local item = fresh and fresh.items[piece.uid]
+		if ok and given ~= nil and item ~= nil and item.serie == nil then
+			item.serie = given
+		end
+	end
+end
 
 local function rarityOf(id: string): string?
 	local material = MaterialData.byId[id]
@@ -64,6 +117,7 @@ local function view(player: Player, reason: string?): any
 				quality = item.quality,
 				level = item.itemLevel,
 				chef = item.chef,
+				serie = item.serie,
 			})
 		end
 	end
@@ -94,6 +148,7 @@ local function make(player: Player, uid: string): any
 	})
 	if reason == nil then
 		apply(player)
+		number(player, true)
 		ForgeService.pushInitial(player)
 		pcall(GestureService.show, player, Data.gesture)
 	end
@@ -113,12 +168,15 @@ local function watch(player: Player)
 	end
 end
 
-function ChefOeuvreService.start()
+-- `deps` (essais) : `store` (update).
+function ChefOeuvreService.start(deps: { store: any? }?)
 	if started or (ServerConfig.features :: any).chefsOeuvre ~= true then
 		return
 	end
 	started = true
+	store = (deps and deps.store) or dataStore()
 	RemoteService.on("ChefOeuvreEtat", function(player: Player): any
+		number(player)
 		return view(player)
 	end)
 	RemoteService.on("ChefOeuvreFaire", make)

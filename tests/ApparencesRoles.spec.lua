@@ -14,7 +14,7 @@ local function serverPart(name)
 end
 local ApparencesRoles = serverPart("ApparencesRoles")
 
--- Pièces du lot art/export/pnj_roles/roles_01.json.
+-- Pièces des lots art/export/pnj_roles/roles_01.json et roles_02.json.
 local NEUVES = {
 	visage_pommettes = "faces",
 	cheveux_nattes_cerclees = "hairs",
@@ -25,6 +25,24 @@ local NEUVES = {
 	tenue_laine_blanche = "outfits",
 	coiffe_blanche_nimbe = "hats",
 	acc_hampe_anneau = "accessories",
+	visage_enfant_rieur = "faces",
+	cheveux_epis = "hairs",
+	tenue_petit_manteau = "outfits",
+	coiffe_oreilles_folles = "hats",
+	acc_seau_bois = "accessories",
+	visage_conte = "faces",
+	cheveux_ailes = "hairs",
+	tenue_longue_nuit = "outfits",
+	coiffe_calotte_perles = "hats",
+	acc_viele = "accessories",
+	visage_grand_vent = "faces",
+	tenue_gilet_laine = "outfits",
+	coiffe_bord_roule = "hats",
+	acc_selle_epaule = "accessories",
+	visage_paix_fatiguee = "faces",
+	cheveux_chignon_aiguilles = "hairs",
+	tenue_chale_cendre = "outfits",
+	acc_lanterne_felee = "accessories",
 }
 
 local function connue(dossier, id)

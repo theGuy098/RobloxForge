@@ -372,6 +372,10 @@ local function dessiner()
 			poserPoint(vise.x, vise.z, "repere", 30, 6)
 		end
 	end
+	local boss = (require(script.Parent.QuestMarker) :: any).evenement()
+	if boss then
+		poserPoint(boss.x, boss.z, "repere", 34, 7)
+	end
 	local demandes: { CarteVue.Etiquette } = {}
 	local textes: { [string]: { texte: string, taille: number } } = {}
 	local parId: { [string]: Lieu } = {}

@@ -22,6 +22,12 @@ Aucun avantage de force, aucun hasard. La qualité n'existe que sur les pièces 
 ## Non prouvé et à décider
 - Jamais vu dans Studio (scintillement, geste, page en jeu).
 - La signature compare le nom affiché, qui n'est pas unique sur Roblox (sans effet sur la force).
-- Les séries numérotées « les 100 premiers d'un modèle » (guide §8.2) ne sont pas faites : il faut un compteur commun
-  à tous les serveurs.
-- La fiche du sac et les autres joueurs ne voient pas le rang écrit (seulement l'éclat).
+- Rang et série dans la fiche du sac : page unique seulement (`pageUnique`) ; l'ancien sac en icônes ne les dit pas.
+  Les autres joueurs ne voient que l'éclat.
+
+## Séries numérotées (guide §8.2, même drapeau)
+
+Les 100 premiers chefs-d'œuvre d'un modèle (`defId`) portent un numéro (`item.serie`, 1 à 100 ; 0 : série complète).
+`logic/Series` dans un `UpdateAsync` du magasin `Chefs_series_v1` : unique même entre serveurs, lié à la pièce. En
+panne, la pièce est faite et payée une fois, le numéro vient à la prochaine ouverture de la page (même numéro si la
+réponse avait seulement été perdue). Rien d'autre à brancher. Non vérifié en Studio.

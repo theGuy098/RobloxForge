@@ -112,6 +112,10 @@ local function regarder(player: Player): boolean
 		return false
 	end
 	ProgressionService.grant(player, 0, ecus)
+	if (ServerConfig.features :: any).experienceMetiers == true then
+		local hub = (require :: any)(script.Parent.GameEvents)
+		pcall(hub.emit, player, "placeDiscovered", { target = lieu.id })
+	end
 	RemoteService.push(player, "DecouverteAvis", { id = lieu.id, ecus = ecus })
 	return true
 end

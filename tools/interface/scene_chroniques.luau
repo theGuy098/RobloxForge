@@ -61,10 +61,29 @@ local function etat()
 				day = 20820,
 			},
 			{ hidden = true },
+			{
+				id = "boss_vieux_crabe_roi",
+				kind = "boss",
+				bossName = "Vieux Crabe-Roi",
+				hidden = false,
+				name = "Aline-des-Brumes",
+				day = 20820,
+			},
 			{ id = "niveau_50", kind = "niveau", value = 50, hidden = false },
 			{ id = "aide_50", kind = "aide", value = 50, hidden = false, name = "Bo", day = 20821 },
 		},
 		mine = { { id = "chapitre_1", kind = "chapitre", value = 1 } },
+		records = {
+			forge = { n = "Aline-des-Brumes", level = 88 },
+			guilde = { n = "Les Braises du Couchant", xp = 125000 },
+			objet = { n = "Bo", g = "Aube-Claire", d = "epees_001" },
+			chantiers = {
+				{
+					id = "pont_du_couchant",
+					list = { { n = "Aline-des-Brumes", s = 5200 }, { n = "Bo", s = 3100 } },
+				},
+			},
+		},
 		counts = { quetes = 12, lieux = 9, malades = 4 },
 	}
 end
@@ -72,5 +91,12 @@ end
 scene("chroniques_liste", etat)
 scene("chroniques_page", etat, { "Premier à finir le chapitre 1", "First to finish chapter 1" })
 scene("chroniques_scellee", etat, { "Page scellée", "Sealed page" })
+
+scene("chroniques_record", etat, { "Objet le plus célèbre", "Most famous item" })
+scene(
+	"chroniques_batisseurs",
+	etat,
+	{ "Bâtisseurs : Pont du Couchant", "Builders: Westgate Bridge" }
+)
 
 return noms

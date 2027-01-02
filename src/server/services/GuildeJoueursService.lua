@@ -819,9 +819,28 @@ function GuildeJoueursService.guildIdOf(userId: number): string?
 	return known[userId]
 end
 
+-- Pour les Chroniques : nom et expérience de la guilde connue d'un joueur présent (copie en cache).
+function GuildeJoueursService.summaryOf(userId: number): { id: string, name: string, xp: number }?
+	local id = known[userId]
+	if id == nil then
+		return nil
+	end
+	local ok, doc = readGuild(id)
+	if not ok or doc == nil then
+		return nil
+	end
+	return { id = id, name = doc.name, xp = doc.xp or 0 }
+end
+
 -- Pour chaque joueur présent : sa guilde est cherchée une fois (chat de guilde), et ses opérations restées sans
 -- réponse repartent.
 function GuildeJoueursService.replayAll()
+	-- Les copies périmées ne servent plus : sans ce ménage, une par guilde vue resterait tant que le serveur vit.
+	for id, held in cache do
+		if clock() - held.at >= GuildeData.cacheSeconds then
+			cache[id] = nil
+		end
+	end
 	for _, player in Players:GetPlayers() do
 		local data = DataService.get(player)
 		local userId = player.UserId

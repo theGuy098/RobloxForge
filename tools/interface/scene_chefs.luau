@@ -19,6 +19,7 @@ local function etat(empty)
 						quality = 94,
 						level = 40,
 						chef = 3,
+						serie = 12,
 					},
 				},
 		},
@@ -69,8 +70,31 @@ scene("chefs_fiche", function(w)
 	monte(w, etat())
 	touche(w, if w.langue == "en" then "Quality 100" else "Qualité 100")
 end)
+scene("chefs_faite", function(w)
+	monte(w, etat())
+	touche(w, "Aube")
+end)
 scene("chefs_vide", function(w)
 	monte(w, etat(true))
 end)
+
+-- La fiche du sac montre le rang et le numéro de série.
+table.insert(noms, "chefs_sac")
+table.insert(Scenes.liste, {
+	name = "chefs_sac",
+	fenetre = true,
+	page = "inventory",
+	run = function(w)
+		local item = w.donnees.forge.items[1]
+		item.givenName, item.chef, item.serie = "Aube-Claire", 3, 12
+		-- La fiche du sac est celle de la page unique.
+		w.module("src/shared/data/ServerConfig.lua").features.pageUnique = true
+		w.fait(function()
+			w.pages.open("inventory")
+		end)
+		w.avance(0.8)
+		touche(w, "Aube-Claire")
+	end,
+})
 
 return noms

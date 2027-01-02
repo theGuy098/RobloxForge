@@ -523,6 +523,7 @@ function Minimap.start()
 
 	-- Repère de la quête liée, au-dessus de la carte et sous la flèche du joueur.
 	local questIcon = QuestMarker.icon(ring, if touch then 26 else 18, 4)
+	local eventIcon = QuestMarker.iconeEvenement(ring, if touch then 22 else 16, 4)
 
 	local zoneLabel = Instance.new("TextLabel")
 	zoneLabel.BackgroundTransparency = 1
@@ -839,6 +840,7 @@ function Minimap.start()
 	marker.ZIndex = 30
 	marker.Parent = expandedWorld
 	local questBigIcon = QuestMarker.icon(expandedWorld, 20, 29)
+	local eventBigIcon = QuestMarker.iconeEvenement(expandedWorld, 20, 28)
 
 	-- Fenêtre de la vue agrandie : zoom 1 = continent entier.
 	local view = { zoom = 1.0, cx = 0.0, cz = 0.0 }
@@ -1242,8 +1244,18 @@ function Minimap.start()
 			marker.Rotation = angle
 			miniWorld.Position = UDim2.new(0.5, -px * miniPxPerStud, 0.5, -pz * miniPxPerStud)
 			QuestMarker.placeRound(questIcon, px, pz, miniPxPerStud, QUEST_RADIUS)
+			local event = QuestMarker.evenement()
+			if event ~= nil then
+				QuestMarker.placeRound(eventIcon, px, pz, miniPxPerStud, QUEST_RADIUS, event)
+			else
+				eventIcon.Visible = false
+			end
 			if backdrop.Visible then
 				marker.Position = UDim2.fromScale(toScale(px, pz))
+				eventBigIcon.Visible = event ~= nil
+				if event ~= nil then
+					eventBigIcon.Position = UDim2.fromScale(toScale(event.x, event.z))
+				end
 				local quest = QuestMarker.target()
 				questBigIcon.Visible = quest ~= nil
 				if quest ~= nil then

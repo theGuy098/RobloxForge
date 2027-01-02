@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ServerConfig = require(Shared.data.ServerConfig)
+local BossDeMondeData = require(Shared.data.BossDeMondeData)
 local Data = require(Shared.data.MarcheInfosData)
 local ServicesVilleData = require(Shared.data.ServicesVilleData)
 local Decouvertes = require(Shared.logic.Decouvertes)
@@ -129,7 +130,7 @@ local function truth(
 ): any
 	local now = os.time()
 	if genre == "boss" then
-		return Logic.boss(now, deps.lastKill)
+		return Logic.boss(now, deps.lastKill, BossDeMondeData.annonces(ServerConfig.features))
 	elseif genre == "lieu" then
 		return Logic.lieu(now, data, x, z)
 	elseif genre == "matiere" then

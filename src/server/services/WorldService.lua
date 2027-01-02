@@ -1137,6 +1137,12 @@ local function kill(monster: Monster, player: Player)
 		pcall(GameEvents.emit, player, "kill", { target = monster.vfxId })
 		if #winners > 0 then
 			local reward = LootService.bossReward(monster.vfxId, monster.level)
+			if mondial then
+				local extra: { any } = BossDeMondeData.butin[monster.vfxId] or {}
+				for _, drop in extra do
+					table.insert(reward.materials, table.clone(drop))
+				end
+			end
 			pcall(SuccesEnvois.butinDe, reward, monster.vfxId)
 			LootService.sharedDrop(winners, "boss", reward)
 		end
@@ -1356,24 +1362,44 @@ end
 
 -- Boss de monde (services/BossDeMonde) : corps de l'espèce du bestiaire, vie et attaques de sa fiche.
 local function poseMondial(folder: Instance, id: string, fiche: any, x: number, z: number): Monster?
-	local species = spawning.species(id)
 	local sol = solAt(x, z)
-	if species == nil or sol == nil then
+	if sol == nil then
 		return nil
 	end
-	local corps = id
-	if Retires.retiree(id) then
-		corps = BossDeMondeData.corps[id]
-		if corps == nil or Retires.retiree(corps) then
+	local body: any, echelle = nil, nil
+	local emprunt = BossDeMondeData.modeles[id]
+	if emprunt ~= nil then
+		local modele = CreaturesRares.byKey[CreaturesRares.nameKey(emprunt.modele)]
+		echelle = emprunt.taille / modele.size[1]
+		body = {
+			id = emprunt.modele,
+			colors = { modele.color },
+			size = emprunt.taille,
+			silhouette = modele.silhouette,
+			healthFactor = 1,
+			damageFactor = modele.damageFactor,
+			flying = false,
+			variantOf = emprunt.modele,
+		}
+	else
+		local species = spawning.species(id)
+		local corps = id
+		if Retires.retiree(id) then
+			corps = BossDeMondeData.corps[id]
+		end
+		if species == nil or corps == nil or Retires.retiree(corps) then
 			return nil
 		end
+		body = table.clone(species :: any)
+		if corps ~= id then
+			body.id, body.variantOf = corps, corps
+		end
 	end
-	local body: any = table.clone(species :: any)
 	body.name = Strings.get(fiche.nameKey)
-	if corps ~= id then
-		body.id, body.variantOf = corps, corps
-	end
 	local monster = makeWild({ species = body, boss = true }, fiche.niveau, sol, 0)
+	if echelle ~= nil then
+		monster.part:SetAttribute("VariantScale", echelle)
+	end
 	-- Son butin, son fait « bossKilled » et son annonce portent son nom, pas celui du corps.
 	monster.vfxId = id
 	monster.health = math.floor(

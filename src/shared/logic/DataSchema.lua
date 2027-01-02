@@ -15,6 +15,10 @@ export type Defaults = {
 	startingStatPoints: number,
 }
 
+local ProfilFacultatif = (require :: any)(
+	if game ~= nil then script.Parent.ProfilFacultatif else "./ProfilFacultatif"
+)
+
 local StatsAuto = if script ~= nil
 	then require(script.Parent.StatsAuto)
 	else (require :: any)("./StatsAuto")
@@ -39,6 +43,9 @@ export type Item = {
 	upgrade: number?,
 	-- Objet d'histoire : ne tombe jamais, ne se vend ni ne se fond.
 	storyItem: boolean?,
+	-- Chef-d'œuvre : rang chez son artisan, et numéro de la série du modèle (0 : série complète).
+	chef: number?,
+	serie: number?,
 	-- Qualité de fabrication (forge), entier de 0 à 100. Absent = objet sans qualité connue.
 	quality: number?,
 }
@@ -216,6 +223,10 @@ export type PlayerData = {
 	eveil: any?,
 	-- Nombre de chefs-d'œuvre faits (logic/ChefOeuvre) ; chaque pièce porte son rang dans `chef`.
 	chefsOeuvre: number?,
+	-- Compteurs du jour de l'expérience des métiers (logic/ExperienceMetiers), facultatif.
+	experienceMetiers: any?,
+	-- Envois du marché partagé en cours (logic/MarketOutbox) : des biens, jamais effacés.
+	marketOutbox: any?,
 	-- Fêtes de saison (logic/Fetes) et lieux trouvés (logic/Decouvertes) : facultatifs, jamais refusés.
 	fetes: any?,
 	decouvertes: any?,
@@ -798,6 +809,7 @@ local function isItem(item: any): boolean
 		and (item.storyItem == nil or type(item.storyItem) == "boolean")
 		and (item.quality == nil or isIntegerIn(item.quality, 0, L.qualityMax))
 		and (item.chef == nil or isIntegerIn(item.chef, 1, L.counter))
+		and (item.serie == nil or isIntegerIn(item.serie, 0, 100))
 end
 
 DataSchema.isItem = isItem
@@ -1334,6 +1346,10 @@ function DataSchema.hospiceValid(value: any): boolean
 		end
 	end
 	return true
+end
+
+function DataSchema.experienceMetiersValid(value: any): boolean
+	return value ~= nil and ProfilFacultatif.sain("experienceMetiers", value)
 end
 
 -- Maîtrise d'arme : au plus 64 familles, chacune lisible.
@@ -1985,12 +2001,11 @@ function DataSchema.new(defaults: Defaults): Schema
 		if d.hospice ~= nil and not DataSchema.hospiceValid(d.hospice) then
 			return false, "invalid hospice"
 		end
-		if d.eveil ~= nil and not DataSchema.eveilValid(d.eveil) then
-			return false, "invalid eveil"
-		end
-		local chefs = d.chefsOeuvre
-		if chefs ~= nil and (type(chefs) ~= "number" or chefs < 0 or chefs % 1 ~= 0) then
-			return false, "invalid chefsOeuvre"
+		-- Champs facultatifs des nouveaux systèmes (logic/ProfilFacultatif).
+		for _, name in ProfilFacultatif.CHAMPS do
+			if not ProfilFacultatif.sain(name, d[name]) then
+				return false, "invalid " .. name
+			end
 		end
 		return true, nil
 	end

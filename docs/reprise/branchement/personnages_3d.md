@@ -62,5 +62,21 @@ Tailles et sens après l'import, hampes dans la main pendant les gestes et la ma
 ## Non testé
 Rien n'a tourné dans Roblox : ni import, ni assemblage, ni animation.
 
+## Lot 2 : quatre rôles de plus
+NpcService est déjà branché : rien à ajouter au code, même drapeau `grandsRoles`.
+
+| Habitant | Planches `art/preview/personnages/` | Ce qu'on voit de loin | Triangles |
+|---|---|---|---|
+| `selvent_enfant` (Temir) | `role_petit_manteau` | petit, grosse tête, une oreille de bonnet en l'air, seau | 7 646 |
+| `selvent_conteuse` | `role_longue_nuit` | cheveux en ailes, pointe de calotte, vièle à tête de cheval | 7 624 |
+| `selvent_dresseur` | `role_gilet_laine` | haute coiffe de feutre à revers, selle sur l'épaule | 7 552 |
+| `dernier_feu_veuve` | `role_chale_cendre` | châle en pointe, chignon piqué d'aiguilles, lanterne | 6 971 |
+
+- Source `art/blender/personnages/roles_02.py`, export `art/export/pnj_roles/roles_02.glb` et `.json` ; les quatre ensemble : `art/preview/personnages/roles_02_groupe.png`.
+- Envoi : `roles_02.glb` (171 maillages, sans texture), **à envoyer, aucun identifiant**. Puis `organiser_pnj_roles.luau` avec `CONFIG.lot = "roles_02"` et le `modelId` : dix-huit lignes « rangé ».
+- Le dresseur porte aussi deux pièces déjà en ligne : `cheveux_queue_basse` et `barbe_tombante`.
+- `selvent_conteuse` n'existe dans aucun chapitre : son apparence attend qu'un habitant porte cet identifiant. Les trois autres existent.
+- Temir mesure 0,62 fois un adulte. À regarder dans Studio : son étiquette de nom, ses gestes et le seau près du sol.
+
 ## Suite
-Sans apparence propre : relieur et copiste d'Auréval, dresseur et conteuse de Selvent, sonneur, encrière de Feuillancre, veuve du Dernier-Feu ; Temir, l'enfant qui parle beaucoup au chapitre 4, aussi.
+Sans apparence propre : encrière de Feuillancre, sonneur, relieur et copiste d'Auréval.

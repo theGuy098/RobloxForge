@@ -182,6 +182,7 @@ local ServerConfig: ServerConfig = {
 		bossDeMonde = false, -- boss de monde avec un corps, à heure fixe (avec bossTelegraph et terrainContinent)
 		rythmeHistoire = false, -- chapitres 4 à 8 : quêtes plus généreuses (avec story et chapitre4)
 		quetesRegions = false, -- quêtes secondaires des régions des chapitres 4 à 8 (avec story et chapitre4)
+		experienceMetiers = false, -- forge, commerce, exploration et soins donnent aussi de l'expérience, plafonnée par jour
 		fetesSaison = false, -- fêtes du calendrier : activités, page, récompense une fois par an
 		decouvertes = false, -- 65 lieux à trouver et leur carnet ; demande terrainContinent
 		sonVivant = false, -- ambiances par lieu et heure, priorité de la voix et du danger, volumes séparés

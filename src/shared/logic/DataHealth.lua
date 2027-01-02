@@ -21,6 +21,10 @@ local RiftData = (require :: any)(
 	if game ~= nil then script.Parent.Parent.data.RiftData else "../data/RiftData"
 )
 
+local ProfilFacultatif = (require :: any)(
+	if game ~= nil then script.Parent.ProfilFacultatif else "./ProfilFacultatif"
+)
+
 local ReserveGravure = (require :: any)(
 	if game ~= nil then script.Parent.ReserveGravure else "./ReserveGravure"
 )
@@ -285,6 +289,28 @@ end
 -- Champs facultatifs d'un objet (version 11). Jamais de cadeau : une durabilité illisible vaut 0 (à
 -- réparer), une amélioration illisible vaut 0, un nom illisible est retiré (un nom d'artisan donne un bonus),
 -- un « objet d'histoire » illisible reste protégé.
+-- Rang de chef-d'œuvre et de série : entier borné, retiré s'il est illisible.
+local function checkExtraCount(
+	entries: { Entry },
+	item: { [any]: any },
+	key: string,
+	min: number,
+	max: number,
+	path: string
+)
+	local value = item[key]
+	if value == nil then
+		return
+	end
+	if type(value) ~= "number" or value ~= value then
+		item[key] = nil
+		note(entries, path .. " : illisible, retiré", true)
+	elseif value % 1 ~= 0 or value < min or value > max then
+		item[key] = math.clamp(math.floor(value), min, max)
+		note(entries, path .. " : hors bornes, ramené", true)
+	end
+end
+
 local function checkItemExtras(entries: { Entry }, item: { [any]: any }, path: string)
 	if item.durability ~= nil then
 		checkNumber(entries, item, "durability", path .. ".durability", DURABILITY)
@@ -339,6 +365,8 @@ local function checkItemExtras(entries: { Entry }, item: { [any]: any }, path: s
 			note(entries, path .. ".history : lignes illisibles ou en trop retirées", true)
 		end
 	end
+	checkExtraCount(entries, item, "chef", 1, DataSchema.LIMITS.counter, path .. ".chef")
+	checkExtraCount(entries, item, "serie", 0, 100, path .. ".serie")
 	if item.storyItem ~= nil then
 		checkBoolean(entries, item, "storyItem", path .. ".storyItem", true)
 	end
@@ -1811,6 +1839,16 @@ local function checkHospice(entries: { Entry }, data: any)
 	note(entries, "hospice : forme illisible, nombres lisibles gardés", true)
 end
 
+-- Champs facultatifs des nouveaux systèmes : la version saine remplace l'abîmée, le reste du profil ne bouge pas.
+local function checkOptionalSystems(entries: { Entry }, data: any)
+	for _, name in ProfilFacultatif.CHAMPS do
+		if not ProfilFacultatif.sain(name, data[name]) then
+			data[name] = ProfilFacultatif.nettoyer(name, data[name])
+			note(entries, name .. " : illisible en partie, le lisible est gardé", true)
+		end
+	end
+end
+
 -- Compteur d'éclats de la Fêlure : jamais refusé. Ouverture lisible mais nombre illisible : compté comme plein.
 local function checkRiftShards(entries: { Entry }, data: any)
 	local value = data.felure
@@ -1846,6 +1884,7 @@ local function scan(data: any, rules: PointRules?): (any, { Entry })
 	checkWeaponMastery(entries, copy)
 	checkReserveGravure(entries, copy)
 	checkHospice(entries, copy)
+	checkOptionalSystems(entries, copy)
 	checkRiftShards(entries, copy)
 	if rules ~= nil then
 		checkPoints(entries, copy, rules)
