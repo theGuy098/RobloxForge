@@ -109,10 +109,11 @@ return function()
 		end)
 
 		it("donne trois niveaux de maison avec les capacités de coffre 60, 120 et 200", function()
-			expect(#HouseData.tiers).to.equal(3)
+			expect(#HouseData.tiers).to.equal(4)
 			expect(HouseData.tiers[1].storage).to.equal(60)
 			expect(HouseData.tiers[2].storage).to.equal(120)
 			expect(HouseData.tiers[3].storage).to.equal(200)
+			expect(HouseData.tiers[4].storage).to.equal(200)
 		end)
 
 		it("donne au plan de base une taille de 40 x 40 studs", function()

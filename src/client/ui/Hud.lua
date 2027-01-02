@@ -194,6 +194,13 @@ end
 
 local PLACE_PAGES: { { flag: string, name: string, load: () -> any } } = {
 	{
+		flag = "chambre",
+		name = "ChambrePage",
+		load = function()
+			return require(script.Parent.pages.ChambrePage)
+		end,
+	},
+	{
 		flag = "atelier",
 		name = "AtelierPage",
 		load = function()

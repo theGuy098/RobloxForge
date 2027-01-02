@@ -190,34 +190,39 @@ function EtagePiece.elevator(at: Vector3, parent: Instance?): Instance
 	return mark
 end
 
--- Construit l'étage, sol à `corner.Y`. La porte est sur le mur des plus grands z.
-function EtagePiece.build(corner: Vector3, slot: number): any
-	local tier = HouseData.tiers[EtageData.tier]
-	local width, depth = tier.width * HouseData.GRID, tier.depth * HouseData.GRID
-	local height = EtageData.wallHeight
+-- Une pièce fermée et éclairée, sol à `corner.Y`, porte sur le mur des plus grands z (sans invite ni meubles,
+-- pas encore dans le monde). Sert à l'étage et à la chambre.
+function EtagePiece.shell(
+	name: string,
+	corner: Vector3,
+	width: number,
+	depth: number,
+	height: number,
+	floorColor: Color3,
+	wallColor: Color3
+): Model
 	local room = Instance.new("Model")
-	room.Name = "EtageGuilde_" .. slot
+	room.Name = name
 	room.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
 	local function block(label: string, size: Vector3, offset: Vector3, color: Color3)
 		return part(room, label, size, corner + offset, color)
 	end
 	local cx, cz, up = width / 2, depth / 2, height / 2
-	block("Sol", Vector3.new(width, 2, depth), Vector3.new(cx, -1, cz), FLOOR_COLOR)
-	block("Plafond", Vector3.new(width, 2, depth), Vector3.new(cx, height + 1, cz), WALL_COLOR)
+	block("Sol", Vector3.new(width, 2, depth), Vector3.new(cx, -1, cz), floorColor)
+	block("Plafond", Vector3.new(width, 2, depth), Vector3.new(cx, height + 1, cz), wallColor)
 	local long = Vector3.new(width + 2 * WALL, height, WALL)
-	block("MurFond", long, Vector3.new(cx, up, -WALL / 2), WALL_COLOR)
-	block("MurPorte", long, Vector3.new(cx, up, depth + WALL / 2), WALL_COLOR)
+	block("MurFond", long, Vector3.new(cx, up, -WALL / 2), wallColor)
+	block("MurPorte", long, Vector3.new(cx, up, depth + WALL / 2), wallColor)
 	local side = Vector3.new(WALL, height, depth)
-	block("MurGauche", side, Vector3.new(-WALL / 2, up, cz), WALL_COLOR)
-	block("MurDroit", side, Vector3.new(width + WALL / 2, up, cz), WALL_COLOR)
+	block("MurGauche", side, Vector3.new(-WALL / 2, up, cz), wallColor)
+	block("MurDroit", side, Vector3.new(width + WALL / 2, up, cz), wallColor)
 	block("Porte", Vector3.new(4, 9, 0.4), Vector3.new(cx, 4.5, depth - 0.2), DOOR_COLOR)
-	EtagePiece.elevator(corner + Vector3.new(cx, 0.5, depth - 2), room)
 	for _, offset in { { 0.25, 0.25 }, { 0.75, 0.25 }, { 0.25, 0.75 }, { 0.75, 0.75 } } do
 		local lamp = block(
 			"Lumiere",
 			Vector3.one,
 			Vector3.new(width * offset[1], height - 1, depth * offset[2]),
-			WALL_COLOR
+			wallColor
 		)
 		lamp.Transparency = 1
 		lamp.CanCollide = false
@@ -226,6 +231,23 @@ function EtagePiece.build(corner: Vector3, slot: number): any
 		light.Brightness = 1
 		light.Parent = lamp
 	end
+	return room
+end
+
+-- Construit l'étage, sol à `corner.Y`.
+function EtagePiece.build(corner: Vector3, slot: number): any
+	local tier = HouseData.tiers[EtageData.tier]
+	local width, depth = tier.width * HouseData.GRID, tier.depth * HouseData.GRID
+	local room = EtagePiece.shell(
+		"EtageGuilde_" .. slot,
+		corner,
+		width,
+		depth,
+		EtageData.wallHeight,
+		FLOOR_COLOR,
+		WALL_COLOR
+	)
+	EtagePiece.elevator(corner + Vector3.new(width / 2, 0.5, depth - 2), room)
 	for _, spec in EtageData.fixtures do
 		fixture(room, corner, spec, slot)
 	end

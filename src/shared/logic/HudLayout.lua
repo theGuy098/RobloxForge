@@ -257,6 +257,8 @@ local list: { Element } = {
 	),
 	-- Monter et descendre (MountController, drapeau mounts) : à gauche, entre le menu et la jauge de danger (Hazard).
 	el("mount", "permanent", "core", 0, 0, 12, 87, 58, 48, true),
+	-- Trajet en cours (VoyageController, drapeau voyage) : la bande du guide, qu'il remplace le temps du voyage.
+	el("voyage", "transient", "core", 0, 0, GUIDE_X - 4, 4, 240, 44, true),
 	el("status", "permanent", "device", 0.5, 1, 0, 8, STATUS_WIDTH, 52, false),
 	el("jump", "roblox", "device", 1, 1, 25, 20, JUMP_SIZE, JUMP_SIZE, true),
 	el("joystick", "roblox", "device", 0, 1, 30, 20, JOYSTICK_SIZE, JOYSTICK_SIZE, true),
@@ -294,6 +296,7 @@ HudLayout.BANNER_ATTRIBUTES = {
 	"TutorialHintVisible",
 	"HazardVisible",
 	"RiftVisible",
+	"VoyageVisible",
 }
 -- Butin : il partage la bande, sous la barre du boss. Hauteur de cette barre, et d'une ligne qui passe sur deux rangs.
 HudLayout.BOSS_BAR_HEIGHT = 44

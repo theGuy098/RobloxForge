@@ -19,14 +19,12 @@ local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClien
 local ItemIcon = require(script.Parent.Parent.ItemIcon)
 local PageListeFiche = require(script.Parent.Parent.PageListeFiche)
 local PageManager = require(script.Parent.Parent.PageManager)
-local Theme = require(script.Parent.Parent.Theme)
+local PlanDePose = require(script.Parent.Parent.PlanDePose)
 
 local EtagePage = {}
 
 EtagePage.id = "etage"
 EtagePage.titleKey = "etage_titre"
-
-local SIZE = Theme.touchSize
 
 local byId: { [string]: any } = {}
 for _, def in HouseData.items do
@@ -331,138 +329,39 @@ end
 
 ------------------------------------------------------------------------------------------ Pose sur le plan
 
-local function box(parent: Instance, color: Color3, x: number, y: number, w: number, h: number)
-	local frame = Theme.frame(parent, color, UDim2.fromOffset(w, h))
-	frame.Position = UDim2.fromOffset(x, y)
-	return frame
-end
-
 local function placement(content: ScrollingFrame, layout: HousePlan.Layout)
-	local ghost = placing :: { id: string, x: number, z: number, rot: number }
-	local tier = HouseData.tiers[layout.tier]
-	local width, height = PageManager.contentWidth(), PageManager.contentHeight()
-	content.ScrollingEnabled = height < 4 * SIZE + 24
-	local root = box(content, Theme.colors.panel, 0, 0, width, math.max(height, 4 * SIZE + 24))
-	root.BackgroundTransparency = 1
-	root.LayoutOrder = 1
-
-	local cell = math.max(4, math.floor(math.min(width * 0.5 / tier.width, height / tier.depth)))
-	local planW, planH = tier.width * cell, tier.depth * cell
-	local plan = Instance.new("TextButton")
-	plan.Text = ""
-	plan.AutoButtonColor = false
-	plan.BorderSizePixel = 0
-	plan.BackgroundColor3 = Theme.colors.panelAlt
-	plan.Size = UDim2.fromOffset(planW, planH)
-	plan.Parent = root
-	local function footprint(id: string, rot: number): (number, number)
-		local w, d = HousePlan.footprint(id, rot)
-		return w or 1, d or 1
-	end
-	for _, item in layout.items do
-		local w, d = footprint(item.id, item.rot)
-		local x, y = item.x * cell + 1, item.z * cell + 1
-		box(plan, Theme.colors.muted, x, y, w * cell - 2, d * cell - 2)
-	end
-	for _, fixture in EtageData.fixtures do
-		local x, y = fixture.x * cell, fixture.z * cell
-		box(plan, Theme.colors.trim, x, y, fixture.w * cell, fixture.d * cell)
-	end
-	local doorX = (math.floor(tier.width / 2) - 1) * cell
-	box(plan, Theme.colors.accent, doorX, planH - 5, 2 * cell, 5)
-	local door = Theme.label(plan, T("etage_porte"), 13, Theme.colors.text)
-	door.Size = UDim2.fromOffset(planW, 16)
-	door.Position = UDim2.fromOffset(0, planH - 22)
-	door.TextXAlignment = Enum.TextXAlignment.Center
-
-	local w, d = footprint(ghost.id, ghost.rot)
-	ghost.x = math.clamp(ghost.x, 0, tier.width - w)
-	ghost.z = math.clamp(ghost.z, 0, tier.depth - d)
-	local _, reason = Etage.fit(layout, ghost.id, ghost.x, ghost.z, ghost.rot)
-	local color = if reason == nil then Theme.colors.good else Theme.colors.bad
-	box(plan, color, ghost.x * cell, ghost.z * cell, w * cell, d * cell)
-
-	-- Toucher le plan y porte le meuble (centré sous le doigt).
-	plan.Activated:Connect(function(input: InputObject)
-		local at = Vector2.new(input.Position.X, input.Position.Y) - plan.AbsolutePosition
-		ghost.x = math.floor(at.X / cell - w / 2 + 0.5)
-		ghost.z = math.floor(at.Y / cell - d / 2 + 0.5)
-		message = ""
-		refresh()
-	end)
-
-	local left = planW + 12
-	local side = width - left
-	local status = Theme.label(
-		root,
-		nameOf(ghost.id)
-			.. " : "
-			.. (
-				if message ~= ""
-					then message
-					else if reason then errorText(reason) else T("etage_libre")
-			),
-		15,
-		if reason == nil and message == "" then Theme.colors.text else Theme.colors.bad
-	)
-	status.Position = UDim2.fromOffset(left, 0)
-	status.Size = UDim2.fromOffset(side, SIZE)
-	status.TextWrapped = true
-
-	local function button(
-		caption: string,
-		x: number,
-		y: number,
-		wide: number,
-		color2: Color3,
-		run: () -> ()
-	): TextButton
-		local made = Theme.button(root, caption, color2, UDim2.fromOffset(wide, SIZE))
-		made.Position = UDim2.fromOffset(left + x, y)
-		made.Activated:Connect(run)
-		return made
-	end
-	local arrow = math.floor((side - 18) / 4)
-	local moves = {
-		{ caption = "◀", x = -1, z = 0 },
-		{ caption = "▲", x = 0, z = -1 },
-		{ caption = "▼", x = 0, z = 1 },
-		{ caption = "▶", x = 1, z = 0 },
-	}
-	for index, step in moves do
-		local x = (index - 1) * (arrow + 6)
-		button(step.caption, x, SIZE + 4, arrow, Theme.colors.accent, function()
-			ghost.x += step.x
-			ghost.z += step.z
+	local ghost = placing :: PlanDePose.Ghost
+	PlanDePose.build(content, {
+		layout = layout,
+		ghost = ghost,
+		name = nameOf(ghost.id),
+		message = message,
+		fixtures = EtageData.fixtures,
+		refusal = function(): string?
+			local _, reason = Etage.fit(layout, ghost.id, ghost.x, ghost.z, ghost.rot)
+			return if reason ~= nil then errorText(reason) else nil
+		end,
+		labels = {
+			free = T("etage_libre"),
+			door = T("etage_porte"),
+			turn = T("etage_tourner"),
+			cancel = T("etage_annuler"),
+			confirm = T("etage_poser"),
+		},
+		moved = function()
 			message = ""
 			refresh()
-		end)
-	end
-	local half = math.floor((side - 6) / 2)
-	button(T("etage_tourner"), 0, 2 * SIZE + 10, half, Theme.colors.accent, function()
-		ghost.rot = (ghost.rot + 1) % 4
-		message = ""
-		refresh()
-	end)
-	button(T("etage_annuler"), half + 6, 2 * SIZE + 10, half, Theme.colors.accent, function()
-		placing, message = nil, ""
-		refresh()
-	end)
-	local confirm = button(
-		T("etage_poser"),
-		0,
-		3 * SIZE + 16,
-		side,
-		if reason == nil then Theme.colors.good else Theme.colors.muted,
-		function()
-			if reason == nil then
-				send("EtagePoser", function()
-					placing = nil
-				end, ghost.id, ghost.x, ghost.z, ghost.rot)
-			end
-		end
-	)
-	PageManager.setInactive(confirm, reason ~= nil)
+		end,
+		cancel = function()
+			placing, message = nil, ""
+			refresh()
+		end,
+		confirm = function()
+			send("EtagePoser", function()
+				placing = nil
+			end, ghost.id, ghost.x, ghost.z, ghost.rot)
+		end,
+	})
 end
 
 function EtagePage.build(content: ScrollingFrame)
@@ -486,7 +385,20 @@ function EtagePage.build(content: ScrollingFrame)
 		return
 	end
 	placing = nil
-	PageListeFiche.build(content, spec(), listView)
+	local shown = spec()
+	-- Sans guilde et sans invitation : dire quoi faire, pas une liste vide.
+	if state.guild == nil and #shown.rows == 0 then
+		content.ScrollingEnabled = true
+		PageManager.stateCard(
+			content,
+			"empty",
+			T("etage_sans_guilde"),
+			T("etage_sans_guilde_aide"),
+			1
+		)
+		return
+	end
+	PageListeFiche.build(content, shown, listView)
 end
 
 local function notice(text: string)

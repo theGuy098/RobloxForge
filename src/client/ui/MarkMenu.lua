@@ -555,12 +555,10 @@ local function buildPoints(parent: ScreenGui)
 		task.spawn(function()
 			while button.Parent ~= nil do
 				-- Mouvement réduit : la pastille suffit.
-				if pointsArbre() > 0 and not reducedMotion() then
-					scale.Scale = 1 + 0.08 * (0.5 + 0.5 * math.sin(os.clock() * 4))
-				else
-					scale.Scale = 1
-				end
-				task.wait(0.05)
+				local bat = pointsArbre() > 0 and not reducedMotion()
+				scale.Scale = if bat then 1 + 0.08 * (0.5 + 0.5 * math.sin(os.clock() * 4)) else 1
+				-- Rien à faire battre : un coup d'oeil quatre fois par seconde suffit.
+				task.wait(if bat then 0.05 else 0.25)
 			end
 		end)
 	end

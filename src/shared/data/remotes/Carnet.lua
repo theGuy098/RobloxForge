@@ -22,7 +22,10 @@ return function(validators: any): { Definition }
 		{
 			name = "FetesAction",
 			kind = "function",
-			args = { validators.oneOf({ "acheter", "porter", "retirer" }), validators.string(1, 48) },
+			args = {
+				validators.oneOf({ "acheter", "porter", "retirer" }),
+				validators.string(1, 48),
+			},
 			rate = { capacity = 5, refill = 1 },
 		},
 		-- { arrivee = { id } } ou { gains = { { fete, activite?, ecus } } }

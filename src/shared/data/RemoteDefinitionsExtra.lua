@@ -56,6 +56,7 @@ local builders: { Builder } = {
 	require("./remotes/Etage") :: any,
 	require("./remotes/ProjetsGuilde") :: any,
 	require("./remotes/Courrier") :: any,
+	require("./remotes/Chambre") :: any,
 	require("./remotes/ReserveGravure") :: any,
 	require("./remotes/MaitriseArmes") :: any,
 	require("./remotes/Carnet") :: any,

@@ -241,6 +241,7 @@ local function serveur(profil, envoyes, resultat)
 	end
 
 	fauxServices(jeu, resultat)
+	resultat.sonde("serveur", monde)
 	-- Lu à la mort : un joueur a toujours cette propriété dans Roblox.
 	local depart = env.Instance.new("SpawnLocation")
 	depart.Position = env.Vector3.new(0, 5, 0)
@@ -385,6 +386,7 @@ local function client(profil, envoyes, resultat, mondeServeur)
 	jeu:GetService("Workspace").GetServerTimeNow = function()
 		return 1798000000 + monde.horloge
 	end
+	resultat.sonde("client", monde)
 	local env, creer = monde.env, monde.env.Instance.new
 	env.Instance = {
 		new = function(classe, dans)
@@ -457,6 +459,7 @@ local function client(profil, envoyes, resultat, mondeServeur)
 		end
 		table.clear(monde.envois)
 	end
+	resultat.echanger = echanger
 	monde.env.task.spawn(monde.module, Manifeste.CLIENT)
 	for _ = 1, SECONDES_CLIENT * 2 do
 		monde.avance(0.5, 0.1)
@@ -484,8 +487,9 @@ local function manifeste(profil, drapeaux)
 	return liste, inconnus
 end
 
--- `drapeaux` : à allumer en plus de ceux du profil.
-function Essai.lance(profil, sans, drapeaux)
+-- `drapeaux` : à allumer en plus de ceux du profil. `sonde(cote, monde)` : appelée avant le démarrage de chaque côté
+-- pour brancher des compteurs (tools/demarrage/couts.luau).
+function Essai.lance(profil, sans, drapeaux, sonde)
 	drapeaux = drapeaux or {}
 	local liste, inconnus = manifeste(profil, drapeaux)
 	local envoyes = {}
@@ -499,6 +503,7 @@ function Essai.lance(profil, sans, drapeaux)
 		inconnus = inconnus,
 		liste = liste,
 		drapeaux = drapeaux,
+		sonde = sonde or rien,
 		sauvegardes = {},
 		magasins = {},
 		valeurs = {},

@@ -12,7 +12,7 @@ HouseData.GRID = 2
 -- Nombre maximal de meubles dans une maison, tous niveaux confondus.
 HouseData.MAX_ITEMS = 60
 
--- Trois niveaux : la maison de base fait 40 x 40 studs ; les deux agrandissements ajoutent de la place
+-- Quatre niveaux : la maison de base fait 40 x 40 studs ; les agrandissements ajoutent de la place
 -- et de l'espace de coffre. `storage` est la capacité du coffre personnel, en emplacements.
 HouseData.tiers = {
 	{
@@ -44,6 +44,20 @@ HouseData.tiers = {
 			materials = {
 				{ id = "planche_cendre", count = 80 },
 				{ id = "lingot_fer", count = 30 },
+			},
+		},
+	},
+	-- Quatrième niveau, ajouté pour la chambre (drapeau `chambre`) : taille et prix INVENTÉS.
+	{
+		label = "Grande maison",
+		width = 36,
+		depth = 36,
+		storage = 200,
+		upgrade = {
+			ecus = 9000,
+			materials = {
+				{ id = "planche_cendre", count = 150 },
+				{ id = "lingot_fer", count = 60 },
 			},
 		},
 	},

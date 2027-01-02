@@ -505,7 +505,7 @@ local function onReady(player: Player, data: any)
 	end
 end
 
-local function watchFires(player: Player)
+local function watchFires(player: Player, fires: { Instance })
 	local data = dataOf(player)
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
@@ -514,7 +514,7 @@ local function watchFires(player: Player)
 		return
 	end
 	local here = (root :: BasePart).Position
-	for _, fire in CollectionService:GetTagged(DeathService.FIRE_TAG) do
+	for _, fire in fires do
 		if fire:IsA("BasePart") and (fire.Position - here).Magnitude <= FIRE_RADIUS then
 			DeathService.rest(player, here, string.sub(fire.Name, 1, 64))
 			return
@@ -532,8 +532,10 @@ local function watchFires(player: Player)
 end
 
 local function step()
+	-- La liste des feux est la même pour tous : demandée une fois par tour, pas une fois par joueur.
+	local fires = CollectionService:GetTagged(DeathService.FIRE_TAG)
 	for _, player in Players:GetPlayers() do
-		watchFires(player)
+		watchFires(player, fires)
 	end
 	local now = os.time()
 	for lotId, bag in table.clone(bags) do

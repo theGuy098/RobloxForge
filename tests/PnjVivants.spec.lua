@@ -9,6 +9,8 @@ local AnimVie = require("../src/shared/logic/AnimVie")
 local Vivant = require("../src/shared/logic/npc/Vivant")
 
 local CFrame = roblox.CFrame
+-- Appels aux modules de calcul par habitant et par image.
+local BUDGET_CALCULS = 5
 local JOINTS = {
 	"Root",
 	"Waist",
@@ -27,8 +29,25 @@ local JOINTS = {
 	"RightAnkle",
 }
 
--- Le contrôleur, ses services et les outils tenus comptés.
-local function charger()
+-- Les fonctions d'un module, chaque appel compté.
+local function compter(module, compte)
+	if compte == nil then
+		return module
+	end
+	local copie = table.clone(module)
+	for nom, f in module do
+		if type(f) == "function" then
+			copie[nom] = function(...)
+				compte.appels += 1
+				return f(...)
+			end
+		end
+	end
+	return copie
+end
+
+-- Le contrôleur, ses services et les outils tenus comptés. `compte` : compte aussi les appels aux calculs.
+local function charger(compte)
 	local outils = { vivants = 0, crees = 0 }
 	local attributs = {}
 	local service = {
@@ -42,9 +61,11 @@ local function charger()
 			return {
 				data = { AnimVieData = require("../src/shared/data/AnimVieData") },
 				logic = {
-					combat = { AnimDef = require("../src/shared/logic/combat/AnimDef") },
-					AnimVie = AnimVie,
-					npc = { Vivant = Vivant },
+					combat = {
+						AnimDef = compter(require("../src/shared/logic/combat/AnimDef"), compte),
+					},
+					AnimVie = compter(AnimVie, compte),
+					npc = { Vivant = compter(Vivant, compte) },
 				},
 			}
 		end,
@@ -243,22 +264,51 @@ return function()
 		end)
 
 		it("budget : 40 habitants au geste, une image", function()
-			local controller = charger()
+			local compte = { appels = 0 }
+			local controller, outils = charger(compte)
 			local gens = {}
 			for i = 1, 40 do
 				gens[i] = habitant(({ "jardinier", "palefrenier", "aubergiste" })[i % 3 + 1])
 				tourner(controller, gens[i], 1)
 			end
+			local ecritures, crees = 0, outils.crees
+			for _, corps in gens do
+				for nom, joint in corps.joints do
+					local pose = joint.Transform
+					corps.joints[nom] = setmetatable({}, {
+						__index = function()
+							return pose
+						end,
+						__newindex = function(_, _, valeur)
+							ecritures += 1
+							pose = valeur
+						end,
+					})
+				end
+			end
+			compte.appels = 0
 			local debut = os.clock()
 			for image = 1, 30 do
 				for _, corps in gens do
 					controller.animer(corps, 1 / 30, image / 30, 10)
 				end
 			end
+			-- Le temps dépend de la charge de la machine : affiché, pas jugé. Les budgets sont des nombres.
 			local ms = (os.clock() - debut) / 30 * 1000
-			print(string.format("   40 habitants : %.2f ms par image sur cette machine", ms))
-			-- Large : en jeu 12 au plus sont animés, et un téléphone est plusieurs fois plus lent.
-			expect(ms < 8).to.equal(true)
+			local parImage = compte.appels / (30 * 40)
+			print(
+				string.format(
+					"   40 habitants : %.2f ms par image ; %.1f calculs et %.1f écritures par habitant",
+					ms,
+					parImage,
+					ecritures / (30 * 40)
+				)
+			)
+			expect(parImage <= BUDGET_CALCULS).to.equal(true)
+			-- Une écriture au plus par articulation et par image, et aucun outil refait.
+			expect(ecritures <= 30 * 40 * #JOINTS).to.equal(true)
+			expect(ecritures > 0).to.equal(true)
+			expect(outils.crees).to.equal(crees)
 		end)
 	end)
 end

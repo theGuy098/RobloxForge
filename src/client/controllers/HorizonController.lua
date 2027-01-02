@@ -50,6 +50,7 @@ local cibles: { { number } } = {}
 local neiges: { { number } } = {}
 local vues: { Horizon.Crete } = {}
 local vu: Vector3? = nil -- d'où l'on a regardé la dernière fois
+local pose: Vector3? = nil -- d'où les pièces ont été posées la dernière fois
 local secteur = 0 -- secteur en cours de lecture, 0 quand rien n'est en cours
 local depuisSuivi, depuisTeinte, fondu, plan = 0, 0, 0, 1
 
@@ -167,6 +168,7 @@ local function battre(dt: number)
 		vu = oeil
 		secteur = 1
 	end
+	local reforme = fondu > 0
 	if fondu > 0 then
 		local part = math.min(pas / fondu, 1)
 		for n in ANNEAUX do
@@ -193,6 +195,11 @@ local function battre(dt: number)
 		depuisTeinte = 0
 		teindre()
 	end
+	-- Caméra immobile et crêtes inchangées : les pièces sont déjà à leur place (216 à déplacer sinon, 20 fois par seconde).
+	if not reforme and pose == oeil then
+		return
+	end
+	pose = oeil
 	local places = table.create(#cadres)
 	for index, cadre in cadres do
 		places[index] = cadre + oeil
@@ -219,7 +226,7 @@ function HorizonController.start()
 	parent.Parent = Workspace
 	dossier = parent
 	vues = Horizon.cretes(SECTEURS, ANNEAUX :: any)
-	vu, secteur, fondu, depuisSuivi, depuisTeinte = nil, 0, 0, SUIVI, TEINTE
+	vu, pose, secteur, fondu, depuisSuivi, depuisTeinte = nil, nil, 0, 0, SUIVI, TEINTE
 	connection = RunService.RenderStepped:Connect(battre)
 end
 

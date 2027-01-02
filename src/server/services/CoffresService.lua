@@ -29,6 +29,13 @@ local stats =
 
 local CoffresService = {}
 
+-- Fourni par la chambre (drapeau `chambre`) : la ville dont le coffre s'ouvre hors d'une ville.
+local locator: ((player: Player) -> string?)? = nil
+
+function CoffresService.setLocator(find: (player: Player) -> string?)
+	locator = find
+end
+
 -- Ville où se tient le personnage vivant, d'après le serveur.
 local function townOf(player: Player): string?
 	local character = player.Character
@@ -36,6 +43,10 @@ local function townOf(player: Player): string?
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if humanoid == nil or humanoid.Health <= 0 or root == nil then
 		return nil
+	end
+	local elsewhere = if locator ~= nil then locator(player) else nil
+	if elsewhere ~= nil then
+		return elsewhere
 	end
 	local position = (root :: BasePart).Position
 	return Coffres.townAt(CoffresData.towns, position.X, position.Z)

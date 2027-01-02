@@ -168,6 +168,8 @@ local ServerConfig: ServerConfig = {
 		maitriseArmes = false, -- maniement par famille d'arme : titres, traînée, salut, +2 % au plus
 		villesLointaines = false, -- villes posées : version légère au loin ; modèles à envoyer
 		reserveGravure = false, -- gravure par formules sûres et livres rares mérités
+		chambre = false, -- chambre du joueur, à part ; ChambreData.placeId = 0 : sur le même serveur
+		voyage = false, -- carte à toucher, route au sol, brouillard, monture qui suit
 		fetesSaison = false, -- fêtes du calendrier : activités, page, récompense une fois par an
 		decouvertes = false, -- 65 lieux à trouver et leur carnet ; demande terrainContinent
 		sonVivant = false, -- ambiances par lieu et heure, priorité de la voix et du danger, volumes séparés

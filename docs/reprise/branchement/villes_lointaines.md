@@ -96,3 +96,4 @@ Le plafond de 500 000 est tenu sur les cinq vues. « Aujourd'hui » est un calcu
   distance). À essayer dans Studio puis sur un téléphone.
 
 **Dans GitHub** : seul le gros fichier de Mareval (`loin_01_maillages.glb`) y est. Les autres (67 Mo) se refont avec `python3 tools/carte/lots_lointains.py` et seront ajoutés quand leurs villes seront posées.
+Les petits `.rbxm` ne sont jamais dans GitHub (règle du dépôt) : `python3 tools/carte/lots_lointains.py` les écrit sur le PC.
