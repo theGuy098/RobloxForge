@@ -2,8 +2,8 @@
  "positions": {
   "criee_de_mareval": {
    "avant": [
-    -27430.0,
-    1010.0
+    -27734.0,
+    1035.0
    ],
    "apres": [
     -27734,
@@ -13,8 +13,8 @@
   },
   "port_de_mareval_marchand": {
    "avant": [
-    -27420.0,
-    1030.0
+    -27725.0,
+    1237.0
    ],
    "apres": [
     -27725,
@@ -24,8 +24,8 @@
   },
   "port_de_mareval_capitaine": {
    "avant": [
-    -27500.0,
-    1050.0
+    -27695.0,
+    1182.0
    ],
    "apres": [
     -27695,
@@ -35,8 +35,8 @@
   },
   "voiture_du_quai": {
    "avant": [
-    -27410.0,
-    1080.0
+    -27733.0,
+    1075.0
    ],
    "apres": [
     -27733,
@@ -46,8 +46,8 @@
   },
   "port_marin": {
    "avant": [
-    -27440.0,
-    990.0
+    -27736.0,
+    1002.0
    ],
    "apres": [
     -27736,
@@ -57,19 +57,19 @@
   },
   "port_de_mareval_pecheuse": {
    "avant": [
-    -27470.0,
-    960.0
+    -27724.0,
+    964.0
    ],
    "apres": [
-    -27753,
-    938
+    -27712,
+    976
    ],
    "sol": 5.0
   },
   "port_de_mareval_gardien": {
    "avant": [
-    -27455.0,
-    975.0
+    -27732.0,
+    1089.0
    ],
    "apres": [
     -27732,
@@ -78,40 +78,8 @@
    "sol": 5.0
   }
  },
- "dans_un_mur_aujourd_hui": [
-  "port_de_mareval_pecheuse",
-  "port_de_mareval_gardien"
- ],
- "services_a_decaler": {
-  "passeur": {
-   "avant": [
-    -27887.2,
-    5.0,
-    1280.1
-   ],
-   "apres": [
-    -27883,
-    1280
-   ],
-   "gene": [
-    "pile_de_sacs_-27893_1277"
-   ]
-  },
-  "poste": {
-   "avant": [
-    -27470.0,
-    59.0,
-    1064.0
-   ],
-   "apres": [
-    -27474,
-    1067
-   ],
-   "gene": [
-    "mareval_poste_de_garde_-27455_1063"
-   ]
-  }
- },
+ "dans_un_mur_aujourd_hui": [],
+ "services_a_decaler": {},
  "triangles": {
   "quai devant la criée": {
    "entiers": 1328254,

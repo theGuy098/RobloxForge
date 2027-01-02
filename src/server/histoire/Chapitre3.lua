@@ -762,8 +762,8 @@ Chapitre3.gens = {
 		"cote_mareval",
 		"Ronan",
 		"Ancien gardien",
-		-27455,
-		975,
+		-27732,
+		1089,
 		false,
 		"Bonjour. Est-ce que je vous dois quelque chose ?",
 		"Good day. Do I owe you something?"

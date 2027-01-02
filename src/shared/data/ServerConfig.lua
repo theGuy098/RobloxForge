@@ -166,6 +166,7 @@ local ServerConfig: ServerConfig = {
 		projetsGuilde = false, -- but et boss de la semaine au tableau de l'étage ; demande guildeJoueurs, etageGuilde, dungeons
 		courrier = false, -- au retour : ventes, commandes, guilde, à récupérer ; lecture seule
 		maitriseArmes = false, -- maniement par famille d'arme : titres, traînée, salut, +2 % au plus
+		villesLointaines = false, -- villes posées : version légère au loin ; modèles à envoyer
 		fetesSaison = false, -- fêtes du calendrier : activités, page, récompense une fois par an
 		decouvertes = false, -- 65 lieux à trouver et leur carnet ; demande terrainContinent
 		sonVivant = false, -- ambiances par lieu et heure, priorité de la voix et du danger, volumes séparés

@@ -42,8 +42,8 @@ ServicesVilleData.villes = {
 	},
 	port_de_mareval = {
 		coffre = { -27682, 5, 1040 },
-		passeur = { -27887.2, 5, 1280.1 },
-		poste = { -27470, 59, 1064 },
+		passeur = { -27883, 5, 1280 },
+		poste = { -27474, 59, 1067 },
 		source = "mareval_plan.json : criée (coffre), quai du trois-mâts, poste de garde",
 	},
 	anse_aux_mouettes = {

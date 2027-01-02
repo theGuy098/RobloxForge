@@ -18,39 +18,29 @@ poses), rien n'est essayé dans Studio.
 - Les rues hautes : le pavé au pied des maisons ne doit pas faire une grande dalle grise. Sinon `VIDER = true`.
 - La couleur : le pavé de la Côte est la matière `Pavement`, la craie `Limestone`.
 
-## Lignes pour le pilote
+## Positions : APPLIQUÉES (rien à faire)
 
-### Positions d'histoire (`src/server/histoire/Chapitre2.lua` et `Chapitre3.lua`, non modifiés)
+La criée, la capitainerie et la maison d'Oreline de la ville posée sont sur le quai ; l'histoire envoyait encore le
+joueur en ville haute, et Tilda et Ronan étaient dans une maison posée. Les 7 positions sont changées dans
+`Chapitre2.lua` et `Chapitre3.lua`, les meubles `passeur` et `poste` dans `ServicesVilleData.lua`.
 
-La ville posée a sa criée, sa capitainerie et la maison d'Oreline **sur le quai**. L'histoire envoie encore le joueur
-dans la ville haute, à environ 300 studs. Tilda et Ronan sont en plus **dans une maison posée** (le joueur ne peut pas
-les rejoindre à pied).
+| Nom | Avant | Maintenant |
+|---|---|---|
+| `criee_de_mareval` | -27430, 1010 | -27734, 1035 |
+| `voiture_du_quai` | -27410, 1080 | -27733, 1075 |
+| `port_de_mareval_marchand` | -27420, 1030 | -27725, 1237 |
+| `port_de_mareval_capitaine` | -27500, 1050 | -27695, 1182 |
+| `port_marin` | -27440, 990 | -27736, 1002 |
+| `port_de_mareval_pecheuse` | -27470, 960 | -27712, 976 |
+| `port_de_mareval_gardien` | -27455, 975 | -27732, 1089 (à côté de la voiture blanche) |
+| `passeur` | -27887.2, 1280.1 | -27883, 1280 |
+| `poste` | -27470, 1064 | -27474, 1067 |
 
-| Nom | Aujourd'hui | Proposé | Fichier |
-|---|---|---|---|
-| `criee_de_mareval` | -27430, 1010 | **-27734, 1035** | Chapitre2, `points` |
-| `voiture_du_quai` | -27410, 1080 | **-27733, 1075** | Chapitre2, `points` |
-| `port_de_mareval_marchand` | -27420, 1030 | **-27725, 1237** | Chapitre2, `marchand` |
-| `port_de_mareval_capitaine` | -27500, 1050 | **-27695, 1182** | Chapitre2, `gens` |
-| `port_marin` | -27440, 990 | **-27736, 1002** | Chapitre2, `gens` |
-| `port_de_mareval_pecheuse` | -27470, 960 (dans un mur) | **-27753, 938** | Chapitre2, `gens` |
-| `port_de_mareval_gardien` | -27455, 975 (dans un mur) | **-27732, 1089** (à côté de la voiture blanche, dont il descend) | Chapitre3, `gens` |
+Tests verts : Chapitre2, Chapitre3, ParcoursChapitres, HistoireSimulation, HistoireComplete (et Reprises),
+HistoireSecours, PresenceRecit, ServicesVille, ServicesParcours, MobilierServices.
 
-Les retours `c2_wenna` et `c3_oreille` (ville haute) restent libres et accessibles. Si les gens descendent au quai,
-ils peuvent aussi y descendre (au choix : `{ x = -27734, z = 1035, y = 8 }`). Après ce changement, relancer les tests `Chapitre2`, `Chapitre3` et `HistoireComplete`.
-
-### Services (`src/shared/data/ServicesVilleData.lua`, `port_de_mareval`)
-
-| Service | Aujourd'hui | Proposé | Gêne |
-|---|---|---|---|
-| `passeur` | -27887.2, 5, 1280.1 | **-27883, 5, 1280** | le meuble toucherait une pile de sacs |
-| `poste` | -27470, 59, 1064 | **-27474, 59, 1067** | le meuble toucherait le mur du poste de garde |
-
-`coffre` : rien à changer. La gêne est calculée avec le meuble pris au plus large (orientation inconnue hors jeu).
-
-### Rien à ajouter
-
-Aucun repère invisible : le code lit les positions des données, pas des objets de la ville. Aucun modèle à envoyer.
+À savoir : les tests jugent « au sec » sur le relief d'avant la ville ; une partie du bassin posé y est de la terre et
+l'extrémité nord du quai y est de l'eau. Dans le jeu, c'est le terrain posé qui compte.
 
 ## Contrôles
 
@@ -77,6 +67,8 @@ Aucun repère invisible : le code lit les positions des données, pas des objets
   anciens îlots). Je ne l'ai pas fait : il faudrait regrouper les modèles déjà posés et toucher au code client.
 - Autre piste : `SLIM` (Roblox fabrique lui-même les versions lointaines). Il demande `StreamingEnabled`, reste en bêta
   et n'a jamais été essayé ici. La place n'a pas été vérifiée. Décision du pilote.
+
+**Depuis** : l'échange proche / lointain est écrit (drapeau `villesLointaines`, voir `villes_lointaines.md`) ; il reste à envoyer les LOD.
 
 ## Fichiers
 

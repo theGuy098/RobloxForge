@@ -1,0 +1,2259 @@
+{
+ "villes": {
+  "anse": {
+   "envoi": {
+    "abreuvoir": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier/abreuvoir_LOD1.glb",
+     "lod2": null
+    },
+    "ancre_12": {
+     "poses": 1,
+     "lod1": "art/export/carte/cotes/ancre_12_LOD1.glb",
+     "lod2": null
+    },
+    "anse_chapelle": {
+     "poses": 2,
+     "lod1": "art/export/carte/cote_port/anse_chapelle_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/anse_chapelle_LOD2.glb"
+    },
+    "anse_dune_a": {
+     "poses": 2,
+     "lod1": "art/export/carte/cote_port/anse_dune_a_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/anse_dune_a_LOD2.glb"
+    },
+    "anse_dune_b": {
+     "poses": 8,
+     "lod1": "art/export/carte/cote_port/anse_dune_b_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/anse_dune_b_LOD2.glb"
+    },
+    "anse_fumoir": {
+     "poses": 2,
+     "lod1": "art/export/carte/cote_port/anse_fumoir_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/anse_fumoir_LOD2.glb"
+    },
+    "anse_maison_1": {
+     "poses": 6,
+     "lod1": "art/export/carte/cote_port/anse_maison_1_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/anse_maison_1_LOD2.glb"
+    },
+    "anse_maison_2": {
+     "poses": 6,
+     "lod1": "art/export/carte/cote_port/anse_maison_2_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/anse_maison_2_LOD2.glb"
+    },
+    "anse_maison_3": {
+     "poses": 6,
+     "lod1": "art/export/carte/cote_port/anse_maison_3_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/anse_maison_3_LOD2.glb"
+    },
+    "anse_maison_4": {
+     "poses": 8,
+     "lod1": "art/export/carte/cote_port/anse_maison_4_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/anse_maison_4_LOD2.glb"
+    },
+    "anse_maison_5": {
+     "poses": 4,
+     "lod1": "art/export/carte/cote_port/anse_maison_5_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/anse_maison_5_LOD2.glb"
+    },
+    "anse_sechoir_filets": {
+     "poses": 6,
+     "lod1": "art/export/carte/cote_port/anse_sechoir_filets_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/anse_sechoir_filets_LOD2.glb"
+    },
+    "anse_sechoir_poisson": {
+     "poses": 6,
+     "lod1": "art/export/carte/cote_port/anse_sechoir_poisson_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/anse_sechoir_poisson_LOD2.glb"
+    },
+    "bac_trempe": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_services/bac_trempe_LOD1.glb",
+     "lod2": null
+    },
+    "banc_bois": {
+     "poses": 3,
+     "lod1": "art/export/carte/mobilier/banc_bois_LOD1.glb",
+     "lod2": null
+    },
+    "bouee_cloche_15": {
+     "poses": 1,
+     "lod1": "art/export/carte/cotes/bouee_cloche_15_LOD1.glb",
+     "lod2": null
+    },
+    "bouees_flotteurs": {
+     "poses": 1,
+     "lod1": "art/export/carte/cotes/bouees_flotteurs_LOD1.glb",
+     "lod2": null
+    },
+    "charrette": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier/charrette_LOD1.glb",
+     "lod2": null
+    },
+    "foyer_forge": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_services/foyer_forge_LOD1.glb",
+     "lod2": null
+    },
+    "lanterne_bois": {
+     "poses": 10,
+     "lod1": "art/export/carte/mobilier_ville/lanterne_bois_LOD1.glb",
+     "lod2": null
+    },
+    "poteau_indicateur": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_ville/poteau_indicateur_LOD1.glb",
+     "lod2": null
+    },
+    "puits_couvert": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier/puits_couvert_LOD1.glb",
+     "lod2": null
+    },
+    "tas_de_bois": {
+     "poses": 2,
+     "lod1": "art/export/carte/mobilier_ville/tas_de_bois_LOD1.glb",
+     "lod2": null
+    },
+    "tonneaux_caisses": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_ville/tonneaux_caisses_LOD1.glb",
+     "lod2": null
+    }
+   },
+   "sans_lod": [
+    "barque",
+    "caisses",
+    "ponton",
+    "tonneaux"
+   ],
+   "hors_manifeste": []
+  },
+  "brasillon": {
+   "envoi": {
+    "arbre_brule": {
+     "poses": 28,
+     "lod1": "art/export/carte/arbres_regions/arbre_brule_LOD1.glb",
+     "lod2": "art/export/carte/arbres_regions/arbre_brule_LOD2.glb"
+    },
+    "banc_pierre": {
+     "poses": 2,
+     "lod1": "art/export/carte/mobilier/banc_pierre_LOD1.glb",
+     "lod2": null
+    },
+    "basalte_bloc": {
+     "poses": 1,
+     "lod1": "art/export/carte/volcan/basalte_bloc_LOD1.glb",
+     "lod2": null
+    },
+    "basalte_colonnes_a": {
+     "poses": 2,
+     "lod1": "art/export/carte/volcan/basalte_colonnes_a_LOD1.glb",
+     "lod2": null
+    },
+    "basalte_colonnes_b": {
+     "poses": 4,
+     "lod1": "art/export/carte/volcan/basalte_colonnes_b_LOD1.glb",
+     "lod2": null
+    },
+    "brasero": {
+     "poses": 2,
+     "lod1": "art/export/carte/mobilier/brasero_LOD1.glb",
+     "lod2": null
+    },
+    "brasillon_bains": {
+     "poses": 1,
+     "lod1": "art/export/carte/braise_cruxmont/brasillon_bains_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/brasillon_bains_LOD2.glb"
+    },
+    "brasillon_forge_kolven": {
+     "poses": 1,
+     "lod1": "art/export/carte/braise_cruxmont/brasillon_forge_kolven_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/brasillon_forge_kolven_LOD2.glb"
+    },
+    "brasillon_halle_enclumes": {
+     "poses": 1,
+     "lod1": "art/export/carte/braise_cruxmont/brasillon_halle_enclumes_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/brasillon_halle_enclumes_LOD2.glb"
+    },
+    "brasillon_maison_canal": {
+     "poses": 2,
+     "lod1": "art/export/carte/braise_cruxmont/brasillon_maison_canal_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/brasillon_maison_canal_LOD2.glb"
+    },
+    "brasillon_maison_forgeron": {
+     "poses": 12,
+     "lod1": "art/export/carte/braise_cruxmont/brasillon_maison_forgeron_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/brasillon_maison_forgeron_LOD2.glb"
+    },
+    "brasillon_maison_haute": {
+     "poses": 38,
+     "lod1": "art/export/carte/braise_cruxmont/brasillon_maison_haute_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/brasillon_maison_haute_LOD2.glb"
+    },
+    "brasillon_maison_jumelle": {
+     "poses": 10,
+     "lod1": "art/export/carte/braise_cruxmont/brasillon_maison_jumelle_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/brasillon_maison_jumelle_LOD2.glb"
+    },
+    "brasillon_maison_orgue": {
+     "poses": 12,
+     "lod1": "art/export/carte/braise_cruxmont/brasillon_maison_orgue_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/brasillon_maison_orgue_LOD2.glb"
+    },
+    "brasillon_maison_tablee": {
+     "poses": 11,
+     "lod1": "art/export/carte/braise_cruxmont/brasillon_maison_tablee_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/brasillon_maison_tablee_LOD2.glb"
+    },
+    "caisses_pile": {
+     "poses": 2,
+     "lod1": "art/export/carte/mobilier/caisses_pile_LOD1.glb",
+     "lod2": null
+    },
+    "canal_croix": {
+     "poses": 1,
+     "lod1": "art/export/carte/braise_cruxmont/canal_croix_LOD1.glb",
+     "lod2": null
+    },
+    "canal_droit": {
+     "poses": 23,
+     "lod1": "art/export/carte/braise_cruxmont/canal_droit_LOD1.glb",
+     "lod2": null
+    },
+    "canal_tete": {
+     "poses": 2,
+     "lod1": "art/export/carte/braise_cruxmont/canal_tete_LOD1.glb",
+     "lod2": null
+    },
+    "canal_virage": {
+     "poses": 2,
+     "lod1": "art/export/carte/braise_cruxmont/canal_virage_LOD1.glb",
+     "lod2": null
+    },
+    "fumerolle_cheminee": {
+     "poses": 2,
+     "lod1": "art/export/carte/volcan/fumerolle_cheminee_LOD1.glb",
+     "lod2": null
+    },
+    "fumerolle_double": {
+     "poses": 1,
+     "lod1": "art/export/carte/volcan/fumerolle_double_LOD1.glb",
+     "lod2": null
+    },
+    "lampadaire_fer": {
+     "poses": 16,
+     "lod1": "art/export/carte/mobilier/lampadaire_fer_LOD1.glb",
+     "lod2": null
+    },
+    "muraille_cendre_a": {
+     "poses": 3,
+     "lod1": "art/export/carte/braise_cruxmont/muraille_cendre_a_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/muraille_cendre_a_LOD2.glb"
+    },
+    "muraille_cendre_b": {
+     "poses": 3,
+     "lod1": "art/export/carte/braise_cruxmont/muraille_cendre_b_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/muraille_cendre_b_LOD2.glb"
+    },
+    "muraille_cendre_c": {
+     "poses": 3,
+     "lod1": "art/export/carte/braise_cruxmont/muraille_cendre_c_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/muraille_cendre_c_LOD2.glb"
+    },
+    "obsidienne_eclats": {
+     "poses": 5,
+     "lod1": "art/export/carte/volcan/obsidienne_eclats_LOD1.glb",
+     "lod2": null
+    },
+    "ossements_brules": {
+     "poses": 1,
+     "lod1": "art/export/carte/volcan/ossements_brules_LOD1.glb",
+     "lod2": null
+    },
+    "pont_basalte": {
+     "poses": 4,
+     "lod1": "art/export/carte/braise_cruxmont/pont_basalte_LOD1.glb",
+     "lod2": null
+    },
+    "pont_grille": {
+     "poses": 3,
+     "lod1": "art/export/carte/braise_cruxmont/pont_grille_LOD1.glb",
+     "lod2": null
+    },
+    "souche_brulee": {
+     "poses": 11,
+     "lod1": "art/export/carte/arbres_regions/souche_brulee_LOD1.glb",
+     "lod2": "art/export/carte/arbres_regions/souche_brulee_LOD2.glb"
+    },
+    "tonneaux_pile": {
+     "poses": 2,
+     "lod1": "art/export/carte/mobilier/tonneaux_pile_LOD1.glb",
+     "lod2": null
+    },
+    "tronc_calcine_a": {
+     "poses": 9,
+     "lod1": "art/export/carte/volcan/tronc_calcine_a_LOD1.glb",
+     "lod2": null
+    },
+    "tronc_calcine_b": {
+     "poses": 6,
+     "lod1": "art/export/carte/volcan/tronc_calcine_b_LOD1.glb",
+     "lod2": null
+    },
+    "wagonnet_plein": {
+     "poses": 2,
+     "lod1": "art/export/carte/braise_cruxmont/wagonnet_plein_LOD1.glb",
+     "lod2": null
+    },
+    "wagonnet_vide": {
+     "poses": 2,
+     "lod1": "art/export/carte/braise_cruxmont/wagonnet_vide_LOD1.glb",
+     "lod2": null
+    }
+   },
+   "sans_lod": [],
+   "hors_manifeste": []
+  },
+  "brechemoulin": {
+   "envoi": {
+    "auberge_de_la_meule": {
+     "poses": 1,
+     "lod1": "art/export/carte/brechemoulin/auberge_de_la_meule_LOD1.glb",
+     "lod2": "art/export/carte/brechemoulin/auberge_de_la_meule_LOD2.glb"
+    },
+    "cave_entree": {
+     "poses": 1,
+     "lod1": "art/export/carte/brechemoulin/cave_entree_LOD1.glb",
+     "lod2": "art/export/carte/brechemoulin/cave_entree_LOD2.glb"
+    },
+    "ecurie_de_nell": {
+     "poses": 1,
+     "lod1": "art/export/carte/brechemoulin/ecurie_de_nell_LOD1.glb",
+     "lod2": "art/export/carte/brechemoulin/ecurie_de_nell_LOD2.glb"
+    },
+    "forge_du_rhabilleur": {
+     "poses": 1,
+     "lod1": "art/export/carte/brechemoulin/forge_du_rhabilleur_LOD1.glb",
+     "lod2": "art/export/carte/brechemoulin/forge_du_rhabilleur_LOD2.glb"
+    },
+    "grand_moulin": {
+     "poses": 1,
+     "lod1": "art/export/carte/brechemoulin/grand_moulin_LOD1.glb",
+     "lod2": "art/export/carte/brechemoulin/grand_moulin_LOD2.glb"
+    },
+    "poste_d_ulric": {
+     "poses": 1,
+     "lod1": "art/export/carte/brechemoulin/poste_d_ulric_LOD1.glb",
+     "lod2": "art/export/carte/brechemoulin/poste_d_ulric_LOD2.glb"
+    }
+   },
+   "sans_lod": [
+    "bascule_a_grain",
+    "girouette_chat",
+    "girouette_coq",
+    "girouette_epi",
+    "girouette_moulinet",
+    "grenier_sur_pilotis",
+    "halle_au_grain",
+    "maison_ancien_moulin",
+    "maison_au_pigeonnier",
+    "maison_charretier",
+    "maison_des_girouettes",
+    "maison_des_toiles",
+    "maison_des_veilleurs",
+    "maison_du_four",
+    "maison_du_tailleur_de_meules",
+    "maison_grainetiere",
+    "maison_haute",
+    "maison_longue",
+    "maison_meuniere",
+    "moulin_brechemoulin",
+    "pile_de_sacs"
+   ],
+   "hors_manifeste": []
+  },
+  "cantelame": {
+   "envoi": {
+    "abreuvoir": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier/abreuvoir_LOD1.glb",
+     "lod2": null
+    },
+    "atelier_mina": {
+     "poses": 1,
+     "lod1": "art/export/carte/cantelame/atelier_mina_LOD1.glb",
+     "lod2": null
+    },
+    "banc_pierre": {
+     "poses": 6,
+     "lod1": "art/export/carte/mobilier/banc_pierre_LOD1.glb",
+     "lod2": null
+    },
+    "cactus_candelabre": {
+     "poses": 16,
+     "lod1": "art/export/carte/aride/cactus_candelabre_LOD1.glb",
+     "lod2": null
+    },
+    "cactus_raquettes": {
+     "poses": 14,
+     "lod1": "art/export/carte/aride/cactus_raquettes_LOD1.glb",
+     "lod2": null
+    },
+    "cantelame_echoppe": {
+     "poses": 28,
+     "lod1": "art/export/carte/cantelame/cantelame_echoppe_LOD1.glb",
+     "lod2": "art/export/carte/cantelame/cantelame_echoppe_LOD2.glb"
+    },
+    "cantelame_maison_angle": {
+     "poses": 13,
+     "lod1": "art/export/carte/cantelame/cantelame_maison_angle_LOD1.glb",
+     "lod2": "art/export/carte/cantelame/cantelame_maison_angle_LOD2.glb"
+    },
+    "cantelame_maison_arcade": {
+     "poses": 16,
+     "lod1": "art/export/carte/cantelame/cantelame_maison_arcade_LOD1.glb",
+     "lod2": "art/export/carte/cantelame/cantelame_maison_arcade_LOD2.glb"
+    },
+    "cantelame_maison_badgir": {
+     "poses": 16,
+     "lod1": "art/export/carte/cantelame/cantelame_maison_badgir_LOD1.glb",
+     "lod2": "art/export/carte/cantelame/cantelame_maison_badgir_LOD2.glb"
+    },
+    "cantelame_maison_colombier": {
+     "poses": 18,
+     "lod1": "art/export/carte/cantelame/cantelame_maison_colombier_LOD1.glb",
+     "lod2": "art/export/carte/cantelame/cantelame_maison_colombier_LOD2.glb"
+    },
+    "cantelame_maison_cour": {
+     "poses": 10,
+     "lod1": "art/export/carte/cantelame/cantelame_maison_cour_LOD1.glb",
+     "lod2": "art/export/carte/cantelame/cantelame_maison_cour_LOD2.glb"
+    },
+    "cantelame_maison_double": {
+     "poses": 14,
+     "lod1": "art/export/carte/cantelame/cantelame_maison_double_LOD1.glb",
+     "lod2": "art/export/carte/cantelame/cantelame_maison_double_LOD2.glb"
+    },
+    "cantelame_maison_ecrasee": {
+     "poses": 10,
+     "lod1": "art/export/carte/cantelame/cantelame_maison_ecrasee_LOD1.glb",
+     "lod2": "art/export/carte/cantelame/cantelame_maison_ecrasee_LOD2.glb"
+    },
+    "cantelame_maison_graveur": {
+     "poses": 16,
+     "lod1": "art/export/carte/cantelame/cantelame_maison_graveur_LOD1.glb",
+     "lod2": "art/export/carte/cantelame/cantelame_maison_graveur_LOD2.glb"
+    },
+    "cantelame_maison_marchand": {
+     "poses": 11,
+     "lod1": "art/export/carte/cantelame/cantelame_maison_marchand_LOD1.glb",
+     "lod2": "art/export/carte/cantelame/cantelame_maison_marchand_LOD2.glb"
+    },
+    "cantelame_maison_moucharabieh": {
+     "poses": 16,
+     "lod1": "art/export/carte/cantelame/cantelame_maison_moucharabieh_LOD1.glb",
+     "lod2": "art/export/carte/cantelame/cantelame_maison_moucharabieh_LOD2.glb"
+    },
+    "cantelame_maison_porteur": {
+     "poses": 20,
+     "lod1": "art/export/carte/cantelame/cantelame_maison_porteur_LOD1.glb",
+     "lod2": "art/export/carte/cantelame/cantelame_maison_porteur_LOD2.glb"
+    },
+    "cantelame_maison_terrasse": {
+     "poses": 17,
+     "lod1": "art/export/carte/cantelame/cantelame_maison_terrasse_LOD1.glb",
+     "lod2": "art/export/carte/cantelame/cantelame_maison_terrasse_LOD2.glb"
+    },
+    "cantelame_maison_tour": {
+     "poses": 22,
+     "lod1": "art/export/carte/cantelame/cantelame_maison_tour_LOD1.glb",
+     "lod2": "art/export/carte/cantelame/cantelame_maison_tour_LOD2.glb"
+    },
+    "cantelame_maison_verrier": {
+     "poses": 16,
+     "lod1": "art/export/carte/cantelame/cantelame_maison_verrier_LOD1.glb",
+     "lod2": "art/export/carte/cantelame/cantelame_maison_verrier_LOD2.glb"
+    },
+    "caravanserail_cantelame": {
+     "poses": 1,
+     "lod1": "art/export/carte/cantelame/caravanserail_cantelame_LOD1.glb",
+     "lod2": null
+    },
+    "citerne_aux_marches": {
+     "poses": 1,
+     "lod1": "art/export/carte/cantelame/citerne_aux_marches_LOD1.glb",
+     "lod2": null
+    },
+    "comptoir_de_l_eau": {
+     "poses": 1,
+     "lod1": "art/export/carte/cantelame/comptoir_de_l_eau_LOD1.glb",
+     "lod2": null
+    },
+    "etal_etoffes": {
+     "poses": 2,
+     "lod1": "art/export/carte/mobilier_ville/etal_etoffes_LOD1.glb",
+     "lod2": null
+    },
+    "etal_fruits": {
+     "poses": 2,
+     "lod1": "art/export/carte/mobilier/etal_fruits_LOD1.glb",
+     "lod2": null
+    },
+    "etal_poteries": {
+     "poses": 2,
+     "lod1": "art/export/carte/mobilier_ville/etal_poteries_LOD1.glb",
+     "lod2": null
+    },
+    "fontaine_vasques": {
+     "poses": 11,
+     "lod1": "art/export/carte/mobilier_ville/fontaine_vasques_LOD1.glb",
+     "lod2": null
+    },
+    "forge_cantelame": {
+     "poses": 1,
+     "lod1": "art/export/carte/cantelame/forge_cantelame_LOD1.glb",
+     "lod2": null
+    },
+    "lampadaire_pierre_fer": {
+     "poses": 32,
+     "lod1": "art/export/carte/mobilier_ville/lampadaire_pierre_fer_LOD1.glb",
+     "lod2": null
+    },
+    "maison_de_la_huitieme_heure": {
+     "poses": 1,
+     "lod1": "art/export/carte/cantelame/maison_de_la_huitieme_heure_LOD1.glb",
+     "lod2": null
+    },
+    "maison_des_ombres": {
+     "poses": 1,
+     "lod1": "art/export/carte/cantelame/maison_des_ombres_LOD1.glb",
+     "lod2": null
+    },
+    "palmier_bouquet": {
+     "poses": 14,
+     "lod1": "art/export/carte/steppe_desert/palmier_bouquet_LOD1.glb",
+     "lod2": "art/export/carte/steppe_desert/palmier_bouquet_LOD2.glb"
+    },
+    "palmier_droit": {
+     "poses": 54,
+     "lod1": "art/export/carte/steppe_desert/palmier_droit_LOD1.glb",
+     "lod2": "art/export/carte/steppe_desert/palmier_droit_LOD2.glb"
+    },
+    "palmier_mort": {
+     "poses": 12,
+     "lod1": "art/export/carte/steppe_desert/palmier_mort_LOD1.glb",
+     "lod2": "art/export/carte/steppe_desert/palmier_mort_LOD2.glb"
+    },
+    "palmier_penche": {
+     "poses": 26,
+     "lod1": "art/export/carte/arbres_regions/palmier_penche_LOD1.glb",
+     "lod2": "art/export/carte/arbres_regions/palmier_penche_LOD2.glb"
+    },
+    "panneau_affichage": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_ville/panneau_affichage_LOD1.glb",
+     "lod2": null
+    },
+    "parc_des_dromadaires": {
+     "poses": 1,
+     "lod1": "art/export/carte/cantelame/parc_des_dromadaires_LOD1.glb",
+     "lod2": null
+    },
+    "porte_des_dunes": {
+     "poses": 1,
+     "lod1": "art/export/carte/cantelame/porte_des_dunes_LOD1.glb",
+     "lod2": null
+    },
+    "porte_du_pont": {
+     "poses": 1,
+     "lod1": "art/export/carte/cantelame/porte_du_pont_LOD1.glb",
+     "lod2": null
+    },
+    "puits_couvert": {
+     "poses": 5,
+     "lod1": "art/export/carte/mobilier/puits_couvert_LOD1.glb",
+     "lod2": null
+    },
+    "rempart_droit": {
+     "poses": 59,
+     "lod1": "art/export/carte/mobilier/rempart_droit_LOD1.glb",
+     "lod2": null
+    },
+    "rempart_tour": {
+     "poses": 3,
+     "lod1": "art/export/carte/mobilier/rempart_tour_LOD1.glb",
+     "lod2": null
+    },
+    "souk_des_lentilles": {
+     "poses": 1,
+     "lod1": "art/export/carte/cantelame/souk_des_lentilles_LOD1.glb",
+     "lod2": null
+    },
+    "tour_de_midi": {
+     "poses": 1,
+     "lod1": "art/export/carte/cantelame/tour_de_midi_LOD1.glb",
+     "lod2": null
+    }
+   },
+   "sans_lod": [],
+   "hors_manifeste": []
+  },
+  "croquevase": {
+   "envoi": {
+    "Arbre_saule_tetard_01": {
+     "poses": 85,
+     "lod1": "art/export/carte/arbres_a/Arbre_saule_tetard_01_LOD1.glb",
+     "lod2": null
+    },
+    "Arbre_saule_tetard_02": {
+     "poses": 91,
+     "lod1": "art/export/carte/arbres_a/Arbre_saule_tetard_02_LOD1.glb",
+     "lod2": null
+    },
+    "Arbre_saule_tetard_03": {
+     "poses": 58,
+     "lod1": "art/export/carte/arbres_a/Arbre_saule_tetard_03_LOD1.glb",
+     "lod2": null
+    },
+    "arbre_tordu_c": {
+     "poses": 65,
+     "lod1": "art/export/carte/terres_corrompues/arbre_tordu_c_LOD1.glb",
+     "lod2": null
+    },
+    "auberge_croquevase": {
+     "poses": 1,
+     "lod1": "art/export/carte/croquevase/auberge_croquevase_LOD1.glb",
+     "lod2": null
+    },
+    "cabane_marais_pilotis": {
+     "poses": 8,
+     "lod1": "art/export/carte/cotes/cabane_marais_pilotis_LOD1.glb",
+     "lod2": null
+    },
+    "champi_cloche_geant": {
+     "poses": 12,
+     "lod1": "art/export/carte/fantastique/champi_cloche_geant_LOD1.glb",
+     "lod2": null
+    },
+    "croquevase_aulne_noye": {
+     "poses": 96,
+     "lod1": "art/export/carte/arbres_villes/croquevase_aulne_noye_LOD1.glb",
+     "lod2": "art/export/carte/arbres_villes/croquevase_aulne_noye_LOD2.glb"
+    },
+    "croquevase_hangar_barque": {
+     "poses": 16,
+     "lod1": "art/export/carte/croquevase/croquevase_hangar_barque_LOD1.glb",
+     "lod2": "art/export/carte/croquevase/croquevase_hangar_barque_LOD2.glb"
+    },
+    "croquevase_maison_alambic": {
+     "poses": 12,
+     "lod1": "art/export/carte/croquevase/croquevase_maison_alambic_LOD1.glb",
+     "lod2": "art/export/carte/croquevase/croquevase_maison_alambic_LOD2.glb"
+    },
+    "croquevase_maison_anguilles": {
+     "poses": 14,
+     "lod1": "art/export/carte/croquevase/croquevase_maison_anguilles_LOD1.glb",
+     "lod2": "art/export/carte/croquevase/croquevase_maison_anguilles_LOD2.glb"
+    },
+    "croquevase_maison_barque": {
+     "poses": 17,
+     "lod1": "art/export/carte/croquevase/croquevase_maison_barque_LOD1.glb",
+     "lod2": "art/export/carte/croquevase/croquevase_maison_barque_LOD2.glb"
+    },
+    "croquevase_maison_champignon": {
+     "poses": 20,
+     "lod1": "art/export/carte/croquevase/croquevase_maison_champignon_LOD1.glb",
+     "lod2": "art/export/carte/croquevase/croquevase_maison_champignon_LOD2.glb"
+    },
+    "croquevase_maison_double": {
+     "poses": 14,
+     "lod1": "art/export/carte/croquevase/croquevase_maison_double_LOD1.glb",
+     "lod2": "art/export/carte/croquevase/croquevase_maison_double_LOD2.glb"
+    },
+    "croquevase_maison_equerre": {
+     "poses": 16,
+     "lod1": "art/export/carte/croquevase/croquevase_maison_equerre_LOD1.glb",
+     "lod2": "art/export/carte/croquevase/croquevase_maison_equerre_LOD2.glb"
+    },
+    "croquevase_maison_galerie": {
+     "poses": 12,
+     "lod1": "art/export/carte/croquevase/croquevase_maison_galerie_LOD1.glb",
+     "lod2": "art/export/carte/croquevase/croquevase_maison_galerie_LOD2.glb"
+    },
+    "croquevase_maison_haute": {
+     "poses": 13,
+     "lod1": "art/export/carte/croquevase/croquevase_maison_haute_LOD1.glb",
+     "lod2": "art/export/carte/croquevase/croquevase_maison_haute_LOD2.glb"
+    },
+    "croquevase_maison_noyee": {
+     "poses": 12,
+     "lod1": "art/export/carte/croquevase/croquevase_maison_noyee_LOD1.glb",
+     "lod2": "art/export/carte/croquevase/croquevase_maison_noyee_LOD2.glb"
+    },
+    "croquevase_maison_penchee": {
+     "poses": 16,
+     "lod1": "art/export/carte/croquevase/croquevase_maison_penchee_LOD1.glb",
+     "lod2": "art/export/carte/croquevase/croquevase_maison_penchee_LOD2.glb"
+    },
+    "croquevase_maison_pilotis": {
+     "poses": 12,
+     "lod1": "art/export/carte/croquevase/croquevase_maison_pilotis_LOD1.glb",
+     "lod2": "art/export/carte/croquevase/croquevase_maison_pilotis_LOD2.glb"
+    },
+    "croquevase_maison_souche": {
+     "poses": 16,
+     "lod1": "art/export/carte/croquevase/croquevase_maison_souche_LOD1.glb",
+     "lod2": "art/export/carte/croquevase/croquevase_maison_souche_LOD2.glb"
+    },
+    "croquevase_maison_tourbier": {
+     "poses": 14,
+     "lod1": "art/export/carte/croquevase/croquevase_maison_tourbier_LOD1.glb",
+     "lod2": "art/export/carte/croquevase/croquevase_maison_tourbier_LOD2.glb"
+    },
+    "croquevase_maison_vannier": {
+     "poses": 16,
+     "lod1": "art/export/carte/croquevase/croquevase_maison_vannier_LOD1.glb",
+     "lod2": "art/export/carte/croquevase/croquevase_maison_vannier_LOD2.glb"
+    },
+    "croquevase_sechoir": {
+     "poses": 22,
+     "lod1": "art/export/carte/croquevase/croquevase_sechoir_LOD1.glb",
+     "lod2": "art/export/carte/croquevase/croquevase_sechoir_LOD2.glb"
+    },
+    "embarcadere_passeur": {
+     "poses": 1,
+     "lod1": "art/export/carte/croquevase/embarcadere_passeur_LOD1.glb",
+     "lod2": null
+    },
+    "forge_croquevase": {
+     "poses": 1,
+     "lod1": "art/export/carte/croquevase/forge_croquevase_LOD1.glb",
+     "lod2": null
+    },
+    "halle_aux_remedes": {
+     "poses": 1,
+     "lod1": "art/export/carte/croquevase/halle_aux_remedes_LOD1.glb",
+     "lod2": null
+    },
+    "maison_des_draps": {
+     "poses": 1,
+     "lod1": "art/export/carte/croquevase/maison_des_draps_LOD1.glb",
+     "lod2": null
+    },
+    "maison_sans_pont": {
+     "poses": 1,
+     "lod1": "art/export/carte/croquevase/maison_sans_pont_LOD1.glb",
+     "lod2": null
+    },
+    "officine_ysme": {
+     "poses": 1,
+     "lod1": "art/export/carte/croquevase/officine_ysme_LOD1.glb",
+     "lod2": null
+    },
+    "poste_de_la_levee": {
+     "poses": 1,
+     "lod1": "art/export/carte/croquevase/poste_de_la_levee_LOD1.glb",
+     "lod2": null
+    },
+    "souche_noyee": {
+     "poses": 1,
+     "lod1": "art/export/carte/reperes_b/souche_noyee_LOD1.glb",
+     "lod2": null
+    },
+    "tour_aux_roseaux": {
+     "poses": 1,
+     "lod1": "art/export/carte/croquevase/tour_aux_roseaux_LOD1.glb",
+     "lod2": null
+    }
+   },
+   "sans_lod": [],
+   "hors_manifeste": []
+  },
+  "cruxmont": {
+   "envoi": {
+    "abreuvoir": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier/abreuvoir_LOD1.glb",
+     "lod2": null
+    },
+    "banc_pierre": {
+     "poses": 2,
+     "lod1": "art/export/carte/mobilier/banc_pierre_LOD1.glb",
+     "lod2": null
+    },
+    "brasillon_bains": {
+     "poses": 1,
+     "lod1": "art/export/carte/braise_cruxmont/brasillon_bains_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/brasillon_bains_LOD2.glb"
+    },
+    "brasillon_halle_enclumes": {
+     "poses": 1,
+     "lod1": "art/export/carte/braise_cruxmont/brasillon_halle_enclumes_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/brasillon_halle_enclumes_LOD2.glb"
+    },
+    "brasillon_maison_haute": {
+     "poses": 1,
+     "lod1": "art/export/carte/braise_cruxmont/brasillon_maison_haute_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/brasillon_maison_haute_LOD2.glb"
+    },
+    "brasillon_maison_tablee": {
+     "poses": 1,
+     "lod1": "art/export/carte/braise_cruxmont/brasillon_maison_tablee_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/brasillon_maison_tablee_LOD2.glb"
+    },
+    "cedre_jeune": {
+     "poses": 27,
+     "lod1": "art/export/carte/coniferes/cedre_jeune_LOD1.glb",
+     "lod2": "art/export/carte/coniferes/cedre_jeune_LOD2.glb"
+    },
+    "charrette": {
+     "poses": 2,
+     "lod1": "art/export/carte/mobilier/charrette_LOD1.glb",
+     "lod2": null
+    },
+    "conifere_mort": {
+     "poses": 12,
+     "lod1": "art/export/carte/coniferes/conifere_mort_LOD1.glb",
+     "lod2": "art/export/carte/coniferes/conifere_mort_LOD2.glb"
+    },
+    "cruxmont_ascenseur_cabine": {
+     "poses": 1,
+     "lod1": "art/export/carte/braise_cruxmont/cruxmont_ascenseur_cabine_LOD1.glb",
+     "lod2": null
+    },
+    "cruxmont_ascenseur_contrepoids": {
+     "poses": 1,
+     "lod1": "art/export/carte/braise_cruxmont/cruxmont_ascenseur_contrepoids_LOD1.glb",
+     "lod2": null
+    },
+    "cruxmont_ascenseur_tour": {
+     "poses": 1,
+     "lod1": "art/export/carte/braise_cruxmont/cruxmont_ascenseur_tour_LOD1.glb",
+     "lod2": null
+    },
+    "cruxmont_bouche_mine": {
+     "poses": 1,
+     "lod1": "art/export/carte/braise_cruxmont/cruxmont_bouche_mine_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/cruxmont_bouche_mine_LOD2.glb"
+    },
+    "cruxmont_fonderie_oda": {
+     "poses": 1,
+     "lod1": "art/export/carte/braise_cruxmont/cruxmont_fonderie_oda_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/cruxmont_fonderie_oda_LOD2.glb"
+    },
+    "cruxmont_maison_chevalement": {
+     "poses": 34,
+     "lod1": "art/export/carte/braise_cruxmont/cruxmont_maison_chevalement_LOD1.glb",
+     "lod2": null
+    },
+    "cruxmont_maison_double": {
+     "poses": 38,
+     "lod1": "art/export/carte/braise_cruxmont/cruxmont_maison_double_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/cruxmont_maison_double_LOD2.glb"
+    },
+    "cruxmont_maison_echelles": {
+     "poses": 57,
+     "lod1": "art/export/carte/braise_cruxmont/cruxmont_maison_echelles_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/cruxmont_maison_echelles_LOD2.glb"
+    },
+    "cruxmont_maison_encastree": {
+     "poses": 18,
+     "lod1": "art/export/carte/braise_cruxmont/cruxmont_maison_encastree_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/cruxmont_maison_encastree_LOD2.glb"
+    },
+    "cruxmont_maison_wagons": {
+     "poses": 40,
+     "lod1": "art/export/carte/braise_cruxmont/cruxmont_maison_wagons_LOD1.glb",
+     "lod2": "art/export/carte/braise_cruxmont/cruxmont_maison_wagons_LOD2.glb"
+    },
+    "etal_fruits": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier/etal_fruits_LOD1.glb",
+     "lod2": null
+    },
+    "etal_poteries": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_ville/etal_poteries_LOD1.glb",
+     "lod2": null
+    },
+    "falaise_granit": {
+     "poses": 2,
+     "lod1": "art/export/carte/rochers_regions/falaise_granit_LOD1.glb",
+     "lod2": "art/export/carte/rochers_regions/falaise_granit_LOD2.glb"
+    },
+    "falaise_granit_b": {
+     "poses": 2,
+     "lod1": "art/export/carte/rochers_regions/falaise_granit_b_LOD1.glb",
+     "lod2": "art/export/carte/rochers_regions/falaise_granit_b_LOD2.glb"
+    },
+    "lampadaire_pierre_fer": {
+     "poses": 167,
+     "lod1": "art/export/carte/mobilier_ville/lampadaire_pierre_fer_LOD1.glb",
+     "lod2": null
+    },
+    "panneau_affichage": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_ville/panneau_affichage_LOD1.glb",
+     "lod2": null
+    },
+    "pin_sylvestre_droit": {
+     "poses": 49,
+     "lod1": "art/export/carte/coniferes/pin_sylvestre_droit_LOD1.glb",
+     "lod2": "art/export/carte/coniferes/pin_sylvestre_droit_LOD2.glb"
+    },
+    "pin_sylvestre_tordu": {
+     "poses": 62,
+     "lod1": "art/export/carte/coniferes/pin_sylvestre_tordu_LOD1.glb",
+     "lod2": "art/export/carte/coniferes/pin_sylvestre_tordu_LOD2.glb"
+    },
+    "puits_couvert": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier/puits_couvert_LOD1.glb",
+     "lod2": null
+    },
+    "tas_de_bois": {
+     "poses": 26,
+     "lod1": "art/export/carte/mobilier_ville/tas_de_bois_LOD1.glb",
+     "lod2": null
+    },
+    "tonneaux_caisses": {
+     "poses": 29,
+     "lod1": "art/export/carte/mobilier_ville/tonneaux_caisses_LOD1.glb",
+     "lod2": null
+    }
+   },
+   "sans_lod": [],
+   "hors_manifeste": []
+  },
+  "dernier_feu": {
+   "envoi": {
+    "arbre_tordu_a": {
+     "poses": 28,
+     "lod1": "art/export/carte/terres_corrompues/arbre_tordu_a_LOD1.glb",
+     "lod2": null
+    },
+    "arbre_tordu_b": {
+     "poses": 41,
+     "lod1": "art/export/carte/terres_corrompues/arbre_tordu_b_LOD1.glb",
+     "lod2": null
+    },
+    "arbre_tordu_c": {
+     "poses": 14,
+     "lod1": "art/export/carte/terres_corrompues/arbre_tordu_c_LOD1.glb",
+     "lod2": null
+    },
+    "banniere_double_dechiree": {
+     "poses": 1,
+     "lod1": "art/export/carte/ruines_bataille/banniere_double_dechiree_LOD1.glb",
+     "lod2": null
+    },
+    "bouclier_geant_rond": {
+     "poses": 1,
+     "lod1": "art/export/carte/ruines_bataille/bouclier_geant_rond_LOD1.glb",
+     "lod2": null
+    },
+    "brasero": {
+     "poses": 4,
+     "lod1": "art/export/carte/mobilier/brasero_LOD1.glb",
+     "lod2": null
+    },
+    "cairn_tombe_epee": {
+     "poses": 1,
+     "lod1": "art/export/carte/ruines_bataille/cairn_tombe_epee_LOD1.glb",
+     "lod2": null
+    },
+    "chariot_renverse": {
+     "poses": 1,
+     "lod1": "art/export/carte/ruines_bataille/chariot_renverse_LOD1.glb",
+     "lod2": null
+    },
+    "crane_titan_penche": {
+     "poses": 1,
+     "lod1": "art/export/carte/ruines_bataille/crane_titan_penche_LOD1.glb",
+     "lod2": null
+    },
+    "dernier_feu_abri_bouclier": {
+     "poses": 6,
+     "lod1": "art/export/carte/dernier_feu/dernier_feu_abri_bouclier_LOD1.glb",
+     "lod2": "art/export/carte/dernier_feu/dernier_feu_abri_bouclier_LOD2.glb"
+    },
+    "dernier_feu_abri_chariot": {
+     "poses": 7,
+     "lod1": "art/export/carte/dernier_feu/dernier_feu_abri_chariot_LOD1.glb",
+     "lod2": "art/export/carte/dernier_feu/dernier_feu_abri_chariot_LOD2.glb"
+    },
+    "dernier_feu_abri_lances": {
+     "poses": 6,
+     "lod1": "art/export/carte/dernier_feu/dernier_feu_abri_lances_LOD1.glb",
+     "lod2": "art/export/carte/dernier_feu/dernier_feu_abri_lances_LOD2.glb"
+    },
+    "dernier_feu_enclos_sans_poids": {
+     "poses": 1,
+     "lod1": "art/export/carte/dernier_feu/dernier_feu_enclos_sans_poids_LOD1.glb",
+     "lod2": "art/export/carte/dernier_feu/dernier_feu_enclos_sans_poids_LOD2.glb"
+    },
+    "dernier_feu_etal_des_reliques": {
+     "poses": 1,
+     "lod1": "art/export/carte/dernier_feu/dernier_feu_etal_des_reliques_LOD1.glb",
+     "lod2": "art/export/carte/dernier_feu/dernier_feu_etal_des_reliques_LOD2.glb"
+    },
+    "dernier_feu_forge_bachee": {
+     "poses": 1,
+     "lod1": "art/export/carte/dernier_feu/dernier_feu_forge_bachee_LOD1.glb",
+     "lod2": "art/export/carte/dernier_feu/dernier_feu_forge_bachee_LOD2.glb"
+    },
+    "dernier_feu_foyer_commun": {
+     "poses": 1,
+     "lod1": "art/export/carte/dernier_feu/dernier_feu_foyer_commun_LOD1.glb",
+     "lod2": "art/export/carte/dernier_feu/dernier_feu_foyer_commun_LOD2.glb"
+    },
+    "dernier_feu_hutte_dalles": {
+     "poses": 6,
+     "lod1": "art/export/carte/dernier_feu/dernier_feu_hutte_dalles_LOD1.glb",
+     "lod2": "art/export/carte/dernier_feu/dernier_feu_hutte_dalles_LOD2.glb"
+    },
+    "dernier_feu_hutte_ossements": {
+     "poses": 7,
+     "lod1": "art/export/carte/dernier_feu/dernier_feu_hutte_ossements_LOD1.glb",
+     "lod2": "art/export/carte/dernier_feu/dernier_feu_hutte_ossements_LOD2.glb"
+    },
+    "dernier_feu_marmite_commune": {
+     "poses": 1,
+     "lod1": "art/export/carte/dernier_feu/dernier_feu_marmite_commune_LOD1.glb",
+     "lod2": "art/export/carte/dernier_feu/dernier_feu_marmite_commune_LOD2.glb"
+    },
+    "dernier_feu_piquet_des_montures": {
+     "poses": 1,
+     "lod1": "art/export/carte/dernier_feu/dernier_feu_piquet_des_montures_LOD1.glb",
+     "lod2": "art/export/carte/dernier_feu/dernier_feu_piquet_des_montures_LOD2.glb"
+    },
+    "dernier_feu_tente_de_tarn": {
+     "poses": 1,
+     "lod1": "art/export/carte/dernier_feu/dernier_feu_tente_de_tarn_LOD1.glb",
+     "lod2": "art/export/carte/dernier_feu/dernier_feu_tente_de_tarn_LOD2.glb"
+    },
+    "dernier_feu_tente_des_blesses": {
+     "poses": 1,
+     "lod1": "art/export/carte/dernier_feu/dernier_feu_tente_des_blesses_LOD1.glb",
+     "lod2": "art/export/carte/dernier_feu/dernier_feu_tente_des_blesses_LOD2.glb"
+    },
+    "dernier_feu_tente_longue": {
+     "poses": 6,
+     "lod1": "art/export/carte/dernier_feu/dernier_feu_tente_longue_LOD1.glb",
+     "lod2": "art/export/carte/dernier_feu/dernier_feu_tente_longue_LOD2.glb"
+    },
+    "dernier_feu_tente_rapiecee": {
+     "poses": 7,
+     "lod1": "art/export/carte/dernier_feu/dernier_feu_tente_rapiecee_LOD1.glb",
+     "lod2": "art/export/carte/dernier_feu/dernier_feu_tente_rapiecee_LOD2.glb"
+    },
+    "dernier_feu_tour_de_guet": {
+     "poses": 1,
+     "lod1": "art/export/carte/dernier_feu/dernier_feu_tour_de_guet_LOD1.glb",
+     "lod2": "art/export/carte/dernier_feu/dernier_feu_tour_de_guet_LOD2.glb"
+    },
+    "dernier_feu_yourte_grise": {
+     "poses": 8,
+     "lod1": "art/export/carte/dernier_feu/dernier_feu_yourte_grise_LOD1.glb",
+     "lod2": "art/export/carte/dernier_feu/dernier_feu_yourte_grise_LOD2.glb"
+    },
+    "epee_geante_droite": {
+     "poses": 1,
+     "lod1": "art/export/carte/ruines_bataille/epee_geante_droite_LOD1.glb",
+     "lod2": null
+    },
+    "lance_geante": {
+     "poses": 1,
+     "lod1": "art/export/carte/ruines_bataille/lance_geante_LOD1.glb",
+     "lod2": null
+    },
+    "palissade_brisee": {
+     "poses": 3,
+     "lod1": "art/export/carte/ruines_bataille/palissade_brisee_LOD1.glb",
+     "lod2": null
+    },
+    "palissade_droite": {
+     "poses": 5,
+     "lod1": "art/export/carte/ruines_bataille/palissade_droite_LOD1.glb",
+     "lod2": null
+    },
+    "rocher_moyen_b": {
+     "poses": 1,
+     "lod1": "art/export/carte/rochers/rocher_moyen_b_LOD1.glb",
+     "lod2": null
+    }
+   },
+   "sans_lod": [],
+   "hors_manifeste": []
+  },
+  "feuillancre": {
+   "envoi": {
+    "arbre_pilier_a": {
+     "poses": 13,
+     "lod1": "art/export/carte/feuillancre/arbre_pilier_a_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/arbre_pilier_a_LOD2.glb"
+    },
+    "arbre_pilier_b": {
+     "poses": 13,
+     "lod1": "art/export/carte/feuillancre/arbre_pilier_b_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/arbre_pilier_b_LOD2.glb"
+    },
+    "arbre_pilier_c": {
+     "poses": 11,
+     "lod1": "art/export/carte/feuillancre/arbre_pilier_c_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/arbre_pilier_c_LOD2.glb"
+    },
+    "atelier_ombeline": {
+     "poses": 1,
+     "lod1": "art/export/carte/feuillancre/atelier_ombeline_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/atelier_ombeline_LOD2.glb"
+    },
+    "auberge_feuillancre": {
+     "poses": 1,
+     "lod1": "art/export/carte/feuillancre/auberge_feuillancre_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/auberge_feuillancre_LOD2.glb"
+    },
+    "ecurie_des_racines": {
+     "poses": 1,
+     "lod1": "art/export/carte/feuillancre/ecurie_des_racines_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/ecurie_des_racines_LOD2.glb"
+    },
+    "feuillancre_appentis": {
+     "poses": 9,
+     "lod1": "art/export/carte/feuillancre/feuillancre_appentis_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/feuillancre_appentis_LOD2.glb"
+    },
+    "feuillancre_appentis_cordes": {
+     "poses": 9,
+     "lod1": "art/export/carte/feuillancre/feuillancre_appentis_cordes_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/feuillancre_appentis_cordes_LOD2.glb"
+    },
+    "feuillancre_appentis_paniers": {
+     "poses": 9,
+     "lod1": "art/export/carte/feuillancre/feuillancre_appentis_paniers_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/feuillancre_appentis_paniers_LOD2.glb"
+    },
+    "feuillancre_maison_bambou": {
+     "poses": 17,
+     "lod1": "art/export/carte/feuillancre/feuillancre_maison_bambou_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/feuillancre_maison_bambou_LOD2.glb"
+    },
+    "feuillancre_maison_champignon": {
+     "poses": 9,
+     "lod1": "art/export/carte/feuillancre/feuillancre_maison_champignon_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/feuillancre_maison_champignon_LOD2.glb"
+    },
+    "feuillancre_maison_cordier": {
+     "poses": 13,
+     "lod1": "art/export/carte/feuillancre/feuillancre_maison_cordier_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/feuillancre_maison_cordier_LOD2.glb"
+    },
+    "feuillancre_maison_cosse": {
+     "poses": 10,
+     "lod1": "art/export/carte/feuillancre/feuillancre_maison_cosse_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/feuillancre_maison_cosse_LOD2.glb"
+    },
+    "feuillancre_maison_double": {
+     "poses": 8,
+     "lod1": "art/export/carte/feuillancre/feuillancre_maison_double_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/feuillancre_maison_double_LOD2.glb"
+    },
+    "feuillancre_maison_etages": {
+     "poses": 9,
+     "lod1": "art/export/carte/feuillancre/feuillancre_maison_etages_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/feuillancre_maison_etages_LOD2.glb"
+    },
+    "feuillancre_maison_feuille": {
+     "poses": 12,
+     "lod1": "art/export/carte/feuillancre/feuillancre_maison_feuille_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/feuillancre_maison_feuille_LOD2.glb"
+    },
+    "feuillancre_maison_goutte": {
+     "poses": 20,
+     "lod1": "art/export/carte/feuillancre/feuillancre_maison_goutte_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/feuillancre_maison_goutte_LOD2.glb"
+    },
+    "feuillancre_maison_nid": {
+     "poses": 33,
+     "lod1": "art/export/carte/feuillancre/feuillancre_maison_nid_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/feuillancre_maison_nid_LOD2.glb"
+    },
+    "feuillancre_maison_racine": {
+     "poses": 15,
+     "lod1": "art/export/carte/feuillancre/feuillancre_maison_racine_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/feuillancre_maison_racine_LOD2.glb"
+    },
+    "feuillancre_maison_ruche": {
+     "poses": 13,
+     "lod1": "art/export/carte/feuillancre/feuillancre_maison_ruche_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/feuillancre_maison_ruche_LOD2.glb"
+    },
+    "feuillancre_maison_serre": {
+     "poses": 8,
+     "lod1": "art/export/carte/feuillancre/feuillancre_maison_serre_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/feuillancre_maison_serre_LOD2.glb"
+    },
+    "feuillancre_maison_soie": {
+     "poses": 8,
+     "lod1": "art/export/carte/feuillancre/feuillancre_maison_soie_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/feuillancre_maison_soie_LOD2.glb"
+    },
+    "feuillancre_maison_teinturier": {
+     "poses": 13,
+     "lod1": "art/export/carte/feuillancre/feuillancre_maison_teinturier_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/feuillancre_maison_teinturier_LOD2.glb"
+    },
+    "fleur_mere": {
+     "poses": 1,
+     "lod1": "art/export/carte/feuillancre/fleur_mere_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/fleur_mere_LOD2.glb"
+    },
+    "forge_du_sol": {
+     "poses": 1,
+     "lod1": "art/export/carte/feuillancre/forge_du_sol_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/forge_du_sol_LOD2.glb"
+    },
+    "guet_de_la_tige": {
+     "poses": 1,
+     "lod1": "art/export/carte/feuillancre/guet_de_la_tige_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/guet_de_la_tige_LOD2.glb"
+    },
+    "halle_aux_encres": {
+     "poses": 1,
+     "lod1": "art/export/carte/feuillancre/halle_aux_encres_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/halle_aux_encres_LOD2.glb"
+    },
+    "maison_des_baumes": {
+     "poses": 1,
+     "lod1": "art/export/carte/feuillancre/maison_des_baumes_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/maison_des_baumes_LOD2.glb"
+    },
+    "maison_etreinte": {
+     "poses": 1,
+     "lod1": "art/export/carte/feuillancre/maison_etreinte_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/maison_etreinte_LOD2.glb"
+    },
+    "tribune_floraison": {
+     "poses": 1,
+     "lod1": "art/export/carte/feuillancre/tribune_floraison_LOD1.glb",
+     "lod2": "art/export/carte/feuillancre/tribune_floraison_LOD2.glb"
+    }
+   },
+   "sans_lod": [],
+   "hors_manifeste": [
+    "arbre_pilier_a_consoles",
+    "arbre_pilier_b_consoles",
+    "arbre_pilier_c_consoles"
+   ]
+  },
+  "hautepine": {
+   "envoi": {
+    "banc_fete": {
+     "poses": 8,
+     "lod1": "art/export/carte/val_daube_village/banc_fete_LOD1.glb",
+     "lod2": "art/export/carte/val_daube_village/banc_fete_LOD2.glb"
+    },
+    "clocher_brume": {
+     "poses": 1,
+     "lod1": "art/export/carte/hautepine/clocher_brume_LOD1.glb",
+     "lod2": "art/export/carte/hautepine/clocher_brume_LOD2.glb"
+    },
+    "ecurie_brume": {
+     "poses": 1,
+     "lod1": "art/export/carte/hautepine/ecurie_brume_LOD1.glb",
+     "lod2": null
+    },
+    "etal_fruits_village": {
+     "poses": 1,
+     "lod1": "art/export/carte/val_daube_village/etal_fruits_village_LOD1.glb",
+     "lod2": "art/export/carte/val_daube_village/etal_fruits_village_LOD2.glb"
+    },
+    "etal_soupe": {
+     "poses": 1,
+     "lod1": "art/export/carte/val_daube_village/etal_soupe_LOD1.glb",
+     "lod2": "art/export/carte/val_daube_village/etal_soupe_LOD2.glb"
+    },
+    "forge_seve": {
+     "poses": 1,
+     "lod1": "art/export/carte/hautepine/forge_seve_LOD1.glb",
+     "lod2": null
+    },
+    "halle_aux_bois": {
+     "poses": 1,
+     "lod1": "art/export/carte/hautepine/halle_aux_bois_LOD1.glb",
+     "lod2": null
+    },
+    "hautepine_fumoir": {
+     "poses": 16,
+     "lod1": "art/export/carte/hautepine/hautepine_fumoir_LOD1.glb",
+     "lod2": "art/export/carte/hautepine/hautepine_fumoir_LOD2.glb"
+    },
+    "hautepine_grand_arbre_a": {
+     "poses": 61,
+     "lod1": "art/export/carte/arbres_villes/hautepine_grand_arbre_a_LOD1.glb",
+     "lod2": "art/export/carte/arbres_villes/hautepine_grand_arbre_a_LOD2.glb"
+    },
+    "hautepine_grand_arbre_b": {
+     "poses": 13,
+     "lod1": "art/export/carte/arbres_villes/hautepine_grand_arbre_b_LOD1.glb",
+     "lod2": "art/export/carte/arbres_villes/hautepine_grand_arbre_b_LOD2.glb"
+    },
+    "hautepine_grand_arbre_c": {
+     "poses": 42,
+     "lod1": "art/export/carte/arbres_villes/hautepine_grand_arbre_c_LOD1.glb",
+     "lod2": "art/export/carte/arbres_villes/hautepine_grand_arbre_c_LOD2.glb"
+    },
+    "hautepine_maison_archer": {
+     "poses": 18,
+     "lod1": "art/export/carte/hautepine/hautepine_maison_archer_LOD1.glb",
+     "lod2": "art/export/carte/hautepine/hautepine_maison_archer_LOD2.glb"
+    },
+    "hautepine_maison_bardeaux": {
+     "poses": 16,
+     "lod1": "art/export/carte/hautepine/hautepine_maison_bardeaux_LOD1.glb",
+     "lod2": "art/export/carte/hautepine/hautepine_maison_bardeaux_LOD2.glb"
+    },
+    "hautepine_maison_bucheron": {
+     "poses": 15,
+     "lod1": "art/export/carte/hautepine/hautepine_maison_bucheron_LOD1.glb",
+     "lod2": "art/export/carte/hautepine/hautepine_maison_bucheron_LOD2.glb"
+    },
+    "hautepine_maison_charbonnier": {
+     "poses": 16,
+     "lod1": "art/export/carte/hautepine/hautepine_maison_charbonnier_LOD1.glb",
+     "lod2": "art/export/carte/hautepine/hautepine_maison_charbonnier_LOD2.glb"
+    },
+    "hautepine_maison_conteuse": {
+     "poses": 13,
+     "lod1": "art/export/carte/hautepine/hautepine_maison_conteuse_LOD1.glb",
+     "lod2": "art/export/carte/hautepine/hautepine_maison_conteuse_LOD2.glb"
+    },
+    "hautepine_maison_cordiere": {
+     "poses": 16,
+     "lod1": "art/export/carte/hautepine/hautepine_maison_cordiere_LOD1.glb",
+     "lod2": "art/export/carte/hautepine/hautepine_maison_cordiere_LOD2.glb"
+    },
+    "hautepine_maison_double": {
+     "poses": 17,
+     "lod1": "art/export/carte/hautepine/hautepine_maison_double_LOD1.glb",
+     "lod2": "art/export/carte/hautepine/hautepine_maison_double_LOD2.glb"
+    },
+    "hautepine_maison_miel": {
+     "poses": 17,
+     "lod1": "art/export/carte/hautepine/hautepine_maison_miel_LOD1.glb",
+     "lod2": "art/export/carte/hautepine/hautepine_maison_miel_LOD2.glb"
+    },
+    "hautepine_maison_pilotis": {
+     "poses": 18,
+     "lod1": "art/export/carte/hautepine/hautepine_maison_pilotis_LOD1.glb",
+     "lod2": "art/export/carte/hautepine/hautepine_maison_pilotis_LOD2.glb"
+    },
+    "hautepine_maison_racines": {
+     "poses": 15,
+     "lod1": "art/export/carte/hautepine/hautepine_maison_racines_LOD1.glb",
+     "lod2": "art/export/carte/hautepine/hautepine_maison_racines_LOD2.glb"
+    },
+    "hautepine_maison_tanneur": {
+     "poses": 14,
+     "lod1": "art/export/carte/hautepine/hautepine_maison_tanneur_LOD1.glb",
+     "lod2": "art/export/carte/hautepine/hautepine_maison_tanneur_LOD2.glb"
+    },
+    "hautepine_maison_trois_toits": {
+     "poses": 11,
+     "lod1": "art/export/carte/hautepine/hautepine_maison_trois_toits_LOD1.glb",
+     "lod2": "art/export/carte/hautepine/hautepine_maison_trois_toits_LOD2.glb"
+    },
+    "hautepine_maison_tronc": {
+     "poses": 16,
+     "lod1": "art/export/carte/hautepine/hautepine_maison_tronc_LOD1.glb",
+     "lod2": "art/export/carte/hautepine/hautepine_maison_tronc_LOD2.glb"
+    },
+    "hautepine_maison_veilleur": {
+     "poses": 11,
+     "lod1": "art/export/carte/hautepine/hautepine_maison_veilleur_LOD1.glb",
+     "lod2": "art/export/carte/hautepine/hautepine_maison_veilleur_LOD2.glb"
+    },
+    "hautepine_passerelle_escalier": {
+     "poses": 5,
+     "lod1": "art/export/carte/hautepine/hautepine_passerelle_escalier_LOD1.glb",
+     "lod2": null
+    },
+    "hautepine_remise": {
+     "poses": 15,
+     "lod1": "art/export/carte/hautepine/hautepine_remise_LOD1.glb",
+     "lod2": "art/export/carte/hautepine/hautepine_remise_LOD2.glb"
+    },
+    "hospice_mousses": {
+     "poses": 1,
+     "lod1": "art/export/carte/hautepine/hospice_mousses_LOD1.glb",
+     "lod2": null
+    },
+    "maison_des_dix_lits": {
+     "poses": 1,
+     "lod1": "art/export/carte/hautepine/maison_des_dix_lits_LOD1.glb",
+     "lod2": null
+    },
+    "pin_sylvestre_droit": {
+     "poses": 93,
+     "lod1": "art/export/carte/coniferes/pin_sylvestre_droit_LOD1.glb",
+     "lod2": "art/export/carte/coniferes/pin_sylvestre_droit_LOD2.glb"
+    },
+    "pont_midi": {
+     "poses": 1,
+     "lod1": "art/export/carte/val_daube_route/pont_midi_LOD1.glb",
+     "lod2": "art/export/carte/val_daube_route/pont_midi_LOD2.glb"
+    },
+    "porte_hautepine": {
+     "poses": 1,
+     "lod1": "art/export/carte/hautepine/porte_hautepine_LOD1.glb",
+     "lod2": null
+    },
+    "poste_forestiers": {
+     "poses": 1,
+     "lod1": "art/export/carte/hautepine/poste_forestiers_LOD1.glb",
+     "lod2": null
+    },
+    "puits_village": {
+     "poses": 1,
+     "lod1": "art/export/carte/val_daube_village/puits_village_LOD1.glb",
+     "lod2": "art/export/carte/val_daube_village/puits_village_LOD2.glb"
+    },
+    "tas_de_bois": {
+     "poses": 7,
+     "lod1": "art/export/carte/mobilier_ville/tas_de_bois_LOD1.glb",
+     "lod2": null
+    },
+    "tribune_grande_chasse": {
+     "poses": 1,
+     "lod1": "art/export/carte/hautepine/tribune_grande_chasse_LOD1.glb",
+     "lod2": null
+    },
+    "vieux_chene_hautepine": {
+     "poses": 1,
+     "lod1": "art/export/carte/arbres_villes/vieux_chene_hautepine_LOD1.glb",
+     "lod2": "art/export/carte/arbres_villes/vieux_chene_hautepine_LOD2.glb"
+    }
+   },
+   "sans_lod": [
+    "abreuvoir_pre",
+    "auberge_hautepine",
+    "brouette_outils",
+    "cloture_bois_16",
+    "cloture_tressee",
+    "fourreur_osvin",
+    "parcelle_choux",
+    "parcelle_sillons",
+    "pavillon_chasse",
+    "scierie_maelis"
+   ],
+   "hors_manifeste": [
+    "bouleau_a",
+    "bouleau_b",
+    "bouleau_j",
+    "chataignier_a",
+    "chataignier_b",
+    "chataignier_j",
+    "chene_a",
+    "chene_b",
+    "chene_j",
+    "frene_a",
+    "frene_b",
+    "hetre_a",
+    "hetre_b",
+    "hetre_j",
+    "orme_a",
+    "orme_j"
+   ]
+  },
+  "mareval": {
+   "envoi": {
+    "abreuvoir": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier/abreuvoir_LOD1.glb",
+     "lod2": null
+    },
+    "anse_sechoir_filets": {
+     "poses": 1,
+     "lod1": "art/export/carte/cote_port/anse_sechoir_filets_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/anse_sechoir_filets_LOD2.glb"
+    },
+    "anse_sechoir_poisson": {
+     "poses": 1,
+     "lod1": "art/export/carte/cote_port/anse_sechoir_poisson_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/anse_sechoir_poisson_LOD2.glb"
+    },
+    "auberge_ancre": {
+     "poses": 1,
+     "lod1": "art/export/carte/cote_port/auberge_ancre_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/auberge_ancre_LOD2.glb"
+    },
+    "banc_pierre": {
+     "poses": 4,
+     "lod1": "art/export/carte/mobilier/banc_pierre_LOD1.glb",
+     "lod2": null
+    },
+    "barque_mat": {
+     "poses": 4,
+     "lod1": "art/export/carte/navires/barque_mat_LOD1.glb",
+     "lod2": "art/export/carte/navires/barque_mat_LOD2.glb"
+    },
+    "barque_rames": {
+     "poses": 5,
+     "lod1": "art/export/carte/navires/barque_rames_LOD1.glb",
+     "lod2": "art/export/carte/navires/barque_rames_LOD2.glb"
+    },
+    "barque_tableau": {
+     "poses": 4,
+     "lod1": "art/export/carte/navires/barque_tableau_LOD1.glb",
+     "lod2": "art/export/carte/navires/barque_tableau_LOD2.glb"
+    },
+    "borne_pierre": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_ville/borne_pierre_LOD1.glb",
+     "lod2": null
+    },
+    "capitainerie": {
+     "poses": 1,
+     "lod1": "art/export/carte/cote_port/capitainerie_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/capitainerie_LOD2.glb"
+    },
+    "chaine_tour_cloche": {
+     "poses": 1,
+     "lod1": "art/export/carte/cote_port/chaine_tour_cloche_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/chaine_tour_cloche_LOD2.glb"
+    },
+    "chaine_tour_treuil": {
+     "poses": 1,
+     "lod1": "art/export/carte/cote_port/chaine_tour_treuil_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/chaine_tour_treuil_LOD2.glb"
+    },
+    "chaine_travee": {
+     "poses": 4,
+     "lod1": "art/export/carte/cote_port/chaine_travee_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/chaine_travee_LOD2.glb"
+    },
+    "chantier_naval_coque": {
+     "poses": 1,
+     "lod1": "art/export/carte/cote_port/chantier_naval_coque_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/chantier_naval_coque_LOD2.glb"
+    },
+    "chantier_naval_halle": {
+     "poses": 1,
+     "lod1": "art/export/carte/cote_port/chantier_naval_halle_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/chantier_naval_halle_LOD2.glb"
+    },
+    "charrette": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier/charrette_LOD1.glb",
+     "lod2": null
+    },
+    "cogue_marchande": {
+     "poses": 1,
+     "lod1": "art/export/carte/navires/cogue_marchande_LOD1.glb",
+     "lod2": "art/export/carte/navires/cogue_marchande_LOD2.glb"
+    },
+    "escalier_palier": {
+     "poses": 12,
+     "lod1": "art/export/carte/ouvrages/escalier_palier_LOD1.glb",
+     "lod2": null
+    },
+    "escalier_volee": {
+     "poses": 24,
+     "lod1": "art/export/carte/ouvrages/escalier_volee_LOD1.glb",
+     "lod2": null
+    },
+    "etal_etoffes": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_ville/etal_etoffes_LOD1.glb",
+     "lod2": null
+    },
+    "etal_fruits": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier/etal_fruits_LOD1.glb",
+     "lod2": null
+    },
+    "etal_poteries": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_ville/etal_poteries_LOD1.glb",
+     "lod2": null
+    },
+    "lampadaire_pierre_fer": {
+     "poses": 40,
+     "lod1": "art/export/carte/mobilier_ville/lampadaire_pierre_fer_LOD1.glb",
+     "lod2": null
+    },
+    "mareval_criee": {
+     "poses": 1,
+     "lod1": "art/export/carte/mareval_ville/mareval_criee_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_criee_LOD2.glb"
+    },
+    "mareval_ecurie": {
+     "poses": 1,
+     "lod1": "art/export/carte/mareval_ville/mareval_ecurie_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_ecurie_LOD2.glb"
+    },
+    "mareval_entrepot": {
+     "poses": 2,
+     "lod1": "art/export/carte/cote_port/mareval_entrepot_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/mareval_entrepot_LOD2.glb"
+    },
+    "mareval_forge": {
+     "poses": 1,
+     "lod1": "art/export/carte/mareval_ville/mareval_forge_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_forge_LOD2.glb"
+    },
+    "mareval_grande_grue": {
+     "poses": 1,
+     "lod1": "art/export/carte/cote_port/mareval_grande_grue_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/mareval_grande_grue_LOD2.glb"
+    },
+    "mareval_hospice": {
+     "poses": 1,
+     "lod1": "art/export/carte/mareval_ville/mareval_hospice_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_hospice_LOD2.glb"
+    },
+    "mareval_maison_09_voilerie": {
+     "poses": 11,
+     "lod1": "art/export/carte/mareval_ville/mareval_maison_09_voilerie_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_maison_09_voilerie_LOD2.glb"
+    },
+    "mareval_maison_10_lanternes": {
+     "poses": 12,
+     "lod1": "art/export/carte/mareval_ville/mareval_maison_10_lanternes_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_maison_10_lanternes_LOD2.glb"
+    },
+    "mareval_maison_11_saleur": {
+     "poses": 12,
+     "lod1": "art/export/carte/mareval_ville/mareval_maison_11_saleur_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_maison_11_saleur_LOD2.glb"
+    },
+    "mareval_maison_12_escalier": {
+     "poses": 12,
+     "lod1": "art/export/carte/mareval_ville/mareval_maison_12_escalier_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_maison_12_escalier_LOD2.glb"
+    },
+    "mareval_maison_13_herboriste": {
+     "poses": 11,
+     "lod1": "art/export/carte/mareval_ville/mareval_maison_13_herboriste_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_maison_13_herboriste_LOD2.glb"
+    },
+    "mareval_maison_14_boulange": {
+     "poses": 3,
+     "lod1": "art/export/carte/mareval_ville/mareval_maison_14_boulange_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_maison_14_boulange_LOD2.glb"
+    },
+    "mareval_maison_15_tonnelier": {
+     "poses": 13,
+     "lod1": "art/export/carte/mareval_ville/mareval_maison_15_tonnelier_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_maison_15_tonnelier_LOD2.glb"
+    },
+    "mareval_maison_16_tourelle": {
+     "poses": 12,
+     "lod1": "art/export/carte/mareval_ville/mareval_maison_16_tourelle_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_maison_16_tourelle_LOD2.glb"
+    },
+    "mareval_maison_17_galerie": {
+     "poses": 11,
+     "lod1": "art/export/carte/mareval_ville/mareval_maison_17_galerie_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_maison_17_galerie_LOD2.glb"
+    },
+    "mareval_maison_18_mareyeur": {
+     "poses": 3,
+     "lod1": "art/export/carte/mareval_ville/mareval_maison_18_mareyeur_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_maison_18_mareyeur_LOD2.glb"
+    },
+    "mareval_maison_19_tisserande": {
+     "poses": 3,
+     "lod1": "art/export/carte/mareval_ville/mareval_maison_19_tisserande_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_maison_19_tisserande_LOD2.glb"
+    },
+    "mareval_maison_1_redents": {
+     "poses": 11,
+     "lod1": "art/export/carte/cote_port/mareval_maison_1_redents_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/mareval_maison_1_redents_LOD2.glb"
+    },
+    "mareval_maison_20_pignons_jumeaux": {
+     "poses": 10,
+     "lod1": "art/export/carte/mareval_ville/mareval_maison_20_pignons_jumeaux_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_maison_20_pignons_jumeaux_LOD2.glb"
+    },
+    "mareval_maison_2_ardoise": {
+     "poses": 12,
+     "lod1": "art/export/carte/cote_port/mareval_maison_2_ardoise_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/mareval_maison_2_ardoise_LOD2.glb"
+    },
+    "mareval_maison_3_accastilleur": {
+     "poses": 3,
+     "lod1": "art/export/carte/cote_port/mareval_maison_3_accastilleur_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/mareval_maison_3_accastilleur_LOD2.glb"
+    },
+    "mareval_maison_4_poupe": {
+     "poses": 11,
+     "lod1": "art/export/carte/cote_port/mareval_maison_4_poupe_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/mareval_maison_4_poupe_LOD2.glb"
+    },
+    "mareval_maison_5_tilda": {
+     "poses": 3,
+     "lod1": "art/export/carte/cote_port/mareval_maison_5_tilda_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/mareval_maison_5_tilda_LOD2.glb"
+    },
+    "mareval_maison_6_vigie": {
+     "poses": 11,
+     "lod1": "art/export/carte/cote_port/mareval_maison_6_vigie_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/mareval_maison_6_vigie_LOD2.glb"
+    },
+    "mareval_maison_7_passage": {
+     "poses": 14,
+     "lod1": "art/export/carte/cote_port/mareval_maison_7_passage_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/mareval_maison_7_passage_LOD2.glb"
+    },
+    "mareval_maison_8_flotte": {
+     "poses": 11,
+     "lod1": "art/export/carte/cote_port/mareval_maison_8_flotte_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/mareval_maison_8_flotte_LOD2.glb"
+    },
+    "mareval_maison_oreline": {
+     "poses": 1,
+     "lod1": "art/export/carte/mareval_ville/mareval_maison_oreline_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_maison_oreline_LOD2.glb"
+    },
+    "mareval_poste_de_garde": {
+     "poses": 1,
+     "lod1": "art/export/carte/mareval_ville/mareval_poste_de_garde_LOD1.glb",
+     "lod2": "art/export/carte/mareval_ville/mareval_poste_de_garde_LOD2.glb"
+    },
+    "mur_soutenement": {
+     "poses": 18,
+     "lod1": "art/export/carte/ouvrages/mur_soutenement_LOD1.glb",
+     "lod2": null
+    },
+    "parapet": {
+     "poses": 16,
+     "lod1": "art/export/carte/ouvrages/parapet_LOD1.glb",
+     "lod2": null
+    },
+    "pont_festival": {
+     "poses": 1,
+     "lod1": "art/export/carte/val_daube_route/pont_festival_LOD1.glb",
+     "lod2": "art/export/carte/val_daube_route/pont_festival_LOD2.glb"
+    },
+    "poteau_indicateur": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_ville/poteau_indicateur_LOD1.glb",
+     "lod2": null
+    },
+    "quai_cale": {
+     "poses": 1,
+     "lod1": "art/export/carte/cote_port/quai_cale_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/quai_cale_LOD2.glb"
+    },
+    "quai_coin": {
+     "poses": 4,
+     "lod1": "art/export/carte/cote_port/quai_coin_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/quai_coin_LOD2.glb"
+    },
+    "quai_droit": {
+     "poses": 9,
+     "lod1": "art/export/carte/cote_port/quai_droit_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/quai_droit_LOD2.glb"
+    },
+    "quai_escalier": {
+     "poses": 3,
+     "lod1": "art/export/carte/cote_port/quai_escalier_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/quai_escalier_LOD2.glb"
+    },
+    "semaphore_indicateur": {
+     "poses": 2,
+     "lod1": "art/export/carte/cote_port/semaphore_indicateur_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/semaphore_indicateur_LOD2.glb"
+    },
+    "semaphore_regulateur": {
+     "poses": 1,
+     "lod1": "art/export/carte/cote_port/semaphore_regulateur_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/semaphore_regulateur_LOD2.glb"
+    },
+    "semaphore_tour": {
+     "poses": 1,
+     "lod1": "art/export/carte/cote_port/semaphore_tour_LOD1.glb",
+     "lod2": "art/export/carte/cote_port/semaphore_tour_LOD2.glb"
+    },
+    "sloop_peche": {
+     "poses": 1,
+     "lod1": "art/export/carte/navires/sloop_peche_LOD1.glb",
+     "lod2": "art/export/carte/navires/sloop_peche_LOD2.glb"
+    },
+    "tas_de_bois": {
+     "poses": 2,
+     "lod1": "art/export/carte/mobilier_ville/tas_de_bois_LOD1.glb",
+     "lod2": null
+    },
+    "tonneaux_caisses": {
+     "poses": 11,
+     "lod1": "art/export/carte/mobilier_ville/tonneaux_caisses_LOD1.glb",
+     "lod2": null
+    },
+    "trois_mats_passeurs": {
+     "poses": 1,
+     "lod1": "art/export/carte/navires/trois_mats_passeurs_LOD1.glb",
+     "lod2": "art/export/carte/navires/trois_mats_passeurs_LOD2.glb"
+    }
+   },
+   "sans_lod": [
+    "pile_de_sacs",
+    "quai_nu"
+   ],
+   "hors_manifeste": []
+  },
+  "selvent": {
+   "envoi": {
+    "Arbre_saule_tetard_02": {
+     "poses": 10,
+     "lod1": "art/export/carte/arbres_a/Arbre_saule_tetard_02_LOD1.glb",
+     "lod2": null
+    },
+    "acacia_parasol_a": {
+     "poses": 88,
+     "lod1": "art/export/carte/steppe_desert/acacia_parasol_a_LOD1.glb",
+     "lod2": "art/export/carte/steppe_desert/acacia_parasol_a_LOD2.glb"
+    },
+    "acacia_parasol_d": {
+     "poses": 26,
+     "lod1": "art/export/carte/steppe_desert/acacia_parasol_d_LOD1.glb",
+     "lod2": "art/export/carte/steppe_desert/acacia_parasol_d_LOD2.glb"
+    },
+    "auberge_des_essieux": {
+     "poses": 1,
+     "lod1": "art/export/carte/selvent/auberge_des_essieux_LOD1.glb",
+     "lod2": "art/export/carte/selvent/auberge_des_essieux_LOD2.glb"
+    },
+    "brise_vent_droit": {
+     "poses": 5,
+     "lod1": "art/export/carte/ouvrages/brise_vent_droit_LOD1.glb",
+     "lod2": null
+    },
+    "brise_vent_gauche": {
+     "poses": 10,
+     "lod1": "art/export/carte/ouvrages/brise_vent_gauche_LOD1.glb",
+     "lod2": null
+    },
+    "brise_vent_milieu": {
+     "poses": 10,
+     "lod1": "art/export/carte/ouvrages/brise_vent_milieu_LOD1.glb",
+     "lod2": null
+    },
+    "cale_de_yourte": {
+     "poses": 309,
+     "lod1": "art/export/carte/ouvrages/cale_de_yourte_LOD1.glb",
+     "lod2": null
+    },
+    "chariot_cousu": {
+     "poses": 1,
+     "lod1": "art/export/carte/selvent/chariot_cousu_LOD1.glb",
+     "lod2": "art/export/carte/selvent/chariot_cousu_LOD2.glb"
+    },
+    "forge_de_la_khane": {
+     "poses": 1,
+     "lod1": "art/export/carte/selvent/forge_de_la_khane_LOD1.glb",
+     "lod2": "art/export/carte/selvent/forge_de_la_khane_LOD2.glb"
+    },
+    "foyer_marmite": {
+     "poses": 14,
+     "lod1": "art/export/carte/meubles_villes/foyer_marmite_LOD1.glb",
+     "lod2": null
+    },
+    "haras_bairek": {
+     "poses": 1,
+     "lod1": "art/export/carte/selvent/haras_bairek_LOD1.glb",
+     "lod2": "art/export/carte/selvent/haras_bairek_LOD2.glb"
+    },
+    "lanterne_bois": {
+     "poses": 82,
+     "lod1": "art/export/carte/mobilier_ville/lanterne_bois_LOD1.glb",
+     "lod2": null
+    },
+    "marche_sous_la_voile": {
+     "poses": 1,
+     "lod1": "art/export/carte/selvent/marche_sous_la_voile_LOD1.glb",
+     "lod2": "art/export/carte/selvent/marche_sous_la_voile_LOD2.glb"
+    },
+    "mat_des_rubans": {
+     "poses": 1,
+     "lod1": "art/export/carte/reperes_villes/mat_des_rubans_LOD1.glb",
+     "lod2": "art/export/carte/reperes_villes/mat_des_rubans_LOD2.glb"
+    },
+    "mat_des_rubans_pied": {
+     "poses": 1,
+     "lod1": "art/export/carte/reperes_villes/mat_des_rubans_pied_LOD1.glb",
+     "lod2": "art/export/carte/reperes_villes/mat_des_rubans_pied_LOD2.glb"
+    },
+    "mat_des_rubans_rubans_bas": {
+     "poses": 1,
+     "lod1": "art/export/carte/reperes_villes/mat_des_rubans_rubans_bas_LOD1.glb",
+     "lod2": "art/export/carte/reperes_villes/mat_des_rubans_rubans_bas_LOD2.glb"
+    },
+    "mat_des_rubans_rubans_haut": {
+     "poses": 1,
+     "lod1": "art/export/carte/reperes_villes/mat_des_rubans_rubans_haut_LOD1.glb",
+     "lod2": "art/export/carte/reperes_villes/mat_des_rubans_rubans_haut_LOD2.glb"
+    },
+    "puits_a_sec": {
+     "poses": 1,
+     "lod1": "art/export/carte/selvent/puits_a_sec_LOD1.glb",
+     "lod2": "art/export/carte/selvent/puits_a_sec_LOD2.glb"
+    },
+    "selvent_chariot_maison": {
+     "poses": 35,
+     "lod1": "art/export/carte/selvent/selvent_chariot_maison_LOD1.glb",
+     "lod2": "art/export/carte/selvent/selvent_chariot_maison_LOD2.glb"
+    },
+    "selvent_chariot_yourte": {
+     "poses": 23,
+     "lod1": "art/export/carte/selvent/selvent_chariot_yourte_LOD1.glb",
+     "lod2": "art/export/carte/selvent/selvent_chariot_yourte_LOD2.glb"
+    },
+    "selvent_enclos_clan": {
+     "poses": 19,
+     "lod1": "art/export/carte/selvent/selvent_enclos_clan_LOD1.glb",
+     "lod2": "art/export/carte/selvent/selvent_enclos_clan_LOD2.glb"
+    },
+    "selvent_feutrier": {
+     "poses": 12,
+     "lod1": "art/export/carte/selvent/selvent_feutrier_LOD1.glb",
+     "lod2": "art/export/carte/selvent/selvent_feutrier_LOD2.glb"
+    },
+    "selvent_sechoir_viande": {
+     "poses": 19,
+     "lod1": "art/export/carte/selvent/selvent_sechoir_viande_LOD1.glb",
+     "lod2": "art/export/carte/selvent/selvent_sechoir_viande_LOD2.glb"
+    },
+    "selvent_sellier": {
+     "poses": 15,
+     "lod1": "art/export/carte/selvent/selvent_sellier_LOD1.glb",
+     "lod2": "art/export/carte/selvent/selvent_sellier_LOD2.glb"
+    },
+    "selvent_tente_longue": {
+     "poses": 2,
+     "lod1": "art/export/carte/selvent/selvent_tente_longue_LOD1.glb",
+     "lod2": "art/export/carte/selvent/selvent_tente_longue_LOD2.glb"
+    },
+    "selvent_tente_noire": {
+     "poses": 22,
+     "lod1": "art/export/carte/selvent/selvent_tente_noire_LOD1.glb",
+     "lod2": "art/export/carte/selvent/selvent_tente_noire_LOD2.glb"
+    },
+    "selvent_tente_perches": {
+     "poses": 11,
+     "lod1": "art/export/carte/selvent/selvent_tente_perches_LOD1.glb",
+     "lod2": "art/export/carte/selvent/selvent_tente_perches_LOD2.glb"
+    },
+    "selvent_yourte_aieule": {
+     "poses": 31,
+     "lod1": "art/export/carte/selvent/selvent_yourte_aieule_LOD1.glb",
+     "lod2": "art/export/carte/selvent/selvent_yourte_aieule_LOD2.glb"
+    },
+    "selvent_yourte_auvent": {
+     "poses": 26,
+     "lod1": "art/export/carte/selvent/selvent_yourte_auvent_LOD1.glb",
+     "lod2": "art/export/carte/selvent/selvent_yourte_auvent_LOD2.glb"
+    },
+    "selvent_yourte_chef": {
+     "poses": 14,
+     "lod1": "art/export/carte/selvent/selvent_yourte_chef_LOD1.glb",
+     "lod2": "art/export/carte/selvent/selvent_yourte_chef_LOD2.glb"
+    },
+    "selvent_yourte_double": {
+     "poses": 5,
+     "lod1": "art/export/carte/selvent/selvent_yourte_double_LOD1.glb",
+     "lod2": "art/export/carte/selvent/selvent_yourte_double_LOD2.glb"
+    },
+    "selvent_yourte_famille": {
+     "poses": 34,
+     "lod1": "art/export/carte/selvent/selvent_yourte_famille_LOD1.glb",
+     "lod2": "art/export/carte/selvent/selvent_yourte_famille_LOD2.glb"
+    },
+    "selvent_yourte_guerrier": {
+     "poses": 21,
+     "lod1": "art/export/carte/selvent/selvent_yourte_guerrier_LOD1.glb",
+     "lod2": "art/export/carte/selvent/selvent_yourte_guerrier_LOD2.glb"
+    },
+    "tente_des_contes": {
+     "poses": 1,
+     "lod1": "art/export/carte/selvent/tente_des_contes_LOD1.glb",
+     "lod2": "art/export/carte/selvent/tente_des_contes_LOD2.glb"
+    },
+    "tente_toile_b": {
+     "poses": 1,
+     "lod1": "art/export/carte/aride/tente_toile_b_LOD1.glb",
+     "lod2": null
+    },
+    "tour_de_guet_pliante": {
+     "poses": 1,
+     "lod1": "art/export/carte/selvent/tour_de_guet_pliante_LOD1.glb",
+     "lod2": "art/export/carte/selvent/tour_de_guet_pliante_LOD2.glb"
+    },
+    "yourte_blanche": {
+     "poses": 1,
+     "lod1": "art/export/carte/selvent/yourte_blanche_LOD1.glb",
+     "lod2": "art/export/carte/selvent/yourte_blanche_LOD2.glb"
+    },
+    "yourte_du_serment": {
+     "poses": 1,
+     "lod1": "art/export/carte/selvent/yourte_du_serment_LOD1.glb",
+     "lod2": "art/export/carte/selvent/yourte_du_serment_LOD2.glb"
+    },
+    "yourte_nomade_b": {
+     "poses": 19,
+     "lod1": "art/export/carte/aride/yourte_nomade_b_LOD1.glb",
+     "lod2": null
+    }
+   },
+   "sans_lod": [],
+   "hors_manifeste": []
+  },
+  "vigile": {
+   "envoi": {
+    "abreuvoir": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier/abreuvoir_LOD1.glb",
+     "lod2": null
+    },
+    "abri_voyageur": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_ville/abri_voyageur_LOD1.glb",
+     "lod2": null
+    },
+    "bac_trempe": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_services/bac_trempe_LOD1.glb",
+     "lod2": null
+    },
+    "banc_bois": {
+     "poses": 3,
+     "lod1": "art/export/carte/mobilier/banc_bois_LOD1.glb",
+     "lod2": null
+    },
+    "charrette": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier/charrette_LOD1.glb",
+     "lod2": null
+    },
+    "enclume_forge": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_services/enclume_forge_LOD1.glb",
+     "lod2": null
+    },
+    "etabli_artisan": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_services/etabli_artisan_LOD1.glb",
+     "lod2": null
+    },
+    "etal_etoffes": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_ville/etal_etoffes_LOD1.glb",
+     "lod2": null
+    },
+    "etal_fruits": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier/etal_fruits_LOD1.glb",
+     "lod2": null
+    },
+    "etal_poteries": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_ville/etal_poteries_LOD1.glb",
+     "lod2": null
+    },
+    "foyer_forge": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_services/foyer_forge_LOD1.glb",
+     "lod2": null
+    },
+    "foyer_marmite": {
+     "poses": 3,
+     "lod1": "art/export/carte/meubles_villes/foyer_marmite_LOD1.glb",
+     "lod2": null
+    },
+    "givre_buisson": {
+     "poses": 57,
+     "lod1": "art/export/carte/arbres_cote_givre/givre_buisson_LOD1.glb",
+     "lod2": "art/export/carte/arbres_cote_givre/givre_buisson_LOD2.glb"
+    },
+    "givre_grand": {
+     "poses": 19,
+     "lod1": "art/export/carte/arbres_cote_givre/givre_grand_LOD1.glb",
+     "lod2": "art/export/carte/arbres_cote_givre/givre_grand_LOD2.glb"
+    },
+    "givre_tordu": {
+     "poses": 17,
+     "lod1": "art/export/carte/arbres_cote_givre/givre_tordu_LOD1.glb",
+     "lod2": "art/export/carte/arbres_cote_givre/givre_tordu_LOD2.glb"
+    },
+    "lanterne_bois": {
+     "poses": 88,
+     "lod1": "art/export/carte/mobilier_ville/lanterne_bois_LOD1.glb",
+     "lod2": null
+    },
+    "montee_mat_cloches_a": {
+     "poses": 1,
+     "lod1": "art/export/carte/couronne_confins/montee_mat_cloches_a_LOD1.glb",
+     "lod2": "art/export/carte/couronne_confins/montee_mat_cloches_a_LOD2.glb"
+    },
+    "montee_mat_cloches_b": {
+     "poses": 2,
+     "lod1": "art/export/carte/couronne_confins/montee_mat_cloches_b_LOD1.glb",
+     "lod2": "art/export/carte/couronne_confins/montee_mat_cloches_b_LOD2.glb"
+    },
+    "panneau_affichage": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_ville/panneau_affichage_LOD1.glb",
+     "lod2": null
+    },
+    "poteau_indicateur": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier_ville/poteau_indicateur_LOD1.glb",
+     "lod2": null
+    },
+    "puits_couvert": {
+     "poses": 1,
+     "lod1": "art/export/carte/mobilier/puits_couvert_LOD1.glb",
+     "lod2": null
+    },
+    "sapin_neige_grand": {
+     "poses": 67,
+     "lod1": "art/export/carte/coniferes/sapin_neige_grand_LOD1.glb",
+     "lod2": "art/export/carte/coniferes/sapin_neige_grand_LOD2.glb"
+    },
+    "sapin_neige_petit": {
+     "poses": 80,
+     "lod1": "art/export/carte/coniferes/sapin_neige_petit_LOD1.glb",
+     "lod2": "art/export/carte/coniferes/sapin_neige_petit_LOD2.glb"
+    },
+    "tas_de_bois": {
+     "poses": 23,
+     "lod1": "art/export/carte/mobilier_ville/tas_de_bois_LOD1.glb",
+     "lod2": null
+    },
+    "tente_toile_b": {
+     "poses": 1,
+     "lod1": "art/export/carte/aride/tente_toile_b_LOD1.glb",
+     "lod2": null
+    },
+    "tonneaux_caisses": {
+     "poses": 2,
+     "lod1": "art/export/carte/mobilier_ville/tonneaux_caisses_LOD1.glb",
+     "lod2": null
+    },
+    "vigile_bains_vapeur": {
+     "poses": 1,
+     "lod1": "art/export/carte/couronne_confins/vigile_bains_vapeur_LOD1.glb",
+     "lod2": "art/export/carte/couronne_confins/vigile_bains_vapeur_LOD2.glb"
+    },
+    "vigile_galerie_droite": {
+     "poses": 2,
+     "lod1": "art/export/carte/couronne_confins/vigile_galerie_droite_LOD1.glb",
+     "lod2": "art/export/carte/couronne_confins/vigile_galerie_droite_LOD2.glb"
+    },
+    "vigile_galerie_escalier": {
+     "poses": 1,
+     "lod1": "art/export/carte/couronne_confins/vigile_galerie_escalier_LOD1.glb",
+     "lod2": "art/export/carte/couronne_confins/vigile_galerie_escalier_LOD2.glb"
+    },
+    "vigile_maison_1_foyer": {
+     "poses": 14,
+     "lod1": "art/export/carte/couronne_confins/vigile_maison_1_foyer_LOD1.glb",
+     "lod2": "art/export/carte/couronne_confins/vigile_maison_1_foyer_LOD2.glb"
+    },
+    "vigile_maison_2_tisserande": {
+     "poses": 14,
+     "lod1": "art/export/carte/couronne_confins/vigile_maison_2_tisserande_LOD1.glb",
+     "lod2": "art/export/carte/couronne_confins/vigile_maison_2_tisserande_LOD2.glb"
+    },
+    "vigile_maison_3_tourelle": {
+     "poses": 15,
+     "lod1": "art/export/carte/couronne_confins/vigile_maison_3_tourelle_LOD1.glb",
+     "lod2": "art/export/carte/couronne_confins/vigile_maison_3_tourelle_LOD2.glb"
+    },
+    "vigile_maison_4_croupe": {
+     "poses": 18,
+     "lod1": "art/export/carte/couronne_confins/vigile_maison_4_croupe_LOD1.glb",
+     "lod2": "art/export/carte/couronne_confins/vigile_maison_4_croupe_LOD2.glb"
+    },
+    "vigile_maison_5_en_l": {
+     "poses": 13,
+     "lod1": "art/export/carte/couronne_confins/vigile_maison_5_en_l_LOD1.glb",
+     "lod2": "art/export/carte/couronne_confins/vigile_maison_5_en_l_LOD2.glb"
+    },
+    "vigile_maison_6_caves": {
+     "poses": 15,
+     "lod1": "art/export/carte/couronne_confins/vigile_maison_6_caves_LOD1.glb",
+     "lod2": "art/export/carte/couronne_confins/vigile_maison_6_caves_LOD2.glb"
+    },
+    "vigile_maison_7_doyenne": {
+     "poses": 16,
+     "lod1": "art/export/carte/couronne_confins/vigile_maison_7_doyenne_LOD1.glb",
+     "lod2": "art/export/carte/couronne_confins/vigile_maison_7_doyenne_LOD2.glb"
+    },
+    "vigile_maison_soins_lunne": {
+     "poses": 1,
+     "lod1": "art/export/carte/couronne_confins/vigile_maison_soins_lunne_LOD1.glb",
+     "lod2": "art/export/carte/couronne_confins/vigile_maison_soins_lunne_LOD2.glb"
+    },
+    "vigile_poste_veilleurs": {
+     "poses": 1,
+     "lod1": "art/export/carte/couronne_confins/vigile_poste_veilleurs_LOD1.glb",
+     "lod2": "art/export/carte/couronne_confins/vigile_poste_veilleurs_LOD2.glb"
+    }
+   },
+   "sans_lod": [],
+   "hors_manifeste": []
+  }
+ },
+ "gain_mareval": {
+  "1.0": {
+   "quai devant la criée": [
+    1385552,
+    375067
+   ],
+   "arrivée par la route": [
+    1812404,
+    462792
+   ],
+   "quai sud": [
+    1877319,
+    412983
+   ],
+   "quai nord": [
+    1609675,
+    397696
+   ],
+   "rue haute": [
+    1613006,
+    442149
+   ]
+  },
+  "0.5": {
+   "quai devant la criée": [
+    1385552,
+    245075
+   ],
+   "arrivée par la route": [
+    1812404,
+    333768
+   ],
+   "quai sud": [
+    1877319,
+    306576
+   ],
+   "quai nord": [
+    1609675,
+    299279
+   ],
+   "rue haute": [
+    1613006,
+    306441
+   ]
+  }
+ }
+}

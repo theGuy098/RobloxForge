@@ -135,9 +135,18 @@ def par_nom(liste, nom):
     return next(p for p in liste if p.nom == nom)
 
 
+NATUREL = json.loads((ENVOI / "mareval_nat.json").read_text(encoding="utf-8"))
+
+
+def eau_naturelle(x, z):
+    """Eau du relief d'avant la ville : les tests de l'histoire (CarteRelief) ne connaissent que celui-là."""
+    i, j = int((x - NATUREL["x0"]) // 4), int((z - NATUREL["z0"]) // 4)
+    return NATUREL["eaux"][j * NATUREL["w"] + i] != -99999
+
+
 def libre(x, z, L, sol, eau, vu, marge, pris):
     j, i = ij(x, z)
-    if eau[j, i] or not vu[j, i] or any(math.dist((x, z), q) < 9 for q in pris):
+    if eau_naturelle(x, z) or eau[j, i] or not vu[j, i] or any(math.dist((x, z), q) < 9 for q in pris):
         return False
     coin = sol[j - 2:j + 3, i - 2:i + 3]
     if coin.max() - coin.min() > 1.0:
@@ -172,7 +181,7 @@ def propositions(L, sol, eau, vu):
         ("port_de_mareval_capitaine", porte.get("capitainerie", capitainerie.monde(0, 20)), 5),
         ("voiture_du_quai", criee.monde(34, criee.f["emprise"][3] + 2), 5),
         ("port_marin", criee.monde(-40, criee.f["emprise"][3] + 12), 5),
-        ("port_de_mareval_pecheuse", [float(v) for v in cp.Q.point(300, 8)[0]], 5),
+        ("port_de_mareval_pecheuse", (-27712, 976), 5),  # au sud : le quai plus près de la passe est dans l'eau d'avant la ville
         ("port_de_mareval_gardien", criee.monde(48, criee.f["emprise"][3] + 2), 5),  # il descend de la voiture
     ]
     sortie, pris = {}, []
