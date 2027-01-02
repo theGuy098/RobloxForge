@@ -1,0 +1,290 @@
+{
+ "batiments_par_quartier": {
+  "portes": 90,
+  "grand_marche": 341,
+  "enclumes": 183,
+  "faubourg_sud": 71,
+  "faubourg_nord": 89,
+  "savoirs": 267,
+  "quais": 98,
+  "tisserands": 131,
+  "ville_basse": 177,
+  "lices": 128,
+  "colline": 206,
+  "vieille_ville": 112
+ },
+ "total": 1893,
+ "ecartes_du_plan_de_studio": {
+  "portes": {
+   "pente": 18,
+   "place": 8,
+   "porte": 1
+  },
+  "grand_marche": {
+   "place": 29
+  },
+  "enclumes": {
+   "place": 26
+  },
+  "faubourg_sud": {
+   "place": 10
+  },
+  "faubourg_nord": {
+   "place": 14
+  }
+ },
+ "portes": [
+  "porte_sud : (-743, 234.7, 1960) lacet 34, dénivelé sous la chaussée 2.4, 0 pièces de muraille",
+  "porte_nord : (-957, 101.9, -3763) lacet 158, dénivelé sous la chaussée 0.4, 8 pièces de muraille",
+  "porte_ouest : (-3946, 114.8, -459) lacet -107, dénivelé sous la chaussée 0.5, 6 pièces de muraille"
+ ],
+ "grands_modeles": 29,
+ "chemins_studs": {
+  "grand_marche - carrefour": 710,
+  "grand_marche - savoirs": 1508,
+  "grand_marche - enclumes": 2676,
+  "grand_marche - faubourg_nord": 886,
+  "faubourg_nord - faubourg_sud": 558,
+  "faubourg_sud - portes": 640,
+  "portes - porte_sud": 1013,
+  "savoirs - porte_nord": 1935,
+  "savoirs - quais": 4858,
+  "enclumes - porte_ouest": 1455,
+  "enclumes - tisserands": 1883,
+  "tisserands - ville_basse": 1482,
+  "ville_basse - portes": 4063,
+  "grand_marche - lices": 2519,
+  "lices - colline": 1982,
+  "colline - vieille_ville": 1565,
+  "vieille_ville - grand_marche": 3024
+ },
+ "meubles": 736,
+ "arbres": 1305,
+ "pieces": 8939,
+ "marches": 2565,
+ "triangles_vus": {
+  "portes": 332942,
+  "grand_marche": 320867,
+  "enclumes": 242429,
+  "faubourg_sud": 387780,
+  "faubourg_nord": 388524,
+  "savoirs": 157501,
+  "quais": 114243,
+  "tisserands": 119551,
+  "ville_basse": 114207,
+  "lices": 88670,
+  "colline": 171838,
+  "vieille_ville": 111228,
+  "porte_sud": 326200,
+  "porte_nord": 29857,
+  "porte_ouest": 96132
+ },
+ "reperes": {
+  "registre_de_la_porte": [
+   -786.0,
+   232.0,
+   1918.0
+  ],
+  "grand_portrait": [
+   -697.0,
+   222.7,
+   2186.0
+  ],
+  "commandante_brune": [
+   -942.0,
+   118.6,
+   -1044.0
+  ],
+  "greffiere_pelagie": [
+   -934.0,
+   118.6,
+   -1038.0
+  ],
+  "retour_c1": [
+   -942.0,
+   117.6,
+   -975.0
+  ],
+  "contrat_1": [
+   -968.0,
+   120.1,
+   -1082.0
+  ],
+  "contrat_2": [
+   -912.0,
+   122.3,
+   -1100.0
+  ],
+  "contrat_3": [
+   -874.0,
+   120.5,
+   -1064.0
+  ],
+  "lanterne_oubliee": [
+   -1200.0,
+   115.9,
+   -790.0
+  ],
+  "boutique_discrete": [
+   -1160.0,
+   115.5,
+   -800.0
+  ],
+  "sans_sceau": [
+   -1180.0,
+   116.3,
+   -820.0
+  ],
+  "coffre": [
+   -690.0,
+   120.8,
+   -490.0
+  ],
+  "passeur": [
+   -748.0,
+   86.4,
+   1444.0
+  ],
+  "poste": [
+   -776.0,
+   86.0,
+   1438.0
+  ],
+  "porte_sud": [
+   -768.3,
+   232.8,
+   1922.2
+  ],
+  "porte_nord": [
+   -973.5,
+   102.6,
+   -3721.5
+  ],
+  "porte_ouest": [
+   -3903.4,
+   115.5,
+   -445.7
+  ],
+  "halle_des_echos": [
+   -677.9,
+   121.4,
+   -477.9
+  ],
+  "corps_de_garde": [
+   -814.2,
+   249.2,
+   1968.1
+  ],
+  "bureau_inscription": [
+   -791.8,
+   255.7,
+   2020.1
+  ],
+  "aureval_habitant_verane": [
+   -832.0,
+   125.0,
+   -1939.0
+  ],
+  "aureval_donneur_sol": [
+   -2760.0,
+   118.2,
+   -838.0
+  ],
+  "aureval_marchand_reis": [
+   -730.0,
+   119.3,
+   -478.0
+  ],
+  "aureval_passeur_ilda": [
+   -770.0,
+   85.7,
+   1446.0
+  ],
+  "aureval_personne": [
+   -1184.0,
+   116.1,
+   -826.0
+  ],
+  "ascenseur_guildes": [
+   -3800.0,
+   52.5,
+   -5368.0
+  ],
+  "salon_des_guildes": [
+   -3818.0,
+   52.5,
+   -5366.0
+  ]
+ },
+ "manques": [],
+ "sol_tour": 51.5,
+ "pentes_troncons_plus_de_27_degres_max": {
+  "portes": [
+   328,
+   8,
+   46
+  ],
+  "grand_marche": [
+   868,
+   0,
+   7
+  ],
+  "enclumes": [
+   497,
+   0,
+   9
+  ],
+  "faubourg_sud": [
+   194,
+   0,
+   7
+  ],
+  "faubourg_nord": [
+   218,
+   0,
+   8
+  ],
+  "savoirs": [
+   347,
+   0,
+   8
+  ],
+  "quais": [
+   184,
+   0,
+   7
+  ],
+  "tisserands": [
+   179,
+   0,
+   7
+  ],
+  "ville_basse": [
+   260,
+   0,
+   23
+  ],
+  "lices": [
+   229,
+   0,
+   16
+  ],
+  "colline": [
+   230,
+   0,
+   6
+  ],
+  "vieille_ville": [
+   181,
+   0,
+   3
+  ],
+  "commun": [
+   626,
+   2,
+   32
+  ]
+ },
+ "socles_studs_max": 10.1,
+ "fautes": []
+}
