@@ -145,7 +145,8 @@ function RewardFlow.creditConsumables(
 	stock: { [string]: number }?,
 	grants: { [string]: number },
 	known: { [string]: boolean }
-): ({ [string]: number }, { string })
+): ({ [string]: number }, { string }, { [string]: number })
+	local cut: { [string]: number } = {}
 	-- Copie superficielle : les valeurs sont des nombres, le stock reçu reste donc intact.
 	local result: { [string]: number } = table.clone(stock or {})
 	local refused: { string } = {}
@@ -159,10 +160,14 @@ function RewardFlow.creditConsumables(
 		if known[id] ~= true or not valid then
 			table.insert(refused, id)
 		else
-			result[id] = math.min((result[id] or 0) + count, RewardFlow.MAX_STOCK)
+			local wanted = (result[id] or 0) + count
+			result[id] = math.min(wanted, RewardFlow.MAX_STOCK)
+			if wanted > RewardFlow.MAX_STOCK then
+				cut[id] = wanted - RewardFlow.MAX_STOCK
+			end
 		end
 	end
-	return result, refused
+	return result, refused, cut
 end
 
 return RewardFlow

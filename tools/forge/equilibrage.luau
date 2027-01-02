@@ -47,8 +47,9 @@ local function combat(effets, ennemis, vieEnCoups, cadence, part)
 			local avant = vivants
 			for e = 1, ennemis do
 				if vies[e] > 0 then
-					vies[e] -= unites
-						* if premier then 1 + critique * (Balance.critical.multiplier - 1) else 1
+					vies[e] -= unites * if premier
+						then 1 + critique * (Balance.critical.multiplier - 1)
+						else 1
 					premier = false
 					if vies[e] <= 0 then
 						vivants -= 1
@@ -104,8 +105,7 @@ local function situations(effets)
 	local usure = 10 * 6 * effets.usure
 	local cout = usure / AtelierData.repair.pointsPerHour * REVENU
 	local sortie = rythme(1, vie, part) / rythme(1, vie, 0) * (REVENU * 1 - cout)
-	local vente = effets.vente
-	return { seul = chasse, groupe = rythme(3, vie, part), colosse = survie(), sortie = sortie * 1, vente = vente }
+	return { seul = chasse, groupe = rythme(3, vie, part), colosse = survie(), sortie = sortie * 1 }
 end
 
 -- Valeur de cinq points de plus dans une seule qualité, situation par situation (100 = neutre) : sert à régler `effets`.
@@ -121,7 +121,7 @@ function Equilibrage.sensibilite()
 	return out
 end
 
-Equilibrage.situations = { "seul", "groupe", "colosse", "sortie", "vente" }
+Equilibrage.situations = { "seul", "groupe", "colosse", "sortie" }
 
 -- Toutes les suites de choix possibles avec ce sac. Renvoie la liste { decisions, points, notes (100 = neutre) }.
 function Equilibrage.toutes(materials, feux)
@@ -182,7 +182,9 @@ local function affiche(titre, liste)
 	print("situation  meilleure  moins bonne  meilleure lame")
 	for _, nom in Equilibrage.situations do
 		table.sort(liste, function(a, b)
-			return if a.notes[nom] ~= b.notes[nom] then a.notes[nom] > b.notes[nom] else a.cle < b.cle
+			return if a.notes[nom] ~= b.notes[nom]
+				then a.notes[nom] > b.notes[nom]
+				else a.cle < b.cle
 		end)
 		local d = liste[1]
 		print(
@@ -191,7 +193,18 @@ local function affiche(titre, liste)
 				nom,
 				d.notes[nom],
 				liste[#liste].notes[nom],
-				table.concat({ d.decisions.coeur, d.decisions.manche, d.decisions.chauffe, d.decisions.frappe, d.decisions.feu, d.decisions.plongee, d.decisions.finition }, " "),
+				table.concat(
+					{
+						d.decisions.coeur,
+						d.decisions.manche,
+						d.decisions.chauffe,
+						d.decisions.frappe,
+						d.decisions.feu,
+						d.decisions.plongee,
+						d.decisions.finition,
+					},
+					" "
+				),
 				d.cle,
 				Equilibrage.moyenne(d.notes)
 			)
@@ -202,10 +215,13 @@ local function affiche(titre, liste)
 		local m = Equilibrage.moyenne(lame.notes)
 		bas, haut = math.min(bas, m), math.max(haut, m)
 	end
-	print(string.format("moyenne des cinq situations : de %.1f à %.1f", bas, haut))
+	print(string.format("moyenne des quatre situations : de %.1f à %.1f", bas, haut))
 end
 
-if string.find(process.args[1] or "", "affiche") or debug.info(1, "s"):find("equilibrage") and process.args[1] == nil then
+if
+	string.find(process.args[1] or "", "affiche")
+	or debug.info(1, "s"):find("equilibrage") and process.args[1] == nil
+then
 	print("Cinq points de plus dans une seule qualité :")
 	for qualite, notes in Equilibrage.sensibilite() do
 		local ligne = string.format("%-10s", qualite)
@@ -214,7 +230,10 @@ if string.find(process.args[1] or "", "affiche") or debug.info(1, "s"):find("equ
 		end
 		print(ligne)
 	end
-	affiche("Première forge (fer et bois, eau)", Equilibrage.toutes({ fer_brut = 8, bois_cendre = 4 }))
+	affiche(
+		"Première forge (fer et bois, eau)",
+		Equilibrage.toutes({ fer_brut = 8, bois_cendre = 4 })
+	)
 end
 
 return Equilibrage

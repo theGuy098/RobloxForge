@@ -2,6 +2,7 @@
 -- Fonte d'un objet (logique pure, PD §15.6) : il disparaît et rend 30 à 50 % de ses matériaux. Les
 -- fourchettes sont annoncées avant. Ni un objet porté ni un objet d'histoire ne se fondent.
 
+local DataSchema = require("./DataSchema")
 local AtelierData = require("../data/AtelierData")
 local ForgeGestesData = require("../data/ForgeGestesData")
 local ItemHistory = require("./ItemHistory")
@@ -88,8 +89,15 @@ function Melt.apply(
 	if isEquipped(data, itemId) then
 		return nil, "equipped"
 	end
+	local quote = Melt.quote(item, kind, data.forgeLevel)
+	-- Refus avant de détruire l'objet si le meilleur tirage dépassait le plafond d'une pile.
+	for _, entry in quote do
+		if (data.materials[entry.material] or 0) + entry.max > DataSchema.LIMITS.counter then
+			return nil, "stack_full"
+		end
+	end
 	local gained: { [string]: number } = {}
-	for _, entry in Melt.quote(item, kind, data.forgeLevel) do
+	for _, entry in quote do
 		local count = entry.min + math.floor(rng() * (entry.max - entry.min + 1))
 		gained[entry.material] = math.min(count, entry.max)
 	end

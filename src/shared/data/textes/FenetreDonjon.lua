@@ -1,0 +1,36 @@
+--!strict
+-- Textes de la fenêtre d'un donjon (français et anglais ensemble). %s, %d : arguments.
+return {
+	fr = {
+		fdonjon_voir = "Voir le donjon",
+		fdonjon_niveau = "Niveau %d conseillé",
+		fdonjon_groupe = "%d à %d joueurs",
+		fdonjon_groupe_toi = "ton groupe : %d",
+		fdonjon_recompenses = "Récompenses : expérience, écus, %s",
+		fdonjon_entrer = "Entrer",
+		fdonjon_entree = "On descend...",
+		fdonjon_niveau_requis = "Niveau %d requis pour ouvrir",
+		fdonjon_echec = "Pas de réponse. Réessaie.",
+		fdonjon_quitter = "Quitter",
+		fdonjon_quitter_titre = "Quitter le donjon ?",
+		fdonjon_sortir = "Sortir (place gardée)",
+		fdonjon_abandonner = "Abandonner la descente",
+		fdonjon_rester = "Rester",
+	},
+	en = {
+		fdonjon_voir = "View dungeon",
+		fdonjon_niveau = "Recommended level %d",
+		fdonjon_groupe = "%d to %d players",
+		fdonjon_groupe_toi = "your party: %d",
+		fdonjon_recompenses = "Rewards: experience, Écus, %s",
+		fdonjon_entrer = "Enter",
+		fdonjon_entree = "Going down...",
+		fdonjon_niveau_requis = "Level %d needed to open",
+		fdonjon_echec = "No answer. Try again.",
+		fdonjon_quitter = "Leave",
+		fdonjon_quitter_titre = "Leave the dungeon?",
+		fdonjon_sortir = "Step out (spot kept)",
+		fdonjon_abandonner = "Give up this run",
+		fdonjon_rester = "Stay",
+	},
+}

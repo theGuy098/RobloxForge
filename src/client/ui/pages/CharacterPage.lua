@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ProgressionData = require(Shared.data.ProgressionData)
+local ServerConfig = require(Shared.data.ServerConfig)
 local Strings = require(Shared.data.Strings)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
 local State = require(script.Parent.Parent.Parent.controllers.State)
@@ -89,16 +90,32 @@ function CharacterPage.build(content: ScrollingFrame)
 	local level = Theme.title(head, Strings.get("hud_level", state.level))
 	level.TextSize = 22
 	level.LayoutOrder = 1
+	-- Arbre de la marque : plus de répartition à la main, ni de réattribution ici.
+	local arbre = (ServerConfig.features :: any).arbreMarque == true and state.converti == true
 	gauge(head, state.xp / math.max(1, state.xpRequired), Theme.colors.trim, 2)
 	note(head, Strings.get("hud_xp", state.xp, state.xpRequired), 15, Theme.colors.muted).LayoutOrder =
 		3
-	local points = note(
-		head,
-		Strings.get("char_points", state.unspentPoints, state.maxPointsPerStat),
-		18,
-		if state.unspentPoints > 0 then Theme.colors.good else Theme.colors.text
-	)
-	points.LayoutOrder = 4
+	if arbre then
+		note(head, Strings.get("arbre_renvoi"), 16, Theme.colors.text).LayoutOrder = 4
+		local open = Theme.button(
+			head,
+			Strings.get("arbre_ouvrir"),
+			Theme.colors.good,
+			UDim2.new(1, 0, 0, math.max(38, FIELD_HEIGHT))
+		)
+		open.LayoutOrder = 5
+		open.Activated:Connect(function()
+			PageManager.open("arbre")
+		end)
+	else
+		note(
+			head,
+			Strings.get("char_points", state.unspentPoints, state.maxPointsPerStat),
+			18,
+			if state.unspentPoints > 0 then Theme.colors.good else Theme.colors.text
+		).LayoutOrder =
+			4
+	end
 
 	if message ~= "" then
 		local feedback = note(
@@ -122,6 +139,17 @@ function CharacterPage.build(content: ScrollingFrame)
 		label.AutomaticSize = Enum.AutomaticSize.None
 		label.TextYAlignment = Enum.TextYAlignment.Center
 		label.TextSize = 22
+
+		if arbre then
+			note(
+				box,
+				Strings.get("char_stat_value", state.values[name] or 0),
+				16,
+				Theme.colors.text
+			).LayoutOrder =
+				2
+			continue
+		end
 
 		note(
 			box,
@@ -193,6 +221,10 @@ function CharacterPage.build(content: ScrollingFrame)
 			end
 			allocate(name, math.floor(amount))
 		end)
+	end
+
+	if arbre then
+		return
 	end
 
 	local respec =

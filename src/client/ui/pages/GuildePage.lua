@@ -12,6 +12,7 @@ local ContratsData = require(Shared.data.ContratsData)
 local RangsData = require(Shared.data.RangsData)
 local Strings = require(Shared.data.Strings)
 local Textes = require(Shared.data.textes.Guilde)
+local RepereTextes = require(Shared.data.textes.ServicesVille)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
 local PageManager = require(script.Parent.Parent.PageManager)
 local Theme = require(script.Parent.Parent.Theme)
@@ -277,6 +278,16 @@ function GuildePage.start()
 				GuildePage.open()
 			end
 		end)
+	-- L'invite est créée en français par le serveur : chaque joueur la lit dans sa langue.
+	game:GetService("ProximityPromptService").PromptShown:Connect(function(prompt: ProximityPrompt)
+		if prompt.Name == "GuildeOuvrir" then
+			local textes = if Strings.getLanguage() == "en"
+				then RepereTextes.en
+				else RepereTextes.fr
+			prompt.ActionText = textes.repere_guilde_action
+			prompt.ObjectText = textes.repere_guilde_objet
+		end
+	end)
 	RemoteClient.listen("GuildeChanged", function(payload: any)
 		if type(payload) == "table" and payload.vue ~= nil then
 			view = payload.vue

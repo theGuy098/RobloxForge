@@ -1,0 +1,283 @@
+{
+ "pieces": {
+  "visage_enfant_rieur": {
+   "categorie": "faces",
+   "tris": 1968,
+   "objets": [
+    "visage_enfant_rieur__Head__peau",
+    "visage_enfant_rieur__Head__blanc",
+    "visage_enfant_rieur__Head__yeux",
+    "visage_enfant_rieur__Head__pupille",
+    "visage_enfant_rieur__Head__cheveux",
+    "visage_enfant_rieur__Head__bouche",
+    "visage_enfant_rieur__Head__levres",
+    "visage_enfant_rieur__Head__peau_ombre"
+   ]
+  },
+  "cheveux_epis": {
+   "categorie": "hairs",
+   "tris": 708,
+   "objets": [
+    "cheveux_epis__Head__cheveux"
+   ]
+  },
+  "tenue_petit_manteau": {
+   "categorie": "outfits",
+   "tris": 3680,
+   "objets": [
+    "tenue_petit_manteau__UpperTorso__tissu1",
+    "tenue_petit_manteau__UpperTorso__tissu2",
+    "tenue_petit_manteau__UpperTorso__bois",
+    "tenue_petit_manteau__UpperTorso__cuir",
+    "tenue_petit_manteau__LowerTorso__tissu1",
+    "tenue_petit_manteau__LowerTorso__tissu2",
+    "tenue_petit_manteau__LowerTorso__cuir",
+    "tenue_petit_manteau__LowerTorso__lin",
+    "tenue_petit_manteau__LeftUpperArm__tissu1",
+    "tenue_petit_manteau__LeftLowerArm__tissu1",
+    "tenue_petit_manteau__LeftLowerArm__peau",
+    "tenue_petit_manteau__LeftLowerArm__tissu2",
+    "tenue_petit_manteau__LeftLowerArm__cuir",
+    "tenue_petit_manteau__LeftHand__peau",
+    "tenue_petit_manteau__RightUpperArm__tissu1",
+    "tenue_petit_manteau__RightLowerArm__tissu1",
+    "tenue_petit_manteau__RightLowerArm__peau",
+    "tenue_petit_manteau__RightLowerArm__tissu2",
+    "tenue_petit_manteau__RightLowerArm__cuir",
+    "tenue_petit_manteau__RightHand__peau",
+    "tenue_petit_manteau__LeftUpperLeg__tissu2",
+    "tenue_petit_manteau__LeftLowerLeg__tissu2",
+    "tenue_petit_manteau__LeftLowerLeg__cuir",
+    "tenue_petit_manteau__LeftLowerLeg__metal",
+    "tenue_petit_manteau__LeftFoot__cuir",
+    "tenue_petit_manteau__RightUpperLeg__tissu2",
+    "tenue_petit_manteau__RightLowerLeg__tissu2",
+    "tenue_petit_manteau__RightLowerLeg__cuir",
+    "tenue_petit_manteau__RightLowerLeg__metal",
+    "tenue_petit_manteau__RightFoot__cuir"
+   ]
+  },
+  "coiffe_oreilles_folles": {
+   "categorie": "hats",
+   "tris": 768,
+   "objets": [
+    "coiffe_oreilles_folles__Head__tissu1",
+    "coiffe_oreilles_folles__Head__tissu2",
+    "coiffe_oreilles_folles__Head__cuir"
+   ]
+  },
+  "acc_seau_bois": {
+   "categorie": "accessories",
+   "tris": 522,
+   "objets": [
+    "acc_seau_bois__RightHand__bois",
+    "acc_seau_bois__RightHand__metal",
+    "acc_seau_bois__RightHand__bleu"
+   ]
+  },
+  "visage_conte": {
+   "categorie": "faces",
+   "tris": 1970,
+   "objets": [
+    "visage_conte__Head__peau",
+    "visage_conte__Head__blanc",
+    "visage_conte__Head__yeux",
+    "visage_conte__Head__pupille",
+    "visage_conte__Head__cheveux",
+    "visage_conte__Head__bouche",
+    "visage_conte__Head__levres",
+    "visage_conte__Head__peau_ombre"
+   ]
+  },
+  "cheveux_ailes": {
+   "categorie": "hairs",
+   "tris": 964,
+   "objets": [
+    "cheveux_ailes__Head__cheveux",
+    "cheveux_ailes__Head__tissu2",
+    "cheveux_ailes__Head__metal"
+   ]
+  },
+  "tenue_longue_nuit": {
+   "categorie": "outfits",
+   "tris": 3682,
+   "objets": [
+    "tenue_longue_nuit__UpperTorso__tissu1",
+    "tenue_longue_nuit__UpperTorso__tissu2",
+    "tenue_longue_nuit__UpperTorso__lin",
+    "tenue_longue_nuit__LowerTorso__tissu1",
+    "tenue_longue_nuit__LowerTorso__cuir",
+    "tenue_longue_nuit__LowerTorso__tissu2",
+    "tenue_longue_nuit__LowerTorso__lin",
+    "tenue_longue_nuit__LeftUpperArm__tissu1",
+    "tenue_longue_nuit__LeftLowerArm__tissu1",
+    "tenue_longue_nuit__LeftLowerArm__peau",
+    "tenue_longue_nuit__LeftLowerArm__tissu2",
+    "tenue_longue_nuit__LeftLowerArm__lin",
+    "tenue_longue_nuit__LeftHand__peau",
+    "tenue_longue_nuit__RightUpperArm__tissu1",
+    "tenue_longue_nuit__RightLowerArm__tissu1",
+    "tenue_longue_nuit__RightLowerArm__peau",
+    "tenue_longue_nuit__RightLowerArm__tissu2",
+    "tenue_longue_nuit__RightLowerArm__lin",
+    "tenue_longue_nuit__RightHand__peau",
+    "tenue_longue_nuit__LeftUpperLeg__cuir",
+    "tenue_longue_nuit__LeftLowerLeg__cuir",
+    "tenue_longue_nuit__LeftFoot__cuir",
+    "tenue_longue_nuit__RightUpperLeg__cuir",
+    "tenue_longue_nuit__RightLowerLeg__cuir",
+    "tenue_longue_nuit__RightFoot__cuir"
+   ]
+  },
+  "coiffe_calotte_perles": {
+   "categorie": "hats",
+   "tris": 604,
+   "objets": [
+    "coiffe_calotte_perles__Head__tissu1",
+    "coiffe_calotte_perles__Head__tissu2",
+    "coiffe_calotte_perles__Head__metal",
+    "coiffe_calotte_perles__Head__rouge"
+   ]
+  },
+  "acc_viele": {
+   "categorie": "accessories",
+   "tris": 404,
+   "objets": [
+    "acc_viele__LeftHand__bois",
+    "acc_viele__LeftHand__lin",
+    "acc_viele__LeftHand__cuir",
+    "acc_viele__LeftHand__bleu"
+   ]
+  },
+  "visage_grand_vent": {
+   "categorie": "faces",
+   "tris": 1970,
+   "objets": [
+    "visage_grand_vent__Head__peau",
+    "visage_grand_vent__Head__blanc",
+    "visage_grand_vent__Head__yeux",
+    "visage_grand_vent__Head__pupille",
+    "visage_grand_vent__Head__cheveux",
+    "visage_grand_vent__Head__bouche",
+    "visage_grand_vent__Head__levres",
+    "visage_grand_vent__Head__peau_ombre"
+   ]
+  },
+  "tenue_gilet_laine": {
+   "categorie": "outfits",
+   "tris": 3680,
+   "objets": [
+    "tenue_gilet_laine__UpperTorso__lin",
+    "tenue_gilet_laine__UpperTorso__tissu2",
+    "tenue_gilet_laine__UpperTorso__tissu1",
+    "tenue_gilet_laine__UpperTorso__cuir",
+    "tenue_gilet_laine__LowerTorso__tissu2",
+    "tenue_gilet_laine__LowerTorso__lin",
+    "tenue_gilet_laine__LowerTorso__cuir",
+    "tenue_gilet_laine__LeftUpperArm__tissu1",
+    "tenue_gilet_laine__LeftLowerArm__peau",
+    "tenue_gilet_laine__LeftLowerArm__tissu1",
+    "tenue_gilet_laine__LeftLowerArm__cuir",
+    "tenue_gilet_laine__LeftHand__peau",
+    "tenue_gilet_laine__RightUpperArm__tissu1",
+    "tenue_gilet_laine__RightLowerArm__peau",
+    "tenue_gilet_laine__RightLowerArm__tissu1",
+    "tenue_gilet_laine__RightLowerArm__cuir",
+    "tenue_gilet_laine__RightHand__peau",
+    "tenue_gilet_laine__LeftUpperLeg__tissu2",
+    "tenue_gilet_laine__LeftLowerLeg__tissu2",
+    "tenue_gilet_laine__LeftLowerLeg__cuir",
+    "tenue_gilet_laine__LeftLowerLeg__metal",
+    "tenue_gilet_laine__LeftFoot__cuir",
+    "tenue_gilet_laine__RightUpperLeg__tissu2",
+    "tenue_gilet_laine__RightLowerLeg__tissu2",
+    "tenue_gilet_laine__RightLowerLeg__cuir",
+    "tenue_gilet_laine__RightLowerLeg__metal",
+    "tenue_gilet_laine__RightFoot__cuir"
+   ]
+  },
+  "coiffe_bord_roule": {
+   "categorie": "hats",
+   "tris": 768,
+   "objets": [
+    "coiffe_bord_roule__Head__lin",
+    "coiffe_bord_roule__Head__tissu2",
+    "coiffe_bord_roule__Head__cuir",
+    "coiffe_bord_roule__Head__rouge",
+    "coiffe_bord_roule__Head__bois"
+   ]
+  },
+  "acc_selle_epaule": {
+   "categorie": "accessories",
+   "tris": 550,
+   "objets": [
+    "acc_selle_epaule__UpperTorso__tissu2",
+    "acc_selle_epaule__UpperTorso__lin",
+    "acc_selle_epaule__UpperTorso__cuir",
+    "acc_selle_epaule__UpperTorso__bois",
+    "acc_selle_epaule__UpperTorso__metal"
+   ]
+  },
+  "visage_paix_fatiguee": {
+   "categorie": "faces",
+   "tris": 1969,
+   "objets": [
+    "visage_paix_fatiguee__Head__peau",
+    "visage_paix_fatiguee__Head__blanc",
+    "visage_paix_fatiguee__Head__yeux",
+    "visage_paix_fatiguee__Head__pupille",
+    "visage_paix_fatiguee__Head__cheveux",
+    "visage_paix_fatiguee__Head__peau_ombre",
+    "visage_paix_fatiguee__Head__bouche",
+    "visage_paix_fatiguee__Head__levres"
+   ]
+  },
+  "cheveux_chignon_aiguilles": {
+   "categorie": "hairs",
+   "tris": 964,
+   "objets": [
+    "cheveux_chignon_aiguilles__Head__cheveux",
+    "cheveux_chignon_aiguilles__Head__bois",
+    "cheveux_chignon_aiguilles__Head__metal"
+   ]
+  },
+  "tenue_chale_cendre": {
+   "categorie": "outfits",
+   "tris": 3680,
+   "objets": [
+    "tenue_chale_cendre__UpperTorso__tissu1",
+    "tenue_chale_cendre__UpperTorso__tissu2",
+    "tenue_chale_cendre__UpperTorso__metal",
+    "tenue_chale_cendre__LowerTorso__tissu1",
+    "tenue_chale_cendre__LowerTorso__cuir",
+    "tenue_chale_cendre__LowerTorso__tissu2",
+    "tenue_chale_cendre__LeftUpperArm__tissu1",
+    "tenue_chale_cendre__LeftLowerArm__peau",
+    "tenue_chale_cendre__LeftLowerArm__tissu1",
+    "tenue_chale_cendre__LeftHand__peau",
+    "tenue_chale_cendre__RightUpperArm__tissu1",
+    "tenue_chale_cendre__RightLowerArm__peau",
+    "tenue_chale_cendre__RightLowerArm__tissu1",
+    "tenue_chale_cendre__RightHand__peau",
+    "tenue_chale_cendre__LeftUpperLeg__cuir",
+    "tenue_chale_cendre__LeftLowerLeg__cuir",
+    "tenue_chale_cendre__LeftLowerLeg__metal",
+    "tenue_chale_cendre__LeftFoot__cuir",
+    "tenue_chale_cendre__RightUpperLeg__cuir",
+    "tenue_chale_cendre__RightLowerLeg__cuir",
+    "tenue_chale_cendre__RightLowerLeg__metal",
+    "tenue_chale_cendre__RightFoot__cuir"
+   ]
+  },
+  "acc_lanterne_felee": {
+   "categorie": "accessories",
+   "tris": 358,
+   "objets": [
+    "acc_lanterne_felee__RightHand__metal",
+    "acc_lanterne_felee__RightHand__flamme",
+    "acc_lanterne_felee__RightHand__bleu",
+    "acc_lanterne_felee__RightHand__bois"
+   ]
+  }
+ }
+}

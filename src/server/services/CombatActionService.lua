@@ -10,6 +10,7 @@ local RunService = game:GetService("RunService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local CombatConfig = require(Shared.data.CombatConfig)
 local Balance = require(Shared.data.combat.Balance)
+local ProgressionData = require(Shared.data.ProgressionData)
 local Bricks = require(Shared.data.combat.Bricks)
 local Categories = require(Shared.data.combat.Categories)
 local ComboMachine = require(Shared.logic.combat.ComboMachine)
@@ -23,6 +24,7 @@ local GameEvents = require(script.Parent.GameEvents)
 local LoadoutService = require(script.Parent.LoadoutService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 local HEIGHT = 14 -- écart vertical maximal entre l'attaquant et sa cible
 local VIEW = 240 -- distance de diffusion des effets aux autres joueurs
@@ -108,7 +110,8 @@ end
 
 -- Dégaine tout de suite ; le rengainage attend que la main atteigne le dos.
 local function setSheathed(character: Model, sheathed: boolean)
-	if (character:GetAttribute("Sheathed") == true) == sheathed then
+	-- Rien de posé au début de la vie : le premier geste compte aussi comme un changement.
+	if character:GetAttribute("Sheathed") == sheathed then
 		return
 	end
 	character:SetAttribute("Sheathed", sheathed)
@@ -175,6 +178,7 @@ type Strike = {
 	knockback: number,
 	stun: number,
 	finisher: boolean,
+	combo: boolean?, -- dernier coup d'un enchaînement d'attaques (succès)
 }
 
 local function statusesOn(): boolean
@@ -195,23 +199,7 @@ local function tickStatuses()
 			end
 		end
 		if state.lenteur > 0 and foe.alive() then
-			-- Le ralentissement passe par les effets que les monstres lisent déjà.
-			local slow = {
-				type = "slow",
-				skillId = "statut",
-				magnitude = state.lenteur,
-				expiresAt = now + STATUS_PERIOD * 2,
-				amount = 0,
-				interval = 0,
-				nextTickAt = 0,
-			}
-			local index = #foe.effects + 1
-			for i, active in foe.effects do
-				if active.skillId == "statut" then
-					index = i
-				end
-			end
-			foe.effects[index] = slow
+			Statuts.ralentir(foe.effects :: any, state.lenteur, now, STATUS_PERIOD * 2)
 		end
 	end
 end
@@ -220,10 +208,17 @@ local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe 
 	if #targets == 0 then
 		return
 	end
-	local critical = random:NextNumber() < Balance.critical.chance
+	-- Les qualités de la lame : tranchant (critique), poids (recul), éclat (étourdissement du coup final).
+	local lame = ProgressionService.weaponEffects(actor.player)
+	local critical = random:NextNumber() < Balance.critical.chance + lame.critique
+	local stun = strike.stun * if strike.finisher then lame.eblouir else 1
 	local base = ProgressionService.damageOf(actor.player)
 		* strike.units
 		* (1 + ProgressionService.destinyBonus(actor.player, "degats", actor.category))
+		-- Maîtrise d'arme (drapeau `maitriseArmes`) : absent, le facteur vaut 1.
+		* (1 + (tonumber(actor.player:GetAttribute("MaitriseDegats_" .. actor.category)) or 0))
+		-- Blessure longue (drapeau `hospice` : l'attribut n'existe pas sinon).
+		* (1 - (tonumber(actor.player:GetAttribute("BlessureLongue")) or 0))
 		* ProgressionService.weaponFactor(actor.player)
 	local hits = {}
 	for index, foe in targets do
@@ -232,21 +227,28 @@ local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe 
 		end
 		local isCritical = critical and index == 1
 		local amount = base * if isCritical then Balance.critical.multiplier else 1
+		-- Éveil (drapeau `eveil`) : contre les monstres seulement ; attribut absent, rien ne change.
+		if not foe.player then
+			amount *= 1 + (tonumber(actor.player:GetAttribute("EveilDegats_" .. actor.category)) or 0)
+		end
 		-- Tir à distance sur un monstre qui n'a rien remarqué : attaque surprise, dégâts doublés.
 		if strike.shape.kind == "Target" and foe.engaged and not foe.engaged() then
 			amount *= Balance.surpriseMultiplier
 		end
 		local at = foe.part.Position
 		if strike.knockback > 0 and foe.player == nil then
-			push(foe, strike.origin, strike.knockback)
+			push(foe, strike.origin, strike.knockback * lame.recul)
 		end
-		if strike.stun > 0 then
+		if stun > 0 then
 			table.insert(
 				foe.effects,
-				{ type = "stun", expiresAt = os.clock() + strike.stun, magnitude = 1 } :: any
+				{ type = "stun", expiresAt = os.clock() + stun, magnitude = 1 } :: any
 			)
 		end
 		foe.damage(amount, actor.player)
+		-- Drapeau `ressentiCombat` : signale au client la cible abattue par ce coup (aucun effet sur le jeu).
+		local killed = (ServerConfig.features :: any).ressentiCombat == true and not foe.alive()
+		pcall(SuccesEnvois.degats, actor.player, foe, amount)
 		if statusesOn() and not foe.player and foe.alive() then
 			Statuts.frapper(statusBoard, foe.key, foe, {
 				category = actor.category,
@@ -257,10 +259,16 @@ local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe 
 				coup = ProgressionService.damageOf(actor.player),
 			})
 		end
-		table.insert(
-			hits,
-			{ position = at, size = foe.part.Size.X, amount = amount, critical = isCritical }
-		)
+		table.insert(hits, {
+			position = at,
+			size = foe.part.Size.X,
+			amount = amount,
+			critical = isCritical,
+			killed = killed or nil,
+		})
+	end
+	if strike.combo and #hits > 0 then
+		pcall(SuccesEnvois.combo, actor.player, targets)
 	end
 	if #hits > 0 then
 		broadcast(actor, {
@@ -435,6 +443,7 @@ local function attack(actor: Actor, yaw: number, aim: Vector3)
 				knockback = data.knockback[index],
 				stun = if finisher then 0.35 else 0,
 				finisher = finisher,
+				combo = finisher,
 			})
 		end)
 	end
@@ -565,7 +574,10 @@ local function dodge(actor: Actor, yaw: number, way: string, roll: boolean)
 	if now < (state.ready.dodge or 0) then
 		return
 	end
-	state.ready.dodge = now + Balance.dodge.cooldown
+	-- Arbre de la marque : l'esquive revient plus vite (ou plus lentement, selon la clef).
+	local cooldown = Balance.dodge.cooldown
+		* (1 - (tonumber(actor.player:GetAttribute("ArbreEsquive")) or 0))
+	state.ready.dodge = now + cooldown
 	state.invulnerableUntil = now + Balance.dodge.invulnerable
 	state.token += 1
 	state.busyUntil = now + Balance.dodge.duration
@@ -584,7 +596,7 @@ local function dodge(actor: Actor, yaw: number, way: string, roll: boolean)
 	RemoteService.push(
 		actor.player,
 		"CombatEvent",
-		{ type = "cooldown", slot = "dodge", duration = Balance.dodge.cooldown }
+		{ type = "cooldown", slot = "dodge", duration = cooldown }
 	)
 end
 
@@ -672,14 +684,23 @@ local function defend(player: Player, source: { part: BasePart, effects: any }?)
 	inCombat(player, state)
 	local now = os.clock()
 	if now < state.invulnerableUntil then
+		pcall(SuccesEnvois.esquive, player, source, state.invulnerableUntil)
+		if (ServerConfig.features :: any).ressentiCombat == true then
+			RemoteService.push(player, "CombatEvent", { type = "dodged" })
+		end
 		return 0
 	end
 	if not state.guarding then
 		return 1
 	end
+	local reduction = math.clamp(
+		Balance.guard.reduction + (tonumber(player:GetAttribute("ArbreGarde")) or 0),
+		0,
+		0.9
+	)
 	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 	if not root or not source then
-		return 1 - Balance.guard.reduction
+		return 1 - reduction
 	end
 	local offset = source.part.Position - (root :: BasePart).Position
 	local flat = Vector3.new(offset.X, 0, offset.Z)
@@ -688,6 +709,7 @@ local function defend(player: Player, source: { part: BasePart, effects: any }?)
 	end
 	local parried = now - state.guardSince <= Balance.guard.parryWindow
 	if parried then
+		pcall(SuccesEnvois.parade, player, source, state.guardSince)
 		table.insert(
 			source.effects,
 			{ type = "stun", expiresAt = now + Balance.guard.parryStun, magnitude = 1 }
@@ -698,7 +720,25 @@ local function defend(player: Player, source: { part: BasePart, effects: any }?)
 		"CombatEvent",
 		{ type = "blocked", parry = parried, position = source.part.Position }
 	)
-	return if parried then 0 else 1 - Balance.guard.reduction
+	return if parried then 0 else 1 - reduction
+end
+
+-- Arbre de la marque (Esprit) : un peu de vie rendue hors combat ; une clef en garde une part en combat.
+local function regenerate(player: Player, state: State, elapsed: number)
+	local rate = tonumber(player:GetAttribute("ArbreRegen"))
+	if rate == nil then
+		return
+	end
+	local rules = ProgressionData.arbre.regen
+	if os.clock() - state.lastCombat < rules.delai then
+		rate *= tonumber(player:GetAttribute("ArbreRegenCombat")) or 0
+	end
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if humanoid and rate > 0 and humanoid.Health < humanoid.MaxHealth then
+		local units = CombatService.healthPool(player) * rate * elapsed / rules.periode
+		CombatService.heal(player, humanoid, units)
+	end
 end
 
 function CombatActionService.start()
@@ -729,6 +769,7 @@ function CombatActionService.start()
 		if elapsed < 0.5 then
 			return
 		end
+		local step = elapsed
 		elapsed = 0
 		local now = os.clock()
 		for _, player in Players:GetPlayers() do
@@ -741,6 +782,7 @@ function CombatActionService.start()
 				state = newState()
 				states[player] = state
 			end
+			regenerate(player, state, step)
 			if not state.guarding and now - state.lastCombat >= Balance.sheathe.after then
 				setSheathed(character, true)
 			end

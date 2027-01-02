@@ -15,6 +15,7 @@ local ArmorDefense = require(Shared.logic.ArmorDefense)
 local CombatLogout = require(Shared.logic.CombatLogout)
 local Crime = require(Shared.logic.Crime)
 local DuelRules = require(Shared.logic.DuelRules)
+local Prison = require(Shared.logic.Prison)
 local Pvp = require(Shared.logic.Pvp)
 local ArmorData = require(Shared.data.ArmorData)
 local CombatConfig = require(Shared.data.CombatConfig)
@@ -290,6 +291,9 @@ local function killed(
 		if victimPlayer and Crime.read(victimData).state == "prison" then
 			-- Le personnage mort sera replacé à sa réapparition ; la cellule est déjà réservée.
 			PrisonService.place(victimPlayer)
+		elseif victimPlayer == nil then
+			-- Pris alors qu'il est parti : sa peine court dès maintenant.
+			Prison.stamp(victimData, os.time())
 		end
 	end
 end

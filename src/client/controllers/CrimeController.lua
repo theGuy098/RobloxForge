@@ -10,14 +10,18 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local CrimeData = require(Shared.data.CrimeData)
 local Textes = require(Shared.data.textes.Crime)
+local TextesGardes = require(Shared.data.textes.Gardes)
 local Strings = require(Shared.data.Strings)
 local RemoteClient = require(script.Parent.RemoteClient)
 local HudCurtain = require(script.Parent.Parent.ui.HudCurtain)
+local PageManager = require(script.Parent.Parent.ui.PageManager)
 local Theme = require(script.Parent.Parent.ui.Theme)
 
 local CrimeController = {}
 
 local NOTICE_SECONDS = 4
+local CAPTURE = "justice"
+local PANEL_WIDTH = 420
 local TAGS = { "PosteDeGarde", "TableauDesPrimes", "CellulePrison" }
 local ESCAPE = { "grille", "egout", "porte" }
 
@@ -38,7 +42,10 @@ local function text(key: string, values: { [string]: any }?): string
 		local pack: { [string]: string } = if Strings.getLanguage() == "en"
 			then Textes.en
 			else Textes.fr
-		template = pack[key] or ""
+		local guards: { [string]: string } = if Strings.getLanguage() == "en"
+			then TextesGardes.en
+			else TextesGardes.fr
+		template = pack[key] or guards[key] or ""
 	end
 	local given: { [string]: any } = values or {}
 	for name, value in given do
@@ -47,13 +54,15 @@ local function text(key: string, values: { [string]: any }?): string
 	return template
 end
 
-local function screen(name: string, order: number): ScreenGui
+local function screen(name: string, order: number, hides: boolean?): ScreenGui
 	local gui = Instance.new("ScreenGui")
 	gui.Name = name
 	gui.ResetOnSpawn = false
 	gui.DisplayOrder = order
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
-	HudCurtain.add(gui)
+	if hides then
+		HudCurtain.add(gui)
+	end
 	return gui
 end
 
@@ -68,7 +77,7 @@ local function announce(caption: string)
 	if notice then
 		notice:Destroy()
 	end
-	local gui = screen("CrimeAvis", 16)
+	local gui = screen("CrimeAvis", 26) -- au-dessus du panneau, sinon la réponse est cachée
 	notice = gui
 	local box = Theme.frame(gui, Theme.colors.panel, UDim2.fromOffset(340, 0))
 	box.AutomaticSize = Enum.AutomaticSize.Y
@@ -88,6 +97,8 @@ local function announce(caption: string)
 end
 
 function CrimeController.close()
+	PageManager.release(CAPTURE)
+	HudCurtain.cover(CAPTURE, false)
 	if panel then
 		panel:Destroy()
 		panel = nil
@@ -131,7 +142,7 @@ function render()
 		return
 	end
 	gui:ClearAllChildren()
-	local box = Theme.frame(gui, Theme.colors.panel, UDim2.new(0, 360, 0.8, 0))
+	local box = Theme.frame(gui, Theme.colors.panel, UDim2.new(0, PANEL_WIDTH, 0.92, 0))
 	box.AnchorPoint = Vector2.new(0.5, 0.5)
 	box.Position = UDim2.fromScale(0.5, 0.5)
 	Theme.corner(box, 10)
@@ -160,6 +171,8 @@ function render()
 	line(list, text("crime_etat_" .. tostring(crime.state)))
 	if crime.state == "criminel" then
 		line(list, text("crime_prime", { amount = crime.bounty }))
+	elseif crime.state == "innocent" then
+		line(list, text("crime_innocent_aide"))
 	end
 	if typeof(crime.fine) == "number" then
 		button(list, text("crime_amende", { amount = crime.fine }), function()
@@ -172,9 +185,13 @@ function render()
 		end)
 		local amount = math.min(crime.bounty, math.max(CrimeData.depositMin, crime.bounty // 4))
 		for _, victim in crime.victims do
-			button(list, `{text("crime_dedommager")} : {victim.name} ({amount})`, function()
-				ask("CrimeRepair", victim.userId, amount)
-			end)
+			button(
+				list,
+				text("crime_dedommager_de", { name = victim.name, amount = amount }),
+				function()
+					ask("CrimeRepair", victim.userId, amount)
+				end
+			)
 		end
 	end
 	if crime.state == "prison" then
@@ -187,7 +204,7 @@ function render()
 					if not ok or not result.ok then
 						return
 					end
-					announce(text("crime_" .. id))
+					announce(text("crime_au_travail", { seconds = result.seconds }))
 					task.wait(result.seconds)
 					ask("PrisonWorkDone")
 				end)
@@ -218,7 +235,8 @@ function render()
 					ask("BountyTake", entry.userId)
 				end)
 				-- Réservé aux victimes : le serveur refuse les autres.
-				button(list, `{text("crime_ajouter_prime")} (+{CrimeData.depositMin})`, function()
+				local more = text("crime_ajouter_montant", { amount = CrimeData.depositMin })
+				button(list, more, function()
 					ask("CrimeDeposit", entry.userId, CrimeData.depositMin)
 				end)
 			end
@@ -226,9 +244,17 @@ function render()
 	end
 end
 
-function CrimeController.open()
+-- `urgent` : un garde somme le joueur ; les boutons de combat restent à l'écran.
+function CrimeController.open(urgent: boolean?)
 	if panel == nil then
+		if not urgent then
+			PageManager.dismiss()
+		end
 		panel = screen("Crime", 25)
+		if not urgent then
+			HudCurtain.cover(CAPTURE, true)
+			PageManager.capture(CAPTURE, CrimeController.close)
+		end
 	end
 	render()
 end
@@ -242,7 +268,19 @@ local function onCrime(payload: any)
 	if typeof(crime.victims) ~= "table" then
 		crime.victims = {}
 	end
-	if payload.notice == "paie" then
+	local guards = payload.notice
+	if
+		guards == "sommation"
+		or guards == "poursuite"
+		or guards == "abandon"
+		or guards == "arrestation"
+	then
+		announce(text("gardes_" .. guards))
+		-- Le panneau s'ouvre : « Se rendre » et l'amende sont sous le pouce.
+		if guards == "sommation" then
+			CrimeController.open(true)
+		end
+	elseif payload.notice == "paie" then
 		announce(text("crime_paie", { amount = payload.amount or 0 }))
 	elseif payload.notice == "sans_paie" then
 		announce(text("crime_sans_paie"))

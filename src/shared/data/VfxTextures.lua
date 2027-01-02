@@ -1,5 +1,5 @@
 --!strict
--- Textures d'effets dessinées pour le jeu (art/vfx/textures, 31 images blanches à alpha : le jeu les
+-- Textures d'effets dessinées pour le jeu (art/vfx/textures, 37 images blanches à alpha : le jeu les
 -- teinte avec la couleur de signature de chaque catégorie). Données pures, aucune API Roblox.
 --
 -- ÉTAT : aucune n'est encore envoyée à Roblox (l'envoi attend l'accord de l'utilisateur). Tant qu'une
@@ -29,6 +29,8 @@ export type Entry = {
 	source: number,
 	mobile: number,
 }
+
+local Ids = require("./VfxTextureIds")
 
 local E = "rbxasset://textures/particles/"
 local GLOW = E .. "explosion01_implosion_main.dds"
@@ -94,7 +96,19 @@ VfxTextures.entries = {
 	streak_trail = entry("traînée qui s'effile (étincelles filantes)", SPARKS, 512, 128),
 	vignette_dark = entry("vignette sombre plein écran", GLOW, 512, 128),
 	vortex_ribbon = entry("ruban en spirale (tourbillon des bâtons)", VORTEX, 512, 128),
+	-- Météo et éclats d'armures (tools/vfx/tex.py, NOUVELLES).
+	shard_single = entry("un éclat pointu (glace, pierre, métal)", SPARKS, 256, 128),
+	leaf = entry("feuille", GLOW, 256, 128),
+	feather = entry("plume", SPARKS, 256, 128),
+	frost_flake = entry("flocon à six branches (neige, givre)", SPARKS, 256, 128),
+	rain_drop = entry("goutte de pluie qui file", SPARKS, 256, 128),
+	ash_flake = entry("flocon de cendre", SPARKS, 256, 128),
 } :: { [string]: Entry }
+
+-- Identifiants écrits à part (VfxTextureIds), pour que l'envoi les remplisse tout seul.
+for key, item in VfxTextures.entries do
+	item.id = Ids[key] or item.id
+end
 
 -- Textures du moteur qu'un repli peut désigner : la liste que le test vérifie.
 VfxTextures.engineTextures = {
@@ -143,6 +157,16 @@ VfxTextures.uses = {
 		drop = "glow_core",
 		beam = "beam_core",
 		trail = "streak_trail",
+		shard = "shard_single",
+		leaf = "leaf",
+		feather = "feather",
+	},
+	-- Particules de météo (AtmosphereController), une par sorte de WeatherData.particles.
+	weather = {
+		pluie = "rain_drop",
+		neige = "frost_flake",
+		cendres = "ash_flake",
+		sable = "dust_puff",
 	},
 	trail = {
 		fine = "crescent_a",
@@ -164,7 +188,6 @@ VfxTextures.uses = {
 
 -- Textures sans emplacement pour l'instant, avec la raison.
 VfxTextures.reserved = {
-	dust_puff = "volute isolée pour la poussière d'ambiance (AmbientParticlesData), non branchée",
 	slash_streak_b = "variante de slash_streak_a, pour les compétences de dagues",
 	vignette_dark = "retour d'écran plein écran (FxKit.vignette utilise une géométrie néon)",
 } :: { [string]: string }

@@ -1,0 +1,171 @@
+--!nocheck
+-- Contrats de la Tour : Confins Brisés. Format : voir Catalogue.lua. Rien ici ne dit ce qui s'y est passé.
+
+local region: any = {
+	region = "confins_brises",
+	base = "dernier_feu",
+	recolte = "recolteRegions",
+	lots = {
+		vieux_bois = {
+			fr = "vieux bois des confins",
+			en = "old borderland timber",
+			"bois_bois_de_chene_de_l_antique_couronne",
+			"bois_bois_de_if_de_l_antique_couronne",
+			"bois_bois_de_cedre_de_l_antique_couronne",
+		},
+		teintures = { fr = "teintures", en = "dyes", "reactif_cochenille", "reactif_gaude" },
+		guano = { fr = "guano", en = "guano", "reactif_guano" },
+		lueurs = {
+			fr = "champignons luisants",
+			en = "glowing mushrooms",
+			"champi_champignon_luisant",
+		},
+		gneiss = { fr = "gneiss", en = "gneiss", "pierre_bloc_de_gneiss" },
+		mithril = { fr = "minerai de mithril", en = "mithril ore", "minerai_minerai_de_mithril" },
+	},
+	{
+		"recolte",
+		166,
+		"vieux_bois",
+		q = { "La charpentière du camp", "The camp carpenter" },
+		fr = { "La palissade a encore penché cette nuit.", "Il faut des pieux qui tiennent." },
+		en = { "The palisade leaned again last night.", "We need posts that hold." },
+	},
+	{
+		"recolte",
+		172,
+		"teintures",
+		q = { "Le porte-enseigne", "The standard bearer" },
+		fr = { "Les fanions de piste sont devenus gris.", "On ne les voit plus de loin." },
+		en = { "The trail pennants have turned grey.", "Nobody can spot them from afar." },
+	},
+	{
+		"recolte",
+		178,
+		"guano",
+		q = { "La jardinière", "The gardener" },
+		fr = { "Rien ne pousse dans les bacs du camp.", "La terre d'ici est fatiguée." },
+		en = { "Nothing grows in the camp planters.", "The soil here is worn out." },
+	},
+	{
+		"recolte",
+		184,
+		"lueurs",
+		q = { "Le lampiste", "The lamp trimmer" },
+		fr = {
+			"L'huile manque et les nuits sont longues.",
+			"Les chapeaux qui luisent feront l'affaire.",
+		},
+		en = { "Oil is short and the nights are long.", "Glowing caps will do." },
+	},
+	{
+		"recolte",
+		192,
+		"gneiss",
+		q = { "La bâtisseuse du four", "The oven builder" },
+		fr = { "Le four commun s'est fendu.", "Quarante personnes attendent leur pain." },
+		en = { "The common oven has split.", "Forty people are waiting for bread." },
+	},
+	{
+		"recolte",
+		198,
+		"mithril",
+		q = { "Le dernier forgeron du camp", "The camp's only smith" },
+		fr = { "Les lames des éclaireurs s'ébrèchent.", "Je veux leur offrir mieux que du fer." },
+		en = { "The scouts' blades keep chipping.", "They deserve better than iron." },
+	},
+	{
+		"livraison",
+		170,
+		{ "dernier_feu", "foret_renversee" },
+		q = { "L'intendante du camp", "The camp quartermaster" },
+		fr = {
+			"Porter des vivres à l'avant-poste de la Forêt renversée.",
+			"Ils mangent des racines depuis deux jours.",
+		},
+		en = {
+			"Take rations to the post in the Upturned Forest.",
+			"They have lived on roots for two days.",
+		},
+	},
+	{
+		"exploration",
+		168,
+		{ "foret_renversee" },
+		q = { "Le cartographe du camp", "The camp mapmaker" },
+		fr = { "Aller voir la Forêt renversée.", "Je veux savoir si elle a bougé." },
+		en = { "Visit the Upturned Forest.", "I want to know whether it has moved." },
+	},
+	{
+		"exploration",
+		190,
+		{ "dernier_feu" },
+		q = { "La sentinelle", "The sentry" },
+		fr = {
+			"Rentrer à Dernier-Feu et faire le tour des braseros.",
+			"Personne n'aime un feu mort.",
+		},
+		en = {
+			"Get back to Last Fire and make the round of the braziers.",
+			"Nobody likes a dead fire.",
+		},
+	},
+	{
+		"chasse",
+		167,
+		"gargouille_ebrechee",
+		donjon = "enclume_fendue",
+		q = { "Le sapeur", "The sapper" },
+		fr = {
+			"Des gargouilles tiennent les remparts effondrés.",
+			"Mes échelles n'y résistent pas.",
+		},
+		en = { "Gargoyles hold the fallen ramparts.", "My ladders do not survive them." },
+	},
+	{
+		"chasse",
+		180,
+		"limier_de_marbre",
+		donjon = "enclume_fendue",
+		q = { "La maîtresse-chien", "The hound master" },
+		fr = { "Des limiers de pierre suivent nos traces.", "Mes chiens n'osent plus japper." },
+		en = { "Stone hounds follow our tracks.", "My dogs no longer dare bark." },
+	},
+	{
+		"chasse",
+		195,
+		"gardien_des_bassins",
+		donjon = "enclume_fendue",
+		debout = true,
+		q = { "Le porteur de lanterne", "The lantern bearer" },
+		fr = {
+			"Les gardiens des bassins ne laissent puiser personne.",
+			"Le camp boit de l'eau croupie.",
+		},
+		en = { "The pool guardians let no one draw water.", "The camp is drinking stagnant water." },
+	},
+	{
+		"donjon",
+		175,
+		"enclume_fendue",
+		q = { "La capitaine du Dernier-Feu", "The captain of Last Fire" },
+		fr = { "Traverser l'Enclume Fendue.", "Il nous faut une voie de repli connue." },
+		en = { "Cross the Split Anvil.", "We need a known way back." },
+	},
+	{
+		"boss",
+		194,
+		"enclume_fendue",
+		q = { "Le vétéran", "The veteran" },
+		fr = {
+			"Tout au fond, quelque chose tient encore la dernière salle. L'en déloger.",
+			"Le camp n'en dort plus.",
+		},
+		en = {
+			"At the very bottom, something still holds the last chamber. Dislodge it.",
+			"The camp cannot sleep for it.",
+		},
+	},
+}
+
+return region

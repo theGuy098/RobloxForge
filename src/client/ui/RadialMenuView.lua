@@ -58,14 +58,18 @@ local function shadowed(label: TextLabel)
 	label.TextStrokeTransparency = 0.25
 end
 
--- `gui` : ScreenGui plein écran ; `empty` : texte du centre quand rien n'est visé.
+-- `gui` : ScreenGui plein écran ; `empty` : texte du centre quand rien n'est visé ; `depart` : point d'où sort la roue
+-- (la marque sur l'avant-bras), son centre par défaut.
 function RadialMenuView.open(
 	gui: ScreenGui,
 	layout: RadialMenu.Layout,
 	entries: { Entry },
 	empty: string,
-	reduced: boolean
+	reduced: boolean,
+	depart: { x: number, y: number }?
 ): View
+	local fromX = if depart then depart.x else layout.x
+	local fromY = if depart then depart.y else layout.y
 	local veil = Instance.new("Frame")
 	veil.Name = "Veil"
 	veil.BackgroundColor3 = Theme.night.shade
@@ -227,10 +231,8 @@ function RadialMenuView.open(
 			if a ~= 1 then
 				settled = false
 			end
-			piece.disc.Position = UDim2.fromOffset(
-				layout.x + (item.x - layout.x) * a,
-				layout.y + (item.y - layout.y) * a
-			)
+			piece.disc.Position =
+				UDim2.fromOffset(fromX + (item.x - fromX) * a, fromY + (item.y - fromY) * a)
 			local goal = math.max(0, a) * (if index == selected then PULSE else 1)
 			local scale = piece.scale.Scale
 			-- Rattrapage doux du gonflement ; l'ouverture, elle, suit sa courbe.
@@ -253,6 +255,12 @@ function RadialMenuView.open(
 		end
 		veil.BackgroundTransparency = 1 - (1 - VEIL) * whole
 		coreScale.Scale = whole
+		if depart ~= nil then
+			core.Position = UDim2.fromOffset(
+				fromX + (layout.x - fromX) * whole,
+				fromY + (layout.y - fromY) * whole
+			)
+		end
 		if closing >= 1 then
 			destroy()
 		elseif settled and closingAt == nil and whole >= 1 and connection ~= nil then

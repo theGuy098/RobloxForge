@@ -1,0 +1,17 @@
+{
+"poses": [
+"borne_pierre -1409.4 2283.5 327 y=128.40 sol=garder cle=borne_0",
+"lanterne_bois -1868.6 2399.7 195.9 y=53.93 sol=garder cle=lampe_0",
+"lanterne_bois -1824.0 2389.8 184.8 y=55.03 sol=garder cle=lampe_1",
+"lanterne_bois -1772.1 2357.0 26.9 y=59.60 sol=garder cle=lampe_2",
+"lanterne_bois -1708.0 2354.0 200.6 y=70.45 sol=garder cle=lampe_3",
+"lanterne_bois -1668.1 2304.6 40.8 y=81.83 sol=garder cle=lampe_4",
+"lanterne_bois -1608.4 2289.6 198.3 y=93.05 sol=garder cle=lampe_5",
+"lanterne_bois -1551.9 2263.6 355.5 y=103.59 sol=garder cle=lampe_6",
+"lanterne_bois -1493.5 2286.9 176.4 y=113.97 sol=garder cle=lampe_7",
+"lanterne_bois -1429.5 2273.5 339 y=123.82 sol=garder cle=lampe_8",
+"lanterne_bois -1377.4 2283.2 240.5 y=134.64 sol=garder cle=lampe_9"
+],
+"panneaux": [],
+"rampes": []
+}

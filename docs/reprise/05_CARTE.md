@@ -14,7 +14,7 @@ Sources : `docs/boucle_agents.md` (fin), les 65 messages de `docs/messages/` des
 | # | Travail | Prêt | Reste |
 |---|---|---|---|
 | 1 | **Mareval, finitions** | posée, en ligne | versions lointaines (846 837 triangles vus du quai, plafond visé 500 000) ; talus pavé vers (-27575, 53, 1391) à passer en craie ; rues hautes trop herbeuses ; `quai_nu` et `mur_soutenement_24` à la place des pièces provisoires |
-| 2 | **Brèchemoulin** (-2950, 5050) | modèles, terrain figé, lots `brm_1` à `brm_4` dans `art/export/envoi/pose` | auberge, forge, écurie, poste d'Ulric ; reprendre le moulin réparé (`2026-12-28_13h50`). Entrée de la Cave : **(-2864, 4992)** |
+| 2 | **Brèchemoulin** (-2950, 5050) | modèles, terrain figé, lots `brm_1` à `brm_4` dans `art/export/envoi/pose` | **préparé en entier le 29/12** : lots `brm_5` à `brm_10`, étapes dans `branchement/brechemoulin.md` (ne plus utiliser les `.json` de `brm_1` à `brm_4`). Entrée de la Cave : **(-2864, 4992)** |
 | 3 | **Enceinte d'Auréval** (-1000, -1000) | portes sud, nord, ouest, muraille, plans des quartiers | seuil de la porte sud à y 193 ; col à tailler ; immeubles `ville_*` réparés à reprendre |
 | 4 | **Hautépine** (-1000, -10750) | plan accepté : 356 poses, 1 887 arbres ; modèles complets | lots et poseur ; aucun plancher sans garde-corps |
 | 5 | Croquevase, Cantelame, Selvent, Feuillancre, Dernier-Feu | modèles et plans complets | Croquevase : creuser les canaux (accepté par l'ancienne session, terrain déjà figé : prévenir le créateur). Cantelame : 26 modèles repris |

@@ -130,7 +130,7 @@ local Donnees: {
 			["lot_c_02"] = {
 				glb = "art/export/monstres_v2/lot_c_02.glb",
 				octets = 1691620,
-				assetId = 0,
+				assetId = 109757664748458,
 				especes = {
 					"herisson_des_digues",
 					"hibou_des_moulins",

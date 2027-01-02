@@ -1,0 +1,183 @@
+--!nocheck
+-- Contrats de la Tour : Mer de Sable. Format : voir Catalogue.lua.
+
+local region: any = {
+	region = "mer_de_sable",
+	base = "cantelame",
+	recolte = "recolteRegions",
+	lots = {
+		ombrage = {
+			fr = "bois des sables",
+			en = "sandwood",
+			"bois_bois_de_cedre_des_sables_runiques",
+			"bois_bois_de_frene_des_sables_runiques",
+			"bois_bois_de_pin_des_sables_runiques",
+		},
+		oasis = {
+			fr = "fruits d'oasis",
+			en = "oasis fruit",
+			"fruit_abricot_des_sables_runiques",
+			"fruit_myrtille_des_sables_runiques",
+			"fruit_baie_de_sureau_des_sables_runiques",
+		},
+		apaisantes = {
+			fr = "herbes apaisantes",
+			en = "soothing herbs",
+			"herbe_valeriane_des_sables_runiques",
+			"herbe_lavande_des_sables_runiques",
+		},
+		verre = { fr = "sable fin", en = "fine sand", "reactif_sable_fin" },
+		ponce = {
+			fr = "pierres du désert",
+			en = "desert stone",
+			"pierre_bloc_de_pierre_ponce",
+			"pierre_bloc_de_tuf",
+			"pierre_bloc_de_porphyre",
+		},
+	},
+	{
+		"recolte",
+		76,
+		"ombrage",
+		q = { "Le tendeur de toiles", "The awning rigger" },
+		fr = { "Le marché n'a plus d'ombre à midi.", "Il me faut des mâts droits." },
+		en = { "The market has no shade at noon.", "I need straight poles." },
+	},
+	{
+		"recolte",
+		82,
+		"oasis",
+		q = { "La confiturière", "The jam maker" },
+		fr = {
+			"Les jarres de l'hiver sont encore vides.",
+			"Les fruits n'attendent pas sous ce soleil.",
+		},
+		en = { "The winter jars are still empty.", "Fruit does not keep under this sun." },
+	},
+	{
+		"recolte",
+		90,
+		"apaisantes",
+		q = { "Le veilleur de nuit", "The night watchman" },
+		fr = {
+			"La moitié de la rue ne ferme plus l'œil.",
+			"On me demande des sachets pour dormir.",
+		},
+		en = { "Half the street cannot sleep.", "They keep asking me for sleep pouches." },
+	},
+	{
+		"recolte",
+		97,
+		"verre",
+		q = { "La souffleuse de verre", "The glassblower" },
+		fr = { "Des lampes commandées, un four allumé.", "Mon sable est trop grossier." },
+		en = { "Lamps on order and a lit furnace.", "My sand is too coarse." },
+	},
+	{
+		"recolte",
+		103,
+		"ponce",
+		q = { "Le maître des citernes", "The cistern master" },
+		fr = { "Une citerne fuit sous la place.", "Chaque heure coûte une barrique." },
+		en = { "A cistern is leaking under the square.", "Every hour costs a barrel." },
+	},
+	{
+		"livraison",
+		78,
+		{ "cantelame", "trois_palmes" },
+		q = { "Le porteur d'eau", "The water carrier" },
+		fr = {
+			"Porter des outres neuves à l'Oasis des Trois-Palmes.",
+			"Les leurs sont craquelées.",
+		},
+		en = { "Take new waterskins to the Three Palms Oasis.", "Theirs have cracked." },
+	},
+	{
+		"livraison",
+		94,
+		{ "cantelame", "caravane_figee" },
+		q = { "La fille du caravanier", "The caravaneer's daughter" },
+		fr = { "Aller déposer une lampe à la Caravane figée.", "C'est l'usage dans ma famille." },
+		en = { "Leave a lamp at the Frozen Caravan.", "It is the custom in my family." },
+	},
+	{
+		"exploration",
+		86,
+		{ "vallee_des_obelisques" },
+		q = { "L'astronome", "The astronomer" },
+		fr = {
+			"Aller voir la Vallée des Obélisques.",
+			"Je compare les ombres d'une saison à l'autre.",
+		},
+		en = { "Visit the Valley of Obelisks.", "I compare the shadows season by season." },
+	},
+	{
+		"exploration",
+		101,
+		{ "trois_palmes", "vallee_des_obelisques" },
+		q = { "Le guide", "The guide" },
+		fr = { "Vérifier la piste de l'oasis aux obélisques.", "Les dunes ont marché." },
+		en = { "Check the track from the oasis to the obelisks.", "The dunes have walked." },
+	},
+	{
+		"chasse",
+		77,
+		"ombre_des_archives",
+		donjon = "archives_ensablees",
+		q = { "La copiste", "The copyist" },
+		fr = {
+			"Des ombres errent entre les rayonnages ensablés.",
+			"Je ne peux rien copier dans ces conditions.",
+		},
+		en = { "Shadows wander between the sunken shelves.", "I cannot copy a line like that." },
+	},
+	{
+		"chasse",
+		88,
+		"singe_runique",
+		donjon = "archives_ensablees",
+		q = { "Le relieur", "The bookbinder" },
+		fr = {
+			"Des singes arrachent les reliures là-dessous.",
+			"Chaque page perdue ne revient pas.",
+		},
+		en = { "Monkeys are tearing the bindings down there.", "A lost page does not come back." },
+	},
+	{
+		"chasse",
+		98,
+		"gargouille_ebrechee",
+		donjon = "archives_ensablees",
+		debout = true,
+		q = { "L'archiviste adjointe", "The deputy archivist" },
+		fr = {
+			"Les gargouilles se décrochent dès qu'on approche.",
+			"Mes aides refusent d'y retourner.",
+		},
+		en = { "Gargoyles drop the moment anyone comes near.", "My assistants refuse to go back." },
+	},
+	{
+		"donjon",
+		84,
+		"archives_ensablees",
+		q = { "Le conservateur", "The curator" },
+		fr = {
+			"Traverser les Archives Ensablées.",
+			"Il faut savoir quelles salles le sable a prises.",
+		},
+		en = { "Cross the Buried Archives.", "We must know which rooms the sand has taken." },
+	},
+	{
+		"boss",
+		99,
+		"archives_ensablees",
+		q = { "La patronne des fouilles", "The dig foreman" },
+		fr = {
+			"Le maître des salles basses ne veut pas de visiteurs. Insister.",
+			"Mon chantier est arrêté.",
+		},
+		en = { "Whoever runs the lower halls wants no visitors. Insist.", "My dig has stopped." },
+	},
+}
+
+return region

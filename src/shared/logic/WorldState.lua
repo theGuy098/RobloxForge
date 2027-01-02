@@ -54,6 +54,8 @@ WorldState.DOMAINS = {
 	plaque = { shards = 16, flushSeconds = 120, retentionSeconds = 86400 },
 	evenements = { shards = 8, flushSeconds = 30, refreshSeconds = 60, retentionSeconds = 21600 },
 	verdicts = { shards = 1, flushSeconds = 30, refreshSeconds = 120, retentionSeconds = 86400 },
+	-- Salle des Chroniques : écrit rarement, relu seulement à la demande (ChroniquesService).
+	chroniques = { shards = 1, flushSeconds = 60, retentionSeconds = 86400 },
 } :: { [string]: DomainSettings }
 WorldState.PUBLISH_SECONDS = 60
 WorldState.MIN_REFRESH_SECONDS = 30

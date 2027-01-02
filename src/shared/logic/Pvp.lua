@@ -56,6 +56,10 @@ function Pvp.zoneAt(x: number, z: number, onRoad: boolean?): string
 	if not finite(x) or not finite(z) then
 		return "sure"
 	end
+	-- Étages de guilde : pièces posées très loin à l'est de la carte.
+	if x > 50000 then
+		return "sure"
+	end
 	if Region.townAt(x, z) ~= nil then
 		return "sure"
 	end

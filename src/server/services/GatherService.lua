@@ -76,6 +76,32 @@ local function setActive(model: Model, active: boolean)
 	end
 end
 
+-- Donne la récolte d'un point (aussi pour les lieux des routes) ; faux si rien ne pousse ici.
+function GatherService.give(player: Player, kind: string, region: string): boolean
+	local rng = function(): number
+		return random:NextNumber()
+	end
+	local material = GatherPlan.pick(GatherData, MaterialData.bySource, kind, region, rng)
+	if material == nil then
+		return false
+	end
+	local count = random:NextInteger(GatherData.countMin, GatherData.countMax)
+	LootService.apply(
+		player,
+		"recolte",
+		{ ecus = 0, materials = { { id = material.id, count = count } }, equipment = {} }
+	)
+	-- Après le butin : un fait de quête ou de succès ne doit jamais précéder la récolte réelle.
+	pcall(
+		GameEvents.emit,
+		player,
+		"resourceGathered",
+		{ target = material.id, amount = count, kind = kind }
+	)
+	DestinyService.award(player, "exploration", 2)
+	return true
+end
+
 local function onTrigger(model: Model, node: GatherPlan.Node, player: Player)
 	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 	local base = model.PrimaryPart
@@ -88,37 +114,17 @@ local function onTrigger(model: Model, node: GatherPlan.Node, player: Player)
 	if (depleted[node.id] or 0) > os.clock() then
 		return
 	end
-	local rng = function(): number
-		return random:NextNumber()
+	if GatherService.give(player, node.kind, regionOf(node)) then
+		local spec = GatherData.kinds[node.kind]
+		depleted[node.id] = os.clock() + spec.respawn
+		setActive(model, false)
+		task.delay(spec.respawn, function()
+			depleted[node.id] = nil
+			if model.Parent then
+				setActive(model, true)
+			end
+		end)
 	end
-	local material =
-		GatherPlan.pick(GatherData, MaterialData.bySource, node.kind, regionOf(node), rng)
-	if material == nil then
-		return
-	end
-	local spec = GatherData.kinds[node.kind]
-	depleted[node.id] = os.clock() + spec.respawn
-	setActive(model, false)
-	task.delay(spec.respawn, function()
-		depleted[node.id] = nil
-		if model.Parent then
-			setActive(model, true)
-		end
-	end)
-	local count = random:NextInteger(GatherData.countMin, GatherData.countMax)
-	LootService.apply(
-		player,
-		"recolte",
-		{ ecus = 0, materials = { { id = material.id, count = count } }, equipment = {} }
-	)
-	-- Après le butin : un fait de quête ou de succès ne doit jamais précéder la récolte réelle.
-	pcall(
-		GameEvents.emit,
-		player,
-		"resourceGathered",
-		{ target = material.id, amount = count, kind = node.kind }
-	)
-	DestinyService.award(player, "exploration", 2)
 end
 
 local function spawn(node: GatherPlan.Node, position: Vector3)

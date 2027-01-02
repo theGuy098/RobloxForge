@@ -44,6 +44,7 @@ local ClassService = require(script.Parent.ClassService)
 local CraftingService = require(script.Parent.CraftingService)
 local ForgeService = require(script.Parent.ForgeService)
 local NpcAssembler = require(script.Parent.NpcAssembler)
+local ApparencesRoles = require(script.Parent.Parent.histoire.ApparencesRoles)
 local NpcOutfit = require(script.Parent.NpcOutfit)
 local DestinyService = require(script.Parent.DestinyService)
 local ProgressionService = require(script.Parent.ProgressionService)
@@ -51,6 +52,7 @@ local DataService = require(script.Parent.Parent.persistence.DataService)
 local SafeTeleport = require(script.Parent.SafeTeleport)
 local GameEvents = require(script.Parent.GameEvents)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 local sideQuests = SideQuests.new(SideQuestData)
 -- Villes du monde chargé : le continent au départ, remplacé par celles du monde local si c'est lui qui est chargé
@@ -388,6 +390,25 @@ end
 -- raconter à ce joueur.
 local storyProvider: ((Player, string) -> any?)? = nil
 
+-- Présence propre à chaque joueur (PresenceRecitService) : nil = présent, false = absent, table = sa forge.
+local presenceRule: ((Player, string) -> any)? = nil
+local function presenceOf(player: Player, npcId: string): any
+	if presenceRule == nil then
+		return nil
+	end
+	return presenceRule(player, npcId)
+end
+
+local function presented(stand: any, result: any): any
+	if stand and result ~= nil then
+		result.name, result.job = stand.name, stand.job
+		result.text, result.textKey = stand.text, stand.textKey
+		result.choices, result.quests, result.tree = {}, {}, false
+		result.story, result.destinations = nil, nil
+	end
+	return result
+end
+
 local function view(
 	data: DataService.PlayerData,
 	npc: NpcData.Npc,
@@ -478,10 +499,14 @@ local function onTalk(player: Player, npcId: string, nodeId: string): any
 	if not isNear(player, npc) then
 		return { ok = false, reason = "too_far" }
 	end
+	local stand = presenceOf(player, npc.id)
+	if stand == false then
+		return { ok = false, reason = "too_far" }
+	end
 	-- Chaque réplique rappelle NpcTalk : seule l'ouverture de la conversation compte comme un fait de jeu.
-	local opening = talking[player] ~= npc.id
+	local opening = stand == nil and talking[player] ~= npc.id
 	attend(player, npc)
-	local result = view(data, npc, nodeId, player)
+	local result = presented(stand, view(data, npc, nodeId, player))
 	if result == nil then
 		return { ok = false, reason = "unknown_node" }
 	end
@@ -496,6 +521,9 @@ local function onQuest(player: Player, npcId: string, questId: string, action: s
 	local npc = NpcData.byId[npcId]
 	if data == nil or npc == nil then
 		return nil
+	end
+	if presenceOf(player, npc.id) ~= nil then
+		return { ok = false, reason = "too_far" }
 	end
 	if not isNear(player, npc) then
 		return { ok = false, reason = "too_far" }
@@ -524,7 +552,7 @@ local function onQuest(player: Player, npcId: string, questId: string, action: s
 				GameEvents.emit,
 				player,
 				"questCompleted",
-				{ kind = "side", zone = zoneOfQuest(SideQuestData.byId[questId]) }
+				{ kind = "side", zone = zoneOfQuest(SideQuestData.byId[questId]), npc = npcId }
 			)
 			refreshInventory(player)
 			thanksKey = questKey(questId, "thanks")
@@ -856,8 +884,21 @@ local function groundAt(x: number, z: number, hint: number): number?
 	return if hit then hit.Position.Y else nil
 end
 
+-- Apparence imposée d'un grand rôle (drapeau grandsRoles), si toutes ses pièces sont rangées ; sinon nil.
+local function roleLook(npcId: string): NpcComposer.Composition?
+	if (ServerConfig.features :: any).grandsRoles ~= true then
+		return nil
+	end
+	local assets = game:GetService("ServerStorage"):FindFirstChild("Assets")
+	local root = assets and assets:FindFirstChild("Pnj")
+	return ApparencesRoles.pour(npcId, function(folderName: string, id: string): boolean
+		local group = root and root:FindFirstChild(folderName)
+		return group ~= nil and group:FindFirstChild(id) ~= nil
+	end) :: any
+end
+
 local function spawnNpc(npc: NpcData.Npc, folder: Folder)
-	local composition = compositions[npc.id]
+	local composition = roleLook(npc.id) or compositions[npc.id]
 	local build = if composition
 		then composition.build
 		else NpcComposer.buildFor(NpcModules.builds, npc.id)
@@ -934,6 +975,14 @@ local function spawnNpc(npc: NpcData.Npc, folder: Folder)
 		end
 		local data = DataService.get(player)
 		if data ~= nil and isNear(player, npc) then
+			local stand = presenceOf(player, npc.id)
+			if stand ~= nil then
+				if stand then
+					local shownView = view(data, npc, Dialogue.start, player)
+					RemoteService.push(player, "NpcOpen", presented(stand, shownView))
+				end
+				return
+			end
 			attend(player, npc)
 			-- Une scène d'histoire peut prendre la conversation ; sinon le panneau ordinaire.
 			local ok, taken = false, false
@@ -1137,9 +1186,11 @@ local function discoverPlaces()
 				notice(player, Strings.get("place_discovered", placeName(id)))
 				DestinyService.action(player, "discover")
 				pcall(GameEvents.emit, player, "townVisited", { target = id })
+				pcall(SuccesEnvois.envoyer, player, "poiReached")
 				AuditLog.record("place_discovered", { userId = player.UserId, place = id })
 			end
 			noticeArrivals(player, root.Position, found)
+			pcall(SuccesEnvois.marche, player, root.Position.X, root.Position.Z)
 		end
 	end
 end
@@ -1147,7 +1198,7 @@ end
 -- Le joueur est-il assez près de ce PNJ pour lui parler (marchand : ouvrir sa boutique) ?
 function NpcService.isNearNpc(player: Player, npcId: string): boolean
 	local npc = NpcData.byId[npcId]
-	return npc ~= nil and isNear(player, npc)
+	return npc ~= nil and presenceOf(player, npcId) == nil and isNear(player, npc)
 end
 
 -- Remotes et suivi des quêtes de chasse.
@@ -1304,6 +1355,10 @@ function NpcService.setGuidedRule(rule: ((Player, string, Vector3) -> boolean)?)
 end
 
 -- Branche le récit de l'intrigue (appelé par QuestService au démarrage).
+function NpcService.setPresenceRule(rule: ((Player, string) -> any)?)
+	presenceRule = rule
+end
+
 function NpcService.setStoryProvider(provider: ((Player, string) -> any?)?)
 	storyProvider = provider
 end
@@ -1323,9 +1378,18 @@ function NpcService.placesOf(player: Player): { [string]: boolean }
 	return whereabouts[player] or {}
 end
 
--- Ajoute des repères dont l'arrivée est signalée : { id, x, z, radius }. Un identifiant déjà suivi est ignoré.
+-- Ajoute des repères dont l'arrivée est signalée : { id, x, z, radius }. Un identifiant déjà suivi est ignoré, sauf
+-- une ville de l'ancien continent quand celui-ci n'est pas là : Auréval n'est plus au même endroit.
 function NpcService.watchPlaces(list: { any })
+	local former = Workspace:FindFirstChild("World") ~= nil
 	for _, place in list do
+		if not former then
+			for index = #watched, 1, -1 do
+				if watched[index].id == place.id and not watched[index].mark then
+					table.remove(watched, index)
+				end
+			end
+		end
 		local known = false
 		for _, existing in watched do
 			known = known or existing.id == place.id

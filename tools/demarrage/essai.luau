@@ -4,6 +4,7 @@
 -- `Essai.lance("balade")` renvoie { problemes, serveur, client, charges } ; aucun problème = tout a démarré.
 -- Limite : pas de physique, de terrain, de réseau ni de modèles. Ce qui dépend d'eux se vérifie dans Studio.
 local luau = require("@lune/luau")
+local serde = require("@lune/serde")
 
 local Faux = require("../interface/faux_roblox")
 local Manifeste = require("./manifeste")
@@ -44,7 +45,7 @@ local function completer(env, instance)
 	local valeurs = valeursManquantes(env, instance.ClassName)
 	for cle, valeur in valeurs or {} do
 		if not pcall(function()
-			assert(instance[cle] ~= nil)
+			assert(instance[cle] ~= nil, cle)
 		end) then
 			instance[cle] = valeur
 		end
@@ -74,6 +75,12 @@ local function surveiller(monde, cote, envoyes, resultat)
 		__index = function(_, chemin)
 			return function(module)
 				resultat.charges[chemin] = true
+				-- `drapeaux` : allumés en plus de ceux du profil, dès que la configuration est chargée.
+				if chemin == "src/shared/data/ServerConfig.lua" then
+					for _, drapeau in resultat.drapeaux do
+						module.features[drapeau] = true
+					end
+				end
 				if not envoyes[chemin] then
 					resultat.ajoute(cote, "module chargé mais jamais envoyé : " .. chemin)
 				end
@@ -106,30 +113,101 @@ local function surveillerSignal(signal, nom, cote, resultat)
 	end
 end
 
-local function fauxProfileStore(monde)
+-- ProfileStore qui garde les profils d'une session à l'autre, par le même aller-retour en texte qu'un vrai magasin.
+local function fauxProfileStore(monde, resultat)
 	local signaux = monde.env.game:GetService("CollectionService")
 	local magasin = {}
-	function magasin:StartSessionAsync()
-		return {
-			Data = table.clone(self.modele),
+	function magasin:StartSessionAsync(cle)
+		local cle_ = `{self.nom}/{cle}`
+		local ecrit = resultat.sauvegardes[cle_]
+		local session
+		local function garder()
+			resultat.sauvegardes[cle_] = serde.encode("json", session.Data)
+		end
+		session = {
+			Data = if ecrit then serde.decode("json", ecrit) else table.clone(self.modele),
 			LastSavedData = {},
 			OnSessionEnd = signaux:GetInstanceAddedSignal("fin"),
 			OnAfterSave = signaux:GetInstanceAddedSignal("sauve"),
 			AddUserId = rien,
-			EndSession = rien,
-			Save = rien,
+			EndSession = garder,
+			Save = garder,
 			IsActive = function()
 				return true
 			end,
 		}
+		return session
 	end
 	return {
 		New = function(nom, modele)
+			resultat.magasins[nom] = true
 			local vrai = setmetatable({ nom = nom, modele = modele }, { __index = magasin })
 			vrai.Mock = vrai
 			return vrai
 		end,
 	}
+end
+
+-- Magasins, mémoire, messagerie et filtre de texte : tout en mémoire. Chaque nom ouvert est noté.
+local function fauxServices(jeu, resultat)
+	local function table_(nom)
+		resultat.magasins[nom] = true
+		local valeurs = resultat.valeurs[nom] or {}
+		resultat.valeurs[nom] = valeurs
+		local t = {}
+		function t:GetAsync(cle)
+			return valeurs[cle]
+		end
+		function t:SetAsync(cle, valeur)
+			valeurs[cle] = valeur
+		end
+		function t:UpdateAsync(cle, transformer)
+			local neuf = transformer(valeurs[cle])
+			if neuf ~= nil then
+				valeurs[cle] = neuf
+			end
+			return valeurs[cle]
+		end
+		function t:RemoveAsync(cle)
+			valeurs[cle] = nil
+		end
+		function t:IncrementAsync(cle, n)
+			valeurs[cle] = (valeurs[cle] or 0) + (n or 1)
+			return valeurs[cle]
+		end
+		function t:GetRangeAsync()
+			return {}
+		end
+		function t:GetSortedAsync()
+			return {
+				GetCurrentPage = function()
+					return {}
+				end,
+			}
+		end
+		return t
+	end
+	local function ouvrir(_, nom)
+		return table_(nom)
+	end
+	local magasins = jeu:GetService("DataStoreService")
+	magasins.GetDataStore, magasins.GetOrderedDataStore = ouvrir, ouvrir
+	local memoire = jeu:GetService("MemoryStoreService")
+	memoire.GetHashMap, memoire.GetSortedMap, memoire.GetQueue = ouvrir, ouvrir, ouvrir
+	local messages = jeu:GetService("MessagingService")
+	messages.PublishAsync = function(_, sujet)
+		resultat.magasins[sujet] = true
+	end
+	messages.SubscribeAsync = function(_, sujet)
+		resultat.magasins[sujet] = true
+	end
+	jeu:GetService("TextService").FilterStringAsync = function(_, texte)
+		return {
+			GetNonChatStringForBroadcastAsync = function()
+				return texte
+			end,
+		}
+	end
 end
 
 local function serveur(profil, envoyes, resultat)
@@ -160,6 +238,29 @@ local function serveur(profil, envoyes, resultat)
 	end
 	jeu:GetService("Workspace").GetServerTimeNow = function()
 		return 1798000000 + monde.horloge
+	end
+
+	fauxServices(jeu, resultat)
+	resultat.sonde("serveur", monde)
+	-- Lu à la mort : un joueur a toujours cette propriété dans Roblox.
+	local depart = env.Instance.new("SpawnLocation")
+	depart.Position = env.Vector3.new(0, 5, 0)
+	monde.player.RespawnLocation = depart
+
+	-- La carte posée dans la place : certains services l'attendent avant de démarrer.
+	local carte, village = env.Instance.new("Folder"), env.Instance.new("Folder")
+	carte.Name, village.Name = "Carte", "ValDAube"
+	village.Parent = carte
+	carte.Parent = jeu:GetService("Workspace")
+
+	-- Un corps R15 réduit à sa racine et à son Humanoid : de quoi habiller et poser un habitant.
+	jeu:GetService("Players").CreateHumanoidModelFromDescription = function()
+		local corps, racine = env.Instance.new("Model"), env.Instance.new("Part")
+		racine.Name = "HumanoidRootPart"
+		racine.Parent = corps
+		env.Instance.new("Humanoid").Parent = corps
+		corps.PrimaryPart = racine
+		return corps
 	end
 
 	-- Remotes créés par RemoteService : la file vers le client et l'évènement reçu du client.
@@ -195,7 +296,7 @@ local function serveur(profil, envoyes, resultat)
 	local profileStore = creer("ModuleScript")
 	profileStore.Name = "ProfileStore"
 	profileStore.Parent = paquets
-	local chemins, charges = {}, { [profileStore] = { valeur = fauxProfileStore(monde) } }
+	local chemins, charges = {}, { [profileStore] = { valeur = fauxProfileStore(monde, resultat) } }
 	for chemin in envoyes do
 		local reste = string.match(chemin, "^src/server/(.+)%.lua$")
 		if reste and reste ~= "init.server" then
@@ -250,6 +351,15 @@ local function serveur(profil, envoyes, resultat)
 	for _, nom in { "Heartbeat", "Stepped" } do
 		surveillerSignal(run[nom], nom, "serveur", resultat)
 	end
+	-- Pour jouer après le démarrage : un module du serveur (ou partagé) par son chemin, déjà chargé ou non.
+	function resultat.module(chemin)
+		for instance, connu in chemins do
+			if connu == chemin then
+				return demander(instance)
+			end
+		end
+		return monde.module(chemin)
+	end
 	env.task.spawn(executer, Manifeste.SERVEUR, racine)
 	monde.avance(SECONDES_SERVEUR, 0.1)
 	local dossier = replicated:FindFirstChild("Remotes")
@@ -276,6 +386,7 @@ local function client(profil, envoyes, resultat, mondeServeur)
 	jeu:GetService("Workspace").GetServerTimeNow = function()
 		return 1798000000 + monde.horloge
 	end
+	resultat.sonde("client", monde)
 	local env, creer = monde.env, monde.env.Instance.new
 	env.Instance = {
 		new = function(classe, dans)
@@ -348,6 +459,7 @@ local function client(profil, envoyes, resultat, mondeServeur)
 		end
 		table.clear(monde.envois)
 	end
+	resultat.echanger = echanger
 	monde.env.task.spawn(monde.module, Manifeste.CLIENT)
 	for _ = 1, SECONDES_CLIENT * 2 do
 		monde.avance(0.5, 0.1)
@@ -358,14 +470,44 @@ local function client(profil, envoyes, resultat, mondeServeur)
 end
 
 -- `sans` : module retiré de l'envoi, pour prouver que l'essai voit bien un manque.
-function Essai.lance(profil, sans)
-	local liste, inconnus = Manifeste.profil(profil)
+-- Manifeste d'un profil, avec des drapeaux allumés en plus.
+local function manifeste(profil, drapeaux)
+	if #drapeaux == 0 then
+		return Manifeste.profil(profil)
+	end
+	local config = require("../../src/shared/data/ServerConfig")
+	local modele = config.profiles[profil] or error("profil inconnu : " .. tostring(profil))
+	local essai = table.clone(modele)
+	essai.features = table.clone(modele.features)
+	table.move(drapeaux, 1, #drapeaux, #essai.features + 1, essai.features)
+	config.profiles._essai = essai
+	local ok, liste, inconnus = pcall(Manifeste.profil, "_essai")
+	config.profiles._essai = nil
+	assert(ok, tostring(liste))
+	return liste, inconnus
+end
+
+-- `drapeaux` : à allumer en plus de ceux du profil. `sonde(cote, monde)` : appelée avant le démarrage de chaque côté
+-- pour brancher des compteurs (tools/demarrage/couts.luau).
+function Essai.lance(profil, sans, drapeaux, sonde)
+	drapeaux = drapeaux or {}
+	local liste, inconnus = manifeste(profil, drapeaux)
 	local envoyes = {}
 	for _, chemin in liste do
 		envoyes[chemin] = chemin ~= sans or nil
 	end
 	local vus = {}
-	local resultat = { problemes = {}, charges = {}, inconnus = inconnus, liste = liste }
+	local resultat = {
+		problemes = {},
+		charges = {},
+		inconnus = inconnus,
+		liste = liste,
+		drapeaux = drapeaux,
+		sonde = sonde or rien,
+		sauvegardes = {},
+		magasins = {},
+		valeurs = {},
+	}
 	function resultat.ajoute(cote, message)
 		local ligne = `[{cote}] {message}`
 		if not vus[ligne] then

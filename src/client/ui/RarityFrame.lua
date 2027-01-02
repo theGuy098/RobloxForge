@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local RarityMark = require(Shared.logic.RarityMark)
+local ServerConfig = require(Shared.data.ServerConfig)
 local Fissure = require(script.Parent.Fissure)
 local LivingGold = require(script.Parent.LivingGold)
 local Theme = require(script.Parent.Theme)
@@ -26,6 +27,10 @@ local CORNERS = { Vector2.new(0, 0), Vector2.new(1, 0), Vector2.new(0, 1), Vecto
 
 -- Mode daltonien choisi dans les réglages (« none » par défaut, ou hors jeu).
 local function colorblindMode(): string
+	-- Drapeau « confortLecture » : ui/ConfortLecture recolore tout, en direct ; ici on garde les couleurs d'origine.
+	if (ServerConfig.features :: any).confortLecture == true then
+		return "none"
+	end
 	local player = Players.LocalPlayer
 	if player == nil then
 		return "none"

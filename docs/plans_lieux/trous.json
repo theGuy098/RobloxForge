@@ -1,0 +1,154 @@
+{
+ "route_de_la_farine": {
+  "longueur": 6794,
+  "trous_avant": 2,
+  "pire_avant": 1376,
+  "lieux_ajoutes": 2,
+  "pire_apres": 688,
+  "trous_apres": []
+ },
+ "route_du_festival": {
+  "longueur": 3742,
+  "trous_avant": 2,
+  "pire_avant": 1116,
+  "lieux_ajoutes": 2,
+  "pire_apres": 560,
+  "trous_apres": []
+ },
+ "porte_sud": {
+  "longueur": 1604,
+  "trous_avant": 0,
+  "pire_avant": 0,
+  "lieux_ajoutes": 0,
+  "pire_apres": 544,
+  "trous_apres": []
+ },
+ "route_du_midi": {
+  "longueur": 17846,
+  "trous_avant": 8,
+  "pire_avant": 2108,
+  "lieux_ajoutes": 15,
+  "pire_apres": 952,
+  "trous_apres": []
+ },
+ "route_des_roseaux": {
+  "longueur": 25700,
+  "trous_avant": 11,
+  "pire_avant": 2228,
+  "lieux_ajoutes": 22,
+  "pire_apres": 744,
+  "trous_apres": []
+ },
+ "route_des_caravanes": {
+  "longueur": 21812,
+  "trous_avant": 8,
+  "pire_avant": 2184,
+  "lieux_ajoutes": 16,
+  "pire_apres": 728,
+  "trous_apres": []
+ },
+ "route_de_la_sylve": {
+  "longueur": 11049,
+  "trous_avant": 3,
+  "pire_avant": 2128,
+  "lieux_ajoutes": 6,
+  "pire_apres": 712,
+  "trous_apres": []
+ },
+ "route_de_l_ouest": {
+  "longueur": 33931,
+  "trous_avant": 14,
+  "pire_avant": 2184,
+  "lieux_ajoutes": 28,
+  "pire_apres": 788,
+  "trous_apres": []
+ },
+ "route_de_l_est": {
+  "longueur": 21988,
+  "trous_avant": 9,
+  "pire_avant": 2144,
+  "lieux_ajoutes": 17,
+  "pire_apres": 864,
+  "trous_apres": []
+ },
+ "corniche_des_brisants": {
+  "longueur": 12432,
+  "trous_avant": 5,
+  "pire_avant": 2116,
+  "lieux_ajoutes": 10,
+  "pire_apres": 708,
+  "trous_apres": []
+ },
+ "route_du_sel": {
+  "longueur": 15415,
+  "trous_avant": 7,
+  "pire_avant": 2072,
+  "lieux_ajoutes": 13,
+  "pire_apres": 864,
+  "trous_apres": []
+ },
+ "piste_du_sel_brule": {
+  "longueur": 17078,
+  "trous_avant": 7,
+  "pire_avant": 2196,
+  "lieux_ajoutes": 11,
+  "pire_apres": 784,
+  "trous_apres": []
+ },
+ "piste_du_mirage": {
+  "longueur": 24392,
+  "trous_avant": 11,
+  "pire_avant": 2368,
+  "lieux_ajoutes": 21,
+  "pire_apres": 864,
+  "trous_apres": []
+ },
+ "route_du_gel": {
+  "longueur": 17955,
+  "trous_avant": 8,
+  "pire_avant": 2048,
+  "lieux_ajoutes": 14,
+  "pire_apres": 864,
+  "trous_apres": []
+ },
+ "route_de_braise": {
+  "longueur": 10522,
+  "trous_avant": 4,
+  "pire_avant": 2172,
+  "lieux_ajoutes": 7,
+  "pire_apres": 724,
+  "trous_apres": []
+ },
+ "route_du_fer": {
+  "longueur": 24678,
+  "trous_avant": 11,
+  "pire_avant": 2088,
+  "lieux_ajoutes": 22,
+  "pire_apres": 696,
+  "trous_apres": []
+ },
+ "route_des_racines": {
+  "longueur": 17987,
+  "trous_avant": 7,
+  "pire_avant": 4028,
+  "lieux_ajoutes": 10,
+  "pire_apres": 816,
+  "trous_apres": []
+ },
+ "sentier_du_dernier_feu": {
+  "longueur": 15946,
+  "trous_avant": 5,
+  "pire_avant": 3948,
+  "lieux_ajoutes": 11,
+  "pire_apres": 788,
+  "trous_apres": []
+ },
+ "montee_des_pelerins": {
+  "longueur": 16400,
+  "trous_avant": 7,
+  "pire_avant": 2604,
+  "lieux_ajoutes": 14,
+  "pire_apres": 928,
+  "trous_apres": []
+ }
+}

@@ -3,6 +3,9 @@
 -- seulement ; logic/ServicesVille en tire les repères, services/ServicesVilleService les pose au démarrage.
 -- `source` dit d'où vient chaque ville. « inventé » : aucun plan ne nomme ce point, position à revoir dans Studio.
 -- Hauteurs : relief de la ville écrit par son agent quand il existe (art/export/envoi), sinon data/carte.
+-- Coffre de Cantelame et de Croquevase, passeur de Hautépine et de Dernier-Feu : écartés de quelques studs du plan,
+-- pour que leur meuble (et le comptoir du marché) ne traverse pas un bâtiment ; poste de l'Anse écarté du comptoir
+-- (tests/MobilierServices.spec).
 
 local CoffresData = require("./CoffresData")
 local PasseursData = require("./PasseursData")
@@ -28,31 +31,31 @@ ServicesVilleData.villes = {
 	brechemoulin = {
 		coffre = { -2972, 74.7, 5120 },
 		passeur = { -2956, 72.5, 5022 },
-		poste = { -2992, 78.9, 5041 },
+		poste = { -2893, 69.6, 5051 },
 		source = "poses_brechemoulin.txt : halle au grain, maison des veilleurs ; passeur près de la charretière",
 	},
 	hautepine = {
 		coffre = { -1096.4, 40.5, -10768.5 },
-		passeur = { -1085, 40.6, -10601.2 },
+		passeur = { -1104, 40.5, -10616 },
 		poste = { -1204, 41.1, -10353.3 },
 		source = "docs/plans_villes/hautepine : halle aux bois, passeuse, forestier de garde",
 	},
 	port_de_mareval = {
 		coffre = { -27682, 5, 1040 },
-		passeur = { -27887.2, 5, 1280.1 },
-		poste = { -27470, 59, 1064 },
+		passeur = { -27883, 5, 1280 },
+		poste = { -27474, 59, 1067 },
 		source = "mareval_plan.json : criée (coffre), quai du trois-mâts, poste de garde",
 	},
 	anse_aux_mouettes = {
 		coffre = { -25312, 3.3, 11968 },
 		passeur = { -25526.7, 3.4, 11975.8 },
-		poste = { -25326, 3.3, 11952 },
+		poste = { -25326, 3.2, 11947 },
 		source = "cote_plan_anse.py : place et jetée ; coffre et poste inventés (aucun bâtiment prévu)",
 	},
 	croquevase = {
-		coffre = { 17611.7, 18.3, 16740.4 },
-		passeur = { 17702.6, 18.4, 16461.5 },
-		poste = { 17277.8, 28.9, 16516.5 },
+		coffre = { 17614, 18.4, 16726 },
+		passeur = { 17702.6, 18.9, 16461.5 },
+		poste = { 17277.8, 29.0, 16516.5 },
 		source = "docs/plans_villes/croquevase : halle aux remèdes, passeuse, garde de la levée",
 	},
 	selvent = {
@@ -62,15 +65,15 @@ ServicesVilleData.villes = {
 		source = "docs/plans_villes/selvent : marché sous la voile, arrivée du passeur, sonneur de corne",
 	},
 	cantelame = {
-		coffre = { -1552.2, 38.1, 20408.8 },
+		coffre = { -1539, 39, 20415 },
 		passeur = { -1310.8, 36, 20098.3 },
-		poste = { -1668.5, 38.3, 20216.5 },
+		poste = { -1656, 38.4, 20223 },
 		source = "docs/plans_villes/cantelame : souk des lentilles, arrivée du passeur, garde du péage",
 	},
 	vigile_sur_neige = {
-		coffre = { 5966, 86, -21790 },
-		passeur = { 5745, 75, -21570 },
-		poste = { 5852, 97, -21948 },
+		coffre = { 5966, 83.7, -21790 },
+		passeur = { 5745, 76.5, -21570 },
+		poste = { 5852, 102.6, -21948 },
 		source = "nord_plan.py : parcelles réservées à la halle et à l'écurie, poste des veilleurs",
 	},
 	feuillancre = {
@@ -94,7 +97,7 @@ ServicesVilleData.villes = {
 	},
 	dernier_feu = {
 		coffre = { -9602.8, 81.2, -9185.2 },
-		passeur = { -9533.9, 78.8, -8885.1 },
+		passeur = { -9543, 78.8, -8880 },
 		poste = { -9576.8, 82.7, -9272.2 },
 		source = "docs/plans_villes/dernier_feu : étal des reliques, passeur, guetteuse",
 	},
@@ -104,6 +107,8 @@ ServicesVilleData.villes = {
 ServicesVilleData.tour = {
 	tableau = { -3790, 51.6, -5356 },
 	guichet = { -3812, 51.3, -5356 },
+	-- Comptoir de la Guilde au Val d'Aube, sur la place près de la halle : la Tour est à 12 000 studs du départ.
+	relais = { -178, 66.4, 7068 },
 }
 
 -- Prison : plan d'art/blender/batiments/cathedrale.py posé sur le centre de la cathédrale (9500, -16500), façade

@@ -19,6 +19,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Footsteps = require(Shared.logic.Footsteps)
 local FootstepPlan = require(Shared.logic.FootstepPlan)
 local SfxCustom = require(Shared.data.SfxCustom)
+local SonMixage = require(script.Parent.SonMixage)
 local SfxData = require(Shared.data.SfxData)
 local AudioAssets = require(Shared.data.AudioAssets)
 
@@ -110,7 +111,7 @@ local function playStep(root: BasePart, family: string, step: number)
 			localPlayer:GetAttribute("VolumeEffets"),
 			SfxData.defaults.VolumeEffets
 		)
-	sound.Volume = STEP_VOLUME * variation.volume * effects
+	sound.Volume = STEP_VOLUME * variation.volume * effects * SonMixage.factor("effects")
 	sound.Parent = root
 
 	local finished = false

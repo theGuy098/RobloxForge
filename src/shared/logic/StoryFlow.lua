@@ -18,6 +18,8 @@ end
 
 local DialogueFlow = load("logic", "DialogueFlow")
 local DialogueTree = load("logic", "DialogueTree")
+local Routes = load("data", "ReperesMonstresRoutes")
+local Cote = load("data", "ReperesMonstresCote")
 
 -- Types d'objectif. Un objectif avec `scene` se termine quand la scène est jouée jusqu'au bout.
 --   talk (parler), reach (aller), kill (abattre), gather (récolter), craft (fabriquer), deliver (remettre),
@@ -38,9 +40,11 @@ export type Objective = {
 	-- Points à franchir ou à toucher dans l'ordre (escorte, geste répété).
 	path: { string }?,
 	when: { string }?,
-	-- Domaine dont dépend l'objectif (forge, cuisine, donjons... : server/histoire/Attentes). Tant qu'il n'est pas
+	-- Domaine dont dépend l'objectif (forge, cuisine, donjons... : StoryFlow.readiness). Tant qu'il n'est pas
 	-- prêt, `standIn` prend la place de l'objectif ; sans `standIn`, l'objectif est sauté.
 	lien: string?,
+	-- Domaine de chasse d'un objectif `kill` loin du Val : remplacé seulement si `ready` le dit expressément absent.
+	chasse: string?,
 	standIn: Objective?,
 	label: string,
 }
@@ -55,6 +59,9 @@ export type Quest = {
 	reward: { xp: number, ecus: number, materials: any?, consumables: any? },
 	-- Quête annoncée mais pas encore écrite : l'histoire s'arrête devant, proprement.
 	coming: boolean?,
+	-- Domaine de chasse de la région de la quête : tant qu'il n'est pas prêt (rien à chasser à portée), la quête n'est
+	-- pas verrouillée par le niveau. Absent : la région du Val d'Aube (`ready.niveaux`).
+	chasse: string?,
 }
 
 export type Story = {
@@ -118,16 +125,109 @@ function StoryFlow.required(objective: Objective): number
 	if objective.path ~= nil then
 		return #objective.path
 	end
+	-- Donjon et son remplaçant : la quantité du remplaçant (bêtes à abattre, ou gestes d'un trajet).
 	if objective.type == "dungeon" and objective.standIn ~= nil then
-		return objective.standIn.count or 1
+		return StoryFlow.required(objective.standIn)
 	end
 	return objective.count or 1
 end
 
--- Vrai si le domaine de l'objectif est prêt. `context.ready` : { [domaine] = vrai } ; absent, rien n'est dit prêt.
+-- Objectif à montrer et à toucher. Sans `context.ready`, un donjon écrit accepte aussi son remplaçant : si celui-ci
+-- est un geste, son point doit apparaître, sinon rien ne permet de l'accomplir quand le donjon est fermé.
+function StoryFlow.touchable(objective: Objective): Objective
+	local standIn = objective.standIn
+	if objective.type == "dungeon" and standIn ~= nil and StoryFlow.GESTURES[standIn.type] then
+		return standIn
+	end
+	return objective
+end
+
+-- Domaine d'un objectif qui n'écrit pas son `lien`.
+local DOMAIN_OF: { [string]: string } = {
+	kill = "monstres",
+	gather = "recolte",
+	forge = "forge",
+	craft = "artisanat",
+	dungeon = "donjons",
+	class = "livres",
+}
+
+-- Donjons que DungeonService sait ouvrir (un autre donjon n'est jamais prêt), avec le niveau qu'il demande pour les
+-- ouvrir (`levelMin` de leur plan, tenu égal par tests/ParcoursTranche).
+StoryFlow.DUNGEONS = {
+	cave_qui_respire = 8,
+	souterrains_de_la_sylve = 20,
+	galeries_du_phare = 30,
+}
+
+-- Vrai si le domaine de l'objectif est prêt. Un `lien` écrit demande `ready[lien] == true`. Le domaine déduit du
+-- type, lui, n'est absent que si `ready` le dit expressément (`false`).
 local function linked(objective: Objective, context: any): boolean
 	local ready = context.ready
-	return objective.lien == nil or (type(ready) == "table" and ready[objective.lien] == true)
+	if type(ready) ~= "table" then
+		return objective.lien == nil
+	end
+	local domain = objective.lien or DOMAIN_OF[objective.type]
+	if objective.type == "dungeon" and ready.donjons == true then
+		local needed = StoryFlow.DUNGEONS[objective.target]
+		-- Trop bas pour ouvrir la porte : le remplaçant, jamais une impasse.
+		return needed ~= nil and (context.level or needed) >= needed
+	end
+	if objective.lien ~= nil then
+		return ready[domain] == true
+	end
+	if objective.chasse ~= nil and ready[objective.chasse] == false then
+		return false
+	end
+	return domain == nil or ready[domain] ~= false
+end
+
+-- Traduit ce qui tourne en « prêt ». `features` : drapeaux du serveur ; `profile` : profil de démarrage
+-- ({ services, oldWorld }). `niveaux` faux : rien ne permet de gagner des niveaux, aucune quête n'est verrouillée.
+function StoryFlow.readiness(features: any, profile: any): { [string]: boolean }
+	local services: { [string]: boolean } = {}
+	for _, name in (profile and profile.services) or {} do
+		services[name] = true
+	end
+	local monstres = features.monstresVal == true or (profile ~= nil and profile.oldWorld == true)
+	return {
+		monstres = monstres,
+		donjons = features.dungeons == true,
+		forge = features.forgeGestes == true or services.ForgeService == true,
+		recolte = features.recolte == true or services.GatherService == true,
+		cuisine = features.cuisine == true,
+		peche = features.peche == true,
+		artisanat = services.CraftingService == true,
+		livres = services.ClassService == true,
+		niveaux = monstres,
+		-- Loin du Val d'Aube. Un seul domaine de chasse pour toutes ces quêtes : il faut les deux chantiers de
+		-- repaires (route et Sylve) et leurs espèces prêtes, sinon le remplaçant reste.
+		chasse_loin = features.monstresVal == true
+			and features.repairesRoute == true
+			and features.repairesSylve == true
+			and Routes.pret("repairesRoute")
+			and Routes.pret("repairesSylve"),
+		-- La côte et les marais : drapeau `repairesCote` et ses espèces prêtes.
+		chasse_cote = features.monstresVal == true
+			and features.repairesCote == true
+			and Cote.pret(),
+		-- Auréval : les premières bêtes sont à trois minutes de la Tour, à l'opposé de la suite. Toujours le remplaçant.
+		chasse_aureval = false,
+		-- Bois de Hautépine : la récolte par région, avec la Sylve.
+		bois_loin = features.recolte == true and features.repairesSylve == true,
+	}
+end
+
+-- Niveau qui manque encore pour la quête.
+local function levelLocked(quest: Quest, context: any): boolean
+	local ready = context.ready
+	if
+		type(ready) == "table"
+		and (ready.niveaux == false or (quest.chasse ~= nil and ready[quest.chasse] ~= true))
+	then
+		return false
+	end
+	return (context.level or 1) < quest.level
 end
 
 -- Objectif réellement demandé : le remplaçant (et le sien, au besoin) quand le domaine n'est pas prêt. Il garde le
@@ -168,8 +268,10 @@ end
 -- Première quête non faite, dans l'ordre du récit, à partir de `from`.
 local function nextQuest(story: Story, done: { [string]: boolean }, from: number): string?
 	for index = from, #story.quests do
-		if done[story.quests[index].id] ~= true then
-			return story.quests[index].id
+		-- `avant` (petits travaux) : jamais proposé à qui a déjà fait la quête devant laquelle il se place.
+		local quest: any = story.quests[index]
+		if done[quest.id] ~= true and (quest.avant == nil or done[quest.avant] ~= true) then
+			return quest.id
 		end
 	end
 	return nil
@@ -181,6 +283,22 @@ local function alreadyMet(objective: Objective, context: any): boolean
 		return DialogueTree.meets({ "flag:" .. objective.target }, context)
 	end
 	return objective.type == "class" and context.hasClass == true
+end
+
+-- Objectif qu'aucun système ne permet, ni lui ni ses remplaçants : il est sauté.
+local function unplayable(objective: Objective, context: any): boolean
+	if type(context.ready) ~= "table" then
+		return objective.standIn == nil and not linked(objective, context)
+	end
+	return not linked(StoryFlow.effective(objective, context), context)
+end
+
+-- Avancement ramené sous ce que l'objectif réel demande (le remplaçant peut demander moins que l'écrit).
+local function clampCount(objective: Objective, count: number, context: any): number
+	if type(context.ready) ~= "table" then
+		return count
+	end
+	return math.min(count, math.max(0, StoryFlow.required(objective) - 1))
 end
 
 -- Avance tant qu'il n'y a rien à faire : sauts d'embranchement, objectifs déjà remplis, quête finie.
@@ -200,10 +318,17 @@ local function settle(story: Story, state: State, context: any, changes: { Chang
 			state.current = nextQuest(story, state.done, position + 1)
 			continue
 		end
-		if (context.level or 1) < quest.level then
+		local objective = quest.objectives[state.index]
+		-- L'embranchement fermé est passé même sous verrou de niveau : quand la récompense qui lève le verrou est versée,
+		-- l'objectif montré est déjà le bon.
+		if objective ~= nil and not DialogueTree.meets(objective.when, context) then
+			state.index += 1
+			state.count = 0
+			continue
+		end
+		if levelLocked(quest, context) then
 			return
 		end
-		local objective = quest.objectives[state.index]
 		if objective == nil then
 			state.done[quest.id] = true
 			table.insert(changes, { kind = "questDone", questId = quest.id, reward = quest.reward })
@@ -216,10 +341,7 @@ local function settle(story: Story, state: State, context: any, changes: { Chang
 			if following ~= nil then
 				table.insert(changes, { kind = "questStarted", questId = following })
 			end
-		elseif
-			not DialogueTree.meets(objective.when, context)
-			or (objective.standIn == nil and not linked(objective, context))
-		then
+		elseif unplayable(objective, context) then
 			state.index += 1
 			state.count = 0
 		elseif alreadyMet(objective, context) then
@@ -283,14 +405,16 @@ function StoryFlow.current(
 	if quest == nil then
 		return nil
 	end
-	local locked = (context.level or 1) < quest.level
+	local locked = levelLocked(quest, context)
 	local coming = quest.coming == true
 	local written = if locked or coming then nil else quest.objectives[state.index]
 	local objective = if written ~= nil then StoryFlow.effective(written, context) else nil
 	return {
 		quest = quest,
 		objective = objective,
-		count = state.count,
+		count = if objective ~= nil
+			then clampCount(objective, state.count, context)
+			else state.count,
 		required = if objective ~= nil then StoryFlow.required(objective) else 1,
 		locked = locked,
 		coming = coming,
@@ -372,6 +496,7 @@ function StoryFlow.advance(
 		if event == nil or now == nil or now.objective == nil then
 			break
 		end
+		result.count = now.count
 		local gain = progressFor(now.objective, result.count, event)
 		if gain == 0 then
 			break
@@ -464,6 +589,7 @@ function StoryFlow.pointOf(story: Story, objective: Objective?, count: number): 
 	if objective == nil then
 		return nil
 	end
+	objective = StoryFlow.touchable(objective)
 	if objective.path ~= nil then
 		return story.points[objective.path[count + 1] or ""]
 	end
@@ -471,6 +597,69 @@ function StoryFlow.pointOf(story: Story, objective: Objective?, count: number): 
 		return story.points[story.scenes[objective.scene].npcId]
 	end
 	return if StoryFlow.GESTURES[objective.type] then story.points[objective.target] else nil
+end
+
+-- Endroit à montrer pour l'objectif réel, ou nil s'il n'y en a aucun. `npcAt(id)` : position d'un personnage
+-- ({ x, z }) ; `placeAt(spot)` : position d'un point ou d'un repère ; `centres` : villes du récit. L'objectif qui
+-- se fait « n'importe où » (chasse, récolte, forge, livre) montre son remplaçant, sinon l'étape voisine.
+function StoryFlow.guideSpot(
+	story: Story,
+	quest: Quest,
+	index: number,
+	count: number,
+	context: any,
+	npcAt: (id: string) -> { x: number, z: number }?,
+	placeAt: (spot: any) -> (number?, number?),
+	centres: { [string]: any }
+): { x: number, z: number }?
+	local function locate(objective: Objective, at: number): { x: number, z: number }?
+		local reperes = (story :: any).reperes or {}
+		local spot = StoryFlow.pointOf(story, objective, at) or reperes[objective.target]
+		if spot ~= nil then
+			local x, z = placeAt(spot)
+			if x ~= nil and z ~= nil then
+				return { x = x, z = z }
+			end
+		end
+		local npc = npcAt(objective.at or objective.target)
+		if npc ~= nil then
+			return npc
+		end
+		local centre = centres[objective.target]
+		return if centre ~= nil then { x = centre.x, z = centre.z } else nil
+	end
+	local written = quest.objectives[index]
+	if written == nil then
+		return nil
+	end
+	local objective = StoryFlow.effective(written, context)
+	local found = locate(objective, math.min(count, StoryFlow.required(objective) - 1))
+	if found ~= nil then
+		return found
+	end
+	if written.standIn ~= nil then
+		local step = written.standIn :: Objective?
+		while step ~= nil do
+			found = locate(step, 0)
+			if found ~= nil then
+				return found
+			end
+			step = step.standIn
+		end
+	end
+	-- L'étape d'avant (on en vient), puis celle d'après.
+	for distance = 1, #quest.objectives do
+		for _, other in { index - distance, index + distance } do
+			local neighbour = quest.objectives[other]
+			if neighbour ~= nil then
+				found = locate(StoryFlow.effective(neighbour, context), 0)
+				if found ~= nil then
+					return found
+				end
+			end
+		end
+	end
+	return nil
 end
 
 -- États des quêtes pour les conditions de dialogue : « active » ou « done ».

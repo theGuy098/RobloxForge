@@ -7,6 +7,9 @@
 -- fourni par l'appelant (`rngRoll` dans [0, 1)) et les matériaux sont passés dans `inventory`
 -- ({ identifiant -> quantité }), décrémenté seulement quand l'opération est effectivement payée.
 
+local DataSchema = if script ~= nil
+	then require(script.Parent.DataSchema)
+	else (require :: any)("./DataSchema")
 local EnchantData = (require :: any)(
 	if game ~= nil
 		then game:GetService("ReplicatedStorage")
@@ -183,6 +186,12 @@ function Enchanting.unsocket(item: Item, slot: number, inventory: Inventory): Re
 	local gem = gemsById[sockets[slot].id]
 	local refund: Cost = {}
 	if gem ~= nil then
+		for _, line in gem.cost do
+			local back = math.max(1, math.floor(line.count * EnchantData.unsocketRefund))
+			if (inventory[line.id] or 0) + back > DataSchema.LIMITS.counter then
+				return fail("stack_full")
+			end
+		end
 		for _, line in gem.cost do
 			local back = math.max(1, math.floor(line.count * EnchantData.unsocketRefund))
 			table.insert(refund, { id = line.id, count = back })

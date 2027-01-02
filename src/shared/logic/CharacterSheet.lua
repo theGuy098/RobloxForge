@@ -1,17 +1,26 @@
 --!strict
 -- Tableau de bord du personnage : agrège les stats de base, l'équipement, les tenues, les statuts et les
 -- bonus du destin en cinq sections prêtes à afficher (Attributs, Offense, Défense, Résistances, Utilitaire).
--- Aucune formule n'est inventée : chaque valeur vient d'un module existant (Stats, Classes, ItemStats,
--- ItemCompare, StatusEffects, ArmorData). Ce qui ne peut pas se calculer proprement est omis et listé
+-- Aucune formule n'est inventée : chaque valeur vient du module que le serveur applique au combat
+-- (ProgressionService.damageOf et weaponFactor, CombatService.hitPlayer et healthPool, ArmorDefense).
+-- tests/FicheVerite.spec.lua compare la fiche aux vrais services. Ce qui ne peut pas se calculer est omis et listé
 -- dans le second retour, pour que l'interface ne montre jamais un chiffre faux.
 -- Logique pure : les instances de Stats et de Classes, ainsi que les valeurs dérivées (vie de référence,
 -- cadence, critique, statuts), sont injectées par l'appelant.
 
 local ItemStats = require("./ItemStats")
+local StatsAuto = require("./StatsAuto")
 local ItemCompare = require("./ItemCompare")
 local StatusEffects = require("./StatusEffects")
+local ArmorDefense = require("./ArmorDefense")
+local Durability = require("./Durability")
+local ForgeGestes = require("./ForgeGestes")
 local ArmorData = require("../data/ArmorData")
 local ProgressionData = require("../data/ProgressionData")
+local CombatConfig = require("../data/CombatConfig")
+local CombatBalance = require("../data/combat/Balance")
+local DestinyData = require("../data/DestinyData")
+local ServerConfig = require("../data/ServerConfig")
 local Strings = require("../data/Strings")
 
 export type Profile = {
@@ -22,7 +31,9 @@ export type Profile = {
 	ecus: number?,
 }
 
--- Descripteurs d'objets (voir ItemCompare.resolve) ; `armor` est indexé par emplacement.
+-- Descripteurs d'objets (voir ItemCompare.resolve) ; `armor` est indexé par emplacement. Pour que les chiffres
+-- soient vrais, chaque descripteur porte aussi ce que le serveur lit sur l'objet : `upgrade`, `quality`,
+-- `smithName`, `durability` (et `lame`, la fiche d'une arme forgée en cinq gestes).
 export type Equipment = {
 	weapon: any?,
 	armor: { [string]: any }?,
@@ -39,6 +50,12 @@ export type Derived = {
 	cooldown: number?, -- cadence de l'arme, en secondes
 	criticalChance: number?,
 	criticalMultiplier: number?,
+	-- Branches du destin telles que les envoie DestinyService (`State.destiny.branches`).
+	branches: { [string]: { level: number } }?,
+	-- Attributs que le serveur pose sur le joueur : RepasForce, RepasEndurance, ArbreDegats,
+	-- ArbreEndurance, ArbreSubis.
+	attributs: { [string]: any }?,
+	forgeGestes: boolean?, -- à défaut : le drapeau de ServerConfig
 }
 
 export type Line = {
@@ -73,6 +90,44 @@ local function classNameOf(classId: string?): string
 	return if Strings.has(key) then Strings.get(key) else classId
 end
 
+-- Vie de référence : la barre de vie entière, comme CombatService.healthPool (à passer en `referenceHp`).
+function CharacterSheet.healthPool(statsModule: any, level: number): number
+	local lv = math.max(1, level)
+	local balanced = math.floor(statsModule.totalPoints(lv) / #ProgressionData.stats.names)
+	return statsModule.statValue(lv, balanced) * CombatConfig.playerHealthInHits
+end
+
+-- Bonus de dégâts des branches du destin réservées à une catégorie d'arme (comme Destiny.bonus).
+local function categoryBonus(branches: any, category: string?): number
+	if type(branches) ~= "table" or category == nil then
+		return 0
+	end
+	local total = 0
+	for _, track in DestinyData.tracks do
+		local branch = branches[track.id]
+		if track.bonus == "degats" and track.category == category and type(branch) == "table" then
+			total += (tonumber(branch.level) or 0) * track.perLevel
+		end
+	end
+	return math.min(total, DestinyData.bonusCap)
+end
+
+-- Ce que l'objet porté donne en plus ou en moins : artisan, amélioration, qualité et usure.
+local function stateOf(descriptor: any): string
+	local parts: { string } = {}
+	if descriptor.smithName ~= nil then
+		table.insert(parts, "signé")
+	end
+	local upgrade =
+		math.clamp(math.floor(tonumber(descriptor.upgrade) or 0), 0, ItemStats.UPGRADE_MAX)
+	table.insert(parts, `+{upgrade}`)
+	if type(descriptor.quality) == "number" then
+		table.insert(parts, `qualité {ItemCompare.formatNumber(descriptor.quality, 0)}`)
+	end
+	table.insert(parts, `état {Durability.itemPct(descriptor)} %`)
+	return table.concat(parts, ", ")
+end
+
 -- Tableau de bord complet. Renvoie (sections, omis) : `omis` liste les lignes qui n'ont pas pu être
 -- calculées, avec la raison. Un profil invalide ou un module manquant donne ({}, { raison }).
 function CharacterSheet.build(
@@ -93,21 +148,27 @@ function CharacterSheet.build(
 	local classes = derived.classes
 	local destin: { degats: number?, defense: number?, xp: number?, ecus: number? } = derived.destin
 		or {}
+	local attributs: { [string]: any } = derived.attributs or {}
+	local function attribut(name: string): number
+		return tonumber(attributs[name]) or 0
+	end
 	local omitted: { string } = {}
 	local sections: { Section } = {}
 
 	-- Attributs : valeur de chaque stat = valeur effective (Stats) x bonus de classe, comme dans BalanceSim.
 	local attributes: { Line } = {}
 	local values: { [string]: number } = {}
+	-- Profil converti : les points viennent du niveau et de l'arbre, pas de la base.
+	local repartis = StatsAuto.stats(profile)
 	for _, stat in ProgressionData.stats.names do
-		local points = profile.stats[stat] or 0
+		local points = repartis[stat] or 0
 		local bonus = classes.statBonus(classId, stat)
 		local value = statsModule.effectiveValue(level, stat, points) * (1 + bonus)
 		values[stat] = value
 		table.insert(attributes, {
 			label = Strings.get(`stat_{stat}`),
 			value = ItemCompare.formatNumber(value, 0),
-			tooltip = `{points} point(s) réparti(s), bonus de classe +{ItemCompare.formatNumber(
+			tooltip = `{ItemCompare.formatNumber(points, 2)} point(s) réparti(s), bonus de classe +{ItemCompare.formatNumber(
 				bonus * 100
 			)} %`,
 		})
@@ -130,14 +191,42 @@ function CharacterSheet.build(
 			weapon = item
 		end
 	end
+	local specialised =
+		categoryBonus(derived.branches, if weapon ~= nil then weapon.category else nil)
+	-- Tout ce qui multiplie la Force dans un coup, hors arme (ProgressionService.damageOf et CombatActionService).
+	local hitBonus = (1 + (destin.degats or 0))
+		* (1 + attribut("RepasForce"))
+		* (1 + attribut("ArbreDegats"))
+		* (1 + specialised)
 	if weapon ~= nil then
-		local factor =
-			ItemStats.damageFactor(weapon.itemLevel, weapon.rarity, weapon.variant, level)
-		local baseDamage = values["Force"] * factor
+		local worn: any = equipment.weapon
+		local forgeGestes = derived.forgeGestes
+		if forgeGestes == nil then
+			forgeGestes = (ServerConfig.features :: any).forgeGestes == true
+		end
+		local blade = ForgeGestes.effets(
+			if forgeGestes and type(worn.lame) == "table" then worn.lame.points or {} else {}
+		)
+		-- Comme ProgressionService.weaponFactor.
+		local factor = ItemStats.damageFactor(
+			weapon.itemLevel,
+			weapon.rarity,
+			weapon.variant,
+			level
+		) * ItemStats.itemBonus(worn) * Durability.itemEfficiency(worn) * blade.degats
+		local baseDamage = values["Force"] * hitBonus * factor
 		table.insert(offense, {
 			label = "Dégâts de base",
 			value = ItemCompare.formatNumber(baseDamage, 1),
-			tooltip = "Force x facteur d'arme (ItemStats.damageFactor)",
+			tooltip = "Force, destin, repas et arbre, puis l'arme : niveau, rareté, forge, qualité et usure",
+		})
+		table.insert(offense, {
+			label = "Arme portée",
+			value = stateOf(worn),
+			tooltip = `Objet de niveau {weapon.itemLevel}. L'arme donne x{ItemCompare.formatNumber(
+				factor,
+				2
+			)}`,
 		})
 		local cooldown = derived.cooldown
 		local chance = derived.criticalChance
@@ -148,13 +237,19 @@ function CharacterSheet.build(
 			and isNumber(chance)
 			and isNumber(multiplier)
 		then
-			-- Espérance du multiplicateur de critique, puis division par la cadence.
-			local criticalFactor = 1 + (chance :: number) * ((multiplier :: number) - 1)
-			local dps = baseDamage * criticalFactor / (cooldown :: number)
+			-- Espérance du multiplicateur de critique, puis division par la cadence. À distance, le serveur
+			-- ajoute `rangedBonus` aux attaques normales.
+			local criticalFactor = 1
+				+ ((chance :: number) + blade.critique) * ((multiplier :: number) - 1)
+			local moves = CombatBalance.categories[weapon.category or ""]
+			local ranged = if moves and moves.steps[1].kind == "Target"
+				then CombatBalance.rangedBonus
+				else 1
+			local dps = baseDamage * criticalFactor * ranged / (cooldown :: number)
 			table.insert(offense, {
 				label = "DPS théorique",
 				value = ItemCompare.formatNumber(dps, 1),
-				tooltip = "Dégâts de base x critique moyen / cadence (formule de BalanceSim)",
+				tooltip = "Attaques normales enchaînées sur une seule cible, critiques compris",
 			})
 		else
 			table.insert(omitted, "DPS théorique : cadence ou critique absente")
@@ -165,24 +260,39 @@ function CharacterSheet.build(
 	if isNumber(destin.degats) then
 		table.insert(offense, {
 			label = "Bonus de dégâts (destin)",
-			value = percent(destin.degats :: number),
-			tooltip = "Bonus cumulé des branches du destin, plafonné par Destiny",
+			value = percent((1 + (destin.degats :: number)) * (1 + specialised) - 1),
+			tooltip = "Branches générales et branche de l'arme portée, déjà comptées dans les dégâts",
 		})
 	end
 	table.insert(sections, { title = "Offense", lines = offense })
 
-	-- Défense : la vie effective divise la vie de référence par le multiplicateur de dégâts reçus.
-	-- Les données n'ont aucune réduction chiffrée pour l'armure : elle n'entre donc pas dans le calcul.
+	-- Défense : mêmes facteurs que CombatService.hitPlayer. La vie effective divise la vie de référence par eux.
 	local defense: { Line } = {}
 	local armorCount = 0
 	local armorSets: { [string]: number } = {}
 	local armor = equipment.armor or {}
+	-- Le petit profil que lit ArmorDefense : les objets portés tels quels.
+	local worn =
+		{ level = level, equipment = {} :: { [string]: string }, items = {} :: { [string]: any } }
+	local wornStates: { string } = {}
 	for _, slot in ArmorData.slots do
 		local descriptor = armor[slot]
 		if descriptor ~= nil then
 			local piece = ItemCompare.resolve(descriptor)
 			if piece ~= nil and piece.kind == "armor" then
 				armorCount += 1
+				local raw: any = descriptor
+				worn.equipment[slot] = slot
+				worn.items[slot] = {
+					defId = piece.id,
+					itemLevel = piece.itemLevel,
+					rarity = piece.rarity,
+					upgrade = raw.upgrade,
+					quality = raw.quality,
+					smithName = raw.smithName,
+					durability = raw.durability,
+				}
+				table.insert(wornStates, `{slot} {stateOf(raw)}`)
 				if piece.setId ~= nil then
 					armorSets[piece.setId :: string] = (armorSets[piece.setId :: string] or 0) + 1
 				end
@@ -194,18 +304,35 @@ function CharacterSheet.build(
 		value = `{armorCount} / {#ArmorData.slots}`,
 		tooltip = "Emplacements occupés : casque, plastron, bottes",
 	})
-	local damageTakenMul = derived.damageTakenMul or 1
+	local protection = ArmorDefense.reduction(worn, ArmorData.piece)
+	table.insert(defense, {
+		label = "Protection de l'armure",
+		value = percent(protection),
+		tooltip = if armorCount > 0
+			then "Matière, niveau, rareté, forge, qualité et usure : " .. table.concat(
+				wornStates,
+				" ; "
+			)
+			else "Aucune pièce portée",
+	})
+	local statusMul = derived.damageTakenMul or 1
+	local damageTakenMul = statusMul
+		* (1 - (destin.defense or 0))
+		* (1 - protection)
+		* (1 - attribut("RepasEndurance"))
+		* (1 - attribut("ArbreEndurance"))
+		* (1 + attribut("ArbreSubis"))
 	if isNumber(derived.referenceHp) and damageTakenMul > 0 then
 		local reference = derived.referenceHp :: number
 		table.insert(defense, {
 			label = "Vie de référence",
 			value = ItemCompare.formatNumber(reference, 0),
-			tooltip = "Vie du personnage avant tout effet de défense",
+			tooltip = "Barre de vie de ton niveau, avant toute défense",
 		})
 		table.insert(defense, {
 			label = "Multiplicateur de dégâts reçus",
 			value = `x{ItemCompare.formatNumber(damageTakenMul, 2)}`,
-			tooltip = "Produit des effets actifs (statuts, bouclier). Inférieur à 1 : moins de dégâts",
+			tooltip = "Armure, destin, repas, arbre et effets actifs. Inférieur à 1 : moins de dégâts",
 		})
 		table.insert(defense, {
 			label = "Vie effective",
@@ -222,7 +349,7 @@ function CharacterSheet.build(
 		table.insert(defense, {
 			label = "Bonus de défense (destin)",
 			value = percent(destin.defense :: number),
-			tooltip = "Affiché tel quel : il n'entre pas dans la vie effective, faute de formule chiffrée",
+			tooltip = "Déjà compté dans la vie effective",
 		})
 	end
 	table.insert(sections, { title = "Défense", lines = defense })
@@ -259,9 +386,9 @@ function CharacterSheet.build(
 		tooltip = "Niveau du personnage",
 	})
 	table.insert(utility, {
-		label = "Affinité de combat",
-		value = percent(classes.affinity(classId, "combat")),
-		tooltip = "Part de l'effet des stats appliquée en combat selon la classe",
+		label = "Affinité d'artisanat",
+		value = percent(classes.affinity(classId, "craft")),
+		tooltip = "Part de l'effet des stats appliquée à la forge selon la classe",
 	})
 	local setIds: { string } = {}
 	for setId in armorSets do

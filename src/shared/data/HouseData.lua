@@ -2,8 +2,8 @@
 -- Maison personnelle (données pures) : niveaux de la maison, catalogue des meubles, catégories et
 -- limites. La logique de pose est dans shared/logic/HousePlan.lua, le coffre dans shared/logic/Storage.lua.
 -- Coûts : écus (`ecus`) et matériaux RÉELS de shared/data/MaterialData.lua (`materials`, `id` et `count`).
--- L'ORDRE de `items` fait partie du format de sauvegarde (un meuble est encodé par sa position) :
--- on n'insère jamais au milieu, on ajoute seulement en fin de liste.
+-- L'IDENTIFIANT d'un meuble fait partie du format de sauvegarde : on ne le renomme ni ne le retire jamais.
+-- L'ordre de `items` est libre (les anciennes sauvegardes ont leur propre table dans HousePlan).
 
 local HouseData = {}
 
@@ -12,7 +12,7 @@ HouseData.GRID = 2
 -- Nombre maximal de meubles dans une maison, tous niveaux confondus.
 HouseData.MAX_ITEMS = 60
 
--- Trois niveaux : la maison de base fait 40 x 40 studs ; les deux agrandissements ajoutent de la place
+-- Quatre niveaux : la maison de base fait 40 x 40 studs ; les agrandissements ajoutent de la place
 -- et de l'espace de coffre. `storage` est la capacité du coffre personnel, en emplacements.
 HouseData.tiers = {
 	{
@@ -44,6 +44,20 @@ HouseData.tiers = {
 			materials = {
 				{ id = "planche_cendre", count = 80 },
 				{ id = "lingot_fer", count = 30 },
+			},
+		},
+	},
+	-- Quatrième niveau, ajouté pour la chambre (drapeau `chambre`) : taille et prix INVENTÉS.
+	{
+		label = "Grande maison",
+		width = 36,
+		depth = 36,
+		storage = 200,
+		upgrade = {
+			ecus = 9000,
+			materials = {
+				{ id = "planche_cendre", count = 150 },
+				{ id = "lingot_fer", count = 60 },
 			},
 		},
 	},

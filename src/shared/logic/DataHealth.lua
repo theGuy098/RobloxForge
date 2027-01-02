@@ -17,6 +17,17 @@ export type Report = { ok: boolean, problems: { string } }
 local DataSchema = if script ~= nil
 	then require(script.Parent.DataSchema)
 	else (require :: any)("./DataSchema")
+local RiftData = (require :: any)(
+	if game ~= nil then script.Parent.Parent.data.RiftData else "../data/RiftData"
+)
+
+local ProfilFacultatif = (require :: any)(
+	if game ~= nil then script.Parent.ProfilFacultatif else "./ProfilFacultatif"
+)
+
+local ReserveGravure = (require :: any)(
+	if game ~= nil then script.Parent.ReserveGravure else "./ReserveGravure"
+)
 
 -- Une anomalie détectée. `fixed` indique si la réparation l'a corrigée.
 type Entry = { message: string, fixed: boolean }
@@ -61,6 +72,7 @@ local VOLUME: Rule = { min = 0, max = 1 }
 -- Version 11.
 local DURABILITY: Rule = { integer = true, min = 0, max = DataSchema.LIMITS.durabilityMax }
 local UPGRADE: Rule = { integer = true, min = 0, max = DataSchema.LIMITS.upgradeMax }
+local QUALITY: Rule = { integer = true, min = 0, max = DataSchema.LIMITS.qualityMax }
 local POWER: Rule = { min = -DataSchema.LIMITS.counter, max = DataSchema.LIMITS.counter }
 
 local function deepCopy(value: any): any
@@ -263,21 +275,51 @@ local function booleanEntry(entries: { Entry }, map: { [any]: any }, id: any, pa
 	end
 end
 
+-- Quantité d'une pile : ramenée au plafond, jamais refusée.
+local function stackEntry(entries: { Entry }, map: { [any]: any }, id: any, path: string)
+	checkNumber(entries, map, id, path, COUNTER)
+end
+
 local function checkStats(entries: { Entry }, data: { [any]: any })
 	checkMap(entries, data, "stats", "stats", false, countEntry)
-	checkMap(entries, data, "materials", "materials", false, countEntry)
-	checkMap(entries, data, "consumables", "consumables", false, countEntry)
+	checkMap(entries, data, "materials", "materials", false, stackEntry)
+	checkMap(entries, data, "consumables", "consumables", false, stackEntry)
 end
 
 -- Champs facultatifs d'un objet (version 11). Jamais de cadeau : une durabilité illisible vaut 0 (à
 -- réparer), une amélioration illisible vaut 0, un nom illisible est retiré (un nom d'artisan donne un bonus),
 -- un « objet d'histoire » illisible reste protégé.
+-- Rang de chef-d'œuvre et de série : entier borné, retiré s'il est illisible.
+local function checkExtraCount(
+	entries: { Entry },
+	item: { [any]: any },
+	key: string,
+	min: number,
+	max: number,
+	path: string
+)
+	local value = item[key]
+	if value == nil then
+		return
+	end
+	if type(value) ~= "number" or value ~= value then
+		item[key] = nil
+		note(entries, path .. " : illisible, retiré", true)
+	elseif value % 1 ~= 0 or value < min or value > max then
+		item[key] = math.clamp(math.floor(value), min, max)
+		note(entries, path .. " : hors bornes, ramené", true)
+	end
+end
+
 local function checkItemExtras(entries: { Entry }, item: { [any]: any }, path: string)
 	if item.durability ~= nil then
 		checkNumber(entries, item, "durability", path .. ".durability", DURABILITY)
 	end
 	if item.upgrade ~= nil then
 		checkNumber(entries, item, "upgrade", path .. ".upgrade", UPGRADE)
+	end
+	if item.quality ~= nil then
+		checkNumber(entries, item, "quality", path .. ".quality", QUALITY)
 	end
 	for _, key in { "smithName", "givenName" } do
 		if item[key] ~= nil and not DataSchema.isName(item[key]) then
@@ -323,6 +365,8 @@ local function checkItemExtras(entries: { Entry }, item: { [any]: any }, path: s
 			note(entries, path .. ".history : lignes illisibles ou en trop retirées", true)
 		end
 	end
+	checkExtraCount(entries, item, "chef", 1, DataSchema.LIMITS.counter, path .. ".chef")
+	checkExtraCount(entries, item, "serie", 0, 100, path .. ".serie")
 	if item.storyItem ~= nil then
 		checkBoolean(entries, item, "storyItem", path .. ".storyItem", true)
 	end
@@ -1236,10 +1280,338 @@ local function checkWorld(entries: { Entry }, data: { [any]: any })
 	end
 end
 
+-- ---------------------------------------------------------------------------
+-- Version 12 : arbre de la marque, lots d'objets tombés, objets en attente. Un objet lisible n'est jamais
+-- effacé ; seules les copies et les entrées illisibles sont retirées, et chaque retrait est noté.
+-- ---------------------------------------------------------------------------
+
+local function checkTree(entries: { Entry }, data: { [any]: any })
+	local tree = data.arbre
+	if type(tree) ~= "table" then
+		-- Arbre illisible : tout repart non converti, les points du niveau reviennent au joueur.
+		data.arbre = DataSchema.treeDefaults().arbre
+		note(entries, "arbre : table attendue, valeurs par défaut", true)
+		return
+	end
+	if tree.anciennesStats ~= nil and type(tree.anciennesStats) ~= "table" then
+		tree.anciennesStats = nil
+		note(entries, "arbre.anciennesStats : illisible, retiré", true)
+	end
+	if type(tree.converti) ~= "boolean" then
+		tree.converti = tree.anciennesStats ~= nil
+		note(entries, "arbre.converti : booléen attendu", true)
+	end
+	if type(tree.noeuds) ~= "table" then
+		tree.noeuds = {}
+		note(entries, "arbre.noeuds : table attendue, arbre vidé (points rendus)", true)
+	elseif
+		countEntries(tree.noeuds) > DataSchema.LIMITS.treeNodes
+		or (tree.converti and not DataSchema.nodesAccepted(tree.noeuds))
+	then
+		tree.anciensNoeuds = tree.noeuds
+		tree.noeuds = {}
+		note(entries, "arbre.noeuds : refusés par l'arbre, mis de côté (points rendus)", true)
+	end
+end
+
+-- Rend un bien d'un lot lisible, ou faux s'il faut le retirer.
+local function checkGood(
+	entries: { Entry },
+	good: any,
+	path: string,
+	seen: { [any]: boolean }
+): boolean
+	if type(good) ~= "table" or not DataSchema.GOOD_KINDS[good.kind] or not isIdText(good.id) then
+		note(entries, path .. " : bien illisible, retiré", true)
+		return false
+	end
+	if good.kind == "item" then
+		local holder = { good.item }
+		checkItem(entries, holder, 1, path)
+		if holder[1] == nil then
+			return false
+		end
+		if not DataSchema.isItem(holder[1]) then
+			note(entries, path .. " : objet refusé par le schéma, retiré", true)
+			return false
+		end
+		if seen[good.id] then
+			note(entries, path .. " : copie retirée", true)
+			return false
+		end
+		seen[good.id] = true
+	elseif good.kind == "book" then
+		if type(good.book) ~= "table" or not isText(good.book.classId) then
+			note(entries, path .. " : livre illisible, retiré", true)
+			return false
+		end
+	else
+		if not isFinite(good.count) or good.count < 1 then
+			note(entries, path .. " : quantité illisible, retirée", true)
+			return false
+		end
+		checkNumber(entries, good, "count", path .. ".count", COUNTER)
+	end
+	return true
+end
+
+local function checkFallen(entries: { Entry }, crime: { [any]: any }, seen: { [any]: boolean })
+	local fallen = crime.fallen
+	if fallen == nil then
+		return
+	end
+	if type(fallen) ~= "table" then
+		crime.fallen = nil
+		note(entries, "crime.fallen : illisible, retiré", true)
+		return
+	end
+	local ids: { string } = {}
+	for lotId, lot in fallen do
+		if isIdText(lotId) and type(lot) == "table" and type(lot.goods) == "table" then
+			table.insert(ids, lotId)
+		else
+			fallen[lotId] = nil
+			note(entries, "crime.fallen." .. show(lotId) .. " : lot illisible, retiré", true)
+		end
+	end
+	table.sort(ids)
+	for position, lotId in ids do
+		local lot = fallen[lotId]
+		local path = "crime.fallen." .. lotId
+		for _, key in { "killer", "at" } do
+			if not isFinite(lot[key]) then
+				-- Un instant inconnu vaut 0 : le lot est périmé et revient à la victime.
+				lot[key] = 0
+				note(entries, path .. "." .. key .. " : illisible, remis à 0", true)
+			end
+		end
+		local indices: { any } = {}
+		for index in lot.goods do
+			table.insert(indices, index)
+		end
+		table.sort(indices, function(a, b)
+			return tostring(a) < tostring(b)
+		end)
+		if #lot.goods == #indices then
+			for index = 1, #indices do
+				indices[index] = index
+			end
+		end
+		local kept = {}
+		for _, index in indices do
+			if checkGood(entries, lot.goods[index], path .. "." .. tostring(index), seen) then
+				table.insert(kept, lot.goods[index])
+			end
+		end
+		lot.goods = kept
+		-- Trop de lots : les biens rejoignent le premier, rien n'est perdu.
+		if position > DataSchema.LIMITS.fallenLots then
+			local first = fallen[ids[1]]
+			for _, good in kept do
+				table.insert(first.goods, good)
+			end
+			fallen[lotId] = nil
+			note(entries, path .. " : lot en trop, réuni avec le premier", true)
+		end
+	end
+end
+
+local function checkWaiting(entries: { Entry }, data: { [any]: any }, seen: { [any]: boolean })
+	if data.attente == nil then
+		return
+	end
+	local waiting = checkTable(entries, data, "attente", "attente", false) :: { [any]: any }
+	checkMap(entries, waiting, "items", "attente.items", false, checkItem)
+	for uid, item in waiting.items do
+		if not isIdText(uid) or not DataSchema.isItem(item) then
+			waiting.items[uid] = nil
+			note(entries, "attente.items." .. uid .. " : refusé par le schéma, retiré", true)
+		elseif seen[uid] then
+			waiting.items[uid] = nil
+			note(entries, "attente.items." .. uid .. " : copie retirée", true)
+		end
+	end
+	checkMap(entries, waiting, "books", "attente.books", false, function(_, map, id, path)
+		local book = map[id]
+		if not isIdText(id) or type(book) ~= "table" or not isText(book.classId) then
+			map[id] = nil
+			note(entries, path .. " : livre illisible, retiré", true)
+		end
+	end)
+end
+
+local function setAside(data: { [any]: any }, kind: string, id: string, thing: any)
+	local waiting = data.attente
+	if type(waiting) ~= "table" then
+		waiting = { items = {}, books = {} }
+		data.attente = waiting
+	end
+	waiting[kind][id] = thing
+end
+
+-- Sac et coffres au-delà de MAX_ITEMS : les derniers objets non portés du sac passent en attente.
+local function checkOverflow(entries: { Entry }, data: { [any]: any })
+	if type(data.items) ~= "table" then
+		return
+	end
+	local excess = DataSchema.bagCount(data) - DataSchema.MAX_ITEMS
+	if excess <= 0 then
+		return
+	end
+	local worn: { [any]: boolean } = {}
+	if type(data.equippedWeaponId) == "string" then
+		worn[data.equippedWeaponId] = true
+	end
+	if type(data.equipment) == "table" then
+		for _, uid in data.equipment do
+			worn[uid] = true
+		end
+	end
+	local ids: { string } = {}
+	for uid in data.items do
+		if not worn[uid] then
+			table.insert(ids, uid)
+		end
+	end
+	table.sort(ids)
+	local moved = 0
+	while moved < excess and #ids > 0 do
+		local uid = table.remove(ids) :: string
+		setAside(data, "items", uid, data.items[uid])
+		data.items[uid] = nil
+		moved += 1
+	end
+	note(entries, "items : " .. moved .. " objet(s) au-delà du plafond mis en attente", true)
+end
+
+-- Deux livres d'une même classe (lot rendu après un rachat) : le profil serait refusé, le second attend.
+local function checkDuplicateBooks(entries: { Entry }, data: { [any]: any })
+	if type(data.books) ~= "table" then
+		return
+	end
+	local ids: { string } = {}
+	for id in data.books do
+		table.insert(ids, id)
+	end
+	table.sort(ids, function(a, b)
+		local first = data.books[a].state == "equipped"
+		if first ~= (data.books[b].state == "equipped") then
+			return first
+		end
+		return a < b
+	end)
+	local owned: { [string]: boolean } = {}
+	for _, id in ids do
+		local book = data.books[id]
+		if owned[book.classId] and book.state == "free" then
+			setAside(data, "books", id, book)
+			data.books[id] = nil
+			note(entries, "books." .. id .. " : classe en double, livre mis en attente", true)
+		end
+		owned[book.classId] = true
+	end
+end
+
+local function checkHeld(entries: { Entry }, data: { [any]: any })
+	if data.arbre ~= nil then
+		checkTree(entries, data)
+	end
+	local seen: { [any]: boolean } = {}
+	if type(data.items) == "table" then
+		for uid in data.items do
+			seen[uid] = true
+		end
+	end
+	if type(data.townStorage) == "table" then
+		for _, vault in data.townStorage do
+			if type(vault) == "table" and type(vault.items) == "table" then
+				for uid in vault.items do
+					seen[uid] = true
+				end
+			end
+		end
+	end
+	if type(data.crime) == "table" then
+		checkFallen(entries, data.crime, seen)
+	end
+	checkWaiting(entries, data, seen)
+	checkDuplicateBooks(entries, data)
+	checkOverflow(entries, data)
+end
+
+-- Mémoire des quêtes rares : jamais remise à blanc (une quête déjà payée redeviendrait possible). Une entrée
+-- abîmée de `faites` reste « faite » ; une quête en cours illisible est fermée sans récompense.
+local function checkRareQuests(entries: { Entry }, data: { [any]: any })
+	local state = data.quetesRares
+	if type(state) ~= "table" then
+		return
+	end
+	checkIdList(
+		entries,
+		state,
+		"jours",
+		"quetesRares.jours",
+		DataSchema.LIMITS.rareDays,
+		function(day: any): boolean
+			return fitsRule(day, DAY)
+		end
+	)
+	checkNumber(entries, state, "semaine", "quetesRares.semaine", COUNTER)
+	checkNumber(entries, state, "derniere", "quetesRares.derniere", COUNTER)
+	local faites =
+		checkTable(entries, state, "faites", "quetesRares.faites", false) :: { [any]: any }
+	for id, done in faites do
+		if type(done) ~= "table" or not fitsRule(done.jour, DAY) or not isIdText(done.issue) then
+			faites[id] = { jour = 0, issue = "expiree" }
+			note(
+				entries,
+				"quetesRares.faites." .. show(id) .. " : illisible, gardée comme faite",
+				true
+			)
+		end
+	end
+	local active = state.active
+	if
+		active ~= nil
+		and not (
+			type(active) == "table"
+			and isIdText(active.id)
+			and isFinite(active.debut)
+			and isFinite(active.fin)
+			and fitsRule(active.index, { integer = true, min = 1 })
+			and fitsRule(active.count, COUNTER)
+		)
+	then
+		state.active = nil
+		note(entries, "quetesRares.active : illisible, fermée sans récompense", true)
+	end
+end
+
+-- Les autres champs neufs portent des biens en attente : rien n'est retiré ni corrigé, seulement signalé.
+local function checkPending(entries: { Entry }, data: { [any]: any })
+	checkRareQuests(entries, data)
+	local total = 0
+	for _, name in DataSchema.PENDING_FIELDS do
+		if data[name] ~= nil then
+			if DataSchema.pendingProblem({ [name] = data[name] }) ~= nil then
+				unrepairable(entries, name, data[name])
+			end
+			total += DataSchema.jsonSize(data[name]) or 0
+		end
+	end
+	if total > DataSchema.LIMITS.pendingBytes then
+		note(
+			entries,
+			"listes en attente : " .. total .. " octets, à vider (rien n'est retiré)",
+			false
+		)
+	end
+end
+
 local function checkProfile(entries: { Entry }, data: { [any]: any })
 	checkNumber(entries, data, "level", "level", LEVEL)
 	checkNumber(entries, data, "xp", "xp", COUNT)
-	checkNumber(entries, data, "ecus", "ecus", COUNT)
+	checkNumber(entries, data, "ecus", "ecus", COUNTER)
 	checkNumber(entries, data, "unspentPoints", "unspentPoints", COUNT)
 	checkNumber(entries, data, "forgeLevel", "forgeLevel", COUNT)
 	checkNumber(entries, data, "forgeXp", "forgeXp", COUNT)
@@ -1298,6 +1670,8 @@ local function checkProfile(entries: { Entry }, data: { [any]: any })
 		checkLastPlace(entries, data)
 	end
 	checkWorld(entries, data)
+	checkHeld(entries, data)
+	checkPending(entries, data)
 end
 
 local function pointTotal(level: number, rules: PointRules): number
@@ -1309,6 +1683,16 @@ end
 local function restoreLevel(entries: { Entry }, data: { [any]: any }, rules: PointRules)
 	local level = data.level
 	if isFinite(level) and level >= 1 and level <= DataHealth.MAX_PLAUSIBLE_LEVEL then
+		return
+	end
+	-- Profil converti : les points ne disent plus le niveau, la conversion l'a noté.
+	local tree = data.arbre
+	if type(tree) == "table" and tree.converti == true then
+		local old = tree.anciennesStats
+		if type(old) == "table" and fitsRule(old.level, LEVEL) then
+			data.level = old.level
+			note(entries, "level : illisible, repris de la conversion (" .. old.level .. ")", true)
+		end
 		return
 	end
 	if type(data.stats) ~= "table" or not fitsRule(data.unspentPoints, COUNT) then
@@ -1333,6 +1717,18 @@ end
 -- réparer l'un sans l'autre rendait le profil refusé. Le niveau fait foi ; aucun point n'est créé en plus.
 local function checkPoints(entries: { Entry }, data: { [any]: any }, rules: PointRules)
 	local stats = data.stats
+	if type(data.arbre) == "table" and data.arbre.converti == true then
+		local changed = data.unspentPoints ~= 0
+		data.unspentPoints = 0
+		for _, name in rules.statNames do
+			changed = changed or stats[name] ~= rules.startingStatPoints
+			stats[name] = rules.startingStatPoints
+		end
+		if changed then
+			note(entries, "stats : profil converti, rien n'est réparti à la main", true)
+		end
+		return
+	end
 	local expected = pointTotal(data.level, rules)
 	local cap = math.floor(expected * rules.maxStatShare)
 	local spent = 0
@@ -1366,6 +1762,113 @@ local function checkPoints(entries: { Entry }, data: { [any]: any }, rules: Poin
 end
 
 -- Parcourt le profil sur une copie et renvoie cette copie avec la liste des anomalies.
+-- Montures : on garde tout ce qui est lisible, car elles se paient en écus.
+local function checkMounts(entries: { Entry }, data: any)
+	local value = data.mounts
+	if value == nil or DataSchema.mountsValid(value) then
+		return
+	end
+	local owned: { [string]: boolean } = {}
+	local chosen: string? = nil
+	if type(value) == "table" then
+		if type(value.owned) == "table" then
+			for id, held in value.owned do
+				if type(id) == "string" and #id <= 64 and held then
+					owned[id] = true
+				end
+			end
+		end
+		if type(value.chosen) == "string" then
+			chosen = value.chosen
+		end
+	end
+	data.mounts = { owned = owned, chosen = chosen }
+	note(entries, "mounts : forme illisible, montures lisibles gardées", true)
+end
+
+-- Maîtrise d'arme : on garde les familles lisibles, une forme illisible ne bloque jamais le profil.
+local function checkWeaponMastery(entries: { Entry }, data: any)
+	local value = data.maitriseArmes
+	if value == nil or DataSchema.weaponMasteryValid(value) then
+		return
+	end
+	local kept: { [string]: any } = {}
+	local count = 0
+	if type(value) == "table" then
+		for id, entry in value do
+			if
+				count < 64
+				and type(id) == "string"
+				and #id <= 32
+				and DataSchema.weaponMasteryEntry(entry)
+			then
+				kept[id] = entry
+				count += 1
+			end
+		end
+	end
+	data.maitriseArmes = kept
+	note(entries, "maitriseArmes : forme illisible, familles lisibles gardées", true)
+end
+
+-- Réserve et gravure : on garde les entrées lisibles (un livre pris ne se reprend pas).
+local function checkReserveGravure(entries: { Entry }, data: any)
+	local value = data.reserveGravure
+	if value == nil or DataSchema.reserveGravureValid(value) then
+		return
+	end
+	local obtenus, livres = ReserveGravure.entries(value)
+	data.reserveGravure = { obtenus = obtenus, livres = livres }
+	note(entries, "reserveGravure : forme illisible, entrées lisibles gardées", true)
+end
+
+-- Hospice : les nombres lisibles sont gardés.
+local function checkHospice(entries: { Entry }, data: any)
+	local value = data.hospice
+	if value == nil or DataSchema.hospiceValid(value) then
+		return
+	end
+	local kept: { [string]: any } = {}
+	for _, key in { "blessure", "jour", "aides", "total" } do
+		local n = type(value) == "table" and value[key]
+		if type(n) == "number" and n >= 0 and n < 1e12 then
+			kept[key] = n
+		end
+	end
+	data.hospice = kept
+	note(entries, "hospice : forme illisible, nombres lisibles gardés", true)
+end
+
+-- Champs facultatifs des nouveaux systèmes : la version saine remplace l'abîmée, le reste du profil ne bouge pas.
+local function checkOptionalSystems(entries: { Entry }, data: any)
+	for _, name in ProfilFacultatif.CHAMPS do
+		if not ProfilFacultatif.sain(name, data[name]) then
+			data[name] = ProfilFacultatif.nettoyer(name, data[name])
+			note(entries, name .. " : illisible en partie, le lisible est gardé", true)
+		end
+	end
+end
+
+-- Compteur d'éclats de la Fêlure : jamais refusé. Ouverture lisible mais nombre illisible : compté comme plein.
+local function checkRiftShards(entries: { Entry }, data: any)
+	local value = data.felure
+	if value == nil then
+		return
+	end
+	if type(value) ~= "table" or type(value.id) ~= "string" or #value.id > 64 then
+		data.felure = nil
+		note(entries, "felure : illisible, retiré", true)
+	elseif
+		type(value.pris) ~= "number"
+		or value.pris % 1 ~= 0
+		or value.pris < 0
+		or value.pris > DataSchema.LIMITS.counter
+	then
+		value.pris = RiftData.PER_PLAYER
+		note(entries, "felure.pris : illisible, limite comptée comme atteinte", true)
+	end
+end
+
 local function scan(data: any, rules: PointRules?): (any, { Entry })
 	local entries: { Entry } = {}
 	if type(data) ~= "table" then
@@ -1377,6 +1880,12 @@ local function scan(data: any, rules: PointRules?): (any, { Entry })
 		restoreLevel(entries, copy, rules)
 	end
 	checkProfile(entries, copy)
+	checkMounts(entries, copy)
+	checkWeaponMastery(entries, copy)
+	checkReserveGravure(entries, copy)
+	checkHospice(entries, copy)
+	checkOptionalSystems(entries, copy)
+	checkRiftShards(entries, copy)
 	if rules ~= nil then
 		checkPoints(entries, copy, rules)
 	end

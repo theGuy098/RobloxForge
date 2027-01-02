@@ -54,6 +54,10 @@ local function repos(): { [string]: AnimDef.JointPose }
 	return def.keyposes[1].joints
 end
 
+function AnimVie.estJambe(nom: string): boolean
+	return not HAUT[nom] and nom ~= "Root"
+end
+
 -- Garde le haut du corps seul : jouable assis sur un siège, ou en marchant (priorité Movement, voir AnimPlayer).
 function AnimVie.haut(def: Def): Def
 	local keyposes = {}
@@ -171,6 +175,24 @@ function AnimVie.clip(id: string): Clip?
 	}
 	clips[id] = clip
 	return clip
+end
+
+-- Le même geste sur un vrai siège (Humanoid.Sit) : les jambes restent à Roblox, seul le haut du corps joue.
+local assis: { [string]: Clip } = {}
+
+function AnimVie.clipAssis(id: string): Clip?
+	local clip = AnimVie.clip(id)
+	if clip == nil or assis[id] ~= nil then
+		return assis[id]
+	end
+	local copie = table.clone(clip)
+	copie.complet = AnimVie.haut(clip.complet)
+	copie.courte = AnimVie.haut(clip.courte)
+	copie.entree = if clip.entree ~= nil then AnimVie.haut(clip.entree) else nil
+	copie.boucle = if clip.boucle ~= nil then AnimVie.haut(clip.boucle) else nil
+	copie.sortie = if clip.sortie ~= nil then AnimVie.haut(clip.sortie) else nil
+	assis[id] = copie
+	return copie
 end
 
 ---------------------------------------------------------------------------------------------------

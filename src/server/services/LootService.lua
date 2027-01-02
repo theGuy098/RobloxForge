@@ -2,11 +2,15 @@
 -- Distribue le butin : écus, matériaux et équipements (boss, coffres). La logique de tirage vient de
 -- shared/logic/Loot ; ce service l'applique aux données du joueur et prévient le client (LootReceived).
 
+local HttpService = game:GetService("HttpService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Bestiary = require(Shared.data.Bestiary)
+local BossButin = require(Shared.logic.BossButin)
 local BossScaling = require(Shared.logic.BossScaling)
+local DataSchema = require(Shared.logic.DataSchema)
+local DeathDrops = require(Shared.logic.DeathDrops)
 local LootShare = require(Shared.logic.LootShare)
 local CreatureLoot = require(Shared.logic.CreatureLoot)
 local Loot = require(Shared.logic.Loot)
@@ -14,6 +18,10 @@ local ItemStats = require(Shared.logic.ItemStats)
 local MaterialData = require(Shared.data.MaterialData)
 local MaterialDrops = require(Shared.data.MaterialDrops)
 local ServerConfig = require(Shared.data.ServerConfig)
+local Smithing = require(Shared.logic.Smithing)
+local EquipmentData = require(Shared.data.EquipmentData)
+local Forge = require(Shared.logic.Forge)
+local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local LootTuningGate = require(Shared.logic.LootTuningGate)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
@@ -21,6 +29,7 @@ local ForgeService = require(script.Parent.ForgeService)
 local GameEvents = require(script.Parent.GameEvents)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 local LootService = {}
 
@@ -44,6 +53,57 @@ local function lootTuningEnabled(): boolean
 	return ok and enabled
 end
 
+local weaponById: { [string]: any } = {}
+for _, weapon in WeaponCatalog.weapons do
+	weaponById[weapon.id] = weapon
+end
+local forgeRules = Forge.new(EquipmentData)
+-- Niveau de la meilleure matière d'un métal : avec elle, un forgeron atteint son plus haut modèle.
+local bestMetal = 1
+for _, material in MaterialData.materials do
+	if material.family == "minerai" or material.family == "metal" then
+		bestMetal = math.max(bestMetal, material.level)
+	end
+end
+
+-- Drapeau `forgeGestes` : une arme trouvée ne dépasse pas, par son seul modèle, celle qu'un forgeron fait au même
+-- niveau. Ne touche que le butin neuf : rien de ce qui est déjà dans un sac.
+local function capModel(drop: Loot.Drop): Loot.Drop
+	local weapon = weaponById[drop.defId]
+	if weapon == nil or (ServerConfig :: any).features.forgeGestes ~= true then
+		return drop
+	end
+	local cap = forgeRules.itemLevel(bestMetal, drop.itemLevel)
+	if weapon.itemLevel <= cap then
+		return drop
+	end
+	local lower = Smithing.pickVariant(WeaponCatalog.weapons, weapon.category, cap)
+	return {
+		defId = lower.id,
+		itemLevel = drop.itemLevel,
+		rarity = drop.rarity,
+		variant = lower.itemLevel,
+	}
+end
+
+-- Sac plein : garde l'équipement de côté (drapeau `butinEnAttente`). Faux : il est perdu comme avant.
+local function holdDrop(data: any, drop: Loot.Drop): boolean
+	if (ServerConfig :: any).features.butinEnAttente ~= true then
+		return false
+	end
+	return DeathDrops.hold(data, HttpService:GenerateGUID(false), {
+		defId = drop.defId,
+		itemLevel = drop.itemLevel,
+		rarity = drop.rarity,
+		power = ItemStats.power(drop.itemLevel, drop.rarity, drop.variant or 1),
+		damaged = false,
+		-- Comme ForgeService.grantDrop : un objet trouvé vaut 20 à 60.
+		quality = if (ServerConfig :: any).features.forgeGestes == true
+			then random:NextInteger(20, 60)
+			else nil,
+	})
+end
+
 -- Applique une récompense (ecus, materials, equipment) et renvoie ce qui a réellement été donné.
 function LootService.apply(
 	player: Player,
@@ -51,13 +111,16 @@ function LootService.apply(
 	reward: Loot.ChestReward
 ): { [string]: any }
 	local data = DataService.get(player)
-	local given = { source = source, ecus = 0, materials = {}, items = {}, full = false }
+	-- `waiting` : nombre d'équipements de `items` gardés de côté (absent : aucun).
+	local given: { [string]: any } =
+		{ source = source, ecus = 0, materials = {}, items = {}, full = false }
 	if data == nil then
 		return given
 	end
 	if reward.ecus > 0 then
+		local before = data.ecus
 		ProgressionService.grant(player, 0, reward.ecus)
-		given.ecus = reward.ecus
+		given.ecus = data.ecus - before
 	end
 	for _, material in reward.materials do
 		-- Chaque exemplaire tire sa rareté (99 % commun, 0,6 % rare, 0,3 % épique, 0,1 % légendaire).
@@ -71,15 +134,38 @@ function LootService.apply(
 			local n = byRarity[rarity]
 			if n and n > 0 then
 				local key = ItemStats.materialKey(material.id, rarity)
-				if ForgeService.addMaterial(player, key, n) then
+				-- La pile ne dépasse jamais le plafond du profil.
+				local room = DataSchema.LIMITS.counter - (data.materials[key] or 0)
+				if n > room then
+					AuditLog.record(
+						"reward_cut",
+						{ userId = player.UserId, material = key, count = n - math.max(0, room) },
+						"warn"
+					)
+				end
+				n = math.min(n, room)
+				if n > 0 and ForgeService.addMaterial(player, key, n) then
 					table.insert(given.materials, { id = key, count = n })
 				end
 			end
 		end
 	end
-	for _, drop in reward.equipment do
-		if ForgeService.grantDrop(player, drop) then
+	-- Ce qui attendait revient d'abord, s'il y a de la place.
+	if DeathDrops.release(data) > 0 then
+		ForgeService.pushInitial(player)
+	end
+	for _, found in reward.equipment do
+		local drop = capModel(found)
+		-- Les coffres de ville comptent dans le plafond d'objets.
+		if
+			DataSchema.bagCount(data) < DataSchema.MAX_ITEMS
+			and ForgeService.grantDrop(player, drop)
+		then
 			table.insert(given.items, drop)
+		elseif holdDrop(data, drop) then
+			pcall(SuccesEnvois.objets, player, data, drop)
+			table.insert(given.items, drop)
+			given.waiting = (given.waiting or 0) + 1
 		else
 			given.full = true
 		end
@@ -100,7 +186,8 @@ function LootService.apply(
 		and source ~= "coffre"
 		and (given.ecus > 0 or #given.materials > 0 or #given.items > 0)
 	then
-		pcall(GameEvents.emit, player, "lootCollected")
+		local boss = (reward :: any).boss
+		pcall(GameEvents.emit, player, "lootCollected", if boss then { boss = boss } else nil)
 	end
 	return given
 end
@@ -120,6 +207,7 @@ function LootService.sharedDrop(winners: { Winner }, source: string, reward: Loo
 		local userId = winner.player.UserId
 		shares[index] = winner.share
 		parts[index] = { ecus = 0, materials = {}, equipment = {} }
+		(parts[index] :: any).boss = (reward :: any).boss
 		byId[userId] = parts[index]
 		table.insert(participants, { userId = userId, damage = winner.share, support = 0 })
 	end
@@ -170,15 +258,14 @@ function LootService.bossReward(speciesId: string, level: number): Loot.ChestRew
 	local rollRarity = function(): string
 		return Loot.rollRarity("boss", rng)
 	end
-	local chance = 0.45
-	for _ = 1, 3 do
+	-- Les chances vivent dans BossButin : la page Boss affiche les mêmes.
+	for _, chance in BossButin.equipmentChances() do
 		if rng() < chance then
 			local drop = Loot.equipment(ForgeService.lootContext, level, rollRarity, rng)
 			if drop then
 				table.insert(reward.equipment, drop)
 			end
 		end
-		chance *= 0.4
 	end
 	return reward
 end
@@ -253,7 +340,13 @@ function LootService.monsterReward(
 	local tuned = lootTuningEnabled()
 	local reward: Loot.ChestReward = { ecus = 0, materials = {}, equipment = {} }
 	reward.materials = CreatureLoot.roll(MaterialDrops.bySpecies, speciesId, rng)
-	if rare == true or rng() < CreatureLoot.GENERIC_CHANCE then
+	-- Fêtes de saison : un peu plus de matières pendant la fête (bonus « loot » de SeasonEventData).
+	local chance = CreatureLoot.GENERIC_CHANCE
+	if (ServerConfig.features :: any).fetesSaison == true then
+		local SeasonEvents = (require :: any)(Shared.logic.SeasonEvents)
+		chance *= 1 + SeasonEvents.combinedBonus(os.time()).loot
+	end
+	if rare == true or rng() < chance then
 		local pool = {}
 		local list: { any } = silhouetteDrops[silhouette] or {}
 		for _, material in list do

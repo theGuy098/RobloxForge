@@ -13,6 +13,8 @@ export type State = {
 	ops: { [string]: MarketTown.Op },
 	open: { [string]: boolean },
 	towns: { [string]: boolean },
+	-- Envois illisibles gardés de côté (logic/ProfilFacultatif) : jamais renvoyés ni effacés.
+	garde: { [string]: any }?,
 }
 export type Request = {
 	kind: string,
@@ -70,10 +72,17 @@ function MarketOutbox.floor(data: any): number
 		return 0
 	end
 	local pending = MarketOutbox.pending(data)
-	if #pending > 0 then
-		return (select(2, MarketTown.parseId(pending[1].id))) or 0
+	local lowest = if #pending > 0
+		then (select(2, MarketTown.parseId(pending[1].id))) or 0
+		else state.seq + 1
+	-- Un envoi gardé de côté n'est pas réglé : le marché doit se souvenir de son résultat.
+	for id in state.garde or {} do
+		local seq = select(2, MarketTown.parseId(id))
+		if seq ~= nil then
+			lowest = math.min(lowest, seq)
+		end
 	end
-	return state.seq + 1
+	return lowest
 end
 
 -- Engage les biens et inscrit l'opération. Un refus ne change rien.

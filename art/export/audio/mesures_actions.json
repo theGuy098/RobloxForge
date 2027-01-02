@@ -1,0 +1,52 @@
+{
+ "act_bete_alerte": {
+  "duree_s": 0.497,
+  "pic_dbfs": -3.2,
+  "silence_debut_ms": 0.3
+ },
+ "act_bete_attaque": {
+  "duree_s": 0.257,
+  "pic_dbfs": -3.2,
+  "silence_debut_ms": 0.1
+ },
+ "act_bete_mort": {
+  "duree_s": 0.647,
+  "pic_dbfs": -3.1,
+  "silence_debut_ms": 0.2
+ },
+ "act_boire": {
+  "duree_s": 0.447,
+  "pic_dbfs": -3.0,
+  "silence_debut_ms": 0.4
+ },
+ "act_grille": {
+  "duree_s": 0.897,
+  "pic_dbfs": -4.2,
+  "silence_debut_ms": 0.9
+ },
+ "act_manger": {
+  "duree_s": 0.497,
+  "pic_dbfs": -3.0,
+  "silence_debut_ms": 0.0
+ },
+ "act_polissage": {
+  "duree_s": 0.631,
+  "pic_dbfs": -3.7,
+  "silence_debut_ms": 1.8
+ },
+ "act_refus": {
+  "duree_s": 0.217,
+  "pic_dbfs": -3.0,
+  "silence_debut_ms": 0.1
+ },
+ "act_soufflet": {
+  "duree_s": 0.597,
+  "pic_dbfs": -2.7,
+  "silence_debut_ms": 33.6
+ },
+ "act_trinquer": {
+  "duree_s": 0.547,
+  "pic_dbfs": -3.5,
+  "silence_debut_ms": 0.0
+ }
+}

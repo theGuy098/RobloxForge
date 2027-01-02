@@ -50,7 +50,7 @@ local FIXES = {
 	TextBox = { Font = Enum.Font.SourceSans, Text = "TextBox", PlaceholderText = "" },
 	ScreenGui = { ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets, IgnoreGuiInset = false },
 	Sound = { IsPlaying = false, IsLoaded = true, TimeLength = 1, TimePosition = 0 },
-	Player = { DisplayName = "", UserId = 0 },
+	Player = { DisplayName = "", UserId = 0, LocaleId = "fr-fr" },
 }
 local NILABLE = {}
 for name in
@@ -629,6 +629,7 @@ function Faux.monde(options)
 			child:Destroy()
 		end
 	end
+	function methods:SetTextureOffset() end -- Beam
 	function methods:Clone()
 		local d, copy = data(self), new(data(self).class)
 		local c = data(copy)

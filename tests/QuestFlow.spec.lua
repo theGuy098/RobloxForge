@@ -69,7 +69,7 @@ return function()
 			local wrong = QuestFlow.apply(progress, "npcTalked", { target = "autre_pnj" })
 			expect(wrong.reward.xp).to.equal(0)
 			local right = QuestFlow.apply(progress, "npcTalked", {
-				target = "anse_aux_mouettes_forgeron",
+				target = "val_daube_forgeron",
 			})
 			expect(right.reward.xp).to.equal(50)
 			expect(right.reward.consumables.potion_soin).to.equal(2)

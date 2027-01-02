@@ -3,6 +3,8 @@
 -- poissons de chaque rivière. Les matériaux sont ceux de MaterialCatalog (source « peche » ; pas de poisson inventé).
 -- Les poids sont relatifs : l'heure, la météo et l'endroit de l'eau les multiplient (Peche.weights).
 
+local ServerConfig = require("./ServerConfig")
+
 export type Window = { number }
 
 export type Fish = {
@@ -36,6 +38,7 @@ PecheData.rules = {
 	castStep = 2,
 	castCone = 35, -- degrés de part et d'autre du regard
 	castReach = 4, -- tolérance de distance entre le point d'eau annoncé et le joueur, studs
+	moveMax = 8, -- studs : s'éloigner davantage de l'endroit du lancer fait lâcher la ligne
 	minGap = 1.2, -- secondes entre deux lancers
 	maxPerMinute = 24,
 	-- Attente de la touche, secondes ; un endroit déjà pêché récemment mord moins vite.
@@ -201,6 +204,18 @@ local regions: { [string]: Region } = {
 		},
 	},
 }
+-- Poissons des autres régions (drapeau `pecheRegions`).
+if ServerConfig.features.pecheRegions then
+	regions.marches_sylvestres = require("./peche/MarchesSylvestres") :: any
+	regions.cote_des_brisants = require("./peche/CoteDesBrisants") :: any
+	regions.basses_fanges = require("./peche/BassesFanges") :: any
+	regions.steppes_d_ocre = require("./peche/SteppesOcre") :: any
+	regions.mer_de_sable = require("./peche/MerDeSable") :: any
+	regions.couronne_blanche = require("./peche/CouronneBlanche") :: any
+	regions.verte_demesure = require("./peche/VerteDemesure") :: any
+	regions.terres_de_braise = require("./peche/TerresDeBraise") :: any
+	regions.confins_brises = require("./peche/ConfinsBrises") :: any
+end
 PecheData.regions = regions
 
 function PecheData.get(regionId: string): Region?

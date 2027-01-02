@@ -1,0 +1,153 @@
+{
+ "pieces": {
+  "visage_pommettes": {
+   "categorie": "faces",
+   "tris": 1970,
+   "objets": [
+    "visage_pommettes__Head__peau",
+    "visage_pommettes__Head__blanc",
+    "visage_pommettes__Head__yeux",
+    "visage_pommettes__Head__pupille",
+    "visage_pommettes__Head__cheveux",
+    "visage_pommettes__Head__peau_ombre",
+    "visage_pommettes__Head__bouche",
+    "visage_pommettes__Head__levres"
+   ]
+  },
+  "cheveux_nattes_cerclees": {
+   "categorie": "hairs",
+   "tris": 964,
+   "objets": [
+    "cheveux_nattes_cerclees__Head__cheveux",
+    "cheveux_nattes_cerclees__Head__metal"
+   ]
+  },
+  "tenue_feutre_rouge": {
+   "categorie": "outfits",
+   "tris": 3678,
+   "objets": [
+    "tenue_feutre_rouge__UpperTorso__tissu1",
+    "tenue_feutre_rouge__UpperTorso__tissu2",
+    "tenue_feutre_rouge__UpperTorso__metal",
+    "tenue_feutre_rouge__UpperTorso__cuir",
+    "tenue_feutre_rouge__LowerTorso__tissu1",
+    "tenue_feutre_rouge__LowerTorso__cuir",
+    "tenue_feutre_rouge__LowerTorso__tissu2",
+    "tenue_feutre_rouge__LowerTorso__metal",
+    "tenue_feutre_rouge__LowerTorso__bois",
+    "tenue_feutre_rouge__LowerTorso__bleu",
+    "tenue_feutre_rouge__LeftUpperArm__tissu1",
+    "tenue_feutre_rouge__LeftUpperArm__bleu",
+    "tenue_feutre_rouge__LeftLowerArm__tissu1",
+    "tenue_feutre_rouge__LeftLowerArm__peau",
+    "tenue_feutre_rouge__LeftLowerArm__tissu2",
+    "tenue_feutre_rouge__LeftLowerArm__cuir",
+    "tenue_feutre_rouge__LeftHand__peau",
+    "tenue_feutre_rouge__RightUpperArm__tissu1",
+    "tenue_feutre_rouge__RightLowerArm__tissu1",
+    "tenue_feutre_rouge__RightLowerArm__peau",
+    "tenue_feutre_rouge__RightLowerArm__tissu2",
+    "tenue_feutre_rouge__RightLowerArm__cuir",
+    "tenue_feutre_rouge__RightHand__peau",
+    "tenue_feutre_rouge__LeftUpperLeg__cuir",
+    "tenue_feutre_rouge__LeftLowerLeg__cuir",
+    "tenue_feutre_rouge__LeftLowerLeg__metal",
+    "tenue_feutre_rouge__LeftFoot__cuir",
+    "tenue_feutre_rouge__RightUpperLeg__cuir",
+    "tenue_feutre_rouge__RightLowerLeg__cuir",
+    "tenue_feutre_rouge__RightLowerLeg__metal",
+    "tenue_feutre_rouge__RightFoot__cuir"
+   ]
+  },
+  "coiffe_feutre_haute": {
+   "categorie": "hats",
+   "tris": 768,
+   "objets": [
+    "coiffe_feutre_haute__Head__tissu1",
+    "coiffe_feutre_haute__Head__tissu2",
+    "coiffe_feutre_haute__Head__metal",
+    "coiffe_feutre_haute__Head__rouge",
+    "coiffe_feutre_haute__Head__cuir",
+    "coiffe_feutre_haute__Head__bleu"
+   ]
+  },
+  "acc_masse_rubans": {
+   "categorie": "accessories",
+   "tris": 400,
+   "objets": [
+    "acc_masse_rubans__RightHand__bois",
+    "acc_masse_rubans__RightHand__metal",
+    "acc_masse_rubans__RightHand__cuir",
+    "acc_masse_rubans__RightHand__tissu2",
+    "acc_masse_rubans__RightHand__bleu",
+    "acc_masse_rubans__RightHand__rouge",
+    "acc_masse_rubans__RightHand__lin"
+   ]
+  },
+  "visage_veilles": {
+   "categorie": "faces",
+   "tris": 1970,
+   "objets": [
+    "visage_veilles__Head__peau",
+    "visage_veilles__Head__blanc",
+    "visage_veilles__Head__yeux",
+    "visage_veilles__Head__pupille",
+    "visage_veilles__Head__cheveux",
+    "visage_veilles__Head__peau_ombre",
+    "visage_veilles__Head__bouche",
+    "visage_veilles__Head__levres"
+   ]
+  },
+  "tenue_laine_blanche": {
+   "categorie": "outfits",
+   "tris": 3681,
+   "objets": [
+    "tenue_laine_blanche__UpperTorso__tissu1",
+    "tenue_laine_blanche__UpperTorso__tissu2",
+    "tenue_laine_blanche__UpperTorso__lin",
+    "tenue_laine_blanche__UpperTorso__metal",
+    "tenue_laine_blanche__UpperTorso__flamme",
+    "tenue_laine_blanche__LowerTorso__tissu1",
+    "tenue_laine_blanche__LowerTorso__cuir",
+    "tenue_laine_blanche__LowerTorso__tissu2",
+    "tenue_laine_blanche__LowerTorso__lin",
+    "tenue_laine_blanche__LeftUpperArm__tissu1",
+    "tenue_laine_blanche__LeftLowerArm__tissu1",
+    "tenue_laine_blanche__LeftLowerArm__peau",
+    "tenue_laine_blanche__LeftLowerArm__tissu2",
+    "tenue_laine_blanche__LeftHand__peau",
+    "tenue_laine_blanche__RightUpperArm__tissu1",
+    "tenue_laine_blanche__RightLowerArm__tissu1",
+    "tenue_laine_blanche__RightLowerArm__peau",
+    "tenue_laine_blanche__RightLowerArm__tissu2",
+    "tenue_laine_blanche__RightHand__peau",
+    "tenue_laine_blanche__LeftUpperLeg__cuir",
+    "tenue_laine_blanche__LeftLowerLeg__cuir",
+    "tenue_laine_blanche__LeftFoot__cuir",
+    "tenue_laine_blanche__RightUpperLeg__cuir",
+    "tenue_laine_blanche__RightLowerLeg__cuir",
+    "tenue_laine_blanche__RightFoot__cuir"
+   ]
+  },
+  "coiffe_blanche_nimbe": {
+   "categorie": "hats",
+   "tris": 768,
+   "objets": [
+    "coiffe_blanche_nimbe__Head__tissu1",
+    "coiffe_blanche_nimbe__Head__tissu2",
+    "coiffe_blanche_nimbe__Head__flamme",
+    "coiffe_blanche_nimbe__Head__lin"
+   ]
+  },
+  "acc_hampe_anneau": {
+   "categorie": "accessories",
+   "tris": 492,
+   "objets": [
+    "acc_hampe_anneau__RightHand__bois",
+    "acc_hampe_anneau__RightHand__metal",
+    "acc_hampe_anneau__RightHand__tissu2",
+    "acc_hampe_anneau__RightHand__flamme"
+   ]
+  }
+ }
+}

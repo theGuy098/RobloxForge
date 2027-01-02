@@ -1,0 +1,39 @@
+{
+"poses": [
+"borne_pierre -1428.6 6538.2 145.8 y=75.29 sol=garder cle=borne_2",
+"borne_pierre -1877.1 6334.6 340.4 y=86.39 sol=garder cle=borne_3",
+"borne_pierre -2195.1 5993.3 130.1 y=68.13 sol=garder cle=borne_4",
+"borne_pierre -2450.6 5571.7 300.6 y=76.88 sol=garder cle=borne_5",
+"lanterne_bois -956.3 6590.3 171.6 y=63.23 sol=garder cle=lampe_0",
+"lanterne_bois -1014.1 6564.7 357.8 y=64.50 sol=garder cle=lampe_1",
+"lanterne_bois -1075.3 6580.5 174.2 y=66.00 sol=garder cle=lampe_2",
+"lanterne_bois -1134.4 6558.4 1.2 y=68.24 sol=garder cle=lampe_3",
+"lanterne_bois -1194.2 6580.0 179.2 y=70.38 sol=garder cle=lampe_4",
+"lanterne_bois -1252.5 6554.3 353.6 y=72.40 sol=garder cle=lampe_5",
+"lanterne_bois -1311.9 6575.2 188.2 y=73.13 sol=garder cle=lampe_6",
+"lanterne_bois -1368.9 6552.9 339.4 y=73.24 sol=garder cle=lampe_7",
+"lanterne_bois -1418.0 6522.4 325.8 y=75.89 sol=garder cle=lampe_8",
+"lanterne_bois -1467.7 6489.3 324.6 y=78.71 sol=garder cle=lampe_9",
+"lanterne_bois -2345.0 5784.2 114.2 y=72.31 sol=garder cle=lampe_10",
+"lanterne_bois -2365.2 5725.9 314 y=73.75 sol=garder cle=lampe_11",
+"lanterne_bois -2415.6 5688.2 114.9 y=74.10 sol=garder cle=lampe_12",
+"lanterne_bois -2420.2 5624.6 294.1 y=75.64 sol=garder cle=lampe_13",
+"lanterne_bois -2466.9 5581.4 120.6 y=76.60 sol=garder cle=lampe_14",
+"lanterne_bois -2475.1 5519.0 290.5 y=77.97 sol=garder cle=lampe_15",
+"lanterne_bois -2515.4 5470.8 114.9 y=79.31 sol=garder cle=lampe_16",
+"lanterne_bois -2520.3 5408.1 289.5 y=80.57 sol=garder cle=lampe_17",
+"poteau_indicateur -984.5 6588.7 170.8 y=64.01 sol=garder cle=panneau_0",
+"poteau_indicateur -2529.5 5379.5 299.4 y=81.05 sol=garder cle=panneau_1",
+"abri_voyageur -1992.6 6284.6 335.4 y=84.54 sol=garder cle=halte_0_0",
+"foyer_marmite -1996.3 6292.7 335.4 y=83.18 sol=garder cle=halte_0_1",
+"banc_bois -1987.6 6297.8 335.4 y=83.08 sol=garder cle=halte_0_2",
+"tas_de_bois -2005.2 6281.0 335.4 y=84.19 sol=garder cle=halte_0_3",
+"poteau_indicateur -1961.0 6303.7 348.9 y=84.70 sol=garder cle=panneau_2"
+],
+"panneaux": [
+"panneau_0|Brèchemoulin|2700",
+"panneau_1|Val d'Aube|3200",
+"panneau_2|Brèchemoulin|1600"
+],
+"rampes": []
+}

@@ -15,6 +15,7 @@ local Classes = require(Shared.logic.Classes)
 local DataSchema = require(Shared.logic.DataSchema)
 local EquipmentData = require(Shared.data.EquipmentData)
 local Forge = require(Shared.logic.Forge)
+local ForgeGestesData = require(Shared.data.ForgeGestesData)
 local MaterialData = require(Shared.data.MaterialData)
 local Melt = require(Shared.logic.Melt)
 local ProgressionData = require(Shared.data.ProgressionData)
@@ -23,10 +24,12 @@ local ServerAssignment = require(Shared.logic.ServerAssignment)
 local ServerConfig = require(Shared.data.ServerConfig)
 local Smithing = require(Shared.logic.Smithing)
 local Stats = require(Shared.logic.Stats)
+local StatsAuto = require(Shared.logic.StatsAuto)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local ArmorData = require(Shared.data.ArmorData)
 local DestinyService = require(script.Parent.DestinyService)
 local ForgeFeux = require(script.Parent.ForgeFeux)
+local TradeGel = require(script.Parent.TradeGel)
 local Loot = require(Shared.logic.Loot)
 local ItemStats = require(Shared.logic.ItemStats)
 local ItemHistory = require(Shared.logic.ItemHistory)
@@ -35,6 +38,7 @@ local DataService = require(script.Parent.Parent.persistence.DataService)
 local GameEvents = require(script.Parent.GameEvents)
 local LoadoutService = require(script.Parent.LoadoutService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 local forge = Forge.new(EquipmentData)
 local catalog = Catalog.new(WeaponCatalog, MaterialData, RecipeData)
@@ -81,6 +85,19 @@ local shopOffers = Smithing.shopOffers(WeaponCatalog.weapons, WeaponCatalog.cate
 local ForgeService = {}
 ForgeService.forgeTag = FORGE_TAG
 
+-- Drapeau `forgeGestes` allumé : une arme que les cinq gestes savent faire ne se crée plus ici (les arcs, arbalètes
+-- et bâtons, si). Les armes trouvées (butin, coffres, boss, marchands) restent : plan §15.1.
+local function gestesSeuls(): boolean
+	return (ServerConfig.features :: any).forgeGestes == true
+end
+local function categorieRefusee(category: string): boolean
+	return gestesSeuls() and table.find(ForgeGestesData.armes, category) ~= nil
+end
+local function armeRefusee(defId: string): boolean
+	local weapon = weaponById[defId]
+	return weapon ~= nil and categorieRefusee(weapon.category)
+end
+
 -- L'objet fabriqué porte le nom de son artisan (PD §15.5).
 local function sign(player: Player, item: any)
 	ItemHistory.sign(item, player.DisplayName, os.time() // 86400)
@@ -117,15 +134,20 @@ local function isNearForge(player: Player): boolean
 	return nearestForge(player) ~= nil
 end
 
+-- Les coffres de ville comptent dans le plafond : au-delà, la sauvegarde serait refusée.
 local function isInventoryFull(data: DataService.PlayerData): boolean
-	local count = 0
-	for _ in data.items do
-		count += 1
-		if count >= DataSchema.MAX_ITEMS then
-			return true
-		end
-	end
-	return false
+	return DataSchema.bagCount(data) >= DataSchema.MAX_ITEMS
+end
+
+-- Vrai si le joueur a promis dans un échange une partie de ce qu'on veut lui prendre.
+local function promis(
+	player: Player,
+	data: DataService.PlayerData,
+	id: string,
+	count: number
+): boolean
+	local gele = TradeGel.frozenQuantity(player, "material:" .. id)
+	return gele > 0 and (data.materials[id] or 0) - gele < count
 end
 
 -- Bonus de forge de la classe : classe de métier ou de domaine "tout" (légendaire : bonus de forge).
@@ -152,12 +174,15 @@ end
 
 -- Score de stats de forge (0 à 1) : Concentration 70 %, Intelligence 30 %, rapporté au plafond.
 local function statScore(data: DataService.PlayerData): number
-	local cap = stats.maxPointsPerStat(data.level)
+	local cap = if StatsAuto.converti(data)
+		then StatsAuto.maximum(data.level)
+		else stats.maxPointsPerStat(data.level)
 	if cap <= 0 then
 		return 0
 	end
-	local weighted = EquipmentData.forge.concentrationWeight * (data.stats.Concentration or 0)
-		+ EquipmentData.forge.intelligenceWeight * (data.stats.Intelligence or 0)
+	local points = StatsAuto.stats(data)
+	local weighted = EquipmentData.forge.concentrationWeight * (points.Concentration or 0)
+		+ EquipmentData.forge.intelligenceWeight * (points.Intelligence or 0)
 	return math.clamp(weighted / cap, 0, 1)
 end
 
@@ -177,6 +202,16 @@ local function variantOf(defId: string): number
 	end
 	local weapon = weaponById[defId]
 	return if weapon then weapon.itemLevel else 1
+end
+
+local function offres(): { any }
+	local list = {}
+	for _, offer in shopOffers do
+		if not armeRefusee(offer.id) then
+			table.insert(list, offer)
+		end
+	end
+	return list
 end
 
 local function snapshot(data: DataService.PlayerData): { [string]: any }
@@ -202,10 +237,14 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 			damaged = item.damaged,
 			durability = item.durability,
 			smithName = item.smithName,
+			quality = item.quality,
 			givenName = item.givenName,
 			history = item.history,
 			upgrade = item.upgrade,
 			storyItem = item.storyItem,
+			-- Chef-d'œuvre : rang chez l'artisan et numéro de série, absents des autres pièces.
+			chef = item.chef,
+			serie = item.serie,
 			-- Qualités d'une lame faite en cinq gestes, calculées ici : le client ne connaît pas tous les feux.
 			lame = ForgeFeux.regles.fiche(item),
 			variant = variantOf(item.defId),
@@ -216,6 +255,9 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 	end)
 	local recipes = {}
 	for _, recipe in catalog.recipes() do
+		if armeRefusee(recipe.output) then
+			continue
+		end
 		table.insert(recipes, {
 			id = recipe.id,
 			output = recipe.output,
@@ -235,7 +277,7 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 		ecus = data.ecus,
 		equippedWeaponId = data.equippedWeaponId,
 		equipment = data.equipment or {},
-		shop = shopOffers,
+		shop = offres(),
 		failureChance = forge.failureChance(effective, 1, score, affinity),
 	}
 end
@@ -254,7 +296,15 @@ function ForgeService.addMaterial(player: Player, materialId: string, count: num
 	then
 		return false
 	end
-	data.materials[materialId] = (data.materials[materialId] or 0) + count
+	local wanted = (data.materials[materialId] or 0) + count
+	data.materials[materialId] = math.min(DataSchema.LIMITS.counter, wanted)
+	if wanted > DataSchema.LIMITS.counter then
+		AuditLog.record("reward_cut", {
+			userId = player.UserId,
+			material = materialId,
+			count = wanted - DataSchema.LIMITS.counter,
+		}, "warn")
+	end
 	push(player, data)
 	return true
 end
@@ -288,8 +338,11 @@ function ForgeService.grantDrop(player: Player, drop: Loot.Drop): boolean
 		rarity = drop.rarity,
 		power = ItemStats.power(drop.itemLevel, drop.rarity, drop.variant or 1),
 		damaged = false,
+		-- Objet trouvé : 20 à 60, les artisans font mieux (guide §7.2).
+		quality = if gestesSeuls() then random:NextInteger(20, 60) else nil,
 	}
 	push(player, data)
+	pcall(SuccesEnvois.objets, player, data, drop)
 	return true
 end
 
@@ -325,6 +378,9 @@ local function forgeFree(
 	elseif not table.find(WeaponCatalog.categories, category) then
 		return { ok = false, reason = "unknown_category", state = snapshot(data) }
 	end
+	if armorSlot == nil and categorieRefusee(category) then
+		return { ok = false, reason = "forge_gestes", state = snapshot(data) }
+	end
 	if isInventoryFull(data) then
 		return { ok = false, reason = "inventory_full", state = snapshot(data) }
 	end
@@ -341,6 +397,9 @@ local function forgeFree(
 		end
 		if (data.materials[entry.id] or 0) < entry.count then
 			return { ok = false, reason = "not_enough_materials", state = snapshot(data) }
+		end
+		if promis(player, data, entry.id, entry.count) then
+			return { ok = false, reason = "in_trade", state = snapshot(data) }
 		end
 		table.insert(used, {
 			stats = materialStats[baseId],
@@ -420,6 +479,7 @@ local function forgeFree(
 			itemLevel = itemLevel,
 		})
 		push(player, data)
+		pcall(SuccesEnvois.objets, player, data, data.items[armorId])
 		return {
 			ok = true,
 			itemId = armorId,
@@ -451,6 +511,7 @@ local function forgeFree(
 		itemLevel = itemLevel,
 	})
 	push(player, data)
+	pcall(SuccesEnvois.objets, player, data, data.items[itemId])
 	return {
 		ok = true,
 		itemId = itemId,
@@ -471,8 +532,26 @@ function ForgeService.start()
 		function(player: Player, category: string, text: string, level: number?): any
 			local result = forgeFree(player, category, text, level)
 			-- Seules les armes comptent pour le succès « armes forgées » : les armures ont leur propre préfixe.
-			if result.ok and string.sub(category, 1, #ARMOR_PREFIX) ~= ARMOR_PREFIX then
-				pcall(GameEvents.emit, player, "weaponForged")
+			local armor = string.sub(category, 1, #ARMOR_PREFIX) == ARMOR_PREFIX
+			-- Expérience des métiers : le nombre de matériaux dépensés, et les armures paient comme les armes.
+			local spent: number? = nil
+			if result.ok and (ServerConfig.features :: any).experienceMetiers == true then
+				local total = 0
+				for _, entry in Smithing.parseMaterials(text) or {} do
+					total += entry.count
+				end
+				spent = total
+				if armor then
+					pcall(GameEvents.emit, player, "armorForged", { materials = total })
+				end
+			end
+			if result.ok and not armor then
+				pcall(
+					GameEvents.emit,
+					player,
+					"weaponForged",
+					{ rarity = result.rarity, materials = spent }
+				)
 			end
 			return result
 		end
@@ -496,6 +575,9 @@ function ForgeService.start()
 		if offer == nil then
 			return { ok = false, reason = "not_for_sale", state = snapshot(data) }
 		end
+		if armeRefusee(weaponId) then
+			return { ok = false, reason = "forge_gestes", state = snapshot(data) }
+		end
 		if isInventoryFull(data) then
 			return { ok = false, reason = "inventory_full", state = snapshot(data) }
 		end
@@ -516,6 +598,7 @@ function ForgeService.start()
 			{ userId = player.UserId, weapon = weaponId, price = offer.price }
 		)
 		push(player, data)
+		pcall(SuccesEnvois.objets, player, data)
 		return { ok = true, state = snapshot(data) }
 	end)
 
@@ -557,11 +640,19 @@ function ForgeService.start()
 		if recipe == nil then
 			return { ok = false, reason = "unknown_recipe" }
 		end
+		if armeRefusee(recipe.output) then
+			return { ok = false, reason = "forge_gestes", state = snapshot(data) }
+		end
 		if not isNearForge(player) then
 			return { ok = false, reason = "too_far", state = snapshot(data) }
 		end
 		if isInventoryFull(data) then
 			return { ok = false, reason = "inventory_full", state = snapshot(data) }
+		end
+		for _, input in recipe.inputs do
+			if promis(player, data, input.material, input.count) then
+				return { ok = false, reason = "in_trade", state = snapshot(data) }
+			end
 		end
 		local _effective, score, affinity = context(data)
 		local result = forge.craft(data, {
@@ -588,6 +679,7 @@ function ForgeService.start()
 		end
 		if result.ok then
 			DestinyService.action(player, "forge")
+			pcall(SuccesEnvois.objets, player, data, if result.failed then nil else result.item)
 		end
 		AuditLog.record("craft", {
 			userId = player.UserId,
@@ -680,8 +772,10 @@ function ForgeService.start()
 		if data then
 			-- Un seul envoi au client : un par matériau bloquerait le serveur (plus de 2 000).
 			for _, material in MaterialData.materials do
-				data.materials[material.id] = (data.materials[material.id] or 0)
-					+ DEBUG_MATERIAL_AMOUNT
+				data.materials[material.id] = math.min(
+					DataSchema.LIMITS.counter,
+					(data.materials[material.id] or 0) + DEBUG_MATERIAL_AMOUNT
+				)
 			end
 			push(player, data)
 		end

@@ -108,8 +108,44 @@ local MENU = {
 -- Pages optionnelles (drapeau dans ServerConfig.features). Le require reste dans une fonction : sans drapeau,
 -- le module n'est jamais chargé et le HUD se comporte exactement comme avant.
 local OPTIONAL_PAGES: { [string]: () -> any } = {
+	arbre = function()
+		return require(script.Parent.pages.ArbrePage)
+	end,
 	quests = function()
 		return require(script.Parent.pages.QuestJournalPage)
+	end,
+	fetes = function()
+		return require(script.Parent.pages.FetesPage)
+	end,
+	carnet = function()
+		return require(script.Parent.pages.CarnetPage)
+	end,
+	maitriseArmes = function()
+		return require(script.Parent.pages.MaitriseArmesPage)
+	end,
+	reserveGravure = function()
+		return require(script.Parent.pages.ReserveGravurePage)
+	end,
+	eveil = function()
+		return require(script.Parent.pages.EveilPage)
+	end,
+	chefsOeuvre = function()
+		return require(script.Parent.pages.ChefOeuvrePage)
+	end,
+	hospice = function()
+		return require(script.Parent.pages.HospicePage)
+	end,
+	chroniques = function()
+		return require(script.Parent.pages.ChroniquesPage)
+	end,
+	bannieres = function()
+		return require(script.Parent.pages.BannierePage)
+	end,
+	ecurie = function()
+		return require(script.Parent.pages.EcuriePage)
+	end,
+	courrier = function()
+		return require(script.Parent.pages.CourrierPage)
 	end,
 	achievements = function()
 		return require(script.Parent.pages.AchievementsPage)
@@ -131,6 +167,15 @@ local OPTIONAL_PAGES: { [string]: () -> any } = {
 	end,
 	mentor = function()
 		return require(script.Parent.pages.MentorPage)
+	end,
+	guildeJoueurs = function()
+		return require(script.Parent.pages.GuildeJoueursPage)
+	end,
+	competences = function()
+		return require(script.Parent.pages.CompetencesPage)
+	end,
+	boss = function()
+		return require(script.Parent.pages.BossPage)
 	end,
 }
 
@@ -161,6 +206,20 @@ end
 
 local PLACE_PAGES: { { flag: string, name: string, load: () -> any } } = {
 	{
+		flag = "marcheInfos",
+		name = "InformateurPage",
+		load = function()
+			return require(script.Parent.pages.InformateurPage)
+		end,
+	},
+	{
+		flag = "chambre",
+		name = "ChambrePage",
+		load = function()
+			return require(script.Parent.pages.ChambrePage)
+		end,
+	},
+	{
 		flag = "atelier",
 		name = "AtelierPage",
 		load = function()
@@ -181,6 +240,48 @@ local PLACE_PAGES: { { flag: string, name: string, load: () -> any } } = {
 			return require(script.Parent.pages.PasseurPage)
 		end,
 	},
+	{
+		flag = "cuisine",
+		name = "CuisinePage",
+		load = function()
+			return require(script.Parent.pages.CuisinePage)
+		end,
+	},
+	{
+		flag = "contratsJoueurs",
+		name = "ContratsJoueursPage",
+		load = function()
+			return require(script.Parent.pages.ContratsJoueursPage)
+		end,
+	},
+	{
+		flag = "etageGuilde",
+		name = "EtagePage",
+		load = function()
+			return require(script.Parent.pages.EtagePage)
+		end,
+	},
+	{
+		flag = "encheres",
+		name = "EncherePage",
+		load = function()
+			return require(script.Parent.pages.EncherePage)
+		end,
+	},
+	{
+		flag = "projetsGuilde",
+		name = "ProjetsGuildePage",
+		load = function()
+			return require(script.Parent.pages.ProjetsGuildePage)
+		end,
+	},
+	{
+		flag = "boutiquesLouees",
+		name = "BoutiqueLoueePage",
+		load = function()
+			return require(script.Parent.pages.BoutiqueLoueePage)
+		end,
+	},
 }
 
 -- Chargement protégé : une erreur retire seulement ce panneau, le reste du HUD démarre normalement.
@@ -195,6 +296,10 @@ end
 
 -- Démarrage protégé d'un panneau : un échec n'empêche ni les autres panneaux ni le HUD.
 local function startPanel(name: string, panel: any)
+	-- Certaines pages (Compétences, Boss) n'ont rien à démarrer.
+	if panel.start == nil then
+		return
+	end
 	local ok, err = pcall(panel.start)
 	if not ok then
 		warn("[RobloxForge] " .. name .. ".start : " .. tostring(err))
@@ -375,9 +480,13 @@ function Hud.start()
 						require(script.Parent.Parent.controllers.PvpController).state()
 					key = if attack then "crime_mode_paix" else "crime_mode_attaque"
 				end
+				local caption = wheelText(key)
+				if id == "courrier" and optionalPages.courrier then
+					caption = optionalPages.courrier.caption()
+				end
 				add({
 					id = id,
-					caption = wheelText(key),
+					caption = caption,
 					hint = if keyboard() and shortcut ~= UNKNOWN then `[{shortcut.Name}]` else nil,
 					shapes = Glyphs.get(id),
 					choose = function()

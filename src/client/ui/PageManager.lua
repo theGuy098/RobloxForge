@@ -83,6 +83,8 @@ local host: ScreenGui? = nil
 local listeners: { (id: string?) -> () } = {}
 local captured: string? = nil
 local dismissCaptured: (() -> ())? = nil
+-- Scène en cours (lock) : aucune page ne s'ouvre et le combat ne lit rien.
+local locked: string? = nil
 local gate: Gate? = nil
 
 function PageManager.onChange(callback: (id: string?) -> ())
@@ -92,7 +94,26 @@ end
 -- Interface ouverte : une page, ou ce qui a pris l'écran avec capture() (menu en rond, carte). Tant que cette
 -- fonction ne renvoie pas nil, la souris est libre et le combat ne lit pas les clics.
 function PageManager.current(): string?
-	return current or captured
+	return current or captured or locked
+end
+
+-- Ferme ce qui est ouvert puis tient l'écran jusqu'à `unlock` : une scène n'est pas une page.
+function PageManager.lock(name: string)
+	PageManager.dismissCaptured()
+	if current ~= nil then
+		PageManager.close()
+	end
+	locked = name
+end
+
+function PageManager.unlock(name: string)
+	if locked == name then
+		locked = nil
+	end
+end
+
+function PageManager.locked(): boolean
+	return locked ~= nil
 end
 
 -- Page réellement ouverte, sans compter les captures.
@@ -232,10 +253,16 @@ function PageManager.dismissCaptured()
 	end
 end
 
+-- Vrai si une page ou une fenêtre venue d'elle-même occupe l'écran.
+function PageManager.occupied(): boolean
+	return PageManager.current() ~= nil or captured ~= nil
+end
+
 -- Appelle `callback` quand plus rien n'occupe l'écran : une fenêtre qui arrive d'elle-même attend son tour.
 function PageManager.whenFree(callback: () -> ())
 	task.spawn(function()
-		while PageManager.current() ~= nil do
+		-- Une autre fenêtre venue d'elle-même compte aussi : sinon la seconde fermerait la première.
+		while PageManager.occupied() do
 			task.wait(0.5)
 		end
 		callback()
@@ -503,7 +530,7 @@ end
 
 -- Ouvre une page. Passer d'une page à une autre est immédiat : la main tient déjà quelque chose.
 function PageManager.open(id: string)
-	if pages[id] == nil then
+	if pages[id] == nil or locked ~= nil then
 		return
 	end
 	PageManager.dismissCaptured()

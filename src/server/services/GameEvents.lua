@@ -18,6 +18,8 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GameEventMap = require(Shared.logic.GameEventMap)
 local LocalZones = require(Shared.logic.LocalZones)
+local SuccesFaits = require(Shared.logic.SuccesFaits)
+local BossDeMondeData = require(Shared.data.BossDeMondeData)
 local WorldEventFlow = require(Shared.logic.WorldEventFlow)
 local WorldPlaces = require(Shared.logic.WorldPlaces)
 local ServerConfig = require(Shared.data.ServerConfig)
@@ -32,6 +34,10 @@ local QUEST_RECEIVERS = {
 	{ service = "QuestService", flag = "quests" },
 	{ service = "StoryService", flag = "story" },
 	{ service = "GuildeService", flag = "guilde" },
+	{ service = "QueteRareService", flag = "quetesRares" },
+	{ service = "BossConnusService", flag = "pageBoss" },
+	{ service = "ProjetsGuildeService", flag = "projetsGuilde" },
+	{ service = "FetesService", flag = "fetesSaison" },
 }
 
 -- Renvoie le service voisin si son drapeau de fonctionnalité est activé, qu'il existe, se charge sans
@@ -55,7 +61,9 @@ end
 -- Identifiants des boss mondiaux annoncés, lus dans le planning de WorldEventFlow (module pur, sans service).
 local function announcedBossIds(): { string }
 	local ids: { string } = {}
-	for _, def in WorldEventFlow.bosses do
+	local defs: { any } = BossDeMondeData.annonces(ServerConfig.features)
+		or WorldEventFlow.bosses :: any
+	for _, def in defs do
 		table.insert(ids, def.id)
 	end
 	return ids
@@ -109,6 +117,53 @@ local function localZoneOf(player: Player, payload: any): string?
 	return LocalZones.zoneAt(position.X, position.Z)
 end
 
+-- Faits de succès comptés aussi par région : le hub la déduit quand le service ne la donne pas.
+local SUCCES_PAR_ZONE = {
+	playerDied = true,
+	walked = true,
+	poiReached = true,
+	goldEarned = true,
+	wildlifeSeen = true,
+	resourceGathered = true,
+	chestOpened = true,
+}
+
+local continentZones: any = nil
+
+-- Zone de chasse où se tient le joueur, monde local ou continent ; nil hors de toute zone.
+function GameEvents.zoneDe(player: Player, payload: any?): string?
+	if not WorldPlaces.isContinent(Workspace:FindFirstChild("World")) then
+		return localZoneOf(player, payload)
+	end
+	local character = player.Character
+	local root = if character ~= nil then character:FindFirstChild("HumanoidRootPart") else nil
+	if root == nil or not root:IsA("BasePart") then
+		return nil
+	end
+	if continentZones == nil then
+		local Spawning = require(Shared.logic.Spawning) :: any
+		continentZones = Spawning.new(
+			require(Shared.data.Bestiary) :: any,
+			require(Shared.data.ContinentData) :: any
+		)
+	end
+	local zone = continentZones.zoneAt(root.Position.X, root.Position.Z)
+	return if zone ~= nil then zone.id else nil
+end
+
+-- Signaux de succès en plus de ceux de GameEventMap. La charge reçue n'est pas modifiée : les quêtes ne
+-- voient pas la zone déduite ici.
+local function succesSignals(player: Player, eventName: string, payload: any): { any }
+	if SUCCES_PAR_ZONE[eventName] and (type(payload) ~= "table" or payload.zone == nil) then
+		local fields: { [string]: any } = if type(payload) == "table"
+			then table.clone(payload)
+			else {}
+		fields.zone = GameEvents.zoneDe(player, payload)
+		payload = fields
+	end
+	return SuccesFaits.signals(eventName, payload)
+end
+
 -- Signale un fait de jeu. Les quêtes reçoivent leurs évènements dans l'ordre du plan, puis les succès.
 -- Une erreur dans un destinataire est journalisée et n'empêche ni les autres destinataires ni le jeu.
 function GameEvents.emit(player: Player, eventName: string, payload: any?)
@@ -128,6 +183,11 @@ function GameEvents.emit(player: Player, eventName: string, payload: any?)
 			payload = fields
 		end
 	end
+	local rewards = (ServerConfig.features :: any).rewards == true
+	-- Un fait propre aux succès : drapeau `rewards` éteint, rien ne se calcule.
+	if SuccesFaits.NOUVEAUX[eventName] and not rewards then
+		return
+	end
 	local reputation = serviceNamed("ReputationService", "receive", "reputation")
 	if reputation ~= nil then
 		local ok, err = pcall(reputation.receive, player, eventName, payload)
@@ -135,11 +195,43 @@ function GameEvents.emit(player: Player, eventName: string, payload: any?)
 			warn("[GameEvents] réputation en erreur : " .. tostring(err))
 		end
 	end
-	local plan, reason = GameEventMap.plan(eventName, payload)
+	local bannieres = serviceNamed("FactionsVillesService", "receive", "factionsVilles")
+	if bannieres ~= nil then
+		local ok, err = pcall(bannieres.receive, player, eventName, payload)
+		if not ok then
+			warn("[GameEvents] faction de ville en erreur : " .. tostring(err))
+		end
+	end
+	local eveil = serviceNamed("EveilService", "receive", "eveil")
+	if eveil ~= nil then
+		local ok, err = pcall(eveil.receive, player, eventName, payload)
+		if not ok then
+			warn("[GameEvents] éveil en erreur : " .. tostring(err))
+		end
+	end
+	local metiers = serviceNamed("ExperienceMetiersService", "receive", "experienceMetiers")
+	if metiers ~= nil then
+		local ok, err = pcall(metiers.receive, player, eventName, payload)
+		if not ok then
+			warn("[GameEvents] expérience des métiers en erreur : " .. tostring(err))
+		end
+	end
+	local plan: GameEventMap.Plan?
+	local reason: string?
+	if SuccesFaits.NOUVEAUX[eventName] then
+		plan = { quests = {}, stats = {} }
+	else
+		plan, reason = GameEventMap.plan(eventName, payload)
+	end
 	if plan == nil then
 		-- Un service n'émet que des noms connus : toute autre raison est un bug d'appelant à signaler.
 		warn("[GameEvents] fait refusé « " .. tostring(eventName) .. " » : " .. tostring(reason))
 		return
+	end
+	if rewards then
+		for _, signal in succesSignals(player, eventName, payload) do
+			table.insert(plan.stats, signal)
+		end
 	end
 
 	-- Tutoriel et ancien prologue (QuestService), puis histoire (StoryService) : chacun derrière son drapeau.

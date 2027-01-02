@@ -1,0 +1,13 @@
+{
+"poses": [
+"mur_eboule -1502.1 6539.1 144.4 y=64.56 sol=garder cle=lieu_r2_0",
+"coffre_ferre -1491.2 6518.6 154.4 y=71.68 sol=garder cle=lieu_r2_1",
+"lueurs_pierre_levee -2291.3 5841.6 299.1 y=70.31 sol=garder cle=lieu_r3_0",
+"banc_bois -2291.6 5853.3 339.1 y=70.04 sol=garder cle=lieu_r3_1",
+"Buisson_aubepine_01 -2292.6 5830.9 299.1 y=69.67 sol=garder cle=lieu_r3_2"
+],
+"reperes": [
+"r2 ruine coffre -1496 64.6 6515",
+"r3 pierre vue -2295 70.3 5844"
+]
+}

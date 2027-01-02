@@ -1,5 +1,5 @@
 --!nocheck
--- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 127 monstres.
+-- Généré par tools/monstres/gen_rigs_bestiaire.py : ne pas modifier à la main. 133 monstres.
 -- Comme data/monstres/styles : geste du coup, allure, cône, charge.
 return {
 	abeille_ouvriere = {
@@ -246,6 +246,18 @@ return {
 			variante = "ruee",
 		},
 	},
+	contremaitre_pilon = {
+		m1 = "coup_poing",
+		allure = "lourd",
+		cone = {
+			variante = "onde",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "ruee",
+			effet = "repousse",
+		},
+	},
 	crabe_au_temple = {
 		m1 = "pince",
 		allure = "lourd",
@@ -429,6 +441,17 @@ return {
 			variante = "bond",
 		},
 	},
+	forgeron_spectral = {
+		m1 = "ecrasement",
+		allure = "glissant",
+		cone = {
+			variante = "rayon",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "ruee",
+		},
+	},
 	forgeronne_infernale = {
 		m1 = "lame",
 		allure = "standard",
@@ -482,6 +505,18 @@ return {
 		},
 		charge = {
 			variante = "bond",
+		},
+	},
+	golem_fournaise = {
+		m1 = "lame",
+		allure = "lourd",
+		cone = {
+			variante = "onde",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "plongeon",
+			effet = "repousse",
 		},
 	},
 	golem_menhir = {
@@ -848,6 +883,18 @@ return {
 		},
 		charge = {
 			variante = "ruee",
+		},
+	},
+	meunier_moulin = {
+		m1 = "lame",
+		allure = "lourd",
+		cone = {
+			variante = "tourbillon",
+			effet = "repousse",
+		},
+		charge = {
+			variante = "ruee",
+			effet = "etourdit",
 		},
 	},
 	momie_archiviste = {
@@ -1250,6 +1297,17 @@ return {
 			variante = "bond",
 		},
 	},
+	statue_lanciere = {
+		m1 = "lame",
+		allure = "lourd",
+		cone = {
+			variante = "balayage",
+			effet = "etourdit",
+		},
+		charge = {
+			variante = "plongeon",
+		},
+	},
 	sylvain_ronceux = {
 		m1 = "griffes",
 		allure = "lourd",
@@ -1402,6 +1460,18 @@ return {
 		},
 		charge = {
 			variante = "roulade",
+		},
+	},
+	wyrm_faille = {
+		m1 = "morsure",
+		allure = "rampant",
+		cone = {
+			variante = "souffle",
+			effet = "brulure",
+		},
+		charge = {
+			variante = "plongeon",
+			effet = "repousse",
 		},
 	},
 	yack_caravanier = {

@@ -17,6 +17,7 @@ local ScriptContext = game:GetService("ScriptContext")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ErrorLog = require(Shared.logic.ErrorLog)
+local NomMagasin = require(script.Parent.Parent.persistence.NomMagasin)
 
 type Log = ErrorLog.Log
 type SerializedEntry = ErrorLog.SerializedEntry
@@ -62,7 +63,7 @@ local function getStore(): any?
 	if not storeReady then
 		storeReady = true
 		local ok, result = pcall(function()
-			return DataStoreService:GetDataStore(STORE_NAME)
+			return DataStoreService:GetDataStore(NomMagasin(STORE_NAME))
 		end)
 		if ok then
 			store = result

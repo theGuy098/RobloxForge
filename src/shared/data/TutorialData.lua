@@ -7,6 +7,8 @@
 -- Récompenses modestes ; matériaux et consommables cités existent dans MaterialData et ConsumableData.
 -- Les touches citées sont celles du code : Z Q S D (AZERTY), R et F (compétences), I (inventaire).
 
+local ServerConfig = require("./ServerConfig")
+
 export type Reward = {
 	xp: number,
 	ecus: number,
@@ -22,6 +24,8 @@ export type Step = {
 	trigger: string,
 	target: string?,
 	optional: boolean?,
+	-- Drapeau du système que l'étape demande : éteint, l'étape n'est ni montrée ni exigée.
+	feature: string?,
 	hint: string,
 	reward: Reward,
 }
@@ -93,10 +97,11 @@ local steps: { Step } = {
 	{
 		id = "recolte",
 		title = "Récolter une ressource",
-		pc = "Approche-toi d'une ressource et maintiens la touche d'interaction (E par défaut).",
-		touch = "Approche-toi d'une ressource et maintiens le doigt dessus.",
+		pc = "Approche-toi d'une ressource, appuie sur E, puis clique quand le trait est dans la zone claire.",
+		touch = "Approche-toi d'une ressource, touche l'invite, puis touche quand le trait est dans la zone claire.",
 		trigger = "gathered",
-		hint = "Reste près de la ressource et maintiens l'action environ une seconde.",
+		feature = "recolte",
+		hint = "Les arbres, les plantes et les filons autour du village se récoltent.",
 		reward = { xp = 40, ecus = 15 },
 	},
 	{
@@ -105,6 +110,7 @@ local steps: { Step } = {
 		pc = "Approche-toi du butin qui brille et ramasse-le.",
 		touch = "Approche-toi du butin qui brille et ramasse-le.",
 		trigger = "lootPicked",
+		feature = "monstresVal",
 		hint = "Le butin se trouve dans les coffres et après les boss ; approche-toi pour le prendre.",
 		reward = { xp = 30, ecus = 20 },
 	},
@@ -129,11 +135,12 @@ local steps: { Step } = {
 	{
 		id = "pnj",
 		title = "Parler à un habitant",
-		pc = "Approche-toi du forgeron Dagur et appuie sur E pour lui parler.",
-		touch = "Approche-toi du forgeron Dagur et touche-le pour lui parler.",
+		pc = "Approche-toi du forgeron Haldren et appuie sur E pour lui parler.",
+		touch = "Approche-toi du forgeron Haldren et touche-le pour lui parler.",
 		trigger = "npcTalked",
-		target = "anse_aux_mouettes_forgeron",
-		hint = "Le forgeron Dagur se tient près du poste de forge, au bord du port.",
+		target = "val_daube_forgeron",
+		feature = "habitantsVal",
+		hint = "Haldren se tient à sa forge, à l'est de la place du village.",
 		reward = { xp = 50, ecus = 30, consumables = { potion_soin = 2 } },
 	},
 	{
@@ -175,9 +182,59 @@ local steps: { Step } = {
 	},
 }
 
+-- Drapeau `histoireSecours` : l'ordre où chaque étape est faisable au moment où on la demande (le forgeron d'abord ;
+-- s'équiper après la première arme ; les étapes facultatives à la fin).
+local ORDER = {
+	"deplacement",
+	"camera",
+	"pnj",
+	"attaque",
+	"esquive",
+	"recolte",
+	"butin",
+	"inventaire",
+	"potion",
+	"carte",
+	"equiper",
+	"competence",
+	"artisanat",
+	"ville",
+}
+
+-- La ville est à 3 400 studs et l'histoire y conduit au niveau 8 : elle ne retient plus la fin du tutoriel.
+local VILLE = "La Route du Festival mène à Brèchemoulin, à l'ouest ; l'histoire t'y conduira."
+
+local function stepsFor(features: any): { Step }
+	if features.histoireSecours ~= true then
+		return steps
+	end
+	local byId: { [string]: Step } = {}
+	for _, step in steps do
+		byId[step.id] = step
+	end
+	local list: { Step } = {}
+	for _, id in ORDER do
+		local step = byId[id]
+		if id == "ville" then
+			step = table.clone(step)
+			step.optional = true
+			step.pc, step.touch, step.hint = VILLE, VILLE, VILLE
+		end
+		table.insert(list, step)
+	end
+	return list
+end
+
 local TutorialData = {
-	steps = steps,
+	-- Le profil de démarrage est déjà appliqué quand ce module est chargé (ServerConfig).
+	steps = stepsFor((ServerConfig :: any).features),
+	stepsFor = stepsFor,
 	fixedTriggers = FIXED_TRIGGERS,
+	-- Une étape dont le système est éteint ne bloque jamais. Hors partie (quêtes éteintes), tout est compté.
+	isAvailable = function(step: Step): boolean
+		local features = (ServerConfig :: any).features
+		return step.feature == nil or features.quests ~= true or features[step.feature] == true
+	end,
 	-- Délai (s) avant l'indice, puis avant le bouton « passer » : voir TutorialPlan.
 	hintAfterSeconds = 90,
 	skipAfterSeconds = 180,

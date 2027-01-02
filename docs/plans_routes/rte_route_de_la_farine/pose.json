@@ -1,0 +1,39 @@
+{
+"poses": [
+"borne_pierre -2388.0 4312.3 223 y=55.51 sol=garder cle=borne_1",
+"borne_pierre -2088.1 3911.6 49.6 y=55.34 sol=garder cle=borne_2",
+"borne_pierre -1911.6 3459.7 265.1 y=61.10 sol=garder cle=borne_3",
+"borne_pierre -1942.9 2961.0 96.1 y=59.95 sol=garder cle=borne_4",
+"borne_pierre -1883.0 2465.1 263.9 y=54.33 sol=garder cle=borne_5",
+"lanterne_bois -2756.4 4580.1 29.8 y=62.13 sol=garder cle=lampe_0",
+"lanterne_bois -2694.5 4561.4 229.5 y=61.96 sol=garder cle=lampe_1",
+"lanterne_bois -2673.8 4498.6 44 y=58.34 sol=garder cle=lampe_2",
+"lanterne_bois -2611.9 4476.8 222.7 y=56.75 sol=garder cle=lampe_3",
+"lanterne_bois -2579.9 4419.6 30.6 y=55.80 sol=garder cle=lampe_4",
+"lanterne_bois -2513.5 4416.1 207.2 y=57.25 sol=garder cle=lampe_5",
+"lanterne_bois -2481.2 4359.7 46.4 y=55.81 sol=garder cle=lampe_6",
+"lanterne_bois -2420.7 4337.3 217.8 y=54.96 sol=garder cle=lampe_7",
+"lanterne_bois -2392.1 4279.7 46.6 y=54.09 sol=garder cle=lampe_8",
+"lanterne_bois -1911.9 2643.2 257.3 y=57.21 sol=garder cle=lampe_9",
+"lanterne_bois -1918.9 2579.8 75.2 y=55.53 sol=garder cle=lampe_10",
+"lanterne_bois -1887.7 2523.9 268.4 y=54.64 sol=garder cle=lampe_11",
+"lanterne_bois -1908.8 2462.4 83.9 y=53.19 sol=garder cle=lampe_12",
+"lanterne_bois -1874.4 2408.3 252.7 y=54.17 sol=garder cle=lampe_13",
+"lanterne_bois -1869.3 2344.2 53.7 y=54.72 sol=garder cle=lampe_14",
+"lanterne_bois -1815.4 2306.3 245.9 y=55.91 sol=garder cle=lampe_15",
+"lanterne_bois -1819.0 2240.0 68.6 y=54.50 sol=garder cle=lampe_16",
+"poteau_indicateur -2736.2 4563.2 37.4 y=61.55 sol=garder cle=panneau_0",
+"poteau_indicateur -1787.0 2236.4 244.9 y=56.04 sol=garder cle=panneau_1",
+"abri_voyageur -1967.5 3541.6 83 y=54.42 sol=garder cle=halte_0_0",
+"foyer_marmite -1958.5 3542.7 83 y=57.32 sol=garder cle=halte_0_1",
+"banc_bois -1958.7 3552.8 83 y=57.17 sol=garder cle=halte_0_2",
+"tas_de_bois -1963.9 3529.0 83 y=54.12 sol=garder cle=halte_0_3",
+"poteau_indicateur -1927.8 3584.3 271.2 y=59.73 sol=garder cle=panneau_2"
+],
+"panneaux": [
+"panneau_0|Auréval|6300",
+"panneau_1|Brèchemoulin|3300",
+"panneau_2|Auréval|4900"
+],
+"rampes": []
+}

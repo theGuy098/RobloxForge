@@ -115,7 +115,9 @@ function ChestService.place(
 	rarity: string,
 	position: Vector3,
 	yaw: number,
-	parent: Instance
+	parent: Instance,
+	-- Coffre d'un autre service (lieux des routes) : son butin à lui remplace celui des coffres du monde.
+	onOpen: ((model: Model, player: Player) -> ())?
 ): Model
 	local model = ChestBuilder.build(rarity)
 	-- ChestController lit PrimaryPart et le couvercle dès l'apparition : sous StreamingEnabled le coffre arrive d'un bloc.
@@ -134,7 +136,11 @@ function ChestService.place(
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = base
 	prompt.Triggered:Connect(function(player: Player)
-		onTrigger(model, id, rarity, player)
+		if onOpen ~= nil then
+			onOpen(model, player)
+		else
+			onTrigger(model, id, rarity, player)
+		end
 	end)
 	model.Parent = parent
 	return model

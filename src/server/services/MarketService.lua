@@ -30,6 +30,7 @@ local ServerConfig = require(Shared.data.ServerConfig)
 local ServicesVilleData = require(Shared.data.ServicesVilleData)
 local Textes = require(Shared.data.textes.Marche)
 local Stats = require(Shared.logic.Stats)
+local StatsAuto = require(Shared.logic.StatsAuto)
 local Transport = require(Shared.logic.Transport)
 local AuditLog = require(script.Parent.AuditLog)
 local ClassService = require(script.Parent.ClassService)
@@ -39,6 +40,13 @@ local ForgeService = require(script.Parent.ForgeService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 local ServicesVilleService = require(script.Parent.ServicesVilleService)
+local TradeGel = require(script.Parent.TradeGel)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
+-- Drapeau `courrier` : un joueur présent est prévenu de ses ventes et commandes remplies.
+local Courrier = require(Shared.logic.Courrier)
+local CourrierService = if (ServerConfig.features :: any).courrier == true
+	then require(script.Parent.CourrierService)
+	else nil
 
 local EXPIRY_PERIOD = 60
 
@@ -142,7 +150,7 @@ end
 
 local function carryStatus(data: DataService.PlayerData): (Transport.Status, number)
 	local bonus = Transport.statBonus(
-		data.stats.Force,
+		StatsAuto.stats(data).Force,
 		stats.maxPointsPerStat(data.level),
 		MarketData.transport.maxStatBonus
 	)
@@ -419,10 +427,28 @@ local function trade(
 			else market.sellNow
 		local wallet = MarketLedger.wallet(data, itemKey)
 		local before = wallet.ecus
+		-- Ce qui est proposé dans un échange n'est ni vendable ni dépensable (zéro hors échange).
+		local heldEcus, heldGoods = MarketLedger.hold(
+			wallet,
+			itemKey,
+			TradeGel.frozenEcus(player),
+			TradeGel.frozenQuantity(player, itemKey)
+		)
+		local sold: any = nil
+		if CourrierService ~= nil then
+			-- De quoi nommer un objet unique, avant qu'il ne change de mains.
+			sold = MarketLedger.detail(data, itemKey)
+			for _, order in book.orders do
+				if order.itemKey == itemKey and order.detail ~= nil then
+					sold = order.detail
+				end
+			end
+		end
 		local result = operation(book, wallet, trader, itemKey, quantity, unitPrice, now)
 		if not result.ok then
 			return false, result.reason, nil
 		end
+		MarketLedger.release(wallet, itemKey, heldEcus, heldGoods)
 		MarketLedger.apply(data, wallet, itemKey)
 
 		local affected = { [playerId] = true }
@@ -431,6 +457,36 @@ local function trade(
 			affected[fill.buyerId] = true
 		end
 		settle(affected, playerId)
+		pcall(SuccesEnvois.ventes, result.fills, sessions)
+		if (ServerConfig.features :: any).experienceMetiers == true then
+			local hub = (require :: any)(script.Parent.GameEvents)
+			for _, fill in result.fills do
+				local seller, buyer = sessions[fill.sellerId], sessions[fill.buyerId]
+				if fill.sellerId ~= fill.buyerId then
+					if buyer then
+						pcall(hub.emit, buyer, "tradeBought", {
+							seller = fill.sellerId,
+							item = fill.itemKey,
+						})
+					end
+					if seller then
+						pcall(hub.emit, seller, "tradeSold", {
+							buyer = fill.buyerId,
+							item = fill.itemKey,
+							value = fill.quantity * fill.unitPrice,
+						})
+					end
+				end
+			end
+		end
+		if CourrierService ~= nil then
+			for _, note in Courrier.ventesHalles(result.fills, playerId, cityId, sold, now) do
+				local other = sessions[note.pour]
+				if other then
+					CourrierService.recevoir(other, note.ligne)
+				end
+			end
+		end
 		AuditLog.record("market_" .. action, {
 			userId = player.UserId,
 			city = cityId,
@@ -523,6 +579,37 @@ local function claimGoods(player: Player, itemKey: string, quantity: number): an
 		end
 		return ok, reason, nil
 	end)
+end
+
+-- Matière qui manque au carnet d'une ville : la plus demandée par les autres joueurs et que personne ne vend.
+-- Somme anonyme, la même que celle que montre le marché (marché des informations).
+function MarketService.shortage(cityId: string, playerId: string): (string?, number)
+	local book = books[cityId]
+	if book == nil then
+		return nil, 0
+	end
+	local now = os.time()
+	local wanted: { [string]: number } = {}
+	local sold: { [string]: boolean } = {}
+	for _, order in book.orders do
+		if order.remaining > 0 and order.expiresAt > now and order.owner ~= playerId then
+			if order.side == "sell" then
+				sold[order.itemKey] = true
+			elseif string.sub(order.itemKey, 1, 9) == "material:" then
+				wanted[order.itemKey] = (wanted[order.itemKey] or 0) + order.remaining
+			end
+		end
+	end
+	local best: string?, most = nil, 0
+	for itemKey, quantity in wanted do
+		if
+			not sold[itemKey]
+			and (quantity > most or (quantity == most and itemKey < (best :: string)))
+		then
+			best, most = itemKey, quantity
+		end
+	end
+	return best, most
 end
 
 -- Départ du joueur : à appeler AVANT la libération de son profil. Ses ordres sont retirés et leur
@@ -680,6 +767,21 @@ function MarketService.start()
 			placeBuildings()
 		end
 	end)
+	if CourrierService ~= nil then
+		-- Lecture seule : ce que les Halles doivent (carnet chargé), sinon ce que le profil en garde.
+		CourrierService.inscrireHalles(function(player: Player): any
+			local data: any = DataService.get(player)
+			local playerId = idOf(player)
+			if sessions[playerId] ~= player then
+				return data and data.market
+			end
+			local claims = {}
+			for cityId, book in books do
+				claims[cityId] = book.claims[playerId]
+			end
+			return claims
+		end)
+	end
 	RemoteService.on("GetMarketState", function(player: Player): any
 		local data = DataService.get(player)
 		if data == nil or player.Parent ~= Players then

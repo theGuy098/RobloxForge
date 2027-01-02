@@ -402,6 +402,8 @@ export type Applied = {
 	book: string?,
 	-- Vrai si des objets, des matériaux ou des livres ont changé (inventaire à renvoyer au client).
 	inventory: boolean,
+	-- Quantités perdues au plafond d'une pile (objet -> nombre), à journaliser par le service.
+	cut: { [string]: number }?,
 }
 
 -- Mêmes bornes que DataSchema.LIMITS (storyFlags, flagValue, dialogueRewards, counter).
@@ -522,8 +524,13 @@ function DialogueFlow.applyEffects(
 			if stock == nil then
 				return nil, "unknown_item"
 			end
-			stock[effect.item] =
-				math.min((stock[effect.item] or 0) + effect.count, DialogueFlow.MAX_STOCK)
+			local wanted = (stock[effect.item] or 0) + effect.count
+			stock[effect.item] = math.min(wanted, DialogueFlow.MAX_STOCK)
+			if wanted > DialogueFlow.MAX_STOCK then
+				local cut: { [string]: number } = applied.cut or {}
+				cut[effect.item] = wanted - DialogueFlow.MAX_STOCK
+				applied.cut = cut
+			end
 			applied.inventory = true
 		elseif kind == "takeItem" then
 			local owned = consumables[effect.item] or 0

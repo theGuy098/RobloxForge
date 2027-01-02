@@ -49,7 +49,7 @@ local function clipsFor(id: string): Clips?
 	if cached ~= nil then
 		return cached
 	end
-	local emote = EmoteData.emotes[id]
+	local emote = EmoteData.emotes[id] or EmoteData.gagnes[id]
 	if emote == nil then
 		return nil
 	end
@@ -125,7 +125,7 @@ end
 
 local function performEmote(character: Model, id: string)
 	local found = clipsFor(id)
-	local emote = EmoteData.emotes[id]
+	local emote = EmoteData.emotes[id] or EmoteData.gagnes[id]
 	if found ~= nil and emote ~= nil then
 		perform(
 			character,
@@ -174,7 +174,11 @@ end
 -- Geste choisi par le joueur local.
 function EmoteController.play(id: string)
 	local character, humanoid = InterfaceGestures.free()
-	if character == nil or humanoid == nil or EmoteData.emotes[id] == nil then
+	if
+		character == nil
+		or humanoid == nil
+		or (EmoteData.emotes[id] or EmoteData.gagnes[id]) == nil
+	then
 		return
 	end
 	performEmote(character, id)
@@ -223,7 +227,7 @@ local function onRelay(payload: any)
 	local phrase = phraseFor(id)
 	if phrase ~= nil then
 		say(character, phrase)
-	elseif EmoteData.emotes[id] ~= nil then
+	elseif (EmoteData.emotes[id] or EmoteData.gagnes[id]) ~= nil then
 		performEmote(character, id)
 	else
 		local main, hold = InterfaceGestures.defs(id)

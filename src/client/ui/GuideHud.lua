@@ -13,6 +13,7 @@ local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.noms.Noms)
 local Guide = require(Shared.logic.Guide)
 local HudLayout = require(Shared.logic.HudLayout)
 local HudCurtain = require(script.Parent.HudCurtain)
@@ -47,7 +48,9 @@ local parts: any = nil
 
 -- Le menu tactile (Hud) pose cet attribut quand il est ouvert : le panneau s'efface alors.
 local function menuOpen(): boolean
+	-- Au bureau, l'attribut n'est pas posé : la roue ouverte se lit sur PageManager.
 	return Players.LocalPlayer:GetAttribute(HudLayout.DRAWER_ATTRIBUTE) == true
+		or PageManager.current() == "menu"
 end
 
 -- Un bandeau transitoire (boss, évènement, indice du tutoriel) occupe la même bande : le panneau lui cède la place.
@@ -81,9 +84,12 @@ local function updatePanelText()
 	local titleKey = guide.titleKey
 	parts.name.Text = if typeof(titleKey) == "string" and Strings.has(titleKey)
 		then Strings.get(titleKey)
-		elseif typeof(guide.title) == "string" then guide.title
+		elseif typeof(guide.title) == "string" then Noms.dire(guide.title)
 		else ""
-	parts.objective.Text = label
+	local labelKey = guide.labelKey
+	parts.objective.Text = if typeof(labelKey) == "string" and Strings.has(labelKey)
+		then Strings.get(labelKey)
+		else Noms.dire(label)
 	local level = guide.level
 	if typeof(level) == "table" then
 		if level.kind == "above" then
@@ -217,13 +223,15 @@ local function renderFrame()
 	if parts == nil then
 		return
 	end
-	if parts.compact and guide ~= nil then
+	if guide ~= nil then
 		parts.panel.Visible = not menuOpen() and not bannerBusy()
 	end
 	if
 		not enabled
 		or guide == nil
 		or typeof(guide.target) ~= "table"
+		or menuOpen()
+		or PageManager.locked()
 		or (parts.compact and not parts.panel.Visible)
 	then
 		hideArrow()

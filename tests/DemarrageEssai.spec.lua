@@ -1,5 +1,5 @@
 --!nocheck
--- Démarre pour de vrai les deux init avec un Roblox simulé, pour les deux profils de la refonte, et seulement avec les
+-- Démarre pour de vrai les deux init avec un Roblox simulé, pour les trois profils de la refonte, et seulement avec les
 -- modules que l'envoi mettrait dans la place. Échoue au premier module manquant, cercle de dépendances, remote non
 -- déclaré, double abonnement, texte absent ou avertissement. Ne tourne que sous Lune.
 return function()
@@ -31,7 +31,7 @@ return function()
 		return string.find(chemin, "^src/server/") == nil
 	end
 
-	for _, profil in { "balade", "val_daube" } do
+	for _, profil in { "balade", "val_daube", "tranche" } do
 		describe("profil " .. profil, function()
 			it("démarre sur le serveur et le client sans aucun problème", function()
 				local resultat = Essai.lance(profil)

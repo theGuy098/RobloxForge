@@ -167,7 +167,19 @@ function methods:IsDescendantOf(other)
 	return false
 end
 function methods:SetAttribute(name, value)
-	store[self].attributes[name] = value
+	local hidden = store[self]
+	local changed = hidden.attributes[name] ~= value
+	hidden.attributes[name] = value
+	local event = hidden.signals and hidden.signals[name]
+	if changed and event then
+		event:Fire()
+	end
+end
+function methods:GetAttributeChangedSignal(name)
+	local hidden = store[self]
+	hidden.signals = hidden.signals or {}
+	hidden.signals[name] = hidden.signals[name] or signal()
+	return hidden.signals[name]
 end
 function methods:GetAttribute(name)
 	return store[self].attributes[name]
@@ -304,6 +316,9 @@ function Faux.monde(options)
 			WaitForChild = function()
 				return node("src/shared")
 			end,
+			FindFirstChild = function()
+				return nil
+			end,
 		},
 		HttpService = {
 			JSONEncode = function()
@@ -400,6 +415,9 @@ function Faux.monde(options)
 			weaponFactor = function()
 				return 1
 			end,
+			weaponEffects = function()
+				return { critique = 0, recul = 1, eblouir = 1 }
+			end,
 			snapshotOf = function()
 				return { values = {} }
 			end,
@@ -464,6 +482,7 @@ function Faux.monde(options)
 	end
 	env = setmetatable({
 		game = game,
+		workspace = workspace,
 		task = task,
 		os = {
 			clock = function()
@@ -474,6 +493,21 @@ function Faux.monde(options)
 			end,
 		},
 		Instance = { new = create },
+		ColorSequence = {
+			new = function()
+				return {}
+			end,
+		},
+		NumberSequence = {
+			new = function()
+				return {}
+			end,
+		},
+		NumberRange = {
+			new = function()
+				return {}
+			end,
+		},
 		Vector3 = Vector3,
 		CFrame = CFrame,
 		Color3 = roblox.Color3,

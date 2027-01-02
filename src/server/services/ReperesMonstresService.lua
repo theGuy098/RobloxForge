@@ -11,19 +11,24 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local BalanceTuningApply = require(Shared.logic.BalanceTuningApply)
 local Bestiary = require(Shared.data.Bestiary)
 local BossScaling = require(Shared.logic.BossScaling)
 local Carte = require(Shared.data.carte)
 local CarteRelief = require(Shared.logic.CarteRelief)
 local CombatConfig = require(Shared.data.CombatConfig)
+local CombatsVal = require(Shared.logic.combat.CombatsVal)
 local ContinentData = require(Shared.data.ContinentData)
 local DungeonLedger = require(Shared.logic.DungeonLedger)
+local Equilibrage = require(Shared.data.monstres.equilibrage)
 local Reapparition = require(Shared.data.donjons.Reapparition)
 local ReperesData = require(Shared.data.ReperesMonstresData)
+local Routes = require(Shared.data.ReperesMonstresRoutes)
+local Cote = require(Shared.data.ReperesMonstresCote)
+local Retires = require(Shared.data.monstres.retires)
 local ReperesMonstres = require(Shared.logic.ReperesMonstres)
 local Activite = require(Shared.logic.ReperesMonstresActivite)
 local ServerConfig = require(Shared.data.ServerConfig)
+local GameClock = require(Shared.logic.GameClock)
 local Veille = require(Shared.logic.MonsterAIVeille)
 local Spawning = require(Shared.logic.Spawning)
 local AuditLog = require(script.Parent.AuditLog)
@@ -33,6 +38,7 @@ local LootService = require(script.Parent.LootService)
 local MonsterModelService = require(script.Parent.MonsterModelService)
 local MonsterService = require(script.Parent.MonsterService)
 local ProgressionService = require(script.Parent.ProgressionService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 type Monster = MonsterService.Monster
 
@@ -61,6 +67,21 @@ local traceFolder: Folder? = nil
 local repaires: { ReperesMonstres.Repaire } = {}
 local ledgers: { [Monster]: DungeonLedger.Ledger } = {}
 
+-- Repaires des routes (ReperesMonstresRoutes) : posés à l'approche, retirés au loin. Le nombre de monstres vivants
+-- autour d'un joueur reste celui d'une région.
+type Membre = {
+	x: number,
+	y: number,
+	z: number,
+	monster: Monster?,
+	-- Abattu : pas de nouveau corps avant cet instant, même si le repaire a été retiré entre-temps.
+	mortJusqu: number,
+}
+type Lointain = { repaire: ReperesMonstres.Repaire, membres: { Membre } }
+local lointains: { Lointain } = {}
+local membreDe: { [Monster]: Membre } = {}
+local zonesRoutes: { [string]: boolean } = {}
+
 local groundParams = RaycastParams.new()
 groundParams.FilterType = Enum.RaycastFilterType.Include
 groundParams.FilterDescendantsInstances = { Workspace.Terrain }
@@ -71,10 +92,20 @@ overlap.FilterDescendantsInstances = { Workspace.Terrain }
 overlap.MaxParts = 8
 
 -- Un tronc, un rocher ou un mur occupe-t-il le disque ? (pièces solides assez grosses, hors personnages)
-local function obstacle(x: number, z: number, radius: number, y: number?): boolean
+local function obstacle(
+	x: number,
+	z: number,
+	radius: number,
+	y: number?,
+	ignorer: ((BasePart) -> boolean)?
+): boolean
 	local height = y or reader.sample(x, z)
 	for _, part in Workspace:GetPartBoundsInRadius(Vector3.new(x, height + 3, z), radius, overlap) do
-		if part.CanCollide and part.Size.Magnitude > OBSTACLE_MIN_SIZE then
+		if
+			part.CanCollide
+			and part.Size.Magnitude > OBSTACLE_MIN_SIZE
+			and not (ignorer and ignorer(part))
+		then
 			if
 				part:FindFirstAncestorOfClass("Model") == nil
 				or not part:FindFirstAncestorWhichIsA("Humanoid")
@@ -105,6 +136,11 @@ local function setVisible(part: BasePart, visible: boolean)
 	part:SetAttribute("Dead", not visible)
 end
 
+-- Combats raccourcis et meute retenue (drapeau `combatsVal`, éteint).
+local function combatsCourts(): boolean
+	return (ServerConfig.features :: any).combatsVal == true
+end
+
 -- Corps d'un monstre : même contrat que les monstres du bestiaire (attributs lus par le client).
 local function makeBody(spawn: any, level: number, ground: Vector3, yaw: number): Monster
 	local species = spawn.species
@@ -123,21 +159,19 @@ local function makeBody(spawn: any, level: number, ground: Vector3, yaw: number)
 	part:SetAttribute("Boss", spawn.boss == true)
 	part:SetAttribute("Silhouette", species.silhouette)
 	part:SetAttribute("DisplayName", species.name)
-	local baseHealth = math.floor(
+	-- Pas de BalanceTuningApply ici : les 8 espèces du Val sont réglées telles quelles (MonstresValSimulation) ;
+	-- la table générée donnait 8 à 20 % de vie en plus à trois d'entre elles.
+	local healthFactor = species.healthFactor
+	if combatsCourts() then
+		healthFactor = CombatsVal.facteurVie(healthFactor, Equilibrage.combatsVal)
+	end
+	local maxHealth = math.floor(
 		ProgressionService.referenceDamage(level)
 				* CombatConfig.killSecondsTarget
 				/ CombatConfig.attackCooldown
-				* species.healthFactor
+				* healthFactor
 			+ 0.5
 	)
-	local maxHealth, damageFactor = baseHealth, species.damageFactor
-	local okTuned, tuned = pcall(BalanceTuningApply.scaledStats, species.id, {
-		hp = baseHealth,
-		damage = species.damageFactor,
-	})
-	if okTuned then
-		maxHealth, damageFactor = tuned.hp, tuned.damage
-	end
 	local monster: Monster = {
 		part = part,
 		name = species.name,
@@ -145,7 +179,7 @@ local function makeBody(spawn: any, level: number, ground: Vector3, yaw: number)
 		health = maxHealth,
 		maxHealth = maxHealth,
 		vfxId = species.id,
-		body = MonsterService.newBody(part, spawn.boss == true, damageFactor),
+		body = MonsterService.newBody(part, spawn.boss == true, species.damageFactor),
 	}
 	refreshAttributes(monster)
 	return monster
@@ -158,6 +192,14 @@ for _, zone in Bestiary.zones :: any do
 	end
 end
 
+local function gameHour(): number
+	return GameClock.hour(
+		ServerConfig.features.dayNightWeather,
+		Workspace:GetServerTimeNow(),
+		game:GetService("Lighting").ClockTime
+	)
+end
+
 local function kill(monster: Monster, player: Player)
 	local at = monster.part.Position
 	local fact = {
@@ -167,6 +209,8 @@ local function kill(monster: Monster, player: Player)
 		position = at,
 		camp = monster.part.Name,
 	}
+	pcall(SuccesEnvois.monstre, fact, monster.part:GetAttribute("Rare") == true, gameHour)
+	local winnerCount = 1
 	-- `share` : part de l'expérience et des écus (1 pour un monstre ordinaire).
 	local function reward(winner: Player, share: number)
 		local xp, ecus = ProgressionService.rewardKill(winner, monster.level, share, monster.vfxId)
@@ -175,12 +219,17 @@ local function kill(monster: Monster, player: Player)
 			{ userId = winner.UserId, monsterLevel = monster.level, xp = xp, ecus = ecus }
 		)
 		if monster.body.boss then
+			local charge = { target = monster.vfxId, species = monster.vfxId, region = fact.region }
 			pcall(
-				GameEvents.emit,
+				SuccesEnvois.bossTue,
+				ledgers[monster],
+				monster.part,
 				winner,
-				"bossKilled",
-				{ target = monster.vfxId, species = monster.vfxId, region = fact.region }
+				player,
+				winnerCount,
+				charge
 			)
+			pcall(GameEvents.emit, winner, "bossKilled", charge)
 			pcall(GameEvents.emit, winner, "kill", { target = monster.vfxId })
 		else
 			pcall(GameEvents.emit, winner, "monsterKilled", fact)
@@ -217,24 +266,30 @@ local function kill(monster: Monster, player: Player)
 		if #winners == 0 then
 			table.insert(winners, { player = player, share = 1 })
 		end
+		winnerCount = #winners
 		for _, winner in winners do
 			reward(winner.player, winner.share)
 		end
-		LootService.sharedDrop(
-			winners,
-			"boss",
-			LootService.bossReward(monster.vfxId, monster.level)
-		)
+		local loot = LootService.bossReward(monster.vfxId, monster.level)
+		pcall(SuccesEnvois.butinDe, loot, monster.vfxId)
+		LootService.sharedDrop(winners, "boss", loot)
 		ledgers[monster] = nil
 	else
-		reward(player, 1)
+		reward(player, if combatsCourts() then Equilibrage.combatsVal.experience else 1)
 	end
 	MonsterService.playDeath(monster)
 	MonsterService.reset(monster)
 	setVisible(monster.part, false)
+	local membre = membreDe[monster]
 	local delay = Reapparition.bosses[monster.vfxId]
 	delay = if monster.body.boss then (delay or Reapparition.default) else REGLAGES.reapparition
+	if membre then
+		membre.mortJusqu = os.clock() + delay
+	end
 	MonsterService.respawnWhenUnseen(monster, delay, function()
+		if membre and membre.monster ~= monster then
+			return -- retiré avec son repaire : la pose en refera un
+		end
 		monster.health = monster.maxHealth
 		setVisible(monster.part, true)
 		refreshAttributes(monster)
@@ -254,6 +309,7 @@ local function damageMonster(monster: Monster, amount: number, player: Player)
 			ledgers[monster] = ledger
 		end
 		DungeonLedger.damage(ledger, player.UserId, dealt)
+		pcall(SuccesEnvois.combat, ledger, monster.part, monster.vfxId, player)
 	end
 	refreshAttributes(monster)
 	if monster.health <= 0 then
@@ -523,6 +579,151 @@ local function streamModeles()
 end
 
 -- ---------------------------------------------------------------------------------------------------------
+-- Repaires des routes.
+
+-- Au moment de la pose, les monstres déjà là et les joueurs ne sont pas des obstacles.
+local function vivant(part: BasePart): boolean
+	if part:GetAttribute("Species") ~= nil then
+		return true
+	end
+	local model = part:FindFirstAncestorOfClass("Model")
+	return model ~= nil and model:FindFirstChildOfClass("Humanoid") ~= nil
+end
+
+local function poser(lointain: Lointain, folder: Instance)
+	local repaire = lointain.repaire
+	local species = spawning.species(repaire.espece)
+	if species == nil or Retires.refuse(species.id, repaire.id) then
+		return
+	end
+	local now = os.clock()
+	for _, membre in lointain.membres do
+		if membre.monster or membre.mortJusqu > now then
+			continue
+		end
+		-- Terrain pas encore écrit, eau, ou quelque chose a été bâti là : on retentera au prochain tour.
+		local ground = groundAt(membre.x, membre.y, membre.z)
+		if
+			ground == nil or obstacle(membre.x, membre.z, ReperesData.degagement, ground, vivant)
+		then
+			continue
+		end
+		local stats = spawning.statsFor(repaire.espece, repaire.niveau)
+		local spawn = {
+			species = species,
+			boss = false,
+			level = repaire.niveau,
+			health = stats and stats.health or 1,
+		}
+		local yaw = random:NextNumber(0, math.pi * 2)
+		local monster =
+			makeBody(spawn, repaire.niveau, Vector3.new(membre.x, ground, membre.z), yaw)
+		monster.part:SetAttribute("Repaire", repaire.id)
+		monster.part.Parent = folder
+		membre.monster = monster
+		membreDe[monster] = membre
+		table.insert(monsters, monster)
+	end
+end
+
+local function retirer(lointain: Lointain)
+	for _, membre in lointain.membres do
+		local monster = membre.monster
+		if monster == nil then
+			continue
+		end
+		membre.monster = nil
+		membreDe[monster] = nil
+		ledgers[monster] = nil
+		MonsterService.reset(monster)
+		monster.health = 0
+		monster.part:Destroy()
+		local index = table.find(monsters, monster)
+		if index then
+			table.remove(monsters, index)
+		end
+	end
+end
+
+local function tourLointains(folder: Instance)
+	local points = joueursProches()
+	for _, lointain in lointains do
+		local proche = math.huge
+		for _, p in points do
+			local d = (p.x - lointain.repaire.x) ^ 2 + (p.z - lointain.repaire.z) ^ 2
+			proche = math.min(proche, d)
+		end
+		if proche <= Routes.pose ^ 2 then
+			poser(lointain, folder)
+		elseif proche > Routes.retrait ^ 2 then
+			retirer(lointain)
+		end
+	end
+end
+
+-- Calcule les repaires des zones allumées et prêtes. Rend leurs traces avec celles de la région.
+local function preparerRoutes(graine: number, traces: { ReperesMonstres.Trace })
+	for _, zone in Cote.avecRoutes() do
+		local features = ServerConfig.features :: any
+		if features[zone.drapeau] ~= true or not Routes.zonePrete(zone) then
+			continue
+		end
+		local region = table.clone(zone) :: any
+		region.especes = Routes.especesPretes(zone)
+		-- MonsterService lit le comportement par espèce : on ajoute celles que le Val d'Aube ne connaît pas.
+		for _, id in region.especes do
+			if (ReperesData.especes :: any)[id] == nil then
+				(ReperesData.especes :: any)[id] = (zone :: any).fiches[id]
+			end
+		end
+		if not zonesRoutes[zone.id] then
+			zonesRoutes[zone.id] = true
+			for _, village in zone.villages do
+				MonsterService.addSafeZone(village.x, village.z, village.r)
+			end
+		end
+		local placed = ReperesMonstres.placer(
+			region,
+			reader,
+			function(x: number, z: number, r: number): boolean
+				return obstacle(x, z, r)
+			end,
+			graine
+		)
+		for _, repaire in placed do
+			local membres: { Membre } = {}
+			for _, m in repaire.membres do
+				table.insert(membres, { x = m.x, y = m.y, z = m.z, mortJusqu = 0 })
+			end
+			table.insert(lointains, { repaire = repaire, membres = membres })
+			table.insert(repaires, repaire)
+			for _, trace in repaire.traces do
+				table.insert(traces, trace)
+			end
+		end
+	end
+end
+
+local function streamRoutes(folder: Instance)
+	if #lointains == 0 then
+		return
+	end
+	local mine = generation
+	task.spawn(function()
+		while running and mine == generation do
+			local ok, erreur = pcall(function(): any
+				tourLointains(folder)
+				return nil
+			end)
+			if not ok then
+				warn(`[ReperesMonstresService] routes : {tostring(erreur)}`)
+			end
+			task.wait(Routes.periode)
+		end
+	end)
+end
+
+-- ---------------------------------------------------------------------------------------------------------
 
 export type Options = {
 	region: string?,
@@ -573,7 +774,7 @@ function ReperesMonstresService.start(options: Options?): { ReperesMonstres.Repa
 		for _, member in repaire.membres do
 			local ground = groundAt(member.x, member.y, member.z)
 			local species = spawning.species(repaire.espece)
-			if ground and species then
+			if ground and species and not Retires.refuse(species.id, repaire.id) then
 				local stats = spawning.statsFor(repaire.espece, level)
 				local spawn = {
 					species = species,
@@ -594,6 +795,29 @@ function ReperesMonstresService.start(options: Options?): { ReperesMonstres.Repa
 	end
 	folder.Parent = Workspace
 
+	local valPlaces = #placed
+	if opts.region == nil then
+		preparerRoutes(opts.graine or 4107, traces)
+	end
+
+	-- Sans gabarit dans la place, le client dessine un monstre de secours en Parts : le journal d'audit le dit.
+	local gabarits = ReplicatedStorage:FindFirstChild(PLACE_TEMPLATES)
+	local sansModele: { string } = {}
+	for _, id in region.especes do
+		if gabarits == nil or gabarits:FindFirstChild(id) == nil then
+			table.insert(sansModele, id)
+		end
+	end
+	for _, lointain in lointains do
+		local id = lointain.repaire.espece
+		if
+			(gabarits == nil or gabarits:FindFirstChild(id) == nil)
+			and not table.find(sansModele, id)
+		then
+			table.insert(sansModele, id)
+		end
+	end
+
 	if not ciblesBranchees then
 		ciblesBranchees = true
 		CombatService.registerFoes(foes)
@@ -605,13 +829,17 @@ function ReperesMonstresService.start(options: Options?): { ReperesMonstres.Repa
 	marques.Parent = Workspace
 	traceFolder = marques
 	streamTraces(marques, traces)
+	streamRoutes(folder)
 	if ServerConfig.features.monsterModels then
 		streamModeles()
 	end
-	AuditLog.record(
-		"monstres_val_ready",
-		{ repaires = #placed, monstres = #monsters, traces = #traces }
-	)
+	AuditLog.record("monstres_val_ready", {
+		repaires = valPlaces,
+		lointains = #lointains,
+		monstres = #monsters,
+		traces = #traces,
+		sansModele = table.concat(sansModele, ","),
+	})
 	return placed
 end
 
@@ -629,6 +857,8 @@ function ReperesMonstresService.stop()
 	end
 	table.clear(monsters)
 	table.clear(ledgers)
+	table.clear(lointains)
+	table.clear(membreDe)
 	repaires = {}
 	if traceFolder then
 		traceFolder:Destroy()

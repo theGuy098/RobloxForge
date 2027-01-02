@@ -4,12 +4,17 @@
 
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ChestBuilder = require(Shared.logic.ChestBuilder)
 local RemoteClient = require(script.Parent.RemoteClient)
+local ServerConfig = require(Shared.data.ServerConfig)
+
+-- Drapeau `gestesVie` : la main soulève le couvercle. Éteint, rien n'est chargé et rien ne change.
+local Geste = if (ServerConfig.features :: any).gestesVie == true
+	then require(script.Parent.GesteVieController)
+	else nil
 
 local ChestController = {}
 
@@ -102,7 +107,13 @@ function ChestController.start()
 		opened[payload.id] = payload.readyAt
 		for _, model in CollectionService:GetTagged("Chest") do
 			if model:IsA("Model") and model:GetAttribute("ChestId") == payload.id then
-				apply(model, true)
+				local function ouvrir()
+					apply(model, true)
+				end
+				-- Le couvercle suit la main (au choc du geste) ; sans geste, il s'ouvre aussitôt.
+				if Geste == nil or not Geste.jouer("ouvrir_coffre", { surChoc = ouvrir }) then
+					ouvrir()
+				end
 			end
 		end
 	end))
@@ -121,17 +132,14 @@ function ChestController.start()
 		onAdded(model)
 	end
 	-- Les coffres rouverts quand le délai personnel expire.
-	local last = 0
-	table.insert(
-		connections,
-		RunService.Heartbeat:Connect(function()
-			local now = os.clock()
-			if now - last > 5 then
-				last = now
-				refreshAll()
-			end
-		end)
-	)
+	-- Une boucle lente suffit : pas besoin d'être réveillé à chaque image. Elle s'arrête avec les abonnements.
+	local alive = connections[1]
+	task.spawn(function()
+		while alive.Connected do
+			refreshAll()
+			task.wait(5)
+		end
+	end)
 end
 
 -- Arrête le suivi des coffres et libère les connexions (définitif jusqu'au prochain start()).

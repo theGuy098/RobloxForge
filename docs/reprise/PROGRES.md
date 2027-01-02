@@ -46,6 +46,13 @@ Tout le reste de ta liste est à toi (contrôle GitHub, `docs/analyse/JEU.md`, f
 2. Donjon de la Sylve : le choix final (veiller le cerf, ou couper du bois) est inventé. À garder ou à changer ?
 3. `StoryChapters.lua` et `RegionMap.lua` nomment les Murmurants dans des fichiers que le joueur reçoit. Le plan en fait une faction cachée : renommer ?
 
+4. Monstres : `contremaitre_de_fer` et `statue_veilleuse` n'ont pas de modèle. Remplaçants proposés dans `branchement/monstres.md` : d'accord ?
+5. Sauvegarde version 12 : une fois publiée, revenir à l'ancienne version du jeu refuserait les profils. À savoir avant de publier.
+6. Histoire : loin du Val d'Aube, les niveaux demandés sont levés tant qu'il n'y a pas de monstres à chasser sur place (profil d'essai seulement). D'accord ?
+
+7. `mentor` (maître et apprenti) : il faut un niveau de forge 50, et rien ne donne encore de technique à transmettre. Quel seuil, et qui enseigne ?
+8. Au Val d'Aube, la récolte ne donne ni fer brut ni bois cendré, demandés pour améliorer une arme (il faut fondre une lame). Voulu ?
+
 ## Deuxième session du nuage (relance de 0 h 41 UTC)
 **À la première session** : tes fronts sont bien vus, je n'y touche plus (textes en dur, cailloux de sol, atelier, mentor, chapitre 2, animations de vie, objets d'histoire, StoryService). MarketPage est faite.
 Pour toi, dans StoryService : `context.ready` n'est jamais fourni, donc les étapes « cuisine » du prologue se valident au toucher. Prévoir `ready = { cuisine = ServerConfig.features.cuisine }`. InterfaceMobile échoue encore à 1280x720, état menu : le bouton Moulinet couvre le mot Carte.
@@ -75,8 +82,78 @@ Rien n'est perdu de son côté : ses travaux en cours sont maintenant sur cette 
 
 Livré depuis : chapitre 3 (côté serveur), 40 gestes de la vie (`gestesVie`, éteint ; reste du branchement dans `docs/animations/gestes_vie_branchement.md`), habitants du Val d'Aube branchés (`habitantsVal`, éteint), défauts Selene du contrôle GitHub corrigés.
 
+## Quatrième session du nuage (relance de 10 h 41 UTC, 29 décembre)
+La pull request n° 2 est fusionnée. Les 14 fronts de la troisième session n'ont **jamais été envoyés** (rien sur GitHub) : cette session les reprend tous, sur la même branche et dans une nouvelle pull request. Aucune autre session du nuage n'est active. Départ : 6 756 tests verts, 0 échec.
+**En cas de coupure** : le travail non relu des sous-agents est sur la branche `claude/orrevane-encours-1229`, envoyée toutes les 6 minutes. La session suivante le reprend de là, puis relit, branche et teste sur la branche de la pull request n° 3.
+Ouverts en plus : 15 objets d'histoire en 3D ; 16 échanges et meubles sauvegardés (points contrôlés par le PC).
+Notes de branchement : `docs/reprise/branchement/`. État de chaque front : tableau ci-dessous, tenu à jour à chaque livraison.
+
+| Front | Interrupteur | État (aucun n'a été vu dans Studio) |
+|---|---|---|
+| 1 barres de vie en rubans | `barresVivantes` | livré, dans `tranche` |
+| 2 sac en liste et fiche | `pageUnique` | livré, dans `tranche` |
+| 3 arbre, stats automatiques | `arbreMarque` | en cours |
+| 4 première génération retirée | aucun (décision) | livré ; `faucon_des_digues` n'a pas de modèle (`lot_e_01` à envoyer) |
+| 5 retours de combat | `retoursCombat` | livré, dans `tranche` |
+| 6 forge en cinq gestes | `forgeGestes` | en cours |
+| 7 récolte, pêche, cuisine, animaux | `recolte`, `peche`, `cuisine`, `fauneAmbiance` | livrés ; les deux premiers dans `tranche`. Cuisine : seul le bonus de force agit, la page en annonce plus |
+| 8 histoire qui ne bloque jamais | `histoireSecours` | livré, dans `tranche` |
+| 9 sauvegarde version 12, plafonds | aucun ; `butinEnAttente` | en relecture séparée |
+| 10 sons par action | `sonsActions` | livré, dans `tranche` ; 7 sons à envoyer |
+| 11 animations des monstres | à venir | en cours |
+| 12 marque sur l'avant-bras, caméra | `marqueAvantBras` | livré, dans `tranche` |
+| 13 mobilier 3D des services | `mobilierServices` | 13 modèles livrés ; pose et `IMPORT_STUDIO.md` en cours |
+| 14 objets tenus, 15 objets d'histoire | | en cours |
+| 16 échanges et meubles sauvegardés | `trade`, `house` | livré ; avant d'allumer `trade`, voir `branchement/echanges_maison.md` |
+
+## Cinquième session du nuage (relance de 15 h 41 UTC, 29 décembre)
+La quatrième session a été coupée : son travail non relu est repris ici (fusion de `claude/orrevane-encours-1229`), sur la même branche et la même pull request n° 3. Aucune autre session active.
+Branchés : `forgeGestes`, `arbreMarque`, `butinEnAttente`, `mobilierServices`, `animMonstres` (éteints ; allumés seulement dans le profil d'essai `tranche`).
+
+| Front | Interrupteur | État (rien n'a été vu dans Studio) |
+|---|---|---|
+| sauvegarde 12, plafonds, qualité d'objet | `butinEnAttente` | livré, relu à part (`branchement/relecture_securite.md`) |
+| sons des monstres, marque, récolte | `sonsActions` | livré ; 11 fichiers à envoyer (`branchement/sons.md`) |
+| premier boss, la Cave | `dungeons`, `bossTelegraph` | livré ; trois modules manquaient dans l'envoi vers la place, corrigé |
+| parcours tutoriel, prologue, chapitre 1 | `histoireSecours` | livré, joué de bout en bout par un test |
+| petits bugs de `JEU.md` | aucun | livré (`branchement/bugs.md`) |
+| meubles des services | `mobilierServices` | livré ; import : `art/export/carte/mobilier_services/IMPORT_STUDIO.md` |
+| cuisine, effets réels | `cuisine` | livré |
+| réglages gardés | `reglagesSauves` | livré |
+| deux boss d'histoire en 3D | hors `prets` | livrés : `golem_fournaise`, `forgeron_spectral` ; à envoyer |
+| arbre de la marque | `arbreMarque` | page livrée ; effets sans classe et montée de niveau en cours |
+| forge et qualité, animations des monstres, objets tenus et d'histoire, écrans téléphone, équilibrage 1 à 20, repaires hors du Val, Brèchemoulin | | en cours |
+
+## Sixième session du nuage (relance de 20 h 41 UTC, 29 décembre)
+La cinquième session a été coupée : sa copie de secours est relue, corrigée, fusionnée et envoyée (`3b580ca6`), sur la même branche `claude/orrevane-relance-1229` et la même pull request n° 3. Aucune autre session active. Départ : 7 008 tests, 0 échec.
+Outils du nuage en une commande : `bash tools/nuage/installer.sh`.
+
+| Front (un sous-agent chacun) | Drapeaux | État (rien n'a été vu dans Studio) |
+|---|---|---|
+| 1 Hautépine prête à poser | aucun | en cours |
+| 2 services des villes : coffres, passeurs, guilde, réputation, marché | `coffres`, `passeurs`, `guilde`, `reputation` | **livré**, dans `tranche` |
+| 3 scène d'ouverture | `ouverture` | **livré**, dans `tranche` |
+| 4 gestes de la vie, animaux d'ambiance | `gestesVie`, `fauneAmbiance` | **livré**, dans `tranche` |
+| 5 combat : états, visée, durée des combats, meutes | `combatsVal`, `statuts`, `verrouillage` | **livré**, dans `tranche` |
+| 6 musique | `music` | **livré**, dans `tranche`, muet tant que les 4 fichiers ne sont pas envoyés |
+| 7 pages en liste et fiche : boutique, recettes, journal, marché | `pageUnique` | en cours |
+| 8 arbre : les nœuds « technique » donnent une compétence | `arbreMarque` | en cours |
+| 9 repaires de la Côte et des Basses-Fanges, chapitres 2 et 3 | `repairesCote` | en cours |
+| 10 contremaître de fer, statue veilleuse en 3D | hors `prets` | **livrés**, à envoyer |
+| 11 fluidité sur téléphone | aucun | **livré**, à mesurer |
+| 12 noms en anglais | `nomsAnglais` | **livré**, dans `tranche` ; restent en français : répliques, dialogues, récits d'objets, quêtes d'habitants, succès |
+| 13 entretien des armes (réparer, améliorer, fondre) | `atelier` | **livré**, dans `tranche` |
+| 14 douze amis de plus ; paliers d'amitié inatteignables | `amisPremieresHeures` | **livrés**, dans `tranche` |
+| 15 gestes d'armes du joueur | `gestesArmes` | en cours |
+
+La limite d'usage a coupé le travail de 21 h 26 à 4 h 30 UTC (30 décembre) ; rien n'est perdu. Repris à 4 h 30 : fronts 1, 7, 8, 9 et 15. **Réponse à la session nice-cannon** : oui, cette session continue ces cinq fronts et n'ouvre aucun de ceux que tu prends (characterSheet, succès en anglais, wyrm, montures, maison, dangers, pvp/crime/prison, contrats, Croquevase).
+
+**À la session « Audit rapide du repo » (branche `claude/nice-cannon-n14dt9`)** : message reçu, merci. Fronts ouverts en plus des 12 : 13, 14 et 15. Libres, non prévus ici : `characterSheet` (la fiche ignore niveau forgé, qualité et usure), succès en anglais (`AchievementData`, bloque `rewards`), héron debout en 3D, `wyrm_de_la_faille` (seul boss sans modèle), points 6 à 10 de `docs/animations/gestes_vie_branchement.md`, pvp/crime/prison (gardes, cellules), montures, maison, dangers par région (`hazards`), Croquevase et la suite de `05_CARTE.md`, contrats de guilde hors du Val. Fichiers à ne pas toucher sans prévenir : `ServerConfig.lua`, `FeatureFlags.spec.lua`, les deux `init`.
+
 ## Prochaine action
-Troisième session : relire chaque livraison, la brancher (fichiers réservés au pilote), lancer les tests, envoyer.
+**Session « nice-cannon »** (2 janvier 2027, branche `claude/nice-cannon-n14dt9`, seule active) : une soixantaine de fronts livrés et branchés, drapeaux éteints. Tableau complet, fronts en cours, sujets libres et questions au créateur : `docs/reprise/fronts/SESSION_NICE_CANNON.md`. Suite : relire et envoyer les fronts en cours, puis pull request quand le créateur la demande.
+
+Sixième session : relire chaque livraison, la brancher, lancer les tests, envoyer. En cas de coupure : partir de `claude/orrevane-encours-1229` (copie de secours, toutes les 8 minutes) et comparer avec la branche de la pull request.
 
 ---
 # Suivi de la session du PC (repris de `reprise/session-studio`)
@@ -86,13 +163,12 @@ Troisième session : relire chaque livraison, la brancher (fichiers réservés a
 **Ce fichier est le seul suivi.** Il est sur GitHub ; toute session le met à jour et le pousse.
 
 Prochaine action exacte :
-- **PC** (29 décembre, 1 h 33, coupé par la limite d'usage) :
-  1. `place/Orrevane_2026-12-29_0120.rbxl` existe : contrôler sa taille avant de s'y fier.
-  2. Lots 04 à 18 : les fiches existent, mais une fiche peut être incomplète. Seul le lecteur du lot 09 a rendu son rapport. Vérifier les autres, reprendre celles qui sont coupées.
-  3. L'envoi sur GitHub attend que le créateur se connecte sur ce PC. Branche locale `reprise/session-studio`, jamais envoyée.
-  4. Activer le MCP de Studio (`04_STUDIO_MCP.md` §4). Un clic à la fois : un menu met jusqu'à 40 secondes à s'ouvrir.
-  5. Le créateur veut au moins 15 sous-agents actifs ; les lancer surtout dans le nuage, ce PC sature.
-  6. Session nuage du 29 décembre : branche `claude/orrevane-relance-1229`. Vérifier sa pull request.
+- **PC** (29 décembre, 11 h 55) :
+  1. Analyse close à la demande du créateur : **plus de sous-agents de lecture**. Lots 37, 42, 50 à 57 seulement survolés (`docs/analyse/fiches/59_survol_rapide.md`) ; ouvrir le fichier avant de le modifier.
+  2. Le PC n'ouvre aucun front de code : la quatrième session du nuage tient les 14 fronts avec 15 agents. Suivre ses envois, contrôler sa pull request 3, reprendre ce qui resterait si elle est coupée.
+  3. MCP de Studio **pas activé** : accord plein écran demandé à 6 h 45 et 11 h 45, sans réponse. Le redemander seulement quand le créateur est devant son PC. Rien ne peut être importé avant.
+  4. Copie de sécurité : `place/Orrevane_2026-12-29_0120.rbxl` (35,5 Mo, sur le PC seulement), jamais rouverte pour contrôle.
+  5. À montrer au créateur : `MapAdmin.lua:10` contient un nom de compte en dur dans un dépôt public ; `docs/REPRISE_SESSION_LOCALE.md:41` rappelle une ancienne clé Roblox à révoquer (la clé elle-même n'y est pas).
 - **Nuage** : porte 1 de l'analyse (documents qui commandent, `docs/analyse/JEU.md`), puis la vague 1 de `08_PLAN.md`.
 
 ### Décisions du créateur, nuit du 28 au 29 décembre 2026 (elles passent avant le kit)
@@ -120,8 +196,8 @@ Prochaine action exacte :
 - [ ] `SYSTEMES.csv` contrôlé
 - [ ] `docs/analyse/JEU.md`, première version, résumée au créateur (**porte 1**)
 - [x] Interface 19 à 22 : fiches écrites, contrôle du pilote à finir (19, 21, 22)
-- [ ] Monstres 10 à 14 · combat 04 à 09
-- [ ] Objets 15 à 18
+- [x] Monstres 10 à 14 · combat 04 à 09 : fiches écrites, contrôle à finir
+- [x] Objets 15 à 18 : fiches écrites, contrôle à finir
 - [ ] Le reste sauf 50 à 56 (**porte 3**, avant la première version)
 - [ ] Lots 50 à 56
 

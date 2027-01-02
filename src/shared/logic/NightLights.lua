@@ -57,6 +57,23 @@ function NightLights.level(clock: number, turn: number?): number
 	return 0
 end
 
+-- Vrai si aucune source, avec ou sans tour, ne peut avoir changé de niveau entre ces deux heures : toutes deux en
+-- plein jour, ou toutes deux en pleine nuit. Le contrôleur ne relit alors pas sa liste de pièces.
+function NightLights.steady(before: number, now: number): boolean
+	if not isFinite(before) or not isFinite(now) then
+		return false
+	end
+	local d = NightLightsData
+	local a, b = before % 24, now % 24
+	local function day(hour: number): boolean
+		return hour >= d.FADE_OUT_END and hour < d.FADE_IN_START
+	end
+	local function night(hour: number): boolean
+		return hour >= d.FADE_IN_END or hour < d.FADE_OUT_START
+	end
+	return (day(a) and day(b)) or (night(a) and night(b))
+end
+
 -- Tour d'une maison (0 à 1), tiré de son nom : fixe, le même pour ses vitres et ses lampes.
 function NightLights.turn(name: string): number
 	local seed = 0

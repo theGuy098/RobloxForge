@@ -49,6 +49,7 @@ local escape = Prison.newEscape()
 local escapeAt = 0
 local closedUntil = 0
 local listeners: { (player: Player) -> () } = {}
+local exitHandler: ((player: Player) -> boolean)? = nil
 
 local function currentTime(): number
 	local now = deps.now
@@ -196,6 +197,18 @@ end
 -- Une évasion dont les complices sont partis repart du début.
 local function refreshEscape(now: number)
 	if escape.stage == 1 and not escape.done then
+		-- Un essai abandonné ne garde pas sa place : sinon quatre départs ferment l'Égout à tous.
+		for userId in table.clone(escape.members) do
+			local player = Players:GetPlayerByUserId(userId)
+			local at = escape.pushed[userId]
+			if
+				not (player and isPrisoner(dataOf(player)))
+				or at == nil
+				or now - at > PrisonData.escape.windowSeconds
+			then
+				escape.members[userId], escape.pushed[userId] = nil, nil
+			end
+		end
 		return
 	end
 	local present = 0
@@ -246,7 +259,14 @@ local function escapeStep(player: Player, stage: string): any
 				move(member, taggedPosition(PrisonService.CELL_TAG, cellOf[userId]))
 			elseif Prison.escaped(theirs, theirs.level) then
 				forgetPrisoner(userId)
-				move(member, taggedPosition(PrisonService.EXIT_TAG))
+				local handled = false
+				if exitHandler then
+					local ok, done = (pcall :: any)(exitHandler, member)
+					handled = ok and done == true
+				end
+				if not handled then
+					move(member, taggedPosition(PrisonService.EXIT_TAG))
+				end
 			end
 			AuditLog.record("prison_" .. outcome, { userId = userId })
 			changed(member)
@@ -277,6 +297,7 @@ local function step()
 		if cellOf[userId] == nil then
 			PrisonService.place(player)
 		end
+		Prison.stamp(data, os.time())
 		local root = rootOf(player)
 		local before = lastSpot[userId]
 		local here = root and root.Position
@@ -307,6 +328,11 @@ end
 
 function PrisonService.isStarted(): boolean
 	return started
+end
+
+-- Remplace le trajet vers la pièce `SortieEgout` à l'évasion (GardesService). Faux : la pièce sert.
+function PrisonService.setExit(handler: (player: Player) -> boolean)
+	exitHandler = handler
 end
 
 -- Prévenu quand l'état de crime d'un joueur change ici (libération, évasion).
@@ -349,10 +375,19 @@ function PrisonService.start(injected: Deps?)
 		watch(player)
 	end
 	PlayerService.onReady(function(player: Player)
-		PrisonService.place(player)
+		local data = dataOf(player)
+		if data ~= nil and Prison.absence(data, os.time()) then
+			free(player)
+		else
+			PrisonService.place(player)
+		end
 	end)
 	PlayerService.onLeaving(function(player: Player)
 		local userId = player.UserId
+		local data = dataOf(player)
+		if data ~= nil then
+			Prison.stamp(data, os.time())
+		end
 		forgetPrisoner(userId)
 		lastSpot[userId], acted[userId] = nil, nil
 	end)

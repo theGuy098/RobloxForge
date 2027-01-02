@@ -123,7 +123,10 @@ end
 
 local function onReady(player: Player, data: DataService.PlayerData)
 	local anchor = applyRespawn(player, data.lastPlace)
-	if anchor ~= nil then
+	-- Un prisonnier est remis en cellule par CrimeService : il ne passe pas par la ville.
+	local crime = (data :: any).crime
+	local jailed = type(crime) == "table" and crime.state == "prison"
+	if anchor ~= nil and not jailed then
 		bringToLastPlace(player, anchor)
 	end
 end

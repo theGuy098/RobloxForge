@@ -109,10 +109,11 @@ return function()
 		end)
 
 		it("donne trois niveaux de maison avec les capacités de coffre 60, 120 et 200", function()
-			expect(#HouseData.tiers).to.equal(3)
+			expect(#HouseData.tiers).to.equal(4)
 			expect(HouseData.tiers[1].storage).to.equal(60)
 			expect(HouseData.tiers[2].storage).to.equal(120)
 			expect(HouseData.tiers[3].storage).to.equal(200)
+			expect(HouseData.tiers[4].storage).to.equal(200)
 		end)
 
 		it("donne au plan de base une taille de 40 x 40 studs", function()
@@ -320,6 +321,95 @@ return function()
 			local decoded, reason = HousePlan.decode(text)
 			expect(reason).to.equal(nil)
 			expect(HousePlan.encode(decoded)).to.equal(text)
+		end)
+
+		-- Positions du catalogue au moment où les maisons étaient sauvegardées par numéro. Ne jamais la changer.
+		local ANCIEN_ORDRE = string.split(
+			"forge_etabli forge_enclume forge_fourneau atelier_tannerie atelier_alchimie atelier_couture coffre "
+				.. "coffre_grand armoire tonneau caisse rayonnage mannequin_armure etagere_armes ratelier "
+				.. "porte_bouclier lit lit_baldaquin table chaise banc bibliotheque tapis tapis_fourrure lampe "
+				.. "chandelier plante jardiniere vitrail horloge trophee_boss trophee_monstre blason",
+			" "
+		)
+
+		local function ancienTexte(layout)
+			local parts = { tostring(layout.tier) }
+			for _, item in layout.items do
+				local index = table.find(ANCIEN_ORDRE, item.id)
+				table.insert(parts, string.format("%d,%d,%d,%d", index, item.x, item.z, item.rot))
+			end
+			return table.concat(parts, ";")
+		end
+
+		local function memePlan(a, b)
+			expect(a.tier).to.equal(b.tier)
+			expect(#a.items).to.equal(#b.items)
+			for index, item in b.items do
+				for _, field in { "id", "x", "z", "rot" } do
+					expect(a.items[index][field]).to.equal(item[field])
+				end
+			end
+		end
+
+		-- Joue `scenario` avec un catalogue dans l'ordre inverse, puis le remet.
+		local function catalogueRetourne(scenario)
+			local items = HouseData.items
+			local function retourne()
+				for index = 1, math.floor(#items / 2) do
+					items[index], items[#items - index + 1] =
+						items[#items - index + 1], items[index]
+				end
+			end
+			retourne()
+			local ok, message = pcall(scenario)
+			retourne()
+			assert(ok, message)
+		end
+
+		it("sauvegarde l'identifiant du meuble, pas sa place au catalogue", function()
+			local layout = placeAll(HousePlan.empty(1), { { "coffre", 2, 2 } })
+			expect(HousePlan.encode(layout)).to.equal("1;coffre,2,2,0")
+		end)
+
+		it("relit l'ancien format sans rien perdre", function()
+			local layout = placeAll(HousePlan.empty(3), sixtyItems())
+			local decoded, reason = HousePlan.decode(ancienTexte(layout))
+			expect(reason).to.equal(nil)
+			memePlan(decoded, layout)
+		end)
+
+		it("relit chaque numéro de l'ancien format comme le même meuble", function()
+			for index, id in ANCIEN_ORDRE do
+				local decoded = HousePlan.decode(string.format("3;%d,0,0,0", index))
+				expect(decoded ~= nil).to.equal(true)
+				expect(decoded.items[1].id).to.equal(id)
+			end
+		end)
+
+		it("relit la même maison quand le catalogue est réordonné", function()
+			local layout = placeAll(HousePlan.empty(3), sixtyItems())
+			local ancien, nouveau = ancienTexte(layout), HousePlan.encode(layout)
+			catalogueRetourne(function()
+				memePlan(HousePlan.decode(ancien), layout)
+				memePlan(HousePlan.decode(nouveau), layout)
+				expect(HousePlan.encode(layout)).to.equal(nouveau)
+			end)
+		end)
+
+		it("refuse un identifiant ou un numéro inconnu", function()
+			expect(HousePlan.decode("1;trone,2,2,0")).to.equal(nil)
+			expect(HousePlan.decode("1;0,2,2,0")).to.equal(nil)
+			expect(HousePlan.decode("1;34,2,2,0")).to.equal(nil)
+		end)
+
+		it("tient la maison pleine des plus longs identifiants sous la borne du profil", function()
+			local longest = 0
+			for _, def in HouseData.items do
+				longest = math.max(longest, #def.id)
+				expect(string.match(def.id, "^%a[%w_]*$") ~= nil).to.equal(true)
+			end
+			-- « ;identifiant,27,27,3 » : huit caractères en plus de l'identifiant et le « ; ».
+			expect(1 + HouseData.MAX_ITEMS * (longest + 9) <= 2048).to.equal(true)
 		end)
 
 		it("refuse un texte illisible ou falsifié", function()

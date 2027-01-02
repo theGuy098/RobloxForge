@@ -112,6 +112,8 @@ local ZONE_LABEL_HEIGHT = 16
 -- Minicarte du vrai continent, en haut à droite, sous la barre de Roblox. Elle partage ce coin avec la grappe de combat et
 -- s'efface dès que l'arme est en main (ui/CartePageMini) : d'où son groupe « transient ».
 local MINICARTE_SIZE = 90
+-- 4 px sous la barre : 8 px restent avant le bouton Attaque sur 812 x 375 avec barre d'accueil.
+local MINICARTE_TOP = 4
 local MINICARTE_LABEL_HEIGHT = 34 -- deux lignes : le nom ne dépasse jamais du rond
 -- Le guide de quête occupe la bande du haut, entre la minimap et les compétences de combat.
 local GUIDE_X = MENU_X + MENU_SIZE + MARGIN + MINIMAP_SIZE + MARGIN
@@ -208,19 +210,20 @@ local list: { Element } = {
 		1,
 		0,
 		MARGIN,
-		MARGIN,
+		MINICARTE_TOP,
 		MINICARTE_SIZE,
 		MINICARTE_SIZE,
 		true
 	),
+	-- Le nom à gauche du rond : dessous, il passait sur le bouton Attaque des petits écrans (640 x 360).
 	el(
 		"minicarte_nom",
 		"transient",
 		"core",
 		1,
 		0,
-		MARGIN,
 		MARGIN + MINICARTE_SIZE + 4,
+		MINICARTE_TOP,
 		MINICARTE_SIZE,
 		MINICARTE_LABEL_HEIGHT,
 		false
@@ -252,6 +255,10 @@ local list: { Element } = {
 		HudLayout.ARMOR_SIDE,
 		true
 	),
+	-- Monter et descendre (MountController, drapeau mounts) : à gauche, entre le menu et la jauge de danger (Hazard).
+	el("mount", "permanent", "core", 0, 0, 12, 87, 58, 48, true),
+	-- Trajet en cours (VoyageController, drapeau voyage) : la bande du guide, qu'il remplace le temps du voyage.
+	el("voyage", "transient", "core", 0, 0, GUIDE_X - 4, 4, 240, 44, true),
 	el("status", "permanent", "device", 0.5, 1, 0, 8, STATUS_WIDTH, 52, false),
 	el("jump", "roblox", "device", 1, 1, 25, 20, JUMP_SIZE, JUMP_SIZE, true),
 	el("joystick", "roblox", "device", 0, 1, 30, 20, JOYSTICK_SIZE, JOYSTICK_SIZE, true),
@@ -280,8 +287,17 @@ HudLayout.elements = list
 -- début des boutons de combat. Les transitoires y partagent la même voie et masquent le guide.
 HudLayout.band = { left = GUIDE_X, width = GUIDE_WIDTH, top = MARGIN }
 -- Attributs du joueur posés par les bandeaux transitoires ; le guide s'efface tant que l'un est vrai.
-HudLayout.BANNER_ATTRIBUTES =
-	{ "AvisVisible", "BossBarVisible", "LootVisible", "WorldEventVisible", "TutorialHintVisible" }
+HudLayout.BANNER_ATTRIBUTES = {
+	"AvisVisible",
+	"BossBarVisible",
+	"AssautVisible",
+	"LootVisible",
+	"WorldEventVisible",
+	"TutorialHintVisible",
+	"HazardVisible",
+	"RiftVisible",
+	"VoyageVisible",
+}
 -- Butin : il partage la bande, sous la barre du boss. Hauteur de cette barre, et d'une ligne qui passe sur deux rangs.
 HudLayout.BOSS_BAR_HEIGHT = 44
 HudLayout.LOOT_LINE = 38

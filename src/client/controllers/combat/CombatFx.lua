@@ -15,6 +15,7 @@ local Ik = require(Shared.logic.combat.Ik)
 local Vec = require(Shared.logic.combat.Vec)
 local Profiles = require(Shared.logic.combat.Profiles)
 local VfxRules = require(Shared.logic.VfxRules)
+local MaitriseArmesData = require(Shared.data.MaitriseArmesData)
 local VfxTexture = require(Shared.logic.VfxTexture)
 local VfxPool = require(script.Parent.Parent.VfxPool)
 local FxParticles = require(script.Parent.FxParticles)
@@ -510,12 +511,25 @@ function CombatFx.trail(character: Model, look: Look, on: boolean)
 	end
 	local style = TRAILS[look.trail] or TRAILS.fine
 	local active = trail :: Trail
+	-- Traînée choisie par la maîtrise d'arme (drapeau `maitriseArmes`) ; sans l'attribut : celle de l'arme.
+	local glow, primary, secondary = look.glow, look.primary, look.secondary
+	local chosen = character:GetAttribute(MaitriseArmesData.trailAttribute)
+	if type(chosen) == "string" then
+		for _, entry in MaitriseArmesData.trails do
+			local colors = entry.colors
+			if entry.id == chosen and colors ~= nil then
+				glow = Color3.fromRGB(colors[1][1], colors[1][2], colors[1][3])
+				primary = Color3.fromRGB(colors[2][1], colors[2][2], colors[2][3])
+				secondary = Color3.fromRGB(colors[3][1], colors[3][2], colors[3][3])
+			end
+		end
+	end
 	active.Lifetime = style.life
 	active.LightEmission = style.emission
 	active.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, look.glow),
-		ColorSequenceKeypoint.new(0.35, look.primary),
-		ColorSequenceKeypoint.new(1, look.secondary),
+		ColorSequenceKeypoint.new(0, glow),
+		ColorSequenceKeypoint.new(0.35, primary),
+		ColorSequenceKeypoint.new(1, secondary),
 	})
 	active.Transparency = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, style.start),

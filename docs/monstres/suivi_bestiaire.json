@@ -3112,5 +3112,153 @@
   },
   "date": "27/12",
   "note": ""
+ },
+ {
+  "id": "golem_fournaise",
+  "nom": "CENDRIER PREMIER",
+  "region": "Coulées de Brasillon",
+  "rang": "boss",
+  "morphotype": "Massif",
+  "hauteur": 13,
+  "triangles": 5104,
+  "pieces": 30,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "plongeon",
+    "effet": "repousse"
+   }
+  },
+  "date": "29/12",
+  "note": ""
+ },
+ {
+  "id": "forgeron_spectral",
+  "nom": "SOUVENIR DU PREMIER FORGERON",
+  "region": "Ruines de la Couronne",
+  "rang": "boss",
+  "morphotype": "Flottant",
+  "hauteur": 13,
+  "triangles": 5187,
+  "pieces": 12,
+  "animations": [],
+  "style": {
+   "m1": "ecrasement",
+   "allure": "glissant",
+   "cone": {
+    "variante": "rayon",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "ruee"
+   }
+  },
+  "date": "29/12",
+  "note": ""
+ },
+ {
+  "id": "contremaitre_pilon",
+  "nom": "CONTREMAÎTRE DE FER",
+  "region": "Mines de Cruxmont",
+  "rang": "boss",
+  "morphotype": "Massif",
+  "hauteur": 12.5,
+  "triangles": 3328,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "coup_poing",
+   "allure": "lourd",
+   "cone": {
+    "variante": "onde",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "repousse"
+   }
+  },
+  "date": "29/12",
+  "note": ""
+ },
+ {
+  "id": "statue_lanciere",
+  "nom": "STATUE VEILLEUSE",
+  "region": "Ruines de la Couronne",
+  "rang": "boss",
+  "morphotype": "Massif",
+  "hauteur": 15,
+  "triangles": 3244,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "balayage",
+    "effet": "etourdit"
+   },
+   "charge": {
+    "variante": "plongeon"
+   }
+  },
+  "date": "29/12",
+  "note": ""
+ },
+ {
+  "id": "wyrm_faille",
+  "nom": "WYRM DE LA FAILLE",
+  "region": "Coulées de Brasillon",
+  "rang": "boss",
+  "morphotype": "Serpentiforme",
+  "hauteur": 10.8,
+  "triangles": 4526,
+  "pieces": 18,
+  "animations": [],
+  "style": {
+   "m1": "morsure",
+   "allure": "rampant",
+   "cone": {
+    "variante": "souffle",
+    "effet": "brulure"
+   },
+   "charge": {
+    "variante": "plongeon",
+    "effet": "repousse"
+   }
+  },
+  "date": "01/01",
+  "note": ""
+ },
+ {
+  "id": "meunier_moulin",
+  "nom": "MEUNIER FENDU",
+  "region": "Sillons de sel",
+  "rang": "boss",
+  "morphotype": "Massif",
+  "hauteur": 10.4,
+  "triangles": 3606,
+  "pieces": 20,
+  "animations": [],
+  "style": {
+   "m1": "lame",
+   "allure": "lourd",
+   "cone": {
+    "variante": "tourbillon",
+    "effet": "repousse"
+   },
+   "charge": {
+    "variante": "ruee",
+    "effet": "etourdit"
+   }
+  },
+  "date": "01/01",
+  "note": ""
  }
 ]

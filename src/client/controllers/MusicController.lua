@@ -1,21 +1,25 @@
 --!strict
--- Musique par région et par situation (côté client). Toutes les 0,5 s, il rassemble le contexte du
--- joueur (région, ville, grotte, nuit, combat, boss, menu, victoire), demande la piste à MusicDirector
--- et la joue en fondu croisé avec TweenService. Les pistes sont dans shared/data/MusicData.lua ; une
--- piste sans identifiant d'asset reste muette, donc aucun son n'est joué tant que le créateur n'a pas
--- fourni la musique.
+-- Musique par lieu et par situation (côté client). Toutes les 0,5 s, il rassemble le contexte du joueur (lieu ou
+-- région, grotte, nuit, combat, boss, menu, victoire) et demande la piste à MusicDirector ; toutes les 0,1 s, il
+-- amène les volumes vers leur cible (fondu croisé). Les pistes sont dans shared/data/MusicData.lua ; une piste sans
+-- identifiant reste muette. Deux pistes qui partagent un fichier s'enchaînent sans le relancer, et un morceau
+-- quitté est mis en pause pour reprendre où il en était.
 --
--- La musique passe par le SoundGroup « Music » quand AudioMixController l'a créé, sinon par
--- SoundService. Le réglage « Mix_music » s'applique donc sans code ici. Tout passe par pcall : une
--- erreur de musique ne doit jamais bloquer le reste du jeu.
+-- Deux mondes : avec Workspace.Carte, les lieux de la nouvelle carte ; sinon les régions de l'ancienne.
+--
+-- Ce contrôleur est le seul à régler le volume de ses sons : réglage du joueur (ou SoundGroup « Music » quand
+-- AudioMixController l'a créé, jamais les deux) et baisse pendant les dialogues (MusicDuck). Tout passe par
+-- pcall : une erreur de musique ne doit jamais bloquer le reste du jeu.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Lighting = game:GetService("Lighting")
 local SoundService = game:GetService("SoundService")
-local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AudioAssets = require(Shared.data.AudioAssets)
+local AudioMix = require(Shared.logic.AudioMix)
 local Bestiary = require(Shared.data.Bestiary)
 local ContinentData = require(Shared.data.ContinentData)
 local MusicData = require(Shared.data.MusicData)
@@ -27,12 +31,16 @@ local DayNight = require(Shared.logic.DayNight)
 local MusicDirector = require(Shared.logic.MusicDirector)
 local Spawning = require(Shared.logic.Spawning)
 local CombatController = require(script.Parent.combat.CombatController)
+local MusicDuck = require(script.Parent.MusicDuck)
+local SonMixage = require(script.Parent.SonMixage)
 local WorldMode = require(script.Parent.Parent.ui.WorldMode)
 
 local MusicController = {}
 
 -- Période de décision : assez courte pour réagir à l'entrée dans une ville, assez longue pour rester léger.
 local TICK = 0.5
+-- Période des fondus.
+local MIX_TICK = 0.1
 -- Une action de combat est « récente » pendant ce délai ; elle compte comme combat pour ce tick.
 local COMBAT_SIGNAL_WINDOW = 1
 -- Les monstres trop petits (décor) et l'introduction ne déclenchent jamais la musique de combat.
@@ -57,11 +65,14 @@ local started = false
 local running = false
 local memory = MusicDirector.initial(os.clock())
 local currentKey: string? = nil
-local currentSound: Sound? = nil
+-- Un son par fichier ; `level` va de 0 (en pause) à 1 (volume `base`).
+type Voice = { sound: Sound, level: number, base: number, fadeIn: number, fadeOut: number }
+local voices: { [string]: Voice } = {}
+-- Identifiant du morceau voulu (nil = silence) et instant à partir duquel il peut entrer.
+local wantedAsset: string? = nil
+local wantedAt = 0
 local victoryUntil = -math.huge
 local lastCombatSignal = -math.huge
--- Incrémenté à chaque changement : un démarrage différé devenu obsolète ne joue pas.
-local generation = 0
 local warned = false
 
 -- Instant du serveur pour le cycle jour/nuit ; repli sur l'horloge locale si l'API manque.
@@ -164,9 +175,21 @@ local function gatherContext(now: number): MusicDirector.Context?
 		return nil
 	end
 	local position = root.Position
-	local continent = WorldMode.isContinent()
 	local hostile, boss = nearbyMonsters(position)
-	local cave = CaveAmbience.isInside({ x = position.X, y = position.Y, z = position.Z }, CavePlan)
+	local cave: boolean, town: boolean, night: boolean, region: string?
+	if Workspace:FindFirstChild("Carte") ~= nil then
+		-- Nouvelle carte : la ville ne prime pas sur la nuit, le lieu choisit la piste du jour.
+		cave = MusicDirector.inCave(position.X, position.Z)
+		town = false
+		night = DayNight.isNight(Lighting.ClockTime)
+		region = MusicDirector.lieuAt(position.X, position.Z)
+	else
+		local continent = WorldMode.isContinent()
+		cave = CaveAmbience.isInside({ x = position.X, y = position.Y, z = position.Z }, CavePlan)
+		town = inTown(position, continent)
+		night = DayNight.isNight(DayNight.clockTime(serverNow()))
+		region = regionAt(position, continent)
+	end
 	return {
 		now = now,
 		menu = menu,
@@ -174,86 +197,101 @@ local function gatherContext(now: number): MusicDirector.Context?
 		boss = boss,
 		combat = hostile or now - lastCombatSignal < COMBAT_SIGNAL_WINDOW,
 		inCave = cave,
-		inTown = inTown(position, continent),
-		night = DayNight.isNight(DayNight.clockTime(serverNow())),
-		region = regionAt(position, continent),
+		inTown = town,
+		night = night,
+		region = region,
 	}
 end
 
--- Fondu d'un son vers un volume. `onDone` s'exécute à la fin du fondu.
-local function fade(sound: Sound, to: number, seconds: number, onDone: (() -> ())?)
-	local tween = TweenService:Create(
-		sound,
-		TweenInfo.new(math.max(seconds, 0.01), Enum.EasingStyle.Linear),
-		{ Volume = to }
-	)
-	if onDone then
-		tween.Completed:Connect(onDone)
-	end
-	tween:Play()
+local function assetOf(track: MusicData.Track): string?
+	return track.assetId or (if track.file then AudioAssets.asset(track.file) else nil)
 end
 
-local function stopSound(sound: Sound)
-	sound:Stop()
-	sound:Destroy()
-end
-
--- Coupe la piste en cours en fondu, sans en lancer une autre.
-local function fadeOutCurrent(seconds: number)
-	local old = currentSound
-	currentSound = nil
-	if old then
-		fade(old, 0, seconds, function()
-			stopSound(old)
-		end)
-	end
-end
-
-local function routeSound(sound: Sound)
-	local group = SoundService:FindFirstChild("Music")
-	if group ~= nil and group:IsA("SoundGroup") then
-		sound.SoundGroup = group
-	end
-	sound.Parent = SoundService
-end
-
--- Lance la décision : fondu croisé avec la piste en cours, après le silence éventuel.
+-- Note le morceau voulu ; les fondus sont faits par `mix`.
 local function play(decision: MusicDirector.Decision)
-	generation += 1
-	local token = generation
-	fadeOutCurrent(decision.fadeOut)
-
 	local track = MusicData.tracks[decision.trackKey]
 	-- Piste sans identifiant : rien à jouer, c'est le silence voulu tant que la musique n'est pas fournie.
-	if track == nil or track.assetId == nil then
+	local asset = if track then assetOf(track) else nil
+	if asset ~= wantedAsset then
+		wantedAsset = asset
+		wantedAt = os.clock() + decision.startAfter
+	end
+	if asset == nil then
 		return
 	end
-	local assetId = track.assetId
-
-	local function begin()
-		if token ~= generation or not enabled then
-			return
-		end
+	local voice = voices[asset]
+	if voice == nil then
 		local sound = Instance.new("Sound")
-		sound.Name = decision.trackKey
-		sound.SoundId = assetId
+		sound.Name = track.file or decision.trackKey
+		sound.SoundId = asset
 		-- Sound.Looped (et non Looping, propriété d'AudioPlayer).
 		sound.Looped = decision.loop
 		sound.Volume = 0
-		routeSound(sound)
-		sound:Play()
-		currentSound = sound
-		fade(sound, decision.volume, decision.fadeIn)
+		local group = SoundService:FindFirstChild("Music")
+		if group ~= nil and group:IsA("SoundGroup") then
+			sound.SoundGroup = group
+		end
+		sound.Parent = SoundService
+		voice = { sound = sound, level = 0, base = 0, fadeIn = 1, fadeOut = 1 }
+		voices[asset] = voice
 	end
+	voice.base = decision.volume
+	voice.fadeIn = track.fadeIn
+	voice.fadeOut = track.fadeOut
+end
 
-	if decision.startAfter > 0 then
-		task.delay(decision.startAfter, begin)
-	else
-		begin()
+-- Avance les fondus de `dt` secondes et applique le volume de chaque morceau.
+local function mix(dt: number)
+	local routed = SoundService:FindFirstChild("Music")
+	local factor = if routed ~= nil and routed:IsA("SoundGroup")
+		then 1
+		else AudioMix.musicFactor(
+			localPlayer:GetAttribute("Mix_music") or localPlayer:GetAttribute("VolumeMusique"),
+			localPlayer:GetAttribute("Mix_master")
+		)
+	local duck = MusicDuck.gain()
+	local now = os.clock()
+	for asset, voice in voices do
+		local on = enabled and running and asset == wantedAsset and now >= wantedAt
+		if on then
+			if not voice.sound.IsPlaying then
+				if voice.sound.IsPaused then
+					voice.sound:Resume()
+				else
+					voice.sound:Play()
+				end
+			end
+			voice.level = math.min(1, voice.level + dt / voice.fadeIn)
+		else
+			voice.level = math.max(0, voice.level - dt / voice.fadeOut)
+			if voice.level == 0 and voice.sound.IsPlaying then
+				voice.sound:Pause()
+			end
+		end
+		voice.sound.Volume = voice.level * voice.base * factor * duck
+	end
+	if SonMixage.enabled() then
+		local count = 0
+		for _, voice in voices do
+			count += if voice.sound.IsPlaying then 1 else 0
+		end
+		SonMixage.report("musique", count)
 	end
 end
 
+-- Signale à SfxController que la musique du jeu est prise en charge ici (nouvelle carte avec au moins un morceau).
+local function claim()
+	local owned = false
+	if enabled and Workspace:FindFirstChild("Carte") ~= nil then
+		for _, file in MusicData.files do
+			owned = owned or AudioAssets.asset(file) ~= nil
+		end
+	end
+	localPlayer:SetAttribute("MusiqueDirigee", if owned then true else nil)
+end
+
 local function step()
+	claim()
 	local context = gatherContext(os.clock())
 	if context == nil then
 		return
@@ -266,12 +304,12 @@ local function step()
 	end
 end
 
--- Arrêt complet : fondu de la piste en cours et oubli de l'état, pour repartir proprement.
+-- Oubli de l'état : les morceaux s'éteignent en fondu dans `mix`, et la décision repart de zéro.
 local function stopAll()
-	generation += 1
 	currentKey = nil
+	wantedAsset = nil
 	memory = MusicDirector.initial(os.clock())
-	fadeOutCurrent(MusicData.tracks.musique_menu.fadeOut)
+	localPlayer:SetAttribute("MusiqueDirigee", nil)
 end
 
 -- Active ou coupe la musique (réglage du menu). Sans effet sur les effets sonores.
@@ -312,6 +350,21 @@ function MusicController.start()
 	end
 	started = true
 	running = true
+	MusicDuck.start()
+	task.spawn(function()
+		while running or next(voices) ~= nil do
+			local dt = task.wait(MIX_TICK)
+			pcall(mix, dt)
+			if not running then
+				for asset, voice in voices do
+					if voice.level == 0 then
+						voice.sound:Destroy()
+						voices[asset] = nil
+					end
+				end
+			end
+		end
+	end)
 	local ok, err = pcall(function()
 		CombatController.onChange(function(name: string)
 			if running and COMBAT_EVENTS[name] then

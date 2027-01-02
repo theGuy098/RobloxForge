@@ -10,15 +10,23 @@ local ProgressionData = require(Shared.data.ProgressionData)
 local Classes = require(Shared.logic.Classes)
 local ClassData = require(Shared.data.ClassData)
 local Stats = require(Shared.logic.Stats)
+local ArbreEffets = require(Shared.logic.ArbreEffets)
+local ArbreMarque = require(Shared.logic.ArbreMarque)
+local StatsAuto = require(Shared.logic.StatsAuto)
+local DataSchema = require(Shared.logic.DataSchema)
+local DeathDrops = require(Shared.logic.DeathDrops)
+local ServerConfig = require(Shared.data.ServerConfig)
 local Destiny = require(Shared.logic.Destiny)
 local DestinyData = require(Shared.data.DestinyData)
 local ItemStats = require(Shared.logic.ItemStats)
 local Durability = require(Shared.logic.Durability)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
 local AuditLog = require(script.Parent.AuditLog)
+local ForgeFeux = require(script.Parent.ForgeFeux)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local GameEvents = require(script.Parent.GameEvents)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 local progression = Progression.new(ProgressionData.xp)
 local goldRandom = Random.new()
@@ -57,17 +65,39 @@ function ProgressionService.weaponFactor(player: Player): number
 		item.rarity,
 		variantByWeapon[item.defId] or 1,
 		data.level
-	) * ItemStats.itemBonus(item) * Durability.itemEfficiency(item)
+	) * ItemStats.itemBonus(item) * Durability.itemEfficiency(item) * ForgeFeux.effetsDe(item).degats
+end
+
+-- Les cinq qualités de l'arme équipée (drapeau `forgeGestes`) ; neutres sans arme forgée à la main.
+function ProgressionService.weaponEffects(player: Player)
+	local data = DataService.get(player)
+	local uid = data and data.equippedWeaponId
+	return ForgeFeux.effetsDe(if data and uid then data.items[uid] else nil)
 end
 
 type KillListener = (player: Player, monsterLevel: number, species: string?) -> ()
 local killListeners: { KillListener } = {}
 
+-- À l'arrivée : conversion aux stats automatiques (drapeau `arbreMarque`, une seule fois) et retour de ce qui
+-- attendait une place dans le sac.
+local function prepare(player: Player, data: DataService.PlayerData)
+	if (ServerConfig :: any).features.arbreMarque == true and StatsAuto.convertir(data) then
+		AuditLog.record("stats_converted", { userId = player.UserId, level = data.level })
+	end
+	DeathDrops.release(data)
+	-- Effets de l'arbre sans classe : des attributs, relus par les services de combat.
+	if (ServerConfig :: any).features.arbreMarque == true then
+		ArbreEffets.poser(player, data)
+	end
+end
+
 -- Photographie publique de l'état de progression, envoyée au client.
 local function snapshot(data: DataService.PlayerData): { [string]: any }
 	local values: { [string]: number } = {}
+	local converted = StatsAuto.converti(data)
+	local points = if converted then StatsAuto.stats(data) else data.stats
 	for _, name in ProgressionData.stats.names do
-		values[name] = stats.effectiveValue(data.level, name, data.stats[name] or 0)
+		values[name] = stats.effectiveValue(data.level, name, points[name] or 0)
 			* (1 + classes.statBonus(data.classId, name))
 	end
 	return {
@@ -75,8 +105,15 @@ local function snapshot(data: DataService.PlayerData): { [string]: any }
 		xp = data.xp,
 		xpRequired = progression.xpRequired(data.level),
 		unspentPoints = data.unspentPoints,
-		maxPointsPerStat = stats.maxPointsPerStat(data.level),
-		stats = data.stats,
+		maxPointsPerStat = if converted
+			then StatsAuto.maximum(data.level)
+			else stats.maxPointsPerStat(data.level),
+		stats = points,
+		converti = converted,
+		-- Points de compétence encore à placer (profil converti seulement) : la marque pulse tant qu'il y en a.
+		pointsArbre = if converted
+			then math.max(0, ArbreMarque.disponibles(data.level, (data :: any).arbre.noeuds))
+			else nil,
 		values = values,
 		ecus = data.ecus,
 		introSeen = data.introSeen,
@@ -94,6 +131,7 @@ function ProgressionService.snapshotOf(player: Player): { [string]: any }?
 	if data == nil then
 		return nil
 	end
+	prepare(player, data)
 	return snapshot(data)
 end
 
@@ -103,9 +141,14 @@ function ProgressionService.damageOf(player: Player): number
 	if data == nil then
 		return 0
 	end
-	return stats.effectiveValue(data.level, "Force", data.stats.Force or 0)
+	local points = if StatsAuto.converti(data) then StatsAuto.stats(data) else data.stats
+	return stats.effectiveValue(data.level, "Force", points.Force or 0)
 		* (1 + classes.statBonus(data.classId, "Force"))
 		* (1 + destiny.bonus(data.destiny, "degats"))
+		-- Repas partagé (RepasService) : attribut posé par le serveur seul.
+		* (1 + (tonumber(player:GetAttribute("RepasForce")) or 0))
+		-- Clef de l'arbre (ArbreEffets).
+		* (1 + (tonumber(player:GetAttribute("ArbreDegats")) or 0))
 end
 
 function ProgressionService.levelOf(player: Player): number
@@ -128,9 +171,18 @@ function ProgressionService.grant(player: Player, xpAmount: number, ecuAmount: n
 	local result = progression.applyXp(data.level, data.xp, xpAmount)
 	data.level = result.level
 	data.xp = result.xp
-	data.ecus += math.max(0, math.floor(ecuAmount))
+	local ecusBefore = data.ecus
+	data.ecus = math.min(DataSchema.LIMITS.counter, data.ecus + math.max(0, math.floor(ecuAmount)))
+	pcall(SuccesEnvois.cumuler, player, "goldEarned", data.ecus - ecusBefore)
+	local cut = math.max(0, math.floor(ecuAmount)) - (data.ecus - ecusBefore)
+	if cut > 0 then
+		AuditLog.record("reward_cut", { userId = player.UserId, ecus = cut }, "warn")
+	end
 	if result.levelsGained > 0 then
-		local points = result.levelsGained * ProgressionData.stats.pointsPerLevel
+		-- Profil converti : les stats montent seules, aucun point à répartir.
+		local points = if StatsAuto.converti(data)
+			then 0
+			else result.levelsGained * ProgressionData.stats.pointsPerLevel
 		data.unspentPoints += points
 		AuditLog.record("level_up", { userId = player.UserId, level = data.level, points = points })
 		-- Succès « Ascension » : un niveau gagné par montée (après l'enregistrement du niveau).
@@ -172,7 +224,9 @@ function ProgressionService.rewardKill(
 		return 0, 0
 	end
 	local xp = math.floor(
-		progression.monsterXp(data.level, monsterLevel) * (1 + destiny.bonus(data.destiny, "xp"))
+		progression.monsterXp(data.level, monsterLevel)
+				* (1 + destiny.bonus(data.destiny, "xp"))
+				* (1 + (tonumber(player:GetAttribute("RepasEsprit")) or 0))
 			+ 0.5
 	)
 	-- Or attendu par monstre (fraction comprise), arrondi au hasard pour que la moyenne reste exacte : sans cela
@@ -186,6 +240,11 @@ function ProgressionService.rewardKill(
 		ecus += 1
 	end
 	ecus = math.floor(ecus * (1 + destiny.bonus(data.destiny, "ecus")) + 0.5)
+	-- Fêtes de saison : bonus d'expérience de SeasonEventData.
+	if (ServerConfig.features :: any).fetesSaison == true then
+		local SeasonEvents = (require :: any)(Shared.logic.SeasonEvents)
+		xp = math.floor(xp * (1 + SeasonEvents.combinedBonus(os.time()).xp) + 0.5)
+	end
 	local bonus = factor or 1
 	xp, ecus = math.floor(xp * bonus + 0.5), math.floor(ecus * bonus + 0.5)
 	ProgressionService.grant(player, xp, ecus)
@@ -208,6 +267,7 @@ function ProgressionService.start()
 		local data = DataService.get(player)
 		if data ~= nil then
 			data.introSeen = true
+			pcall(SuccesEnvois.envoyer, player, "introSeen")
 		end
 		return nil
 	end)
@@ -266,12 +326,14 @@ function ProgressionService.start()
 			for stat in data.stats do
 				data.stats[stat] = ProgressionData.stats.startingPointsPerStat
 			end
-			data.unspentPoints = ProgressionData.stats.pointsPerLevel * data.level
+			data.unspentPoints = if StatsAuto.converti(data)
+				then 0
+				else ProgressionData.stats.pointsPerLevel * data.level
 		elseif name == "xp" then
 			data.xp = math.min(value, progression.xpRequired(data.level) - 1)
 		elseif name == "ecus" then
-			data.ecus = value
-		elseif name == "points" then
+			data.ecus = math.clamp(math.floor(value), 0, DataSchema.LIMITS.counter)
+		elseif name == "points" and not StatsAuto.converti(data) then
 			data.unspentPoints = value
 		elseif name == "cooldown" then
 			data.classChangedAt = os.time() + value - ClassData.changeCooldownSeconds
@@ -290,6 +352,7 @@ end
 function ProgressionService.pushInitial(player: Player)
 	local data = DataService.get(player)
 	if data ~= nil then
+		prepare(player, data)
 		push(player, data)
 	end
 end

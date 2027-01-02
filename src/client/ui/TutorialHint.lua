@@ -3,6 +3,9 @@
 -- en cours, un bouton « Fermer » et, quand TutorialPlan le propose, « Passer l'étape ». Ce module ne décide
 -- rien : TutorialHintModel dit s'il faut l'afficher. Il lit l'état reçu par QuestController et ne valide
 -- jamais une étape lui-même (c'est le serveur qui le fait).
+--
+-- Drapeau `premiersPas` : le même bandeau dit, une fois, à quoi sert un système la première fois qu'il sert
+-- (shared/logic/PremiersPas, occasions dans PremiersPasSources). L'indice du tutoriel passe avant.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -10,6 +13,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
 local TutorialHintModel = require(Shared.logic.TutorialHintModel)
+local PremiersPas = require(Shared.logic.PremiersPas)
+local ServerConfig = require(Shared.data.ServerConfig)
 local HudLayout = require(Shared.logic.HudLayout)
 local CombatPulse = require(script.Parent.CombatPulse)
 local HudCurtain = require(script.Parent.HudCurtain)
@@ -18,6 +23,8 @@ local TouchMode = require(script.Parent.TouchMode)
 local PageManager = require(script.Parent.PageManager)
 local DialoguePanel = require(script.Parent.DialoguePanel)
 local QuestController = require(script.Parent.Parent.controllers.QuestController)
+local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
+local PremiersPasSources = require(script.Parent.PremiersPasSources)
 
 local TutorialHint = {}
 
@@ -115,6 +122,7 @@ local function build(gui: ScreenGui, touch: boolean)
 
 	return {
 		banner = banner,
+		title = title,
 		hint = hint,
 		close = close,
 		skip = skip,
@@ -146,13 +154,27 @@ function TutorialHint.start()
 	local shownStepId: string? = nil
 	local shownText = ""
 
+	-- Premiers pas : la file, et la phrase à l'écran.
+	local features = ServerConfig.features :: any
+	local queue = if features.premiersPas == true then PremiersPas.new() else nil
+	local tip: string? = nil
+
+	local function markSeen(id: string?)
+		if id ~= nil and not PremiersPas.SESSION_ONLY[id] then
+			pcall(RemoteClient.fire, "TutorialSignal", id)
+		end
+	end
+
 	local function hide()
 		parts.banner.Visible = false
 		Players.LocalPlayer:SetAttribute("TutorialHintVisible", false)
 	end
 
 	parts.close.Activated:Connect(function()
-		if shownStepId ~= nil then
+		if queue ~= nil and tip ~= nil then
+			markSeen(PremiersPas.close(queue, os.clock()))
+			tip = nil
+		elseif shownStepId ~= nil then
 			model:dismiss(shownStepId)
 		end
 		hide()
@@ -183,7 +205,55 @@ function TutorialHint.start()
 		end)
 	end
 
-	local function refresh()
+	-- Un autre avis, une page, un dialogue, une scène : la phrase attend.
+	local function crowded(): boolean
+		if
+			PageManager.current() ~= nil
+			or DialoguePanel.isOpen()
+			or HudCurtain.covered()
+			or Players.LocalPlayer:GetAttribute("MenuDrawerOpen") == true
+		then
+			return true
+		end
+		for _, name in HudLayout.BANNER_ATTRIBUTES do
+			if name ~= "TutorialHintVisible" and Players.LocalPlayer:GetAttribute(name) == true then
+				return true
+			end
+		end
+		local playerGui = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
+		return playerGui == nil or playerGui:FindFirstChild("Cinematic") ~= nil
+	end
+
+	-- Montre la phrase des premiers pas quand le tutoriel ne dit rien. Vrai si le bandeau est pris.
+	local function showTip(tutorialTalks: boolean): boolean
+		if queue == nil then
+			return false
+		end
+		local id, read =
+			PremiersPas.step(queue, os.clock(), CombatPulse.active(), tutorialTalks or crowded())
+		markSeen(read)
+		if id == nil then
+			if tip ~= nil then
+				tip = nil
+				hide()
+			end
+			return false
+		end
+		if tip ~= id then
+			tip = id
+			shownStepId = nil
+			shownText = Strings.get("premiers_" .. id)
+			parts.title.Text = Strings.get("premiers_titre")
+			parts.close.Text = Strings.get("premiers_ok")
+			parts.hint.Text = shownText
+		end
+		parts.skip.Visible = false
+		parts.banner.Visible = true
+		Players.LocalPlayer:SetAttribute("TutorialHintVisible", true)
+		return true
+	end
+
+	local function refreshTutorial()
 		local view = QuestController.getState()
 		local tutorial = if typeof(view) == "table" then view.tutorial else nil
 		if typeof(tutorial) ~= "table" then
@@ -218,13 +288,63 @@ function TutorialHint.start()
 		-- Le texte de l'étape est recherché par clé ; le texte français du serveur sert de repli.
 		local serverHint = if typeof(tutorial.hint) == "string" then tutorial.hint else ""
 		local text = textOf("ui_tuto_etape_" .. decision.stepId, serverHint)
-		if text ~= shownText then
+		if text ~= shownText or parts.hint.Text ~= text then
 			shownText = text
 			parts.hint.Text = text
 		end
 		parts.skip.Visible = decision.canSkipStep
 		parts.banner.Visible = true
 		Players.LocalPlayer:SetAttribute("TutorialHintVisible", true)
+	end
+
+	local function refresh()
+		if queue == nil then
+			refreshTutorial()
+			return
+		end
+		-- L'indice du tutoriel n'existe qu'avec son drapeau ; il passe avant la phrase des premiers pas.
+		local view = QuestController.getState()
+		local tutorial = if typeof(view) == "table" then view.tutorial else nil
+		local talks = features.tutorialHints == true
+			and typeof(tutorial) == "table"
+			and (tonumber(tutorial.stage) or 0) >= 1
+			and shownStepId ~= nil
+		if showTip(talks) then
+			return
+		end
+		parts.title.Text = Strings.get("ui_tuto_titre")
+		parts.close.Text = Strings.get("ui_tuto_fermer")
+		if features.tutorialHints == true then
+			refreshTutorial()
+		end
+	end
+
+	if queue ~= nil then
+		local function offer(id: string)
+			PremiersPas.offer(queue, id, os.clock())
+		end
+		local function onState(view: any)
+			local state = if typeof(view) == "table" then view.premiersPas else nil
+			if typeof(state) ~= "table" then
+				return
+			end
+			PremiersPas.load(queue, state.vu)
+			if state.retour == true then
+				offer("vu_retour")
+			end
+			if features.arbreMarque == true and (tonumber(state.niveau) or 1) >= 2 then
+				offer("vu_marque")
+			end
+			if
+				features.guildeJoueurs == true
+				and (tonumber(state.niveau) or 1) >= PremiersPas.NIVEAU_GUILDE_JOUEURS
+			then
+				offer("vu_guilde_joueurs")
+			end
+		end
+		QuestController.onChanged(onState)
+		onState(QuestController.getState())
+		PremiersPasSources.start(offer)
 	end
 
 	task.spawn(function()

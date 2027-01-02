@@ -2,6 +2,7 @@
 -- Textes du groupe et de l'échange entre joueurs (français et anglais ensemble).
 return {
 	fr = {
+		echange_refus_too_much = "Une bourse ou une pile dépasserait son maximum : rien n'a bougé.",
 		groupe_titre = "Groupe",
 		groupe_invitation = "%s t'invite dans son groupe.",
 		groupe_membres = "Ton groupe (%d sur %d)",
@@ -68,6 +69,7 @@ return {
 		echange_refus_partner_gone = "L'autre joueur est parti : rien n'a bougé.",
 	},
 	en = {
+		echange_refus_too_much = "A purse or a stack would go over its maximum: nothing moved.",
 		groupe_titre = "Party",
 		groupe_invitation = "%s invites you to their party.",
 		groupe_membres = "Your party (%d of %d)",

@@ -10,6 +10,9 @@ local FERME = { 90, 90.1 } -- rien ne s'ouvre
 local TOUR = { 0, 0, 90 } -- cylindre debout
 local AVANT = { 0, 90, 0 } -- cylindre couché le long de z
 
+-- Creuset droit, puis penché pour verser (repère « mid »).
+local BAS, VERSE = { 40, 0, 0 }, { -45, 0, 0 }
+
 -- Des pièces de formes différentes dans une même liste.
 local function pieces(...: any): { any }
 	return { ... }
@@ -43,8 +46,29 @@ local function canne(): { any }
 	}
 end
 
+-- Fiole ventrue, liquide rouge ; à l'ouverture le bouchon saute et disparaît.
+local function fiole(): { any }
+	return pieces(
+		{ size = { 0.56, 0.56, 0.56 }, shape = "ball", color = "foam", clear = 0.5 },
+		{ size = { 0.46, 0.46, 0.46 }, shape = "ball", color = "wax", pivot = { 0, -0.03, 0 } },
+		debout(0, 0.38, 0, 0.2, 0.32, "foam"),
+		debout(0, 0.3, 0, 0.27, 0.07, "brass"),
+		debout(0, 0.54, 0, 0.27, 0.06, "foam"),
+		{
+			size = { 0.2, 0.17, 0.17 },
+			rot = TOUR,
+			pivot = { 0, 0.64, 0 },
+			shape = "cylinder",
+			color = "leather",
+			openSize = { 0.02, 0.02, 0.02 },
+			openClear = 1,
+		}
+	)
+end
+
 Objets.objets = {
 	pioche = {
+		modele = "pioche",
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "mid" } },
@@ -68,6 +92,7 @@ Objets.objets = {
 		),
 	},
 	cognee = {
+		modele = "hache",
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "mid" } },
@@ -80,6 +105,7 @@ Objets.objets = {
 		),
 	},
 	faucille = {
+		modele = "faucille",
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
@@ -107,6 +133,7 @@ Objets.objets = {
 	},
 	-- Brassée de tiges dans la main gauche.
 	gerbe = {
+		modele = "gerbe",
 		appear = 0.55,
 		open = FERME,
 		stations = { { t = 0, on = "L", at = { 0.14, -0.2, 0 } } },
@@ -118,6 +145,7 @@ Objets.objets = {
 		),
 	},
 	panier_sol = {
+		modele = "panier_garni",
 		appear = 0.3,
 		open = FERME,
 		stations = { { t = 0, on = "body", at = { -0.55, 0, -1.5 } } },
@@ -132,6 +160,7 @@ Objets.objets = {
 	},
 	-- Le panier pend au bras gauche.
 	panier_bras = {
+		modele = "panier_au_bras",
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "L", at = { 0.62, 0.05, 0 }, rot = { 0, 0, -90 } } },
@@ -154,6 +183,7 @@ Objets.objets = {
 		),
 	},
 	champignon = {
+		modele = "champignon",
 		appear = 0.92,
 		gone = 1.66,
 		open = FERME,
@@ -166,6 +196,7 @@ Objets.objets = {
 		),
 	},
 	fruit = {
+		modele = "pomme",
 		appear = 0.9,
 		gone = 1.78,
 		open = FERME,
@@ -182,9 +213,16 @@ Objets.objets = {
 			{ size = { 0.05, 0.05, 0.2 }, color = "leather", pivot = { 0, 0.3, 0.1 } }
 		),
 	},
-	canne = { appear = 0, open = FERME, stations = { { t = 0, on = "mid" } }, parts = canne() },
+	canne = {
+		modele = "canne_a_peche",
+		appear = 0,
+		open = FERME,
+		stations = { { t = 0, on = "mid" } },
+		parts = canne(),
+	},
 	-- La prise : la canne passe des deux mains à la main droite.
 	canne_finie = {
+		modele = "canne_a_peche",
 		appear = 0,
 		gone = 2.55,
 		open = FERME,
@@ -196,6 +234,7 @@ Objets.objets = {
 		parts = canne(),
 	},
 	poisson = {
+		modele = "poisson",
 		appear = 0.5,
 		gone = 2.35,
 		open = FERME,
@@ -211,6 +250,7 @@ Objets.objets = {
 	},
 
 	couteau = {
+		modele = "couteau_cuisine",
 		appear = 0.12,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
@@ -223,6 +263,7 @@ Objets.objets = {
 	},
 	-- Longue cuillère : elle descend du côté du petit doigt, comme on tient une louche.
 	cuillere = {
+		modele = "louche",
 		appear = 0.12,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
@@ -234,6 +275,7 @@ Objets.objets = {
 		),
 	},
 	broche = {
+		modele = "broche",
 		appear = 0.12,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
@@ -268,6 +310,7 @@ Objets.objets = {
 		),
 	},
 	plat = {
+		modele = "plat_garni",
 		appear = 0.12,
 		gone = 0.88,
 		open = FERME,
@@ -291,6 +334,7 @@ Objets.objets = {
 		),
 	},
 	couvert = {
+		modele = "cuillere",
 		appear = 0.3,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.14, 0 } } },
@@ -303,6 +347,7 @@ Objets.objets = {
 	},
 	-- Gobelet tenu par le flanc, droit quand le pouce est en haut.
 	gobelet = {
+		modele = "gobelet",
 		appear = 0.2,
 		gone = 2.3,
 		open = FERME,
@@ -315,7 +360,151 @@ Objets.objets = {
 		),
 	},
 
+	-- Gestes de Metiers : fiole au goulot du côté du pouce, son bouchon part quand l'autre main le touche.
+	fiole = {
+		appear = 0.12,
+		gone = 1.3,
+		open = { 0.28, 0.34 },
+		stations = { { t = 0, on = "R", at = { -0.3, -0.18, 0 }, rot = { -90, 0, 0 } } },
+		parts = fiole(),
+	},
+	fiole_melange = {
+		appear = 0.12,
+		gone = 1.85,
+		open = FERME,
+		stations = { { t = 0, on = "R", at = { -0.3, -0.18, 0 }, rot = { -90, 0, 0 } } },
+		parts = fiole(),
+	},
+	pain = {
+		appear = 0.12,
+		gone = 1.75,
+		open = FERME,
+		stations = { { t = 0, on = "R", at = { -0.22, -0.16, 0 }, rot = { -90, 0, 0 } } },
+		parts = pieces(
+			{ size = { 0.36, 0.62, 0.34 }, color = "cloth", pivot = { 0, 0.1, 0 } },
+			{ size = { 0.3, 0.72, 0.28 }, color = "leather", pivot = { 0, 0.1, 0 } },
+			{ size = { 0.38, 0.06, 0.2 }, color = "parchment", pivot = { 0, 0.24, 0 } },
+			{ size = { 0.38, 0.06, 0.2 }, color = "parchment", pivot = { 0, 0.02, 0 } }
+		),
+	},
+	-- Sur la paume gauche.
+	bol_main = {
+		modele = "bol",
+		appear = 0.12,
+		gone = 2.15,
+		open = FERME,
+		stations = { { t = 0, on = "L", at = { 0.3, 0, 0 }, rot = { 0, 0, -90 } } },
+		parts = pieces(
+			debout(0, 0, 0, 0.68, 0.3, "woodDark"),
+			debout(0, 0.15, 0, 0.56, 0.04, "beer"),
+			debout(0, -0.14, 0, 0.4, 0.08, "wood"),
+			debout(0.1, 0.17, 0.08, 0.14, 0.05, "cloth")
+		),
+	},
+	couvert_debout = {
+		modele = "cuillere",
+		appear = 0.12,
+		gone = 2.15,
+		open = FERME,
+		stations = { { t = 0, on = "R", at = { 0, -0.14, 0 } } },
+		parts = pieces(
+			{ size = { 0.07, 0.07, 0.6 }, color = "wood", pivot = { 0, 0, -0.15 } },
+			{ size = { 0.18, 0.08, 0.22 }, color = "wood", pivot = { 0, 0, -0.52 } },
+			{ size = { 0.13, 0.06, 0.15 }, color = "beer", pivot = { 0, 0.04, -0.52 } },
+			{ size = { 0.09, 0.09, 0.12 }, color = "woodDark", pivot = { 0, 0, 0.18 } }
+		),
+	},
+	-- Matières. « mid » : x va de la main gauche à la droite.
+	rabot = {
+		appear = 0.14,
+		gone = 1.7,
+		open = FERME,
+		stations = { { t = 0, on = "R", at = { -0.4, -0.15, 0 } } },
+		parts = pieces(
+			{ size = { 0.34, 1.25, 0.42 }, color = "leather" },
+			{ size = { 0.06, 1.15, 0.36 }, color = "iron", pivot = { -0.2, 0, 0 } },
+			{ size = { 0.3, 0.16, 0.16 }, color = "woodDark", pivot = { 0.26, -0.48, 0 } },
+			{ size = { 0.3, 0.06, 0.26 }, color = "brass", pivot = { 0.12, -0.14, 0 } }
+		),
+	},
+	creuset = {
+		appear = 0.2,
+		gone = 1.75,
+		open = { 0.68, 0.95 },
+		stations = { { t = 0, on = "mid", at = { 0, -0.1, -0.1 } } },
+		parts = pieces(
+			{ size = { 0.9, 0.09, 0.09 }, color = "iron", along = 0, stretch = 1.05 },
+			{ size = { 0.58, 0.64, 0.58 }, color = "iron", rot = BAS, openRot = VERSE },
+			{
+				size = { 0.64, 0.08, 0.64 },
+				color = "woodDark",
+				at = { 0, 0.3, 0 },
+				rot = BAS,
+				openRot = VERSE,
+			},
+			{
+				size = { 0.46, 0.06, 0.46 },
+				color = "ironHot",
+				at = { 0, 0.34, 0 },
+				rot = BAS,
+				openRot = VERSE,
+				glow = true,
+			},
+			-- Le filet de métal, qui s'allonge quand le creuset penche.
+			{
+				size = { 0.02, 0.02, 0.02 },
+				openSize = { 0.1, 0.9, 0.1 },
+				color = "ironHot",
+				at = { 0, 0, 0 },
+				openAt = { 0, -0.62, -0.52 },
+				rot = BAS,
+				openRot = BAS,
+				glow = true,
+			}
+		),
+	},
+	navette = {
+		appear = 0.16,
+		gone = 1.0,
+		open = FERME,
+		-- Dans la main droite, lancée à la gauche, puis rendue.
+		stations = {
+			{ t = 0, on = "R", at = { 0, -0.3, 0 } },
+			{ t = 0.46, on = "R", at = { 0, -0.3, 0 } },
+			{ t = 0.5, on = "L", at = { 0, -0.3, 0 } },
+			{ t = 0.82, on = "L", at = { 0, -0.3, 0 } },
+			{ t = 0.86, on = "R", at = { 0, -0.3, 0 } },
+		},
+		parts = pieces(
+			{ size = { 0.16, 0.7, 0.24 }, color = "wood" },
+			{ size = { 0.2, 0.34, 0.16 }, color = "cloth" },
+			{ size = { 0.1, 0.14, 0.12 }, color = "brass", pivot = { 0, 0.4, 0 } },
+			{ size = { 0.1, 0.14, 0.12 }, color = "brass", pivot = { 0, -0.4, 0 } }
+		),
+	},
+	racloir = {
+		appear = 0.14,
+		gone = 1.6,
+		open = FERME,
+		stations = { { t = 0, on = "mid" } },
+		parts = pieces(
+			{ size = { 0.86, 0.1, 0.44 }, color = "iron", along = 0 },
+			{ size = { 0.86, 0.14, 0.08 }, color = "brass", pivot = { 0, 0.02, 0.22 } },
+			{ size = { 0.62, 0.17, 0.17 }, color = "wood", along = 0.5 },
+			{ size = { 0.62, 0.17, 0.17 }, color = "wood", along = -0.5 }
+		),
+	},
+	canne_lachee = {
+		modele = "canne_a_peche",
+		appear = 0,
+		gone = 1.65,
+		open = FERME,
+		stations = { { t = 0, on = "mid" } },
+		parts = canne(),
+	},
+
 	marteau_fin = {
+		modele = "marteau_fin",
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
@@ -328,6 +517,7 @@ Objets.objets = {
 	},
 	-- L'objet à réparer : une garde d'épée et son bout de lame.
 	piece = {
+		modele = "epee_brisee",
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "L", at = { 0.12, -0.3, 0 } } },
@@ -528,6 +718,7 @@ Objets.objets = {
 		),
 	},
 	seau_bas = {
+		modele = "petit_seau",
 		appear = 0.1,
 		open = FERME,
 		stations = { { t = 0, on = "body", at = { 0, 0, -1.5 } } },

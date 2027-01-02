@@ -28,6 +28,75 @@ local function part(
 	return p
 end
 
+-- Drapeau `petitsObjets3d` : les modèles importés prennent la place des Parts. Lu à chaque appel ; éteint, ou modèle
+-- absent, rien ne change.
+local function importes(): boolean
+	if game == nil then
+		return false
+	end
+	local config = require(script.Parent.Parent.data.ServerConfig)
+	return (config.features :: any).petitsObjets3d == true
+end
+
+-- Gisements modelés (ServerStorage._MobilierPremium, posés par tools/studio/installer_premium_mobilier.luau en mode
+-- « install »). Maillages bruts : les couleurs sont celles de cet installateur, redonnées ici.
+local GISEMENTS: { [string]: string } =
+	{ minerai = "gisement_minerai", arbre = "gisement_bois", herbe = "gisement_herbe" }
+local VARIANTES = { "a", "b", "c" }
+local TEINTES: { [string]: { any } } = {
+	Stone = { Color3.fromRGB(106, 114, 132), Enum.Material.Slate, true },
+	Stone2 = { Color3.fromRGB(160, 168, 184), Enum.Material.Slate, true },
+	Ore = { Color3.fromRGB(160, 70, 48), Enum.Material.Metal },
+	Ore2 = { Color3.fromRGB(214, 130, 88), Enum.Material.Metal },
+	Wood = { Color3.fromRGB(126, 108, 90), Enum.Material.Wood, true },
+	Wood2 = { Color3.fromRGB(176, 142, 100), Enum.Material.Wood, true },
+	Trim = { Color3.fromRGB(86, 92, 106), Enum.Material.Metal },
+	Cut = { Color3.fromRGB(238, 218, 172), Enum.Material.SmoothPlastic },
+	Earth = { Color3.fromRGB(94, 104, 66), Enum.Material.Ground },
+	Blade = { Color3.fromRGB(146, 184, 128), Enum.Material.SmoothPlastic },
+	Blade2 = { Color3.fromRGB(206, 226, 164), Enum.Material.SmoothPlastic },
+	Bud = { Color3.fromRGB(196, 120, 190), Enum.Material.SmoothPlastic },
+}
+
+-- Ajoute les maillages du gisement à `model` ; faux (rien ajouté) si le modèle n'est pas là.
+local function poserGisement(model: Model, kind: string, seed: number): boolean
+	local famille = GISEMENTS[kind]
+	if famille == nil or not importes() then
+		return false
+	end
+	local dossier = game:GetService("ServerStorage"):FindFirstChild("_MobilierPremium")
+	local variante = VARIANTES[math.abs(math.floor(seed)) % #VARIANTES + 1]
+	local source = if dossier then dossier:FindFirstChild(famille .. "_" .. variante) else nil
+	if source == nil then
+		return false
+	end
+	-- L'installateur note où tombe l'origine du modèle et si l'import l'a retourné.
+	local origine = source:GetAttribute("OriginOffset")
+	if typeof(origine) ~= "Vector3" then
+		return false
+	end
+	local repere = CFrame.new(0, 0.1, 0)
+		* CFrame.Angles(0, if source:GetAttribute("Flip") == 1 then math.pi else 0, 0)
+		* CFrame.new(-origine)
+	local poses = 0
+	for _, item in source:GetChildren() do
+		if item:IsA("BasePart") then
+			local p = item:Clone()
+			local teinte = TEINTES[p.Name]
+			if teinte then
+				p.Color, p.Material = teinte[1], teinte[2]
+			end
+			p.CFrame = repere * item.CFrame
+			p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch = true, false, false, false
+			p.CastShadow = teinte ~= nil and teinte[3] == true
+			p.Transparency = 0
+			p.Parent = model
+			poses += 1
+		end
+	end
+	return poses > 0
+end
+
 local function build(kind: string, seed: number, tint: Color3): Model
 	local model = Instance.new("Model")
 	local rng = Random.new(seed)
@@ -35,6 +104,9 @@ local function build(kind: string, seed: number, tint: Color3): Model
 		part(model, Vector3.new(2, 0.2, 2), CFrame.new(0, 0.1, 0), tint, Enum.Material.Grass)
 	root.Transparency = 1
 	model.PrimaryPart = root
+	if poserGisement(model, kind, seed) then
+		return model
+	end
 	local function at(x: number, y: number, z: number?, ry: number?): CFrame
 		return CFrame.new(x, y, z or 0) * CFrame.Angles(0, ry or 0, 0)
 	end
@@ -235,8 +307,47 @@ function GatherBuilder.buildTool(tool: string): Model
 		p.Parent = model
 		return p
 	end
+	-- Vrai outil (ReplicatedStorage.ObjetsTenus), tenu par une prise invisible là où était le manche.
+	local function vraiOutil(): Part?
+		if not importes() then
+			return nil
+		end
+		local x, y, z = Vector3.xAxis, Vector3.yAxis, Vector3.zAxis
+		-- modèle, images de ses axes X, Y, Z dans le repère de l'ancien manche, recul de la prise (studs)
+		local fiche = ({
+			hache = { "hache", y, z, x, 0 },
+			pioche = { "pioche", y, -x, z, 0 },
+			faucille = { "faucille", -z, x, -y, 0 },
+			canne = { "canne_a_peche", y, -z, -x, -1.6 },
+		} :: { [string]: { any } })[tool]
+		if fiche == nil then
+			return nil
+		end
+		local dossier = game:GetService("ReplicatedStorage"):FindFirstChild("ObjetsTenus")
+		local source = if dossier then dossier:FindFirstChild(fiche[1]) else nil
+		if source == nil or not source:IsA("Model") then
+			return nil
+		end
+		local copie = source:Clone()
+		copie:PivotTo(CFrame.fromMatrix(Vector3.new(0, fiche[5], 0), fiche[2], fiche[3], fiche[4]))
+		local prise = piece(Vector3.new(0.2, 0.2, 0.2), CFrame.new(), wood, Enum.Material.Wood)
+		prise.Transparency = 1
+		for _, maille in copie:GetDescendants() do
+			if maille:IsA("BasePart") then
+				maille.Anchored, maille.Massless = false, true
+				maille.CanCollide, maille.CanQuery, maille.CanTouch = false, false, false
+				maille.CastShadow = false
+				maille.Parent = model
+			end
+		end
+		copie:Destroy()
+		return prise
+	end
 	local handle: Part
-	if tool == "hache" then
+	local vrai = vraiOutil()
+	if vrai ~= nil then
+		handle = vrai
+	elseif tool == "hache" then
 		handle = piece(Vector3.new(0.25, 3, 0.25), CFrame.new(), wood, Enum.Material.Wood)
 		piece(Vector3.new(0.2, 0.9, 0.9), CFrame.new(0, 1.3, 0.45), metal, Enum.Material.Metal)
 	elseif tool == "pioche" then

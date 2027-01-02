@@ -5,10 +5,12 @@
 local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local FinisherData = require(Shared.data.FinisherData)
 local Finisher = require(Shared.logic.Finisher)
+local RetoursCombat = require(Shared.logic.RetoursCombat)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
 
 local rules = Finisher.new(FinisherData)
@@ -20,12 +22,24 @@ local FinisherService = {}
 
 local choices: { [Player]: string } = {}
 local lastAuto: { [Player]: number } = {}
+local owned: { [Player]: { [string]: boolean } } = {}
 local random = Random.new()
 local ghosts: Folder? = nil
 
 local function equip(player: Player, id: string)
 	choices[player] = id
 	player:SetAttribute(FinisherData.attribute, id)
+end
+
+-- Accorde une finition gagnée (mémoire seule : rien n'en donne encore, et rien n'est sauvegardé).
+function FinisherService.grant(player: Player, id: string): boolean
+	if rules.get(id) == nil then
+		return false
+	end
+	local list = owned[player] or {}
+	list[id] = true
+	owned[player] = list
+	return true
 end
 
 -- Copie inerte de la cible, à prendre avant qu'elle soit cachée ou déplacée.
@@ -134,7 +148,16 @@ function FinisherService.start()
 	ghosts = folder
 
 	RemoteService.on("SetFinisher", function(player: Player, id: string): any
-		if rules.get(id) == nil then
+		-- La possession se vérifie ici : le client ne décide pas. En Studio tout reste essayable (page Test).
+		if
+			rules.get(id) == nil
+			or not RetoursCombat.canEquipFinisher(
+				id,
+				FinisherData.default,
+				owned[player],
+				RunService:IsStudio()
+			)
+		then
 			return { ok = false }
 		end
 		equip(player, id)
@@ -150,6 +173,7 @@ function FinisherService.start()
 	Players.PlayerRemoving:Connect(function(player: Player)
 		choices[player] = nil
 		lastAuto[player] = nil
+		owned[player] = nil
 	end)
 end
 

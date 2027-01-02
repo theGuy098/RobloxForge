@@ -26,7 +26,15 @@ local function charger(reglages)
 	end
 	monde.create("Terrain").Parent = workspace
 
-	local essai = { monde = monde, listes = {}, zones = 0, sources = 0, charges = {} }
+	local essai = {
+		monde = monde,
+		listes = {},
+		zones = 0,
+		sources = 0,
+		charges = {},
+		faits = {},
+		retours = {},
+	}
 	local horloge = 1000
 	local fils = {}
 	local tache = {
@@ -105,6 +113,10 @@ local function charger(reglages)
 	}
 
 	local rien = function() end
+	local drapeaux = { monsterModels = reglages.modeles ~= false }
+	for _, nom in reglages.drapeaux or {} do
+		drapeaux[nom] = true
+	end
 	local doublures = {
 		["src/server/services/AuditLog"] = { record = rien },
 		["src/server/services/CombatService"] = {
@@ -113,7 +125,11 @@ local function charger(reglages)
 				essai.cibles = f
 			end,
 		},
-		["src/server/services/GameEvents"] = { emit = rien },
+		["src/server/services/GameEvents"] = {
+			emit = function(_, nom, fait)
+				table.insert(essai.faits, { nom = nom, fait = fait })
+			end,
+		},
 		["src/server/services/LootService"] = { monsterDrop = rien, bossDrop = rien },
 		["src/server/services/MonsterService"] = {
 			addSafeZone = function()
@@ -130,14 +146,24 @@ local function charger(reglages)
 			isEngaged = function()
 				return false
 			end,
+			provoke = rien,
+			playDeath = rien,
+			respawnWhenUnseen = function(monstre, _, retour)
+				essai.retours[monstre] = retour
+			end,
 		},
 		["src/server/services/ProgressionService"] = {
 			referenceDamage = function()
 				return 100
 			end,
+			rewardKill = function()
+				return 0, 0
+			end,
 		},
+		-- Les fichiers de ces modèles sont de la première génération : ils ne se chargent que dans l'ancien monde.
 		["src/shared/data/ServerConfig"] = {
-			features = { monsterModels = reglages.modeles ~= false },
+			profile = reglages.profil or "ancien",
+			features = drapeaux,
 		},
 	}
 
@@ -288,6 +314,17 @@ return function()
 			expect(next(essai.charges)).to.equal(nil)
 		end)
 
+		it("hors de l'ancien monde, ne charge ni ne publie aucun fichier", function()
+			local essai = charger({ profil = "tranche" })
+			essai.modeles.start()
+			essai.service.start()
+			essai.pres(essai.liste[1])
+			essai.tourne(4)
+			expect(next(essai.charges)).to.equal(nil)
+			expect(essai.modeles.publier(essai.liste[1].vfxId)).to.equal(false)
+			expect(essai.repliquee:FindFirstChild("MonsterModels")).to.equal(nil)
+		end)
+
 		it("à l'arrêt, retire ses monstres et ses traces", function()
 			local essai = charger()
 			essai.service.start()
@@ -312,6 +349,65 @@ return function()
 			expect(essai.presents()).to.equal(nombre)
 			expect(essai.zones).to.equal(zones)
 			expect(essai.sources).to.equal(1)
+		end)
+
+		it("pose les bêtes des routes à l'approche d'un joueur, puis les retire", function()
+			local essai = charger({ drapeaux = { "repairesRoute", "repairesSylve" } })
+			local repaires = essai.service.start()
+			local au_depart = #essai.liste
+			local lointain
+			for _, repaire in repaires do
+				if string.sub(repaire.id, 1, 10) == "hautepine:" then
+					lointain = repaire
+					break
+				end
+			end
+			expect(lointain ~= nil).to.equal(true)
+			local function la()
+				local liste = {}
+				for _, monstre in essai.liste do
+					if monstre.part:GetAttribute("Repaire") == lointain.id then
+						table.insert(liste, monstre)
+					end
+				end
+				return liste
+			end
+			expect(#la()).to.equal(0)
+
+			essai.pres({ part = { Position = { X = lointain.x, Y = 80, Z = lointain.z } } })
+			essai.tourne(2)
+			expect(#la()).to.equal(#lointain.membres)
+			expect(essai.presents()).to.equal(#essai.liste)
+			local pres = #essai.liste
+			essai.tourne(2)
+			expect(#essai.liste).to.equal(pres) -- jamais en double
+
+			-- Abattu, puis repaire quitté et retrouvé aussitôt : le corps abattu ne revient pas avant son délai.
+			local joueur = essai.monde.players[1]
+			local cible = la()[1]
+			for _, foe in essai.cibles() do
+				if foe.key == cible then
+					foe.damage(1e9, joueur)
+				end
+			end
+			expect(essai.faits[1].nom).to.equal("monsterKilled")
+			expect(essai.faits[1].fait.species).to.equal(cible.vfxId)
+			local racine = joueur.Character:FindFirstChild("HumanoidRootPart")
+			local chez = racine.Position
+			racine.Position = { X = 60000, Y = 80, Z = 60000 }
+			essai.tourne(1)
+			expect(#la()).to.equal(0)
+			expect(#essai.liste).to.equal(au_depart)
+			racine.Position = chez
+			essai.tourne(1)
+			expect(#la()).to.equal(#lointain.membres - 1)
+		end)
+
+		it("drapeaux éteints : rien de plus que le Val d'Aube", function()
+			local essai = charger()
+			for _, repaire in essai.service.start() do
+				expect(string.sub(repaire.id, 1, 11)).to.equal("val_d_aube:")
+			end
 		end)
 	end)
 end

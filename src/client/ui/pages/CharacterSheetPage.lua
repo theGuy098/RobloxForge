@@ -5,6 +5,7 @@
 -- ligne ouvre son explication, un second la referme.
 -- Désactivée tant que le drapeau `characterSheet` vaut false (voir docs/fiche_integration.md).
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -13,6 +14,7 @@ local ClassData = require(Shared.data.ClassData)
 local CombatConfig = require(Shared.data.CombatConfig)
 local ProgressionData = require(Shared.data.ProgressionData)
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.noms.Noms)
 local CharacterSheet = require(Shared.logic.CharacterSheet)
 local Classes = require(Shared.logic.Classes)
 local ItemCompare = require(Shared.logic.ItemCompare)
@@ -68,6 +70,11 @@ local function descriptorOf(byUid: { [string]: any }, uid: string?, kind: string
 		itemLevel = item.itemLevel,
 		rarity = item.rarity,
 		damaged = item.damaged,
+		upgrade = item.upgrade,
+		quality = item.quality,
+		smithName = item.smithName,
+		durability = item.durability,
+		lame = item.lame,
 	}
 end
 
@@ -107,11 +114,10 @@ local function nameOf(descriptor: any?, fallback: string): string
 		return fallback
 	end
 	local item = ItemCompare.resolve(descriptor)
-	return if item ~= nil then item.name else fallback
+	return if item ~= nil then Noms.dire(item.name) else fallback
 end
 
 -- Construit la fiche à partir de l'état client. Renvoie l'équipement (pour la carte d'équipement) et la vue.
--- La vie de référence n'est pas connue côté client : CharacterSheet la signale comme omise, sans l'inventer.
 local function sheetOf(
 	player: any,
 	forge: any,
@@ -126,6 +132,9 @@ local function sheetOf(
 		cooldown = cooldownOf(equipment.weapon),
 		criticalChance = CombatConfig.criticalChance,
 		criticalMultiplier = CombatConfig.criticalMultiplier,
+		branches = if destiny ~= nil then destiny.branches else nil,
+		referenceHp = CharacterSheet.healthPool(stats, player.level),
+		attributs = Players.LocalPlayer:GetAttributes(),
 	}
 	local profile = {
 		level = player.level,

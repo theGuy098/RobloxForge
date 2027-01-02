@@ -45,7 +45,7 @@ local running = false
 local shown = 0
 
 local function quiet(): boolean
-	return PageManager.current() == nil and not CombatPulse.active()
+	return not PageManager.occupied() and not CombatPulse.active()
 end
 
 local function present(message: Message)

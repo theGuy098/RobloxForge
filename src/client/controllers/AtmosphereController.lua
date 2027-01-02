@@ -34,11 +34,16 @@ local LightingRig = require(Shared.logic.LightingRig)
 local MusicDirector = require(Shared.logic.MusicDirector)
 local Spawning = require(Shared.logic.Spawning)
 local Weather = require(Shared.logic.Weather)
+local ServerConfig = require(Shared.data.ServerConfig)
 local WorldPlaces = require(Shared.logic.WorldPlaces)
 local WeatherData = require(Shared.data.WeatherData)
+local VfxTexture = require(Shared.logic.VfxTexture)
 local VfxPool = require(script.Parent.VfxPool)
 local LightQualityController = require(script.Parent.LightQualityController)
 local ForestGlowsController = require(script.Parent.ForestGlowsController)
+local AmbianceRegions = require(Shared.logic.AmbianceRegions)
+local AmbianceRegionsData = require(Shared.data.AmbianceRegionsData)
+local AmbianceRegionsSense = require(script.Parent.AmbianceRegionsSense)
 
 -- Mise à jour à 4 Hz : assez fluide pour un cycle de 40 minutes (un pas change une couleur de moins d'une
 -- unité), sans coût visible sur mobile.
@@ -85,6 +90,7 @@ local heartbeat: RBXScriptConnection? = nil
 local regionWeights: LightingMoods.Weights = {}
 local weatherWeights: LightingMoods.Weights = {}
 local interiorWeights: LightingMoods.Weights = {}
+local townWeights: LightingMoods.Weights = {}
 local afterRain = 0
 local lastStepAt: number? = nil
 
@@ -237,6 +243,9 @@ local function setParticles(kind: string?, intensity: number)
 	end
 	local preset = WeatherData.particles[kind]
 	local particles = ensureEmitter()
+	-- La texture dessinée dès qu'elle a son numéro, sinon les étincelles du moteur comme avant.
+	particles.Texture =
+		VfxTexture.forSlot("weather", kind, "rbxasset://textures/particles/sparkles_main.dds")
 	particles.Rate = rateFor(kind, intensity)
 	particles.Lifetime = NumberRange.new(preset.lifeMin, preset.lifeMax)
 	particles.Speed = NumberRange.new(preset.speedMin, preset.speedMax)
@@ -385,6 +394,15 @@ local function step()
 	local light =
 		DayNight.lighting(if type(tryHour) == "number" then tryHour else DayNight.clockTime(now))
 	local region, position = playerRegion()
+	-- Drapeau `ambianceRegions` : la région et la ville viennent de la carte, le donjon a sa lumière. Une région
+	-- posée à la main (attribut « RegionLumiere ») garde la priorité.
+	local place = if AmbianceRegionsSense.enabled() then AmbianceRegionsSense.read() else nil
+	local placeId: string? = nil
+	if place and place.mapped and textAttribute(REGION_ATTRIBUTE) == nil then
+		local id: string = AmbianceRegions.placeId(place.region, place.town)
+		placeId = id
+		region = LightingMoodsData.climates[id]
+	end
 	local weather = if region
 		then Weather.at(region, now, serverSeed())
 		else { state = "clair", intensity = 0 }
@@ -392,8 +410,17 @@ local function step()
 	if tryWeather ~= nil then
 		weather = { state = tryWeather, intensity = 1 }
 	end
+	if place then
+		if place.dungeon and tryWeather == nil then
+			weather = { state = "clair", intensity = 0 }
+		end
+		AmbianceRegionsSense.setWeather(weather.state, weather.intensity)
+	elseif (ServerConfig.features :: any).sonVivant == true then
+		-- Son vivant : la pluie et l'orage s'entendent ; la lumière, elle, ne change pas.
+		AmbianceRegionsSense.setWeather(weather.state, weather.intensity)
+	end
 	local moodRegion = LightingMoods.regionId(
-		textAttribute(TRY_REGION) or textAttribute(REGION_ATTRIBUTE) or region
+		textAttribute(TRY_REGION) or textAttribute(REGION_ATTRIBUTE) or placeId or region
 	)
 	local elapsed: number? = nil
 	if lastStepAt ~= nil then
@@ -404,20 +431,36 @@ local function step()
 	local effects = Weather.effects(weather.state, weather.intensity)
 	lastState, lastIntensity, lastEffects = weather.state, weather.intensity, effects
 
+	local interior = textAttribute(TRY_INTERIOR) or interiorAt(position)
+	if interior == nil and place and place.dungeon then
+		interior = AmbianceRegions.interior(place.dungeon)
+	end
+
 	local options: LightingRig.Options = {
 		visibility = effects.visibility,
 		caveAmbient = caveFactor(CAVE_AMBIENT_ATTRIBUTE),
 		caveFog = caveFactor(CAVE_FOG_ATTRIBUTE),
 		forest = forestFactor(),
-		moods = currentMoods(
-			moodRegion,
-			weather.state,
-			weather.intensity,
-			textAttribute(TRY_INTERIOR) or interiorAt(position),
-			elapsed
-		),
+		moods = currentMoods(moodRegion, weather.state, weather.intensity, interior, elapsed),
 		tier = LightQualityController.tier(),
 	}
+	if place then
+		local town: string? = if place.town then "ville" else nil
+		LightingMoods.approach(
+			townWeights,
+			town,
+			1,
+			elapsed or math.huge,
+			LightingMoodsData.FADE_REGION
+		)
+		if townWeights.ville then
+			table.insert(
+				options.moods :: { LightingMoods.Weighted },
+				1,
+				{ mood = AmbianceRegionsData.townMood :: any, weight = townWeights.ville }
+			)
+		end
+	end
 	local current = worldRig()
 	if not hasSaved then
 		saveOriginals(current, LightingRig.goals(light, options))
@@ -443,6 +486,7 @@ local function disable()
 	table.clear(regionWeights)
 	table.clear(weatherWeights)
 	table.clear(interiorWeights)
+	table.clear(townWeights)
 	afterRain = 0
 	restoreOriginals()
 end

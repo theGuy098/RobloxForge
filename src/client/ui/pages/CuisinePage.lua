@@ -3,8 +3,7 @@
 -- résultat qui se resserre, les plats prêts à poser, la table (s'asseoir, manger ensemble) et le carnet des plats
 -- découverts. Le serveur décide de tout ; la page n'envoie que des intentions.
 --
--- Branchement : PageManager.register(gui, CuisinePage.id, CuisinePage.titleKey, CuisinePage.build) dans Hud (menu caché),
--- puis CuisinePage.hook() une fois (voir .claude/branchement/cuisine.md).
+-- Branchement : une entrée dans PLACE_PAGES de Hud (voir docs/reprise/branchement/recolte.md) ; `start` fait le reste.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -133,19 +132,41 @@ local function costLine(): string
 	return T("cuisine_cout", table.concat(parts, ", "))
 end
 
+-- Les effets en clair : ce que le serveur appliquera vraiment (Cuisine.effects).
+local function effectsLine(stats: { Cuisine.Stat }): string
+	local parts = {}
+	for _, entry in Cuisine.effects(stats) do
+		table.insert(
+			parts,
+			T(
+				"cuisine_effet_" .. entry.stat,
+				tostring(percent(entry.amount)),
+				tostring(CuisineData.regenPeriod)
+			)
+		)
+	end
+	return table.concat(parts, ", ")
+end
+
 local function rangeLine(): string
 	local selected = CuisineController.selection()
 	local range = Cuisine.range(selected)
 	if range.dishes == 0 then
 		return ""
 	end
-	local line = T(
-		"cuisine_fourchette",
-		tostring(percent(range.amountMin)),
-		tostring(percent(range.amountMax)),
-		tostring(minutes(range.durationMin)),
-		tostring(minutes(range.durationMax))
-	)
+	local result = Cuisine.result(selected, 1)
+	local line = if result ~= nil
+		then effectsLine(result.stats) .. " (" .. T(
+			"cuisine_duree",
+			tostring(minutes(result.duration))
+		) .. ")"
+		else T(
+			"cuisine_fourchette",
+			tostring(percent(range.amountMin)),
+			tostring(percent(range.amountMax)),
+			tostring(minutes(range.durationMin)),
+			tostring(minutes(range.durationMax))
+		)
 	local dish = Cuisine.dishOf(selected.base or "", selected.garniture or "")
 	local state = CuisineController.state()
 	local known = false
@@ -246,6 +267,8 @@ local function tableBlock(content: ScrollingFrame, order: number, state: any): n
 		T("cuisine_table_plats", tostring(if view ~= nil then #view.dishes else 0))
 	)
 	order += 1
+	text(content, order, T("cuisine_repas_vie"), 13, Theme.colors.muted)
+	order += 1
 	local phase = if view ~= nil then view.phase else "idle"
 	if phase == "gathering" then
 		text(content, order, T("cuisine_table_attente", tostring(math.ceil(view.left))), 15)
@@ -344,6 +367,8 @@ function CuisinePage.build(content: ScrollingFrame)
 			content,
 			order,
 			T("cuisine_buff_actif", T("cuisine_plat_" .. state.buff.dish))
+				.. " : "
+				.. effectsLine(state.buff.stats)
 				.. " ("
 				.. T("cuisine_duree", tostring(minutes(state.buff.left)))
 				.. ")",
@@ -408,6 +433,13 @@ function CuisinePage.hook()
 			PageManager.refresh()
 		end
 	end)
+end
+
+-- Appelé par Hud quand le drapeau « cuisine » est allumé.
+function CuisinePage.start()
+	CuisinePage.hook()
+	-- Le contrôleur attend les remotes : hors du démarrage du HUD.
+	task.spawn(CuisineController.start)
 end
 
 return CuisinePage

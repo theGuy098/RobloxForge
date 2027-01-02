@@ -10,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local SocialFlow = require(Shared.logic.SocialFlow)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 type Flow = SocialFlow.Flow
 
@@ -144,6 +145,10 @@ local function onRespond(player: Player, accept: boolean)
 		return
 	end
 	commit(before, result :: Flow, { player.UserId })
+	local id = if accept then flow.partyOf[player.UserId] else nil
+	if id then
+		pcall(SuccesEnvois.groupe, player, flow.parties[id].members)
+	end
 end
 
 local function onLeave(player: Player)

@@ -503,6 +503,16 @@ function TradeFlow.frozenQuantity(state: State, playerId: string, itemKey: strin
 	return 0
 end
 
+-- Écus proposés par le joueur : ils ne peuvent pas être dépensés ailleurs pendant l'échange. Zéro hors échange.
+function TradeFlow.frozenEcus(state: State, playerId: string): number
+	local session = TradeFlow.sessionOf(state, playerId)
+	if session == nil then
+		return 0
+	end
+	local side: any = if session.a.playerId == playerId then session.a else session.b
+	return side.offer.ecus
+end
+
 -- Demandes encore valables adressées au joueur, de la plus ancienne à la plus récente.
 function TradeFlow.incomingFor(state: State, playerId: string, now: number): { Request }
 	local list: { Request } = {}

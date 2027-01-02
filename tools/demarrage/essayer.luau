@@ -1,10 +1,10 @@
 --!nocheck
--- Essai du démarrage sans Studio : lune run tools/demarrage/essayer [balade|val_daube]
+-- Essai du démarrage sans Studio : lune run tools/demarrage/essayer [balade|val_daube|tranche]
 local process = require("@lune/process")
 local Essai = require("./essai")
 
 local total = 0
-for _, profil in if process.args[1] then { process.args[1] } else { "balade", "val_daube" } do
+for _, profil in if process.args[1] then { process.args[1] } else { "balade", "val_daube", "tranche" } do
 	local resultat = Essai.lance(profil)
 	local charges = 0
 	for _ in resultat.charges do

@@ -44,10 +44,16 @@ CuisineData.statMax = 0.15
 CuisineData.durationMin = 300
 CuisineData.durationMax = 1800
 
--- Statistique principale selon la base (noms de Stats : Force, Endurance, Agilite, Esprit).
+-- Effet principal selon la base. Chaque nom devient l'attribut « Repas<nom> » du joueur, et chaque effet agit :
+-- Force = dégâts portés (ProgressionService.damageOf) ; Endurance = dégâts reçus en moins (CombatService.hitPlayer) ;
+-- Esprit = expérience des monstres (ProgressionService.rewardKill) ; Regeneration = vie rendue peu à peu
+-- (RepasService). La page n'annonce que ceux-là.
+CuisineData.effects = { "Force", "Endurance", "Esprit", "Regeneration" }
+-- Regeneration : la fraction du bonus est rendue (part de la vie maximale) toutes les `regenPeriod` secondes.
+CuisineData.regenPeriod = 5
 CuisineData.baseStat = {
 	viande = "Force",
-	poisson = "Agilite",
+	poisson = "Regeneration",
 	legumes = "Endurance",
 	farine = "Esprit",
 }
@@ -158,9 +164,10 @@ CuisineData.choices = {
 -- Le bonus secondaire vaut cette part du bonus principal.
 CuisineData.stat2Share = 0.5
 
--- Choix proposé d'avance à chaque étape : un doigt suffit pour la soupe du village.
+-- Choix proposé d'avance à chaque étape : un doigt suffit pour la soupe du village. Tout se récolte au Val d'Aube
+-- (le sel gris n'y pousse pas : la touche proposée est « nature »).
 CuisineData.defaults =
-	{ base = "legumes", garniture = "herbe", cuisson = "mijoter", touche = "sel" }
+	{ base = "legumes", garniture = "herbe", cuisson = "mijoter", touche = "nature" }
 
 -- Les seize plats du Val d'Aube : base x garniture. Niveau de métier = niveau de la base.
 CuisineData.region = "val_d_aube"

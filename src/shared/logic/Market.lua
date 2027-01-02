@@ -130,7 +130,14 @@ export type Market = {
 	totals: (book: Book) -> (number, { [string]: number }),
 }
 
+local DataSchema: any = (require :: any)(
+	if game ~= nil then (script :: any).Parent.DataSchema else "./DataSchema"
+)
+
 local Market = {}
+
+-- Marchandises différentes au dépôt d'un joueur dans une ville avant de refuser d'en faire venir d'autres.
+local MAX_DEPOSIT_GOODS = 100
 
 -- Rejette NaN, infinis, négatifs, zéro, décimaux et non-nombres.
 local function isInteger(value: any, min: number, max: number): boolean
@@ -416,6 +423,20 @@ function Market.new(data: any): Market
 
 	-- Annonce de vente : frais payés d'avance sur le prix affiché (non remboursés), puis vente
 	-- immédiate aux acheteurs qui offrent au moins ce prix ; le reliquat reste en carnet.
+	-- Vrai si `itemKey` ne peut pas allonger un dépôt plein. Rien de ce qui est déjà dû n'est jamais refusé : seules
+	-- les demandes qui feraient venir une marchandise nouvelle le sont.
+	local function depotFull(book: Book, playerId: string, itemKey: string): boolean
+		local claim = book.claims[playerId]
+		if claim == nil or claim.goods[itemKey] ~= nil then
+			return false
+		end
+		local n = 0
+		for _ in claim.goods do
+			n += 1
+		end
+		return n >= (data.maxDepositGoods or MAX_DEPOSIT_GOODS)
+	end
+
 	local function createSellOrder(
 		book: Book,
 		wallet: Wallet,
@@ -432,6 +453,10 @@ function Market.new(data: any): Market
 		end
 		if not hasFreeSlot(book, trader) then
 			return refuse("order_limit")
+		end
+		-- L'annonce annulée ou échue revient au dépôt.
+		if depotFull(book, trader.playerId, itemKey) then
+			return refuse("depot_full")
 		end
 		local taxRate, feeRate = rates(trader.classId, trader.vip, book.cityId)
 		local fee = listingFee(quantity * unitPrice, feeRate)
@@ -489,6 +514,9 @@ function Market.new(data: any): Market
 		if not hasFreeSlot(book, trader) then
 			return refuse("order_limit")
 		end
+		if depotFull(book, trader.playerId, itemKey) then
+			return refuse("depot_full")
+		end
 		if wallet.ecus < quantity * unitPrice then
 			return refuse("not_enough_ecus")
 		end
@@ -526,6 +554,9 @@ function Market.new(data: any): Market
 		local reason = validateRequest(book, wallet, trader, itemKey, quantity, maxUnitPrice, now)
 		if reason ~= nil then
 			return refuse(reason)
+		end
+		if depotFull(book, trader.playerId, itemKey) then
+			return refuse("depot_full")
 		end
 		local sellers, ownSkipped =
 			matchable(book, "sell", itemKey, maxUnitPrice, trader.playerId, now)
@@ -640,9 +671,13 @@ function Market.new(data: any): Market
 		if not isInteger(wallet.ecus, 0, MAX_SAFE - claim.ecus) then
 			return false, "invalid_wallet", 0
 		end
-		local amount = claim.ecus
+		-- La bourse a un plafond : le surplus reste dû au dépôt.
+		local amount = math.min(claim.ecus, DataSchema.LIMITS.counter - wallet.ecus)
+		if amount <= 0 then
+			return false, "wallet_full", 0
+		end
 		wallet.ecus += amount
-		claim.ecus = 0
+		claim.ecus -= amount
 		pruneClaim(book, playerId)
 		return true, nil, amount
 	end

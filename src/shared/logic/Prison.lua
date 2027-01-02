@@ -80,6 +80,26 @@ function Prison.tick(data: any, seconds: number): boolean
 	return freed
 end
 
+-- Dernière seconde (Unix) où le prisonnier a été vu. Écrite souvent : le serveur peut s'arrêter à tout moment.
+function Prison.stamp(data: any, now: number)
+	local record = Crime.read(data)
+	if record.state == "prison" and finite(now) and now > 0 then
+		record.seenAt = now
+		Crime.write(data, record)
+	end
+end
+
+-- Au retour : le temps passé hors ligne compte dans la peine. Renvoie vrai si le joueur est libéré.
+function Prison.absence(data: any, now: number): boolean
+	local record = Crime.read(data)
+	if record.state ~= "prison" or record.seenAt <= 0 or not finite(now) then
+		return false
+	end
+	local away = math.floor(now - record.seenAt)
+	Prison.stamp(data, now)
+	return away > 0 and Prison.tick(data, away)
+end
+
 -- Une activité en cours, gardée en mémoire par le service.
 export type Work = { id: string, startedAt: number }
 

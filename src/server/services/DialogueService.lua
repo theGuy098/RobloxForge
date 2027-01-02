@@ -143,6 +143,10 @@ local function followUp(player: Player, applied: DialogueFlow.Applied)
 			)
 		end
 	end
+	local cut: { [string]: number } = applied.cut or {}
+	for id, count in cut do
+		AuditLog.record("reward_cut", { userId = player.UserId, item = id, count = count }, "warn")
+	end
 	if applied.inventory then
 		pcall(ForgeService.pushInitial, player)
 		pcall(CraftingService.pushInitial, player)

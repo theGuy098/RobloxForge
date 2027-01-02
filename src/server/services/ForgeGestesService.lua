@@ -17,8 +17,10 @@ local ForgeFeux = require(script.Parent.ForgeFeux)
 local ForgeService = require(script.Parent.ForgeService)
 local GameEvents = require(script.Parent.GameEvents)
 local GestureService = require(script.Parent.GestureService)
+local TradeGel = require(script.Parent.TradeGel)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 local ForgeGestesService = {}
 
@@ -29,7 +31,12 @@ local PLACE_ATTRIBUTE = "Lieu"
 local random = Random.new()
 local started = false
 
+-- Un forgeron tombé ne forge plus : rien n'est pris tant qu'il n'est pas revenu à l'enclume.
 local function placeOf(player: Player): string?
+	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if humanoid == nil or humanoid.Health <= 0 then
+		return nil
+	end
 	local node = ForgeService.nearestForge(player)
 	if node == nil then
 		return nil
@@ -86,6 +93,9 @@ function ForgeGestesService.start()
 		uid = function(): string
 			return HttpService:GenerateGUID(false)
 		end,
+		gele = function(player: Player, key: string): number
+			return TradeGel.frozenQuantity(player, "material:" .. key)
+		end,
 		geste = function(player: Player, step: string)
 			GestureService.show(player, if step == "stop" then step else "forge_" .. step)
 		end,
@@ -99,7 +109,8 @@ function ForgeGestesService.start()
 			})
 			ForgeService.pushInitial(player)
 			pcall(DestinyService.action, player, "forge")
-			pcall(GameEvents.emit, player, "weaponForged")
+			pcall(GameEvents.emit, player, "weaponForged", { rarity = item.rarity })
+			pcall(SuccesEnvois.objets, player, DataService.get(player), item)
 		end,
 		decrireFeu = function(id: string, player: Player): string?
 			for _, feu in ForgeFeux.feux do

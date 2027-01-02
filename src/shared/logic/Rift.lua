@@ -8,6 +8,7 @@ local RegionMap = (require :: any)(
 	if game ~= nil then script.Parent.Parent.data.RegionMap else "../data/RegionMap"
 )
 local Seeded = (require :: any)(if game ~= nil then script.Parent.Seeded else "./Seeded")
+local Region = (require :: any)(if game ~= nil then script.Parent.Region else "./Region")
 
 export type Opening = { id: string, region: string, start: number }
 export type Field = {
@@ -64,6 +65,152 @@ function Rift.phase(opening: Opening, now: number): string
 		return "signes"
 	end
 	return "calme"
+end
+
+-- Cœur de l'ouverture : un point de la région, hors des villes. Le même sur tous les serveurs.
+function Rift.center(opening: Opening): (number?, number?)
+	local random = Seeded.new(`coeur|{opening.id}`)
+	local cells = {}
+	for line = 0, RegionMap.size - 1 do
+		local runs = RegionMap.rows[line + 1]
+		local column = 0
+		for i = 1, #runs, 2 do
+			local last = runs[i]
+			local region = RegionMap.regions[runs[i + 1]]
+			if region ~= nil and region.id == opening.region then
+				-- On évite les lisières : les éclats restent dans la région.
+				for c = column + 1, last - 1 do
+					table.insert(cells, { c, line })
+				end
+			end
+			column = last + 1
+		end
+	end
+	if #cells == 0 then
+		return nil, nil
+	end
+	for _ = 1, 40 do
+		local cell = cells[1 + math.floor(random() * #cells)]
+		local x = RegionMap.origin + cell[1] * RegionMap.cell
+		local z = RegionMap.origin + cell[2] * RegionMap.cell
+		-- Toute la couronne d'éclats doit tenir dans la région.
+		local clear = true
+		local reach = RiftData.SPREAD_MAX
+		for step = 0, 7 do
+			local angle = step * math.pi / 4
+			if
+				Region.regionAt(x + math.cos(angle) * reach, z + math.sin(angle) * reach)
+				~= opening.region
+			then
+				clear = false
+				break
+			end
+		end
+		for _, town in RegionMap.towns do
+			local keep = town.radius + RiftData.SPREAD_MAX
+			if (x - town.x) ^ 2 + (z - town.z) ^ 2 <= keep * keep then
+				clear = false
+				break
+			end
+		end
+		if clear then
+			return x, z
+		end
+	end
+	return nil, nil
+end
+
+-- Place au sol de l'éclat `shard` : en couronne autour du cœur.
+function Rift.shardSpot(opening: Opening, shard: number): (number?, number?)
+	if type(shard) ~= "number" or shard % 1 ~= 0 or shard < 1 or shard > RiftData.SHARDS then
+		return nil, nil
+	end
+	local x, z = Rift.center(opening)
+	if x == nil or z == nil then
+		return nil, nil
+	end
+	local random = Seeded.new(`eclat|{opening.id}|{shard}`)
+	local angle = (shard - 1 + random() * 0.6) / RiftData.SHARDS * 2 * math.pi
+	local radius = RiftData.SPREAD_MIN + random() * (RiftData.SPREAD_MAX - RiftData.SPREAD_MIN)
+	return x + math.cos(angle) * radius, z + math.sin(angle) * radius
+end
+
+function Rift.countValid(value: any): boolean
+	return type(value) == "number" and value % 1 == 0 and value >= 0 and value <= 1000
+end
+
+-- Éclats déjà pris par ce profil à cette ouverture, tous serveurs confondus.
+function Rift.shardsTaken(profile: any, openingId: string): number
+	local state = profile.felure
+	if type(state) ~= "table" or state.id ~= openingId then
+		return 0
+	end
+	return if Rift.countValid(state.pris) then state.pris else RiftData.PER_PLAYER
+end
+
+-- Récolte complète : distance vérifiée par l'appelant, place dans le sac avant de prendre, éclat rendu si le don
+-- échoue. La limite est comptée dans le profil (`profile.felure`), écrit juste avant le don et sans attente entre
+-- les deux : la sauvegarde ne peut pas garder l'un sans l'autre.
+function Rift.harvest(
+	field: Field,
+	opening: Opening,
+	shard: number,
+	userId: string,
+	now: number,
+	hasRoom: () -> boolean,
+	grant: () -> boolean,
+	profile: any
+): (boolean, string?)
+	if not hasRoom() then
+		return false, "bag"
+	end
+	local already = Rift.shardsTaken(profile, opening.id)
+	if already >= RiftData.PER_PLAYER then
+		return false, "enough"
+	end
+	local ok, reason = Rift.claim(field, opening, shard, userId, now)
+	if not ok then
+		return false, reason
+	end
+	local before = profile.felure
+	profile.felure = { id = opening.id, pris = already + 1 }
+	if not grant() then
+		profile.felure = before
+		field.taken[shard] = nil
+		field.count[userId] -= 1
+		return false, "bag"
+	end
+	return true, nil
+end
+
+-- Espèces dont le modèle 3D est envoyé : celles des fichiers de zone et des quadrupèdes.
+function Rift.readySpecies(modelIds: any): { [string]: boolean }
+	local ready: { [string]: boolean } = {}
+	for _, zone in modelIds.zones do
+		for _, node in zone.monsters do
+			ready[(string.gsub(node, "^Monstre_", ""))] = true
+		end
+	end
+	for id in modelIds.quadrupedes do
+		ready[id] = true
+	end
+	return ready
+end
+
+-- Tirage d'un monstre ordinaire de la zone parmi les espèces prêtes, ou nil.
+function Rift.readyRoll(
+	spawning: any,
+	zoneId: string,
+	ready: { [string]: boolean },
+	seed: number
+): any
+	for attempt = 0, 30 do
+		local spawn = spawning.roll(zoneId, seed * 101 + attempt)
+		if spawn ~= nil and not spawn.boss and ready[spawn.species.id] then
+			return spawn
+		end
+	end
+	return nil
 end
 
 function Rift.newField(openingId: string): Field

@@ -1,0 +1,26 @@
+{
+"poses": [
+"banc_pierre -27225.7 -10225.6 225.2 y=211.19 sol=garder cle=lieu_confins_brises_1_0",
+"rocher_granit_dalle -27208.7 -10239.8 45.2 y=209.42 sol=garder cle=lieu_confins_brises_1_1",
+"monolithe_runique -18968.1 -11738.8 348.1 y=256.06 sol=garder cle=lieu_confins_brises_2_0",
+"arbre_tordu_a -18981.3 -11739.5 348.1 y=255.13 sol=garder cle=lieu_confins_brises_2_1",
+"charrette -11702.6 -25666.0 104.6 y=33.02 sol=garder cle=lieu_confins_brises_3_0",
+"rocher_petit_a -11690.7 -25672.5 64.6 y=31.41 sol=garder cle=lieu_confins_brises_3_1",
+"tronc_petrifie_a -15085.7 -22443.6 112.1 y=68.06 sol=garder cle=lieu_confins_brises_4_0",
+"bouclier_plante -15086.6 -22461.6 132.1 y=70.85 sol=garder cle=lieu_confins_brises_4_1",
+"foyer_marmite -10428.0 -21000.7 84.8 y=49.72 sol=garder cle=lieu_confins_brises_5_0",
+"rocher_petit_a -10428.2 -21009.8 84.8 y=50.58 sol=garder cle=lieu_confins_brises_5_1",
+"rocher_petit_a -10429.8 -20991.8 174.8 y=48.92 sol=garder cle=lieu_confins_brises_5_2",
+"etendard_dechire -10448.1 -21011.6 84.8 y=53.98 sol=garder cle=lieu_confins_brises_5_3",
+"tente_toile_a -20611.1 -18446.0 0.3 y=47.84 sol=garder cle=lieu_confins_brises_6_0",
+"caisses_port -20633.0 -18421.9 0.3 y=45.56 sol=garder cle=lieu_confins_brises_6_1"
+],
+"reperes": [
+"confins_brises_1 vue vue -27220 211.2 -10220",
+"confins_brises_2 vue vue -18970 256.1 -11730",
+"confins_brises_3 ruine ruine -11690 33.0 -25660",
+"confins_brises_4 tombe tombe -15070 68.1 -22450",
+"confins_brises_5 campement campement -10420 49.7 -21000",
+"confins_brises_6 campement campement -20620 47.8 -18420"
+]
+}

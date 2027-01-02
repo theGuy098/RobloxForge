@@ -18,6 +18,8 @@ local DungeonBreath = require(Shared.logic.DungeonBreath)
 local DungeonProgress = require(Shared.logic.DungeonProgress)
 local DungeonRooms = require(Shared.logic.DungeonRooms)
 local DungeonRun = require(Shared.logic.DungeonRun)
+local ServerConfig = require(Shared.data.ServerConfig)
+local StoryFlow = require(Shared.logic.StoryFlow) :: any
 local DungeonChoix = require(script.Parent.Parent.donjons.DungeonChoix) :: any
 local Sylve = require(script.Parent.Parent.donjons.SouterrainsDeLaSylve) :: any
 local Phare = require(script.Parent.Parent.donjons.GaleriesDuPhare) :: any
@@ -96,6 +98,35 @@ local DungeonService = {}
 
 local all: { any } = { Cave, Sylve, Phare }
 local defs: { [string]: any } = { [Cave.id] = Cave, [Sylve.id] = Sylve, [Phare.id] = Phare }
+-- Donjons à drapeau : chaque plan porte son choix de fin et son entrée. StoryFlow.DUNGEONS est rempli ici seulement :
+-- drapeau éteint, les quêtes gardent leur remplaçant.
+local function ouvrir(liste: { any })
+	local entrees = require(script.Parent.Parent.donjons.DungeonEntrees) :: any
+	for _, def in liste do
+		table.insert(all, def)
+		defs[def.id] = def
+		DungeonChoix[def.id] = def.choix
+		entrees[def.id] = def.entree
+		StoryFlow.DUNGEONS[def.id] = def.levelMin
+	end
+end
+if ServerConfig.features.donjonsChapitres then
+	ouvrir({
+		require(script.Parent.Parent.donjons.MaraisDesNoyes) :: any,
+		require(script.Parent.Parent.donjons.KourganeDuPremierKhan) :: any,
+		require(script.Parent.Parent.donjons.ArchivesEnsablees) :: any,
+	})
+end
+if ServerConfig.features.donjonsFin then
+	ouvrir({
+		require(script.Parent.Parent.donjons.ColGele) :: any,
+		require(script.Parent.Parent.donjons.TempleColosse) :: any,
+		require(script.Parent.Parent.donjons.FailleDArdent) :: any,
+		require(script.Parent.Parent.donjons.EnclumeFendue) :: any,
+		require(script.Parent.Parent.donjons.CrypteDesTroisCouronnes) :: any,
+	})
+end
+
 local deps: Deps
 local started = false
 local lives: { [string]: Live } = {}
@@ -344,6 +375,18 @@ function DungeonService.dispatch(live: Live, events: { any })
 			end
 		elseif kind == "victoire" then
 			toAll(live, "donjon_victoire")
+			-- Un fait par vainqueur présent, pour les succès et les quêtes : ni butin ni XP en plus.
+			local boss = live.def.boss
+			for _, userId in event.userIds do
+				local winner = deps.playerOf(userId)
+				if winner ~= nil then
+					deps.emit(winner, "bossKilled", {
+						target = boss.id,
+						species = boss.species,
+						region = live.def.region,
+					})
+				end
+			end
 			local choice = DungeonChoix[live.def.id]
 			if choice ~= nil and live.run.phase == "choix" then
 				host.choice(id, choice)
@@ -525,6 +568,10 @@ function DungeonService.enter(
 		then
 			live = other
 		end
+	end
+	-- Barrière de niveau : ouvrir demande le niveau du lieu ; rejoindre un groupe déjà en bas reste permis.
+	if live == nil and data.level < def.levelMin then
+		return false, "niveau"
 	end
 	if live == nil then
 		opening[group] = true

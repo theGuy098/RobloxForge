@@ -134,13 +134,27 @@ function MarketDepot.deposit(data: any, town: string, bundle: Bundle)
 	end
 end
 
--- Rend un lot au sac ; ce qui ne peut pas y entrer va au dépôt de la ville.
+-- Écus que la bourse peut encore recevoir. Au-delà, un chargement les effacerait : ils doivent rester dus.
+function MarketDepot.ecuRoom(data: any): number
+	return math.max(0, DataSchema.LIMITS.counter - data.ecus)
+end
+
+-- Faux si la pile du sac dépasserait le plafond du profil.
+function MarketDepot.stackFits(data: any, itemKey: string, quantity: number): boolean
+	return MarketLedger.count(data, itemKey) + quantity <= DataSchema.LIMITS.counter
+end
+
+-- Rend un lot au sac ; ce qui ne peut pas y entrer (écus compris) va au dépôt de la ville.
 function MarketDepot.giveBack(data: any, town: string, bundle: Bundle, maxBooks: number)
-	data.ecus += bundle.ecus
-	local rest: Bundle = { ecus = 0, goods = {}, details = {} }
+	local paid = math.min(bundle.ecus, MarketDepot.ecuRoom(data))
+	data.ecus += paid
+	local rest: Bundle = { ecus = bundle.ecus - paid, goods = {}, details = {} }
 	for itemKey, quantity in bundle.goods do
 		local detail = bundle.details[itemKey]
-		if MarketDepot.bagRefusal(data, itemKey, detail, maxBooks) == nil then
+		if
+			MarketDepot.bagRefusal(data, itemKey, detail, maxBooks) == nil
+			and MarketDepot.stackFits(data, itemKey, quantity)
+		then
 			give(data, itemKey, quantity, copy(detail))
 		else
 			rest.goods[itemKey] = quantity
@@ -162,8 +176,11 @@ function MarketDepot.withdrawEcus(data: any, town: string): (boolean, string?, n
 	if held == nil or held.ecus <= 0 then
 		return false, "nothing_to_claim", 0
 	end
-	local amount = held.ecus
-	held.ecus = 0
+	local amount = math.min(held.ecus, MarketDepot.ecuRoom(data))
+	if amount <= 0 then
+		return false, "wallet_full", 0
+	end
+	held.ecus -= amount
 	data.ecus += amount
 	prune(data, town)
 	return true, nil, amount
@@ -193,6 +210,9 @@ function MarketDepot.withdrawGoods(
 	local refusal = MarketDepot.bagRefusal(data, itemKey, detail, maxBooks)
 	if refusal ~= nil then
 		return false, refusal
+	end
+	if not MarketDepot.stackFits(data, itemKey, quantity) then
+		return false, "bag_full"
 	end
 	held.goods[itemKey] = if stored > quantity then stored - quantity else nil
 	held.details[itemKey] = nil

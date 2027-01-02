@@ -3,6 +3,7 @@
 -- absent ou abîmé. `state`, `bounty` et `sentence` sont les champs du schéma ; les autres sont à ce module.
 -- Aucun écu n'est créé ici : une prime n'est qu'un chiffre, sauf la part déposée par des victimes.
 
+local DataSchema = require("./DataSchema")
 local CrimeData = (require :: any)(
 	if game ~= nil then script.Parent.Parent.data.CrimeData else "../data/CrimeData"
 )
@@ -309,13 +310,17 @@ function Crime.repair(
 	if paid == 0 or ecus < paid then
 		return nil, "not_enough"
 	end
+	local share = math.floor(paid * CrimeData.repairVictimShare)
+	if share > 0 and theirs + share > DataSchema.LIMITS.counter then
+		return nil, "victim_wallet_full"
+	end
 	record.bounty -= paid
 	record.deposit = math.min(record.deposit, record.bounty)
 	if record.bounty == 0 then
 		Crime.clear(record)
 	end
 	data.ecus = ecus - paid
-	victimData.ecus = theirs + math.floor(paid * CrimeData.repairVictimShare)
+	victimData.ecus = theirs + share
 	Crime.write(data, record)
 	return paid, nil
 end

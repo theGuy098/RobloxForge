@@ -7,6 +7,7 @@ local Base = require("./gestes/Base")
 local Habitants = require("./gestes/Habitants")
 local Maison = require("./gestes/Maison")
 local Marque = require("./gestes/Marque")
+local Metiers = require("./gestes/Metiers")
 local Objets = require("./gestes/Objets")
 local Recolte = require("./gestes/Recolte")
 
@@ -18,6 +19,7 @@ AnimVieData.familles = {
 	recolte = Recolte,
 	maison = Maison,
 	marque = Marque,
+	metiers = Metiers, -- drapeau animMetiers, joués par controllers/GestesMetiers
 	habitants = Habitants,
 } :: { [string]: { [string]: Geste } }
 
@@ -52,12 +54,13 @@ AnimVieData.parOutil = {
 	canne = "pecher_attendre",
 } :: { [string]: string }
 
--- Phase de pêche (remote PecheEtat) -> geste. `prise` et l'échec finissent la scène.
+-- Phase de pêche (remote PecheEtat) -> geste qui la commence. Le lancer finit en attente et le ferrage en traction
+-- (`vers`, enchaîné par GesteVieController) ; pendant la touche on attend encore : c'est le joueur qui ferre. Une phase
+-- absente (casse, fuite) finit la scène.
 AnimVieData.parPeche = {
-	lancer = "pecher_lancer",
-	attente = "pecher_attendre",
-	touche = "pecher_ferrer",
-	combat = "pecher_tirer",
+	attente = "pecher_lancer",
+	touche = "pecher_attendre",
+	combat = "pecher_ferrer",
 	prise = "pecher_prise",
 } :: { [string]: string }
 

@@ -15,8 +15,10 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ConfortLecture = require(Shared.logic.ConfortLecture)
 local DamageNumbers = require(Shared.logic.DamageNumbers)
 local HitFeel = require(Shared.logic.HitFeel)
+local ServerConfig = require(Shared.data.ServerConfig)
 local PlayerMomentsController = require(script.Parent.PlayerMomentsController)
 local SfxController = require(script.Parent.SfxController)
 
@@ -253,7 +255,15 @@ end
 -- Écrit le texte, la taille et la couleur d'un chiffre selon son montant courant.
 local function paint(slot: Slot, maxHp: number)
 	local rgb = DamageNumbers.color(slot.kind)
-	slot.label.Text = DamageNumbers.format(slot.amount) .. (if slot.critical then " !" else "")
+	local prefix = ""
+	if (ServerConfig.features :: any).confortLecture == true then
+		local mode = localPlayer:GetAttribute("Acces_colorblind")
+		rgb = ConfortLecture.damageColor(mode, slot.kind) or rgb
+		prefix = ConfortLecture.damagePrefix(mode, slot.kind)
+	end
+	slot.label.Text = prefix
+		.. DamageNumbers.format(slot.amount)
+		.. (if slot.critical then " !" else "")
 	slot.label.TextSize = DamageNumbers.textSize(slot.amount, maxHp, slot.critical)
 	slot.label.TextColor3 = Color3.fromRGB(rgb[1], rgb[2], rgb[3])
 end

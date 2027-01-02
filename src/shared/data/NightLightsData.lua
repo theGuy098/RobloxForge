@@ -26,6 +26,15 @@ NightLightsData.ROOTS = {
 	{ path = { "Carte", "Cote", "Mareval", "Quais" }, map = true },
 	{ path = { "Carte", "Cote", "Mareval", "Navires" }, map = true },
 	{ path = { "Carte", "Cote", "Mareval", "Decor" }, map = true },
+	{ path = { "Carte", "Hautepine" }, map = true },
+	{ path = { "Carte", "Selvent" }, map = true },
+	{ path = { "Carte", "Vigile" }, map = true },
+	{ path = { "Carte", "Croquevase" }, map = true },
+	{ path = { "Carte", "Cantelame" }, map = true },
+	{ path = { "Carte", "DernierFeu" }, map = true },
+	{ path = { "Carte", "Cruxmont" }, map = true },
+	{ path = { "Carte", "Feuillancre" }, map = true },
+	{ path = { "Carte", "Brasillon" }, map = true },
 } :: { { path: { string }, map: boolean } }
 NightLightsData.LAMP_TAG = "PointCarte"
 NightLightsData.LAMP_NAMES = { lumiere = true } :: { [string]: boolean }

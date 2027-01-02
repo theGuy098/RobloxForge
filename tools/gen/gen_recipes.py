@@ -103,7 +103,7 @@ with open(os.path.join(DATA, "CraftRecipeCatalog.lua"), "w", encoding="utf-8", n
 with open(os.path.join(DATA, "ConsumableCatalog.lua"), "w", encoding="utf-8", newline="\n") as f:
     f.write("--!strict\n-- GÉNÉRÉ par tools/gen/gen_recipes.py : ne pas modifier à la main.\n-- Colonnes : id, nom, part de vie rendue, délai, prix.\n\nexport type Row = { any }\n\nlocal rows: { Row } = {\n")
     for fid, name, amount, cd, price in foods:
-        n = name.replace('"', '\\"')
+        n = gm.elision(name).replace('"', '\\"')
         f.write(f'\t{{ "{fid}", "{n}", {min(amount, 0.95):.2f}, {cd}, {price} }},\n')
     f.write("}\n\nreturn rows\n")
 print(len(recipes), "recettes,", len(foods), "plats et potions")

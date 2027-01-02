@@ -26,8 +26,10 @@ local ServerConfig = require(Shared.data.ServerConfig)
 local Strings = require(Shared.data.Strings)
 local AuditLog = require(script.Parent.AuditLog)
 local CombatService = require(script.Parent.CombatService)
+local ForgeFeux = require(script.Parent.ForgeFeux)
 local PlayerService = require(script.Parent.PlayerService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 export type Position = DeathFlow.Position
 
@@ -121,6 +123,13 @@ local function spared(player: Player, character: Model): boolean
 		)
 	end
 	return ok and counts == false
+end
+
+local reportListeners: { (player: Player, cause: string) -> () } = {}
+
+-- Prévient après une mort comptée (HospiceService). Un abonné qui échoue ne gêne ni la peine ni les autres.
+function DeathService.onReport(callback: (player: Player, cause: string) -> ())
+	table.insert(reportListeners, callback)
 end
 
 -- PvpService : dernier agresseur (identifiant, niveau) d'un joueur encore en plein combat. Se jeter dans le vide ou
@@ -290,6 +299,9 @@ local function charge(
 	}, {
 		xpRequired = curve.xpRequired,
 		stats = PlayerDefaults,
+		usure = function(item: any): number
+			return ForgeFeux.effetsDe(item).usure
+		end,
 	})
 	if report == nil then
 		AuditLog.record("death_penalty_refused", { userId = userId, reason = refusal }, "warn")
@@ -393,6 +405,10 @@ function DeathService.settle(player: Player, character: Model): DeathFlow.Report
 		showBag(player.UserId, lot, where)
 	end
 	changed(player)
+	pcall(SuccesEnvois.mort, player, report.cause)
+	for _, callback in reportListeners do
+		pcall(callback, player, report.cause)
+	end
 	RemoteService.push(player, "DeathState", {
 		cause = report.cause,
 		xpLost = report.xpLost,
@@ -499,7 +515,7 @@ local function onReady(player: Player, data: any)
 	end
 end
 
-local function watchFires(player: Player)
+local function watchFires(player: Player, fires: { Instance })
 	local data = dataOf(player)
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
@@ -508,7 +524,7 @@ local function watchFires(player: Player)
 		return
 	end
 	local here = (root :: BasePart).Position
-	for _, fire in CollectionService:GetTagged(DeathService.FIRE_TAG) do
+	for _, fire in fires do
 		if fire:IsA("BasePart") and (fire.Position - here).Magnitude <= FIRE_RADIUS then
 			DeathService.rest(player, here, string.sub(fire.Name, 1, 64))
 			return
@@ -526,8 +542,10 @@ local function watchFires(player: Player)
 end
 
 local function step()
+	-- La liste des feux est la même pour tous : demandée une fois par tour, pas une fois par joueur.
+	local fires = CollectionService:GetTagged(DeathService.FIRE_TAG)
 	for _, player in Players:GetPlayers() do
-		watchFires(player)
+		watchFires(player, fires)
 	end
 	local now = os.time()
 	for lotId, bag in table.clone(bags) do

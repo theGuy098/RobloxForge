@@ -2,7 +2,7 @@
 -- Pêche côté serveur : le joueur lance (le serveur trouve l'eau dans l'axe du regard), attend, ferre quand ça mord,
 -- puis tire et lâche pendant que le serveur simule la tension. Le poisson est choisi au lancer d'après l'heure, la
 -- météo et l'endroit de l'eau ; la prise ne paie qu'après un combat gagné, avec le plafond partagé de la récolte.
--- Éteint par défaut : drapeau ServerConfig.features.peche. Branchement : .claude/branchement/recolte.md.
+-- Éteint par défaut : drapeau ServerConfig.features.peche. Branchement : docs/reprise/branchement/recolte.md.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -16,6 +16,7 @@ local MaterialData = require(Shared.data.MaterialData)
 local Peche = require(Shared.logic.Peche)
 local PecheData = require(Shared.data.PecheData)
 local Progression = require(Shared.logic.Progression)
+local Region = require(Shared.logic.Region)
 local ProgressionData = require(Shared.data.ProgressionData)
 local Weather = require(Shared.logic.Weather)
 local DataService = require(script.Parent.Parent.persistence.DataService)
@@ -31,15 +32,16 @@ local REGION_ID = "val_d_aube"
 local TICK = 0.1 -- secondes entre deux pas de simulation
 local PUSH_EVERY = 0.25 -- secondes entre deux envois d'état pendant le combat
 local FISH_LEVEL = 10 -- niveau de référence de la rivière pour l'écart de niveau de l'expérience
-local ANGLES = { 0, 12, -12, 24, -24, 35, -35 } -- degrés autour du regard
 
-local region = PecheData.get(REGION_ID) :: PecheData.Region
+local home = PecheData.get(REGION_ID) :: PecheData.Region
 local rules = PecheData.rules
 local progression = Progression.new(ProgressionData.xp)
 local random = Random.new()
 local states: { [number]: Peche.State } = {}
 local pushedAt: { [number]: number } = {}
 local rods: { [number]: Model } = {}
+local castFrom: { [number]: Vector3 } = {}
+local waterLevel: { [number]: number } = {} -- niveau de l'eau du dernier lancer
 local started = false
 
 local function stateOf(player: Player): Peche.State
@@ -93,37 +95,27 @@ local function finishState(player: Player, phase: string)
 	push(player, { phase = phase })
 end
 
--- Eau dans l'axe du regard : le premier point d'eau, du plus proche au plus loin, en balayant un cône étroit.
-local function findWater(root: BasePart): (number?, number?, string?, number?)
-	local reader = GatherShared.reader()
-	local look = root.CFrame.LookVector
-	local base = math.atan2(look.X, look.Z)
-	for _, degrees in ANGLES do
-		local angle = base + math.rad(degrees)
-		local dx, dz = math.sin(angle), math.cos(angle)
-		local d = rules.castMin
-		while d <= rules.castMax do
-			local x, z = root.Position.X + dx * d, root.Position.Z + dz * d
-			local h, level, kind = reader.sample(x, z)
-			if level ~= nil and (kind == "riviere" or kind == "lac") then
-				return x, z, kind, level - h
-			end
-			d += rules.castStep
-		end
-	end
-	return nil, nil, nil, nil
-end
-
 local function cast(player: Player, easy: boolean): { [string]: any }
 	local root = GatherShared.root(player)
 	if root == nil or DataService.get(player) == nil then
 		return { ok = false, reason = "mort" }
 	end
-	local x, z, kind, depth = findWater(root)
+	local look = root.CFrame.LookVector
+	local x, z, kind, depth = Peche.findWater(
+		GatherShared.reader(),
+		rules,
+		root.Position.X,
+		root.Position.Z,
+		look.X,
+		look.Z
+	)
 	if x == nil or z == nil or kind == nil or depth == nil then
 		return { ok = false, reason = "pas_d_eau" }
 	end
 	local now = os.clock()
+	-- Hors du Val, `regions` n'est rempli que drapeau allumé : sinon, les poissons du Val.
+	local here = Region.regionAt(x, z)
+	local region = if here ~= nil then PecheData.get(here) or home else home
 	local weather = Weather.at(region.weatherRegion, Workspace:GetServerTimeNow(), game.JobId)
 	local habitat = Peche.habitat(kind, depth)
 	local list = Peche.weights(region, GatherShared.hour(), weather.state, habitat)
@@ -140,6 +132,8 @@ local function cast(player: Player, easy: boolean): { [string]: any }
 	if not ok then
 		return { ok = false, reason = why }
 	end
+	castFrom[player.UserId] = root.Position
+	waterLevel[player.UserId] = (region :: any).level or FISH_LEVEL
 	holdRod(player)
 	push(player, { phase = "attente" })
 	return { ok = true }
@@ -187,7 +181,7 @@ local function reward(player: Player, caught: Peche.Catch)
 		ledger,
 		now,
 		data.level,
-		FISH_LEVEL,
+		waterLevel[player.UserId] or FISH_LEVEL,
 		rules.xpMinutesPerCatch
 	)
 	if xp > 0 then
@@ -203,6 +197,22 @@ local function reward(player: Player, caught: Peche.Catch)
 	})
 end
 
+-- Un pas de combat, et sa fin s'il y en a une : la prise paie, la casse et la fuite sont annoncées. Tout ce qui
+-- simule le combat passe par ici, sinon la fin se perd et l'écran reste bloqué.
+local function advance(player: Player, state: Peche.State, now: number): string
+	local result = Peche.step(rules, state, now)
+	if result == "prise" then
+		local caught = Peche.landed(rules, state)
+		dropRod(player)
+		if caught ~= nil then
+			reward(player, caught)
+		end
+	elseif result == "casse" or result == "echappe" then
+		finishState(player, result)
+	end
+	return result
+end
+
 local function tick()
 	local now = os.clock()
 	for _, player in Players:GetPlayers() do
@@ -210,7 +220,13 @@ local function tick()
 		if state == nil or state.phase == "idle" then
 			continue
 		end
-		if not GatherShared.alive(player) then
+		local root = GatherShared.root(player)
+		local from: Vector3? = castFrom[player.UserId]
+		if
+			not GatherShared.alive(player)
+			or root == nil
+			or (from ~= nil and (root.Position - from).Magnitude > rules.moveMax)
+		then
 			finishState(player, "echappe")
 			continue
 		end
@@ -222,15 +238,8 @@ local function tick()
 				finishState(player, "echappee")
 			end
 		elseif state.phase == "fight" then
-			local result = Peche.step(rules, state, now)
-			if result == "prise" then
-				local caught = Peche.landed(rules, state)
-				dropRod(player)
-				if caught ~= nil then
-					reward(player, caught)
-				end
-			elseif result == "casse" or result == "echappe" then
-				finishState(player, result)
+			if advance(player, state, now) ~= "combat" then
+				continue
 			elseif now - (pushedAt[player.UserId] or 0) >= PUSH_EVERY then
 				pushedAt[player.UserId] = now
 				push(player, { phase = "combat", tension = state.tension, fatigue = state.fatigue })
@@ -250,8 +259,9 @@ function PecheService.start()
 		local state = stateOf(player)
 		if state.phase == "fight" then
 			-- Le temps écoulé est simulé avec l'ancien appui avant de prendre le nouveau.
-			Peche.step(rules, state, os.clock())
-			Peche.setReeling(state, on)
+			if advance(player, state, os.clock()) == "combat" then
+				Peche.setReeling(state, on)
+			end
 		end
 		return { ok = true }
 	end)
@@ -263,6 +273,8 @@ function PecheService.start()
 		dropRod(player)
 		states[player.UserId] = nil
 		pushedAt[player.UserId] = nil
+		castFrom[player.UserId] = nil
+		waterLevel[player.UserId] = nil
 		GatherShared.forget(player)
 	end)
 	task.spawn(function()

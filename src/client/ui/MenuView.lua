@@ -12,6 +12,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local SafeInsets = require(ReplicatedStorage:WaitForChild("Shared").logic.SafeInsets)
 local Strings = require(ReplicatedStorage:WaitForChild("Shared").data.Strings)
+local ServerConfig = require(ReplicatedStorage:WaitForChild("Shared").data.ServerConfig)
 
 local MenuView = {}
 
@@ -493,8 +494,25 @@ function MenuView.create(gui: ScreenGui, onPlay: () -> (), onQuality: (low: bool
 	shakeButton.LayoutOrder = 4
 	flex(shakeButton, 48)
 	showShake()
+	-- Drapeau `ressentiCombat` : la vibration se coupe ici.
+	if (ServerConfig.features :: any).ressentiCombat == true then
+		local vibrationButton: TextButton
+		local function showVibration()
+			local caption = vibrationButton:FindFirstChild("Caption") :: TextLabel
+			local on = player:GetAttribute("Vibration") ~= false
+			caption.Text = string.format("%s : %s", "Vibration", if on then TEXT.yes else TEXT.no)
+		end
+		vibrationButton = textButton(options, "", 26, function()
+			player:SetAttribute("Vibration", player:GetAttribute("Vibration") == false)
+			showVibration()
+		end)
+		vibrationButton.Size = UDim2.fromOffset(rowWidth, 48)
+		vibrationButton.LayoutOrder = 5
+		flex(vibrationButton, 48)
+		showVibration()
+	end
 	local optionsBack = textButton(options, TEXT.back, 28, back)
-	optionsBack.LayoutOrder = 5
+	optionsBack.LayoutOrder = 6
 	flex(optionsBack, 50)
 
 	local body = label(credits, TEXT.creditsBody, 22, Theme.titleScreen.cream)

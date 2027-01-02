@@ -19,6 +19,10 @@ local AudioAssets = require(Shared.data.AudioAssets)
 local AudioEvents = require(Shared.logic.AudioEvents)
 local SfxData = require(Shared.data.SfxData)
 local Wind = require(Shared.logic.Wind)
+local AmbianceRegions = require(Shared.logic.AmbianceRegions)
+local AmbianceRegionsData = require(Shared.data.AmbianceRegionsData)
+local AmbianceRegionsSense = require(script.Parent.AmbianceRegionsSense)
+local SonMixage = require(script.Parent.SonMixage)
 
 local AudioBaladeController = {}
 
@@ -129,7 +133,7 @@ local function ringBell(from: Vector3)
 	if region then
 		player.PlaybackRegion = NumberRange.new(region.from, region.to)
 	end
-	player.Volume = AudioAmbianceData.bell.volume * effectsVolume()
+	player.Volume = AudioAmbianceData.bell.volume * effectsVolume() * SonMixage.factor("ambience")
 	player.Parent = attachment
 	wire(player, emitter)
 	player.Ended:Once(function()
@@ -163,9 +167,31 @@ local function loop()
 				gust = gust,
 			}, mobile)
 		end
-		local effects = effectsVolume()
+		local goals = targets
+		if AmbianceRegionsSense.enabled() or SonMixage.enabled() then
+			-- Drapeau `ambianceRegions` : vent et grillons suivent la région ; moins de boucles en même temps.
+			local place = AmbianceRegionsSense.read()
+			local weather = AmbianceRegionsSense.weather()
+			local context = {
+				region = place.region,
+				town = place.town,
+				night = AudioAmbiance.isNight(Lighting.ClockTime),
+				weather = weather,
+				combat = place.combat,
+				indoors = place.indoors,
+				dungeon = place.dungeon,
+			}
+			local scaled: { [string]: number } = {}
+			for name, level in targets do
+				scaled[name] = level * AmbianceRegions.baladeGain(context, name)
+			end
+			local max = AmbianceRegionsData.maxLayers
+			goals = AudioAmbiance.budget(scaled, if mobile then max.mobile else max.pc)
+		end
+		local effects = effectsVolume() * SonMixage.factor("ambience") * SonMixage.duck()
+		local count = 0
 		for name, layer in layers do
-			layer.level = AudioAmbiance.fade(layer.level, targets[name] or 0, TICK)
+			layer.level = AudioAmbiance.fade(layer.level, goals[name] or 0, TICK)
 			local volume = layer.level * AudioAmbianceData.layers[name].volume * effects
 			layer.player.Volume = volume
 			local audible = volume > MIN_VOLUME
@@ -174,7 +200,9 @@ local function loop()
 			elseif not audible and layer.player.IsPlaying then
 				layer.player:Stop()
 			end
+			count += if audible then 1 else 0
 		end
+		SonMixage.report("balade", count)
 		local clock = Lighting.ClockTime
 		if part and AudioAmbiance.bellHour(lastClock, clock) then
 			ringBell(part.Position)
@@ -252,7 +280,7 @@ function AudioBaladeController.event(name: string, position: Vector3?)
 		local entry = SfxData.sounds[resolved.sound]
 		asset = if entry then entry.asset else nil
 	end
-	local volume = resolved.volume * effectsVolume()
+	local volume = resolved.volume * effectsVolume() * SonMixage.factor("effects")
 	if asset == nil or volume <= MIN_VOLUME then
 		return
 	end

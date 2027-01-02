@@ -19,6 +19,7 @@ local VfxRules = require(Shared.logic.VfxRules)
 local ProgressionService = require(script.Parent.ProgressionService)
 local VfxService = require(script.Parent.VfxService)
 local DataService = require(script.Parent.Parent.persistence.DataService)
+local SuccesEnvois = require(script.Parent.SuccesEnvois)
 
 export type Foe = {
 	-- Identité stable du monstre (sert à suivre les effets dans la durée).
@@ -241,6 +242,16 @@ function CombatService.hitPlayer(
 	end
 	fraction *= multiplier * (1 - ProgressionService.destinyBonus(player, "defense"))
 	fraction *= 1 - CombatService.armorOf(player)
+	fraction *= 1 - (tonumber(player:GetAttribute("RepasEndurance")) or 0)
+	-- Arbre de la marque : Endurance des nœuds, et défaut de certaines clefs (ArbreEffets).
+	fraction *= 1 - (tonumber(player:GetAttribute("ArbreEndurance")) or 0)
+	fraction *= 1 + (tonumber(player:GetAttribute("ArbreSubis")) or 0)
+	-- Éveil (drapeau `eveil`) : coups des monstres seulement, avec une arme du groupe en main.
+	local character = humanoid.Parent
+	if character and not (options and options.attacker) then
+		local held = tostring(character:GetAttribute("WeaponCategory"))
+		fraction *= 1 - (tonumber(player:GetAttribute("EveilGarde_" .. held)) or 0)
+	end
 	local effects = CombatService.effectsOf(player)
 	local now = os.clock()
 	local pool = CombatService.healthPool(player)
@@ -274,7 +285,9 @@ function CombatService.hitPlayer(
 		event = "block"
 	end
 	armorVfx(humanoid, event)
-	return math.max(0, before - humanoid.Health)
+	local lost = math.max(0, before - humanoid.Health)
+	pcall(SuccesEnvois.subi, player, lost / humanoid.MaxHealth * pool, source, attacker)
+	return lost
 end
 
 Players.PlayerRemoving:Connect(function(player: Player)

@@ -17,7 +17,7 @@ lines = ["--!strict",
          "SfxCustom.sounds = {} :: { [string]: Sound }", ""]
 for name in sorted(ids):
     if name in manifest:
-        lines.append(f'SfxCustom.sounds["{name}"] = {{ asset = "rbxassetid://{int(ids[name])}", name = "{name}", creator = "RobloxForge" }}')
+        lines.append(f'SfxCustom.sounds["{name}"] = {{ asset = "rbxassetid://{int(str(ids[name]).removeprefix("rbxassetid://"))}", name = "{name}", creator = "RobloxForge" }}')
 lines += ["", "SfxCustom.catalog = {"]
 for name in sorted(manifest):
     lines.append(f'\t["{name}"] = {manifest[name]["duration"]},')

@@ -1,0 +1,25 @@
+{
+"poses": [
+"tronc_petrifie_a 4599.2 8887.0 177.4 y=545.30 sol=garder cle=lieu_terres_de_braise_1_0",
+"banc_pierre 4591.9 8871.6 327.4 y=545.12 sol=garder cle=lieu_terres_de_braise_1_1",
+"banc_pierre 8946.3 44.9 52.4 y=476.66 sol=garder cle=lieu_terres_de_braise_2_0",
+"rocher_basalte_bloc 8937.3 63.2 232.4 y=477.65 sol=garder cle=lieu_terres_de_braise_2_1",
+"mur_eboule 12063.3 448.8 160.5 y=235.82 sol=garder cle=lieu_terres_de_braise_3_0",
+"brasero 12067.7 436.6 160.5 y=238.04 sol=garder cle=lieu_terres_de_braise_3_1",
+"obsidienne_dalle 13434.1 230.8 12.9 y=280.86 sol=garder cle=lieu_terres_de_braise_4_0",
+"epee_plantee_a 13447.8 250.3 12.9 y=280.57 sol=garder cle=lieu_terres_de_braise_4_1",
+"fumerolle_double 5777.0 8690.0 270.1 y=315.39 sol=garder cle=lieu_terres_de_braise_5_0",
+"couchage_feutre 5762.0 8705.0 330.1 y=315.71 sol=garder cle=lieu_terres_de_braise_5_1",
+"couchage_feutre 18597.8 6990.6 254.5 y=44.79 sol=garder cle=lieu_terres_de_braise_6_0",
+"couchage_feutre 18607.0 6987.1 224.5 y=44.34 sol=garder cle=lieu_terres_de_braise_6_1",
+"couchage_feutre 18610.6 6978.0 194.5 y=43.22 sol=garder cle=lieu_terres_de_braise_6_2"
+],
+"reperes": [
+"terres_de_braise_1 vue vue 4600 545.3 8870",
+"terres_de_braise_2 vue vue 8940 476.7 40",
+"terres_de_braise_3 ruine ruine 12070 235.8 430",
+"terres_de_braise_4 tombe tombe 13450 280.9 260",
+"terres_de_braise_5 campement campement 5760 315.4 8690",
+"terres_de_braise_6 campement campement 18600 44.8 6980"
+]
+}

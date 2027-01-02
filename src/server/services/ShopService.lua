@@ -11,10 +11,12 @@ local Bestiary = require(Shared.data.Bestiary)
 local ConsumableData = require(Shared.data.ConsumableData)
 local ContinentData = require(Shared.data.ContinentData)
 local CraftingData = require(Shared.data.CraftingData)
+local DataSchema = require(Shared.logic.DataSchema)
 local EquipmentData = require(Shared.data.EquipmentData)
 local MaterialData = require(Shared.data.MaterialData)
 local NpcData = require(Shared.data.NpcData)
 local Shop = require(Shared.logic.Shop)
+local ServerConfig = require(Shared.data.ServerConfig)
 local ShopData = require(Shared.data.ShopData)
 local Spawning = require(Shared.logic.Spawning)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
@@ -26,6 +28,7 @@ local GameEvents = require(script.Parent.GameEvents)
 local NpcService = require(script.Parent.NpcService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local TradeGel = require(script.Parent.TradeGel)
 
 local ShopService = {}
 
@@ -73,7 +76,15 @@ local function merchant(npcId: string): any?
 end
 
 local function offersOf(npc: any, day: number, playerLevel: number?): { Shop.Offer }
-	return Shop.offers(context, npc.id, npc.name, levelOf(npc), day, playerLevel)
+	local offers = Shop.offers(context, npc.id, npc.name, levelOf(npc), day, playerLevel)
+	-- Fêtes de saison : remise des marchands (bonus « price » de SeasonEventData). La boutique ne rachète rien.
+	if (ServerConfig.features :: any).fetesSaison == true then
+		local FetesVie = (require :: any)(Shared.logic.FetesVie)
+		for _, offer in offers do
+			offer.price = FetesVie.prix(offer.price, os.time())
+		end
+	end
+	return offers
 end
 
 local function view(player: Player, npc: any, now: number): { [string]: any }?
@@ -146,9 +157,21 @@ local function buy(player: Player, npcId: string, offerId: string, count: number
 	if data.ecus < total then
 		return reply(player, npc, false, "not_enough_ecus")
 	end
+	if data.ecus - TradeGel.frozenEcus(player) < total then
+		return reply(player, npc, false, "in_trade")
+	end
+	-- Un achat payé ne doit jamais être rogné par le plafond d'une pile.
+	local stack = if offer.kind == "consumable"
+		then data.consumables
+		elseif offer.kind == "material" then data.materials
+		else nil
+	if stack and (stack[offer.ref] or 0) + count > DataSchema.LIMITS.counter then
+		return reply(player, npc, false, "inventory_full")
+	end
 	-- Livraison d'abord (le sac peut être plein), paiement ensuite.
 	if offer.kind == "consumable" then
-		data.consumables[offer.ref] = (data.consumables[offer.ref] or 0) + count
+		data.consumables[offer.ref] =
+			math.min(DataSchema.LIMITS.counter, (data.consumables[offer.ref] or 0) + count)
 	elseif offer.kind == "material" then
 		if not ForgeService.addMaterial(player, offer.ref, count) then
 			return reply(player, npc, false, "unknown_item")

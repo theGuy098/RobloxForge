@@ -18,6 +18,7 @@ local OuvertureScene = require(Shared.logic.OuvertureScene)
 local Data = require(Shared.data.OuvertureData)
 local Strings = require(Shared.data.Strings)
 local OuvertureEcran = require(script.Parent.Parent.ui.OuvertureEcran)
+local PageManager = require(script.Parent.Parent.ui.PageManager)
 local CielFenduController = require(script.Parent.CielFenduController)
 local OuvertureDecor = require(script.Parent.OuvertureDecor)
 local QualityController = require(script.Parent.QualitySafe)
@@ -187,11 +188,27 @@ local function creerHote(): any
 			player:SetAttribute("CinematicPlaying", nil)
 		end)
 
+		-- Combat, pages, roues, raccourcis et boutons du doigt : rien ne répond pendant la scène.
+		PageManager.lock("ouverture")
+		defaire(function()
+			PageManager.unlock("ouverture")
+		end)
+
 		local masques: { ScreenGui } = {}
+		local veilles: { RBXScriptConnection } = {}
 		local function masquer(child: Instance)
 			if child:IsA("ScreenGui") and not KEPT[child.Name] and child.Enabled then
 				child.Enabled = false
 				table.insert(masques, child)
+				-- Certains panneaux se rallument seuls à chaque image ou à chaque avis : ils restent éteints.
+				table.insert(
+					veilles,
+					child:GetPropertyChangedSignal("Enabled"):Connect(function()
+						if child.Enabled then
+							child.Enabled = false
+						end
+					end)
+				)
 			end
 		end
 		for _, child in gui:GetChildren() do
@@ -200,6 +217,9 @@ local function creerHote(): any
 		local ajout = gui.ChildAdded:Connect(masquer)
 		defaire(function()
 			ajout:Disconnect()
+			for _, veille in veilles do
+				veille:Disconnect()
+			end
 			for _, masque in masques do
 				masque.Enabled = true
 			end

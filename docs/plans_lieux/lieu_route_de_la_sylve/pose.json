@@ -1,0 +1,30 @@
+{
+"poses": [
+"foyer_marmite -344.9 -4889.8 248.6 y=100.41 sol=garder cle=lieu_r57_0",
+"couchage_feutre -344.8 -4879.0 318.6 y=100.34 sol=garder cle=lieu_r57_1",
+"couchage_feutre -338.5 -4898.0 168.6 y=100.49 sol=garder cle=lieu_r57_2",
+"abri_voyageur -330.0 -4884.0 248.6 y=100.18 sol=garder cle=lieu_r57_3",
+"tas_de_bois -329.0 -4902.9 338.6 y=100.60 sol=garder cle=lieu_r57_4",
+"menhir_grave -306.6 -5600.2 69.6 y=81.72 sol=garder cle=lieu_r58_0",
+"banc_bois -307.8 -5611.3 109.6 y=79.47 sol=garder cle=lieu_r58_1",
+"champi_petit_amas -317.1 -5589.2 69.6 y=82.41 sol=garder cle=lieu_r58_2",
+"cabane_trappeur_a -262.8 -6902.1 151.1 y=81.51 sol=garder cle=lieu_r59_0",
+"tas_de_bois -275.6 -6916.1 241.1 y=77.85 sol=garder cle=lieu_r59_1",
+"souche_fendue -243.6 -6899.6 151.1 y=81.16 sol=garder cle=lieu_r59_2",
+"cercle_fees_pierres -542.4 -7575.0 312.1 y=71.59 sol=garder cle=lieu_r60_0",
+"lanterne_pierre -550.5 -7540.7 312.1 y=66.44 sol=garder cle=lieu_r60_1",
+"arche_brisee -1418.0 -8614.8 298.4 y=91.22 sol=garder cle=lieu_r61_0",
+"coffre_ferre -1431.7 -8610.8 298.4 y=90.20 sol=garder cle=lieu_r61_1",
+"champi_petit_amas -1409.6 -8590.9 298.4 y=91.55 sol=garder cle=lieu_r61_2",
+"cercle_fees_champignons -1597.5 -9284.7 90.8 y=49.23 sol=garder cle=lieu_r62_0",
+"banc_bois -1579.8 -9306.9 120.8 y=50.06 sol=garder cle=lieu_r62_1"
+],
+"reperes": [
+"r57 campement feu -345 100.4 -4890",
+"r58 pierre vue -303 81.7 -5599",
+"r59 ferme habitant -254 81.5 -6918",
+"r60 sanctuaire récolte -565 71.6 -7554",
+"r61 ruine coffre -1430 91.2 -8608",
+"r62 champignons récolte -1577 49.2 -9285"
+]
+}

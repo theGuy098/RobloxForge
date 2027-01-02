@@ -7,7 +7,8 @@
 --
 -- Source de vérité : SettingsModel. Chaque changement passe par le modèle (une valeur invalide est
 -- refusée), puis est appliqué aux contrôleurs existants et gardé en attributs du joueur pour la session.
--- Aucune écriture serveur : l'étape de sauvegarde « settings » du profil n'est pas encore appelée.
+-- Avec le drapeau « reglagesSauves », `start` reprend les réglages du profil et renvoie les changements au
+-- serveur (ReglagesService). Sans lui, aucune écriture serveur.
 --
 -- Toutes les cibles tactiles font au moins Theme.touchSize pixels. Chaque appel à un contrôleur est
 -- protégé par pcall : un réglage qui échoue ne doit jamais fermer ni bloquer le panneau.
@@ -20,10 +21,12 @@ local Accessibility = require(Shared.logic.Accessibility)
 local AccessibilityData = require(Shared.data.AccessibilityData)
 local AudioMix = require(Shared.logic.AudioMix)
 local Locale = require(Shared.logic.Locale)
+local ServerConfig = require(Shared.data.ServerConfig)
 local SettingsModel = require(Shared.logic.SettingsModel)
 local Strings = require(Shared.data.Strings)
 local AudioMixController = require(script.Parent.Parent.controllers.AudioMixController)
 local LanguageController = require(script.Parent.Parent.controllers.LanguageController)
+local RemoteClient = require(script.Parent.Parent.controllers.RemoteClient)
 local QualityController = require(script.Parent.Parent.controllers.QualityController)
 local PageManager = require(script.Parent.PageManager)
 local Theme = require(script.Parent.Theme)
@@ -35,6 +38,13 @@ local CAPTURE = "settings"
 -- Attributs du joueur gardant le choix de qualité et la langue pendant la session.
 local QUALITY_ATTRIBUTE = "QualiteChoix"
 local LANGUAGE_ATTRIBUTE = "Language"
+-- Anciens curseurs (menu d'arrivée) : pour ces deux groupes, ils portent la dernière valeur choisie.
+local LEGACY_VOLUMES: { [string]: string } = { music = "VolumeMusique", effects = "VolumeEffets" }
+
+-- Sauvegarde : envoi après ce calme (secondes), et redemande tant que le profil n'est pas chargé.
+local SEND_DELAY = 2
+local LOAD_RETRY_SECONDS = 3
+local LOAD_TRIES = 20
 
 -- Clés de traduction des libellés (voir Strings.lua). Une valeur absente de la table garde son identifiant.
 local VOLUME_KEYS: { [string]: string } = {
@@ -85,6 +95,11 @@ local isOpen = false
 -- Déclarée ici : les rangées appellent render après un changement, et render est défini plus bas.
 local render: () -> () = function() end
 
+local syncStarted = false
+-- Réglages connus du serveur ; nil tant que le profil n'a pas répondu (on n'envoie alors rien).
+local known: any = nil
+local sendToken = 0
+
 -- Exécute une action en la protégeant : une erreur est signalée, sans interrompre le panneau.
 local function safely(what: string, action: () -> ())
 	-- Cast : une fonction sans retour fait lever à l'analyseur un écart de nombre de valeurs avec pcall.
@@ -123,6 +138,10 @@ local function readModel(): any
 	end
 	for _, group in AudioMix.groups do
 		raw.volumes[group] = AudioMixController.getVolume(group)
+		local legacy = LEGACY_VOLUMES[group]
+		if syncStarted and legacy ~= nil and player:GetAttribute(legacy) ~= nil then
+			raw.volumes[group] = player:GetAttribute(legacy)
+		end
 	end
 	raw.quality = player:GetAttribute(QUALITY_ATTRIBUTE)
 	raw.language = LanguageController.getLanguage()
@@ -268,6 +287,106 @@ local function setLanguage(code: string)
 		LanguageController.setLanguage(stored)
 		Players.LocalPlayer:SetAttribute(LANGUAGE_ATTRIBUTE, stored)
 	end)
+end
+
+-- Envoie les réglages s'ils diffèrent de ceux du serveur.
+local function send()
+	if known == nil then
+		return
+	end
+	local now = readModel()
+	if SettingsModel.equals(now, known) then
+		return
+	end
+	if RemoteClient.fire("ReglagesEnvoyer", SettingsModel.serialize(now)) then
+		known = now
+	end
+end
+
+local function sendLater()
+	sendToken += 1
+	local mine = sendToken
+	task.delay(SEND_DELAY, function()
+		if mine == sendToken then
+			send()
+		end
+	end)
+end
+
+-- Pose les réglages du profil, sauf ceux que le joueur a changés depuis `baseline`.
+local function applySaved(baseline: any, saved: any)
+	local current = readModel()
+	local merged = SettingsModel.merge(current, baseline, saved)
+	model = current
+	for option, value in merged.accessibility do
+		if value ~= current.accessibility[option] then
+			setAccessibility(option, value)
+		end
+	end
+	for group, value in merged.volumes do
+		if value ~= current.volumes[group] then
+			safely("volume " .. group, function()
+				AudioMixController.setVolume(group, value)
+			end)
+		end
+	end
+	if merged.quality ~= current.quality then
+		setQuality(merged.quality)
+	end
+	if merged.language ~= current.language then
+		setLanguage(merged.language)
+	end
+	model = readModel()
+	if isOpen then
+		render()
+	end
+end
+
+local function load(baseline: any)
+	for _ = 1, LOAD_TRIES do
+		local ok, reply = RemoteClient.invoke("ReglagesLire")
+		if ok and type(reply) == "table" and reply.pret == true then
+			if reply.saved == true then
+				local saved = SettingsModel.deserialize(reply.settings)
+				applySaved(baseline, saved)
+				known = saved
+			else
+				known = baseline
+			end
+			send()
+			return
+		end
+		task.wait(LOAD_RETRY_SECONDS)
+	end
+end
+
+-- Appelé au démarrage du client. Sans effet sans le drapeau « reglagesSauves ».
+function SettingsScreen.start()
+	if syncStarted or (ServerConfig.features :: any).reglagesSauves ~= true then
+		return
+	end
+	syncStarted = true
+	local player = Players.LocalPlayer
+	-- Valeurs d'un nouvel arrivant : ce qui s'en écarte a été choisi par le joueur pendant le chargement.
+	local baseline =
+		SettingsModel.setLanguage(SettingsModel.defaults(), LanguageController.getLanguage())
+
+	-- Les réglages changent aussi hors de ce panneau (menu, page unique) : on suit les attributs.
+	local watched = { QUALITY_ATTRIBUTE, LANGUAGE_ATTRIBUTE }
+	for option in AccessibilityData.defaults do
+		table.insert(watched, Accessibility.attributeName(option) :: string)
+	end
+	for _, group in AudioMix.groups do
+		table.insert(watched, AudioMix.attributeName(group) :: string)
+	end
+	for _, legacy in LEGACY_VOLUMES do
+		table.insert(watched, legacy)
+	end
+	for _, name in watched do
+		player:GetAttributeChangedSignal(name):Connect(sendLater)
+	end
+
+	task.spawn(load, baseline)
 end
 
 -- Ligne de volume : nom, « - », pourcentage, « + ».
@@ -445,6 +564,7 @@ function SettingsScreen.close()
 	if screen ~= nil then
 		screen.Enabled = false
 	end
+	send()
 end
 
 -- Ouvre le panneau s'il est fermé, le ferme sinon.

@@ -11,6 +11,7 @@ local Chantier = require(Shared.logic.Chantier)
 local Region = require(Shared.logic.Region)
 local AuditLog = require(script.Parent.AuditLog)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local TradeGel = require(script.Parent.TradeGel)
 
 export type Deps = {
 	-- L'état du monde (WorldStateService ou un équivalent).
@@ -109,29 +110,28 @@ function ChantierService.give(
 		return { ok = false, reason = reason }
 	end
 	local injected = deps :: Deps
-	local source: string? = nil
-	for _, entry in chantier.needs do
-		if entry.key == needKey then
-			source = entry.source
-		end
-	end
-	local bag = if source ~= nil then injected.bag(player, source) else nil
-	if bag == nil then
-		return { ok = false, reason = "unknown" }
-	end
-	local gift, why = Chantier.planGift(
-		chantierId,
-		needKey,
-		itemId,
-		amount,
-		bag,
-		ChantierService.progress(chantierId)
-	)
+	local inTrade = false
+	local gift, why = Chantier.donate(chantierId, needKey, itemId, amount, {
+		bag = function(source: string)
+			return injected.bag(player, source)
+		end,
+		take = function(source: string, ops: { any }): boolean
+			-- Ce qui est proposé à un échange ne part pas au chantier.
+			local kind = if source == "consumables" then "consumable" else "material"
+			local held = TradeGel.frozenQuantity(player, `{kind}:{itemId}`)
+			local bag = injected.bag(player, source)
+			if held > 0 and (bag == nil or (bag[itemId] or 0) - held < ops[1].amount) then
+				inTrade = true
+				return false
+			end
+			return injected.take(player, source, ops)
+		end,
+		read = function(key: string): number
+			return injected.world.total("chantiers", Chantier.counterKey(chantierId, key))
+		end,
+	})
 	if gift == nil then
-		return { ok = false, reason = why }
-	end
-	if not injected.take(player, gift.source, gift.ops) then
-		return { ok = false, reason = "not_enough" }
+		return { ok = false, reason = if inTrade then "in_trade" else why }
 	end
 	record(player, chantierId, needKey, gift)
 	return { ok = true, accepted = gift.accepted }
@@ -201,6 +201,33 @@ function ChantierService.info(_player: Player, chantierId: string): any
 	}
 end
 
+-- Ce que l'écran montre à ce joueur seulement : ouvert ou non, sur place, caisse, dons possibles.
+function ChantierService.mine(player: Player, chantierId: string): any
+	local injected = deps
+	local chantier = Chantier.get(chantierId)
+	if injected == nil or chantier == nil then
+		return nil
+	end
+	local position = positionOf(injected, player)
+	local town = if position ~= nil then Region.townAt(position.X, position.Z) else nil
+	local open = not chantier.lockedByStory
+	if injected.isOpen ~= nil then
+		open = injected.isOpen(player, chantierId)
+	end
+	local bags = {}
+	for _, source in { "materials", "consumables" } do
+		bags[source] = injected.bag(player, source) or {}
+	end
+	local crate = carried[player]
+	return {
+		open = open,
+		here = near(position, chantier.x, chantier.z, ChantierData.REACH),
+		crate = crate ~= nil and crate.chantier == chantierId,
+		canTake = town ~= nil and Chantier.transportUnits(town.x, town.z, chantierId) >= 1,
+		offers = Chantier.offers(chantierId, ChantierService.progress(chantierId), bags),
+	}
+end
+
 function ChantierService.start(injected: Deps?)
 	if deps ~= nil or injected == nil then
 		return -- sans accès au sac ni à l'état du monde, le service reste éteint
@@ -216,6 +243,7 @@ function ChantierService.start(injected: Deps?)
 		local result = table.clone(cached[id])
 		if result.ok then
 			result.progress = ChantierService.progress(id)
+			result.mine = ChantierService.mine(player, id)
 		end
 		return result
 	end)

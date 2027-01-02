@@ -1,0 +1,3365 @@
+{
+ "version": 1,
+ "domaine": "mobilier_services",
+ "unite": "1 unité = 1 stud, Z haut, face avant (côté joueur) vers -Y (GLB : Y haut, avant vers +Z), pivot au sol au milieu du meuble.",
+ "angles": "degres",
+ "rotation": "rot_z tourne autour de la verticale ; pente tourne ensuite autour de l'axe X local de la boîte.",
+ "couleurs": "Couleur vue = couleur de la pièce x couleur de sommet (COLOR_0, sRGB direct). `teintes` : base, chaud (sud, désert, braise), froid (nord, neige).",
+ "pieces": "Glow en Neon ; Water en Glass, transparence 0,35, sans collision.",
+ "modeles": [
+  {
+   "nom": "coffre_de_ville",
+   "type": "meuble de service",
+   "service": "coffre",
+   "fichier": "coffre_de_ville.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2085,
+    "Stone": 88,
+    "Wood": 733,
+    "Metal": 1220,
+    "Cloth": 44
+   },
+   "taille": [
+    8.0,
+    4.35,
+    9.17
+   ],
+   "emprise": {
+    "min": [
+     -4.0,
+     -2.1,
+     -0.0
+    ],
+    "max": [
+     4.0,
+     2.25,
+     9.17
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     221,
+     214,
+     196
+    ],
+    "Wood": [
+     159,
+     115,
+     75
+    ],
+    "Metal": [
+     246,
+     192,
+     109
+    ],
+    "Cloth": [
+     59,
+     93,
+     156
+    ]
+   },
+   "couleurs_moyennes": {
+    "Stone": [
+     177,
+     168,
+     150
+    ],
+    "Wood": [
+     105,
+     58,
+     41
+    ],
+    "Metal": [
+     143,
+     120,
+     73
+    ],
+    "Cloth": [
+     51,
+     81,
+     138
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Stone": [
+      221,
+      214,
+      196
+     ],
+     "Wood": [
+      159,
+      115,
+      75
+     ],
+     "Metal": [
+      246,
+      192,
+      109
+     ],
+     "Cloth": [
+      59,
+      93,
+      156
+     ]
+    },
+    "chaud": {
+     "Stone": [
+      239,
+      201,
+      153
+     ],
+     "Wood": [
+      178,
+      108,
+      60
+     ],
+     "Metal": [
+      246,
+      192,
+      109
+     ],
+     "Cloth": [
+      59,
+      86,
+      122
+     ]
+    },
+    "froid": {
+     "Stone": [
+      172,
+      180,
+      184
+     ],
+     "Wood": [
+      127,
+      94,
+      66
+     ],
+     "Metal": [
+      246,
+      192,
+      109
+     ],
+     "Cloth": [
+      52,
+      87,
+      156
+     ]
+    }
+   },
+   "matieres": {
+    "Stone": "Limestone",
+    "Wood": "Wood",
+    "Metal": "Metal",
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Stone": "RF_pierre_lisse",
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Grand coffre bombé sur socle, abrité ; clé d'or au fronton. Le joueur se tient devant (-Y).",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "taille": [
+      7.4,
+      4.2,
+      0.76
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.2
+     ],
+     "taille": [
+      5.3,
+      2.7,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.25,
+      1.45,
+      4.2
+     ],
+     "taille": [
+      0.5,
+      0.5,
+      7.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.25,
+      1.45,
+      4.2
+     ],
+     "taille": [
+      0.5,
+      0.5,
+      7.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "joueur": [
+     0.0,
+     -3.6,
+     0.0
+    ],
+    "invite": [
+     0.0,
+     -1.6,
+     2.6
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "coffre_de_ville_LOD1.glb",
+     "triangles": 935,
+     "pieces": 4
+    }
+   ],
+   "etiquette": "CoffreVille"
+  },
+  {
+   "nom": "comptoir_marche",
+   "type": "meuble de service",
+   "service": "marche",
+   "fichier": "comptoir_marche.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2367,
+    "Wood": 960,
+    "Metal": 857,
+    "Stone": 48,
+    "Cloth": 479,
+    "Paper": 23
+   },
+   "taille": [
+    9.4,
+    6.36,
+    9.56
+   ],
+   "emprise": {
+    "min": [
+     -4.7,
+     -2.42,
+     -0.0
+    ],
+    "max": [
+     4.7,
+     3.94,
+     9.56
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     183,
+     134,
+     88
+    ],
+    "Metal": [
+     226,
+     178,
+     77
+    ],
+    "Stone": [
+     200,
+     184,
+     158
+    ],
+    "Cloth": [
+     240,
+     228,
+     199
+    ],
+    "Paper": [
+     207,
+     201,
+     177
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     97,
+     67,
+     45
+    ],
+    "Metal": [
+     185,
+     145,
+     62
+    ],
+    "Stone": [
+     156,
+     146,
+     128
+    ],
+    "Cloth": [
+     110,
+     128,
+     113
+    ],
+    "Paper": [
+     175,
+     170,
+     149
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      183,
+      134,
+      88
+     ],
+     "Metal": [
+      226,
+      178,
+      77
+     ],
+     "Stone": [
+      200,
+      184,
+      158
+     ],
+     "Cloth": [
+      240,
+      228,
+      199
+     ],
+     "Paper": [
+      207,
+      201,
+      177
+     ]
+    },
+    "chaud": {
+     "Wood": [
+      205,
+      126,
+      70
+     ],
+     "Metal": [
+      226,
+      178,
+      77
+     ],
+     "Stone": [
+      216,
+      173,
+      123
+     ],
+     "Cloth": [
+      240,
+      210,
+      155
+     ],
+     "Paper": [
+      207,
+      201,
+      177
+     ]
+    },
+    "froid": {
+     "Wood": [
+      146,
+      110,
+      77
+     ],
+     "Metal": [
+      226,
+      178,
+      77
+     ],
+     "Stone": [
+      156,
+      155,
+      149
+     ],
+     "Cloth": [
+      211,
+      214,
+      199
+     ],
+     "Paper": [
+      207,
+      201,
+      177
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Metal": "Metal",
+    "Stone": "Limestone",
+    "Cloth": "Fabric",
+    "Paper": "SmoothPlastic"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele",
+    "Stone": "RF_pierre_lisse",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Comptoir du marché : auvent rayé vert, grande balance d'or, registre, bourses. Marchand côté +Y.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      -0.1,
+      1.7
+     ],
+     "taille": [
+      8.4,
+      2.1,
+      3.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.05,
+      -1.0,
+      4.0
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -4.05,
+      1.8,
+      4.6
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      9.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.05,
+      -1.0,
+      4.0
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      8.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.05,
+      1.8,
+      4.6
+     ],
+     "taille": [
+      0.6,
+      0.6,
+      9.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "marchand": [
+     0.0,
+     2.2,
+     0.0
+    ],
+    "joueur": [
+     0.0,
+     -3.2,
+     0.0
+    ],
+    "invite": [
+     0.0,
+     -1.5,
+     3.4
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "comptoir_marche_LOD1.glb",
+     "triangles": 1059,
+     "pieces": 5
+    }
+   ],
+   "etiquette": "MarcheVille"
+  },
+  {
+   "nom": "tableau_primes",
+   "type": "meuble de service",
+   "service": "tableau",
+   "fichier": "tableau_primes.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1246,
+    "Wood": 272,
+    "Stone": 24,
+    "Metal": 485,
+    "Cloth": 150,
+    "Paper": 315
+   },
+   "taille": [
+    8.27,
+    2.56,
+    9.4
+   ],
+   "emprise": {
+    "min": [
+     -4.14,
+     -0.91,
+     -0.0
+    ],
+    "max": [
+     4.13,
+     1.66,
+     9.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     117,
+     82,
+     54
+    ],
+    "Stone": [
+     188,
+     180,
+     161
+    ],
+    "Metal": [
+     242,
+     198,
+     207
+    ],
+    "Cloth": [
+     177,
+     62,
+     51
+    ],
+    "Paper": [
+     218,
+     210,
+     183
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     81,
+     54,
+     38
+    ],
+    "Stone": [
+     162,
+     155,
+     139
+    ],
+    "Metal": [
+     118,
+     106,
+     84
+    ],
+    "Cloth": [
+     131,
+     45,
+     36
+    ],
+    "Paper": [
+     108,
+     76,
+     66
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      117,
+      82,
+      54
+     ],
+     "Stone": [
+      188,
+      180,
+      161
+     ],
+     "Metal": [
+      242,
+      198,
+      207
+     ],
+     "Cloth": [
+      177,
+      62,
+      51
+     ],
+     "Paper": [
+      218,
+      210,
+      183
+     ]
+    },
+    "chaud": {
+     "Wood": [
+      131,
+      77,
+      43
+     ],
+     "Stone": [
+      203,
+      169,
+      126
+     ],
+     "Metal": [
+      242,
+      198,
+      207
+     ],
+     "Cloth": [
+      177,
+      57,
+      40
+     ],
+     "Paper": [
+      218,
+      210,
+      183
+     ]
+    },
+    "froid": {
+     "Wood": [
+      94,
+      67,
+      48
+     ],
+     "Stone": [
+      147,
+      151,
+      151
+     ],
+     "Metal": [
+      242,
+      198,
+      207
+     ],
+     "Cloth": [
+      156,
+      58,
+      51
+     ],
+     "Paper": [
+      218,
+      210,
+      183
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Stone": "Limestone",
+    "Metal": "Metal",
+    "Cloth": "Fabric",
+    "Paper": "SmoothPlastic"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Stone": "RF_pierre_lisse",
+    "Metal": "RF_metal_martele",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Tableau des primes : planches sombres, drap rouge, épées croisées, avis à silhouette. Sans texte : le jeu pose les noms.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      4.2
+     ],
+     "taille": [
+      7.6,
+      0.8,
+      8.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "affiche": [
+     0.0,
+     -0.6,
+     4.4
+    ],
+    "joueur": [
+     0.0,
+     -4.0,
+     0.0
+    ],
+    "invite": [
+     0.0,
+     -1.0,
+     3.5
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "tableau_primes_LOD1.glb",
+     "triangles": 559,
+     "pieces": 5
+    }
+   ],
+   "etiquette": "TableauDesPrimes"
+  },
+  {
+   "nom": "guichet_guilde",
+   "type": "meuble de service",
+   "service": "guichet",
+   "fichier": "guichet_guilde.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1952,
+    "Stone": 294,
+    "Wood": 1033,
+    "Cloth": 88,
+    "Metal": 443,
+    "Paper": 70,
+    "Glow": 24
+   },
+   "taille": [
+    8.6,
+    5.47,
+    10.27
+   ],
+   "emprise": {
+    "min": [
+     -4.3,
+     -2.94,
+     -0.0
+    ],
+    "max": [
+     4.3,
+     2.53,
+     10.27
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     201,
+     193,
+     173
+    ],
+    "Wood": [
+     171,
+     129,
+     88
+    ],
+    "Cloth": [
+     226,
+     211,
+     183
+    ],
+    "Metal": [
+     232,
+     182,
+     85
+    ],
+    "Paper": [
+     235,
+     219,
+     186
+    ],
+    "Glow": [
+     231,
+     156,
+     73
+    ]
+   },
+   "couleurs_moyennes": {
+    "Stone": [
+     155,
+     147,
+     131
+    ],
+    "Wood": [
+     105,
+     63,
+     43
+    ],
+    "Cloth": [
+     97,
+     112,
+     139
+    ],
+    "Metal": [
+     154,
+     125,
+     63
+    ],
+    "Paper": [
+     186,
+     175,
+     149
+    ],
+    "Glow": [
+     212,
+     143,
+     66
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Stone": [
+      201,
+      193,
+      173
+     ],
+     "Wood": [
+      171,
+      129,
+      88
+     ],
+     "Cloth": [
+      226,
+      211,
+      183
+     ],
+     "Metal": [
+      232,
+      182,
+      85
+     ],
+     "Paper": [
+      235,
+      219,
+      186
+     ],
+     "Glow": [
+      231,
+      156,
+      73
+     ]
+    },
+    "chaud": {
+     "Stone": [
+      217,
+      181,
+      135
+     ],
+     "Wood": [
+      192,
+      121,
+      70
+     ],
+     "Cloth": [
+      226,
+      194,
+      143
+     ],
+     "Metal": [
+      232,
+      182,
+      85
+     ],
+     "Paper": [
+      235,
+      219,
+      186
+     ],
+     "Glow": [
+      231,
+      156,
+      73
+     ]
+    },
+    "froid": {
+     "Stone": [
+      157,
+      162,
+      163
+     ],
+     "Wood": [
+      137,
+      106,
+      77
+     ],
+     "Cloth": [
+      199,
+      198,
+      183
+     ],
+     "Metal": [
+      232,
+      182,
+      85
+     ],
+     "Paper": [
+      235,
+      219,
+      186
+     ],
+     "Glow": [
+      231,
+      156,
+      73
+     ]
+    }
+   },
+   "matieres": {
+    "Stone": "Limestone",
+    "Wood": "Wood",
+    "Cloth": "Fabric",
+    "Metal": "Metal",
+    "Paper": "SmoothPlastic",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Stone": "RF_pierre_lisse",
+    "Wood": "RF_bois",
+    "Cloth": "RF_tapis",
+    "Metal": "RF_metal_martele"
+   },
+   "notes": "Guichet de la Guilde : loge à toit, arche ouverte, grille d'or, étoile, bannières bleues, cloche. Employé côté +Y.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.1,
+      0.2
+     ],
+     "taille": [
+      7.6,
+      3.6,
+      0.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      -0.6,
+      2.0
+     ],
+     "taille": [
+      7.4,
+      2.2,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.3,
+      0.2,
+      4.2
+     ],
+     "taille": [
+      0.9,
+      3.0,
+      7.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.3,
+      0.2,
+      4.2
+     ],
+     "taille": [
+      0.9,
+      3.0,
+      7.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "employe": [
+     0.0,
+     1.0,
+     0.4
+    ],
+    "joueur": [
+     0.0,
+     -3.6,
+     0.0
+    ],
+    "invite": [
+     0.0,
+     -1.8,
+     3.8
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      0.03,
+      7.14
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 18,
+     "intensite": 1.1
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "guichet_guilde_LOD1.glb",
+     "triangles": 878,
+     "pieces": 5
+    }
+   ],
+   "etiquette": "GuichetGuilde"
+  },
+  {
+   "nom": "poste_passeur",
+   "type": "meuble de service",
+   "service": "passeur",
+   "fichier": "poste_passeur.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1986,
+    "Wood": 631,
+    "Stone": 170,
+    "Metal": 744,
+    "Glow": 24,
+    "Cloth": 325,
+    "Paper": 92
+   },
+   "taille": [
+    10.09,
+    4.55,
+    10.4
+   ],
+   "emprise": {
+    "min": [
+     -5.05,
+     -2.3,
+     -0.0
+    ],
+    "max": [
+     5.04,
+     2.25,
+     10.4
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     170,
+     127,
+     86
+    ],
+    "Stone": [
+     212,
+     199,
+     176
+    ],
+    "Metal": [
+     250,
+     200,
+     106
+    ],
+    "Glow": [
+     238,
+     162,
+     76
+    ],
+    "Cloth": [
+     207,
+     176,
+     148
+    ],
+    "Paper": [
+     226,
+     218,
+     189
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     108,
+     77,
+     52
+    ],
+    "Stone": [
+     153,
+     144,
+     128
+    ],
+    "Metal": [
+     152,
+     127,
+     75
+    ],
+    "Glow": [
+     206,
+     140,
+     66
+    ],
+    "Cloth": [
+     128,
+     121,
+     102
+    ],
+    "Paper": [
+     193,
+     183,
+     159
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      170,
+      127,
+      86
+     ],
+     "Stone": [
+      212,
+      199,
+      176
+     ],
+     "Metal": [
+      250,
+      200,
+      106
+     ],
+     "Glow": [
+      238,
+      162,
+      76
+     ],
+     "Cloth": [
+      207,
+      176,
+      148
+     ],
+     "Paper": [
+      226,
+      218,
+      189
+     ]
+    },
+    "chaud": {
+     "Wood": [
+      190,
+      119,
+      69
+     ],
+     "Stone": [
+      229,
+      187,
+      137
+     ],
+     "Metal": [
+      250,
+      200,
+      106
+     ],
+     "Glow": [
+      238,
+      162,
+      76
+     ],
+     "Cloth": [
+      207,
+      162,
+      115
+     ],
+     "Paper": [
+      226,
+      218,
+      189
+     ]
+    },
+    "froid": {
+     "Wood": [
+      136,
+      104,
+      76
+     ],
+     "Stone": [
+      165,
+      167,
+      165
+     ],
+     "Metal": [
+      250,
+      200,
+      106
+     ],
+     "Glow": [
+      238,
+      162,
+      76
+     ],
+     "Cloth": [
+      182,
+      165,
+      148
+     ],
+     "Paper": [
+      226,
+      218,
+      189
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Stone": "Limestone",
+    "Metal": "Metal",
+    "Glow": "Neon",
+    "Cloth": "Fabric",
+    "Paper": "SmoothPlastic"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Stone": "RF_pierre_lisse",
+    "Metal": "RF_metal_martele",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Poste du passeur : haut mât à roue de chariot et lanterne, barre d'attache, plateau de pesée, malles, montoir.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      1.0,
+      4.8
+     ],
+     "taille": [
+      0.8,
+      0.8,
+      9.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.1,
+      0.4,
+      1.5
+     ],
+     "taille": [
+      3.6,
+      0.5,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.9,
+      -0.3,
+      0.22
+     ],
+     "taille": [
+      3.4,
+      2.5,
+      0.44
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.9,
+      -0.4,
+      1.2
+     ],
+     "taille": [
+      2.7,
+      1.5,
+      1.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.3,
+      -1.6,
+      0.38
+     ],
+     "taille": [
+      2.0,
+      1.4,
+      0.76
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.75,
+      -1.6,
+      1.1
+     ],
+     "taille": [
+      1.1,
+      1.3,
+      0.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "passeur": [
+     0.2,
+     -0.6,
+     0.0
+    ],
+    "joueur": [
+     0.0,
+     -3.4,
+     0.0
+    ],
+    "monture": [
+     -3.1,
+     2.8,
+     0.0
+    ],
+    "invite": [
+     0.0,
+     0.0,
+     3.4
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      2.05,
+      0.64,
+      7.76
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 18,
+     "intensite": 1.1
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "poste_passeur_LOD1.glb",
+     "triangles": 891,
+     "pieces": 6
+    }
+   ],
+   "etiquette": "Passeur"
+  },
+  {
+   "nom": "guerite_garde",
+   "type": "meuble de service",
+   "service": "poste",
+   "fichier": "guerite_garde.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1607,
+    "Stone": 44,
+    "Wood": 1108,
+    "Metal": 378,
+    "Cloth": 40,
+    "Paper": 10,
+    "Glow": 27
+   },
+   "taille": [
+    6.39,
+    5.46,
+    12.6
+   ],
+   "emprise": {
+    "min": [
+     -2.74,
+     -2.68,
+     -0.0
+    ],
+    "max": [
+     3.65,
+     2.78,
+     12.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     197,
+     186,
+     165
+    ],
+    "Wood": [
+     162,
+     113,
+     76
+    ],
+    "Metal": [
+     224,
+     182,
+     188
+    ],
+    "Cloth": [
+     208,
+     177,
+     142
+    ],
+    "Paper": [
+     226,
+     214,
+     183
+    ],
+    "Glow": [
+     231,
+     156,
+     73
+    ]
+   },
+   "couleurs_moyennes": {
+    "Stone": [
+     172,
+     162,
+     144
+    ],
+    "Wood": [
+     96,
+     57,
+     40
+    ],
+    "Metal": [
+     131,
+     113,
+     75
+    ],
+    "Cloth": [
+     100,
+     105,
+     109
+    ],
+    "Paper": [
+     190,
+     180,
+     154
+    ],
+    "Glow": [
+     216,
+     146,
+     68
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Stone": [
+      197,
+      186,
+      165
+     ],
+     "Wood": [
+      162,
+      113,
+      76
+     ],
+     "Metal": [
+      224,
+      182,
+      188
+     ],
+     "Cloth": [
+      208,
+      177,
+      142
+     ],
+     "Paper": [
+      226,
+      214,
+      183
+     ],
+     "Glow": [
+      231,
+      156,
+      73
+     ]
+    },
+    "chaud": {
+     "Stone": [
+      213,
+      175,
+      129
+     ],
+     "Wood": [
+      181,
+      106,
+      61
+     ],
+     "Metal": [
+      224,
+      182,
+      188
+     ],
+     "Cloth": [
+      208,
+      163,
+      111
+     ],
+     "Paper": [
+      226,
+      214,
+      183
+     ],
+     "Glow": [
+      231,
+      156,
+      73
+     ]
+    },
+    "froid": {
+     "Stone": [
+      154,
+      156,
+      155
+     ],
+     "Wood": [
+      130,
+      93,
+      67
+     ],
+     "Metal": [
+      224,
+      182,
+      188
+     ],
+     "Cloth": [
+      183,
+      166,
+      142
+     ],
+     "Paper": [
+      226,
+      214,
+      183
+     ],
+     "Glow": [
+      231,
+      156,
+      73
+     ]
+    }
+   },
+   "matieres": {
+    "Stone": "Limestone",
+    "Wood": "Wood",
+    "Metal": "Metal",
+    "Cloth": "Fabric",
+    "Paper": "SmoothPlastic",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Stone": "RF_pierre_lisse",
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Guérite de garde : toit pointu, écu, hallebarde, cloche d'alarme, pupitre des amendes. Garde dedans ou devant.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.05,
+      0.18
+     ],
+     "taille": [
+      4.4,
+      3.9,
+      0.36
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      1.5,
+      4.0
+     ],
+     "taille": [
+      3.9,
+      0.4,
+      7.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.9,
+      0.2,
+      1.5
+     ],
+     "taille": [
+      1.5,
+      1.2,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -1.75,
+      0.05,
+      4.0
+     ],
+     "taille": [
+      0.4,
+      3.2,
+      7.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.75,
+      0.05,
+      4.0
+     ],
+     "taille": [
+      0.4,
+      3.2,
+      7.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "garde": [
+     0.0,
+     0.1,
+     0.36
+    ],
+    "joueur": [
+     0.0,
+     -3.8,
+     0.0
+    ],
+    "invite": [
+     0.0,
+     -1.6,
+     3.4
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      -0.47,
+      6.64
+     ],
+     "couleur": [
+      255,
+      190,
+      110
+     ],
+     "portee": 18,
+     "intensite": 1.1
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "guerite_garde_LOD1.glb",
+     "triangles": 723,
+     "pieces": 4
+    }
+   ],
+   "etiquette": "PosteDeGarde"
+  },
+  {
+   "nom": "enclume_forge",
+   "type": "meuble de service",
+   "service": "forge",
+   "fichier": "enclume_forge.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 715,
+    "Wood": 152,
+    "Metal": 547,
+    "Glow": 16
+   },
+   "taille": [
+    5.05,
+    3.03,
+    3.64
+   ],
+   "emprise": {
+    "min": [
+     -2.0,
+     -1.57,
+     -0.0
+    ],
+    "max": [
+     3.05,
+     1.46,
+     3.64
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     174,
+     127,
+     84
+    ],
+    "Metal": [
+     103,
+     101,
+     104
+    ],
+    "Glow": [
+     226,
+     99,
+     39
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     95,
+     67,
+     44
+    ],
+    "Metal": [
+     77,
+     76,
+     80
+    ],
+    "Glow": [
+     194,
+     85,
+     33
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      174,
+      127,
+      84
+     ],
+     "Metal": [
+      103,
+      101,
+      104
+     ],
+     "Glow": [
+      226,
+      99,
+      39
+     ]
+    },
+    "chaud": {
+     "Wood": [
+      195,
+      119,
+      67
+     ],
+     "Metal": [
+      103,
+      101,
+      104
+     ],
+     "Glow": [
+      226,
+      99,
+      39
+     ]
+    },
+    "froid": {
+     "Wood": [
+      139,
+      104,
+      74
+     ],
+     "Metal": [
+      103,
+      101,
+      104
+     ],
+     "Glow": [
+      226,
+      99,
+      39
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Metal": "Metal",
+    "Glow": "Neon"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele"
+   },
+   "notes": "Enclume sur billot cerclé, marteau posé, lame rouge ; frapper depuis -Y.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.75
+     ],
+     "taille": [
+      2.6,
+      2.6,
+      1.5
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      2.4
+     ],
+     "taille": [
+      2.6,
+      1.2,
+      1.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      2.1,
+      0.0,
+      3.0
+     ],
+     "taille": [
+      1.5,
+      0.7,
+      0.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "forgeron": [
+     0.0,
+     -2.3,
+     0.0
+    ],
+    "lame": [
+     -0.3,
+     0.0,
+     3.4
+    ],
+    "invite": [
+     0.0,
+     -1.2,
+     3.2
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      -0.3,
+      -0.6,
+      3.9
+     ],
+     "couleur": [
+      255,
+      130,
+      60
+     ],
+     "portee": 10,
+     "intensite": 0.7
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "enclume_forge_LOD1.glb",
+     "triangles": 316,
+     "pieces": 3
+    }
+   ],
+   "etiquette": "Forge"
+  },
+  {
+   "nom": "foyer_forge",
+   "type": "meuble de service",
+   "service": "forge",
+   "fichier": "foyer_forge.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1787,
+    "Stone": 949,
+    "Wood": 331,
+    "Glow": 260,
+    "Metal": 247
+   },
+   "taille": [
+    9.57,
+    4.2,
+    12.0
+   ],
+   "emprise": {
+    "min": [
+     -2.9,
+     -2.1,
+     -0.0
+    ],
+    "max": [
+     6.67,
+     2.1,
+     12.0
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     210,
+     198,
+     178
+    ],
+    "Wood": [
+     179,
+     135,
+     92
+    ],
+    "Glow": [
+     219,
+     149,
+     71
+    ],
+    "Metal": [
+     249,
+     193,
+     119
+    ]
+   },
+   "couleurs_moyennes": {
+    "Stone": [
+     139,
+     110,
+     93
+    ],
+    "Wood": [
+     99,
+     65,
+     43
+    ],
+    "Glow": [
+     178,
+     109,
+     49
+    ],
+    "Metal": [
+     102,
+     94,
+     83
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Stone": [
+      210,
+      198,
+      178
+     ],
+     "Wood": [
+      179,
+      135,
+      92
+     ],
+     "Glow": [
+      219,
+      149,
+      71
+     ],
+     "Metal": [
+      249,
+      193,
+      119
+     ]
+    },
+    "chaud": {
+     "Stone": [
+      227,
+      186,
+      139
+     ],
+     "Wood": [
+      200,
+      127,
+      74
+     ],
+     "Glow": [
+      219,
+      149,
+      71
+     ],
+     "Metal": [
+      249,
+      193,
+      119
+     ]
+    },
+    "froid": {
+     "Stone": [
+      164,
+      166,
+      167
+     ],
+     "Wood": [
+      143,
+      111,
+      81
+     ],
+     "Glow": [
+      219,
+      149,
+      71
+     ],
+     "Metal": [
+      249,
+      193,
+      119
+     ]
+    }
+   },
+   "matieres": {
+    "Stone": "Limestone",
+    "Wood": "Wood",
+    "Glow": "Neon",
+    "Metal": "Metal"
+   },
+   "textures": {
+    "Stone": "RF_pierre_lisse",
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele"
+   },
+   "notes": "Foyer de forge : brique et pierre, braises, hotte de fer, soufflet à droite. Bouche vers -Y.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.6
+     ],
+     "taille": [
+      5.8,
+      4.2,
+      3.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "taille": [
+      5.3,
+      3.8,
+      3.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.35,
+      10.2
+     ],
+     "taille": [
+      2.0,
+      2.0,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      4.6,
+      0.3,
+      2.0
+     ],
+     "taille": [
+      3.0,
+      2.0,
+      4.0
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "forgeron": [
+     0.0,
+     -3.4,
+     0.0
+    ],
+    "feu": [
+     0.0,
+     0.0,
+     3.3
+    ],
+    "fumee": [
+     0.0,
+     0.35,
+     12.1
+    ],
+    "soufflet": [
+     6.4,
+     0.3,
+     0.0
+    ]
+   },
+   "lumieres": [
+    {
+     "position": [
+      0.0,
+      -1.2,
+      4.0
+     ],
+     "couleur": [
+      255,
+      140,
+      66
+     ],
+     "portee": 26,
+     "intensite": 2.0
+    }
+   ],
+   "lod": [
+    {
+     "fichier": "foyer_forge_LOD1.glb",
+     "triangles": 799,
+     "pieces": 4
+    }
+   ],
+   "station": "chauffer"
+  },
+  {
+   "nom": "meule_aiguiser",
+   "type": "meuble de service",
+   "service": "forge",
+   "fichier": "meule_aiguiser.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 885,
+    "Wood": 499,
+    "Stone": 201,
+    "Metal": 176,
+    "Water": 9
+   },
+   "taille": [
+    4.19,
+    3.78,
+    5.5
+   ],
+   "emprise": {
+    "min": [
+     -1.94,
+     -2.08,
+     -0.0
+    ],
+    "max": [
+     2.25,
+     1.7,
+     5.5
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     178,
+     130,
+     85
+    ],
+    "Stone": [
+     207,
+     191,
+     165
+    ],
+    "Metal": [
+     241,
+     190,
+     195
+    ],
+    "Water": [
+     84,
+     125,
+     131
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     96,
+     69,
+     47
+    ],
+    "Stone": [
+     160,
+     148,
+     127
+    ],
+    "Metal": [
+     118,
+     106,
+     85
+    ],
+    "Water": [
+     77,
+     115,
+     121
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      178,
+      130,
+      85
+     ],
+     "Stone": [
+      207,
+      191,
+      165
+     ],
+     "Metal": [
+      241,
+      190,
+      195
+     ],
+     "Water": [
+      84,
+      125,
+      131
+     ]
+    },
+    "chaud": {
+     "Wood": [
+      199,
+      122,
+      68
+     ],
+     "Stone": [
+      224,
+      180,
+      129
+     ],
+     "Metal": [
+      241,
+      190,
+      195
+     ],
+     "Water": [
+      84,
+      125,
+      131
+     ]
+    },
+    "froid": {
+     "Wood": [
+      142,
+      107,
+      75
+     ],
+     "Stone": [
+      161,
+      160,
+      155
+     ],
+     "Metal": [
+      241,
+      190,
+      195
+     ],
+     "Water": [
+      84,
+      125,
+      131
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Stone": "Limestone",
+    "Metal": "Metal",
+    "Water": "Glass"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Stone": "RF_pierre_lisse",
+    "Metal": "RF_metal_martele"
+   },
+   "notes": "Meule à aiguiser sur bâti, manivelle, auge d'eau, épée à l'affûtage. Le joueur se tient en -Y.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.4
+     ],
+     "taille": [
+      2.2,
+      3.4,
+      2.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      3.4
+     ],
+     "taille": [
+      0.8,
+      2.6,
+      1.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "forgeron": [
+     0.0,
+     -3.0,
+     0.0
+    ],
+    "contact": [
+     0.0,
+     -1.4,
+     3.5
+    ],
+    "invite": [
+     0.0,
+     -1.8,
+     3.2
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "meule_aiguiser_LOD1.glb",
+     "triangles": 397,
+     "pieces": 4
+    }
+   ],
+   "station": "finir",
+   "piece_mobile": "aucune : la roue est fondue au bâti"
+  },
+  {
+   "nom": "bac_trempe",
+   "type": "meuble de service",
+   "service": "forge",
+   "fichier": "bac_trempe.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1459,
+    "Wood": 396,
+    "Metal": 987,
+    "Water": 76
+   },
+   "taille": [
+    6.45,
+    3.68,
+    5.6
+   ],
+   "emprise": {
+    "min": [
+     -2.65,
+     -1.76,
+     -0.0
+    ],
+    "max": [
+     3.8,
+     1.92,
+     5.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     174,
+     130,
+     88
+    ],
+    "Metal": [
+     208,
+     168,
+     164
+    ],
+    "Water": [
+     74,
+     114,
+     124
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     101,
+     72,
+     48
+    ],
+    "Metal": [
+     87,
+     84,
+     83
+    ],
+    "Water": [
+     62,
+     96,
+     105
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      174,
+      130,
+      88
+     ],
+     "Metal": [
+      208,
+      168,
+      164
+     ],
+     "Water": [
+      74,
+      114,
+      124
+     ]
+    },
+    "chaud": {
+     "Wood": [
+      195,
+      122,
+      70
+     ],
+     "Metal": [
+      208,
+      168,
+      164
+     ],
+     "Water": [
+      74,
+      114,
+      124
+     ]
+    },
+    "froid": {
+     "Wood": [
+      139,
+      107,
+      77
+     ],
+     "Metal": [
+      208,
+      168,
+      164
+     ],
+     "Water": [
+      74,
+      114,
+      124
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Metal": "Metal",
+    "Water": "Glass"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele"
+   },
+   "notes": "Bac de trempe : cuve de douves cerclée, eau, deux lames plongées, pinces, râtelier. Face -Y.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.15
+     ],
+     "taille": [
+      5.0,
+      2.7,
+      2.3
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      1.75,
+      2.8
+     ],
+     "taille": [
+      4.8,
+      0.4,
+      5.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "forgeron": [
+     0.0,
+     -2.8,
+     0.0
+    ],
+    "vapeur": [
+     0.0,
+     0.0,
+     2.2
+    ],
+    "invite": [
+     0.0,
+     -1.5,
+     2.8
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "bac_trempe_LOD1.glb",
+     "triangles": 655,
+     "pieces": 3
+    }
+   ],
+   "station": "tremper"
+  },
+  {
+   "nom": "etabli_artisan",
+   "type": "meuble de service",
+   "service": "etabli",
+   "fichier": "etabli_artisan.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1965,
+    "Wood": 1138,
+    "Metal": 349,
+    "Cloth": 244,
+    "Paper": 234
+   },
+   "taille": [
+    7.4,
+    4.25,
+    6.9
+   ],
+   "emprise": {
+    "min": [
+     -3.7,
+     -2.7,
+     -0.0
+    ],
+    "max": [
+     3.7,
+     1.55,
+     6.9
+    ]
+   },
+   "couleurs_defaut": {
+    "Wood": [
+     177,
+     130,
+     85
+    ],
+    "Metal": [
+     209,
+     167,
+     169
+    ],
+    "Cloth": [
+     205,
+     193,
+     170
+    ],
+    "Paper": [
+     222,
+     216,
+     189
+    ]
+   },
+   "couleurs_moyennes": {
+    "Wood": [
+     107,
+     76,
+     51
+    ],
+    "Metal": [
+     107,
+     102,
+     91
+    ],
+    "Cloth": [
+     141,
+     138,
+     131
+    ],
+    "Paper": [
+     121,
+     92,
+     80
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Wood": [
+      177,
+      130,
+      85
+     ],
+     "Metal": [
+      209,
+      167,
+      169
+     ],
+     "Cloth": [
+      205,
+      193,
+      170
+     ],
+     "Paper": [
+      222,
+      216,
+      189
+     ]
+    },
+    "chaud": {
+     "Wood": [
+      198,
+      122,
+      68
+     ],
+     "Metal": [
+      209,
+      167,
+      169
+     ],
+     "Cloth": [
+      205,
+      178,
+      133
+     ],
+     "Paper": [
+      222,
+      216,
+      189
+     ]
+    },
+    "froid": {
+     "Wood": [
+      142,
+      107,
+      75
+     ],
+     "Metal": [
+      209,
+      167,
+      169
+     ],
+     "Cloth": [
+      180,
+      181,
+      170
+     ],
+     "Paper": [
+      222,
+      216,
+      189
+     ]
+    }
+   },
+   "matieres": {
+    "Wood": "Wood",
+    "Metal": "Metal",
+    "Cloth": "Fabric",
+    "Paper": "SmoothPlastic"
+   },
+   "textures": {
+    "Wood": "RF_bois",
+    "Metal": "RF_metal_martele",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Établi : plateau épais, étau, scie, rabot, maillet, plan déroulé, panneau d'outils au dos.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      0.0,
+      1.68
+     ],
+     "taille": [
+      7.2,
+      2.9,
+      3.36
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      1.3,
+      5.1
+     ],
+     "taille": [
+      7.3,
+      0.5,
+      3.6
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "artisan": [
+     0.0,
+     -2.8,
+     0.0
+    ],
+    "invite": [
+     0.0,
+     -1.5,
+     3.4
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "etabli_artisan_LOD1.glb",
+     "triangles": 863,
+     "pieces": 4
+    }
+   ],
+   "etiquette": "Workstation"
+  },
+  {
+   "nom": "cellule_prison",
+   "type": "meuble de service",
+   "service": "cellule",
+   "fichier": "cellule_prison.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 2675,
+    "Stone": 822,
+    "Metal": 1226,
+    "Cloth": 429,
+    "Wood": 198
+   },
+   "taille": [
+    12.2,
+    15.76,
+    8.85
+   ],
+   "emprise": {
+    "min": [
+     -6.1,
+     -9.66,
+     -0.0
+    ],
+    "max": [
+     6.1,
+     6.1,
+     8.85
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     220,
+     206,
+     188
+    ],
+    "Metal": [
+     220,
+     175,
+     109
+    ],
+    "Cloth": [
+     219,
+     206,
+     180
+    ],
+    "Wood": [
+     163,
+     119,
+     77
+    ]
+   },
+   "couleurs_moyennes": {
+    "Stone": [
+     157,
+     148,
+     132
+    ],
+    "Metal": [
+     79,
+     77,
+     78
+    ],
+    "Cloth": [
+     160,
+     139,
+     107
+    ],
+    "Wood": [
+     121,
+     87,
+     57
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Stone": [
+      220,
+      206,
+      188
+     ],
+     "Metal": [
+      220,
+      175,
+      109
+     ],
+     "Cloth": [
+      219,
+      206,
+      180
+     ],
+     "Wood": [
+      163,
+      119,
+      77
+     ]
+    },
+    "chaud": {
+     "Stone": [
+      238,
+      194,
+      147
+     ],
+     "Metal": [
+      220,
+      175,
+      109
+     ],
+     "Cloth": [
+      219,
+      190,
+      140
+     ],
+     "Wood": [
+      183,
+      112,
+      62
+     ]
+    },
+    "froid": {
+     "Stone": [
+      172,
+      173,
+      177
+     ],
+     "Metal": [
+      220,
+      175,
+      109
+     ],
+     "Cloth": [
+      193,
+      194,
+      180
+     ],
+     "Wood": [
+      130,
+      98,
+      68
+     ]
+    }
+   },
+   "matieres": {
+    "Stone": "Limestone",
+    "Metal": "Metal",
+    "Cloth": "Fabric",
+    "Wood": "Wood"
+   },
+   "textures": {
+    "Stone": "RF_pierre_lisse",
+    "Metal": "RF_metal_martele",
+    "Cloth": "RF_tapis",
+    "Wood": "RF_bois"
+   },
+   "notes": "Cellule 12 x 12 sans plafond, grille ouverte de 4 studs : paillasse, seau, blocs à casser, bandages à coudre.",
+   "collisions": [
+    {
+     "centre": [
+      0.0,
+      5.5,
+      4.2
+     ],
+     "taille": [
+      12.0,
+      1.0,
+      8.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -5.5,
+      0.0,
+      4.2
+     ],
+     "taille": [
+      12.0,
+      1.0,
+      8.4
+     ],
+     "rot_z": 90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      5.5,
+      -0.0,
+      4.2
+     ],
+     "taille": [
+      12.0,
+      1.0,
+      8.4
+     ],
+     "rot_z": -90.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.6,
+      -5.5,
+      4.0
+     ],
+     "taille": [
+      3.2,
+      0.5,
+      7.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.6,
+      -5.5,
+      4.0
+     ],
+     "taille": [
+      3.2,
+      0.5,
+      7.8
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      1.75,
+      -7.67,
+      4.0
+     ],
+     "taille": [
+      4.0,
+      0.4,
+      7.0
+     ],
+     "rot_z": -100.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      -3.6,
+      1.6,
+      0.7
+     ],
+     "taille": [
+      2.6,
+      5.4,
+      0.7
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.3,
+      3.2,
+      1.05
+     ],
+     "taille": [
+      2.6,
+      2.4,
+      1.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.0,
+      0.17
+     ],
+     "taille": [
+      12.0,
+      12.0,
+      0.35
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "prisonnier": [
+     0.0,
+     0.0,
+     0.4
+    ],
+    "sortie": [
+     0.0,
+     -8.0,
+     0.0
+    ],
+    "casser_pierres": [
+     2.6,
+     0.6,
+     0.4
+    ],
+    "coudre_bandages": [
+     2.4,
+     -3.0,
+     0.4
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "cellule_prison_LOD1.glb",
+     "triangles": 1202,
+     "pieces": 4
+    }
+   ],
+   "etiquette": "CellulePrison"
+  },
+  {
+   "nom": "grille_egout",
+   "type": "meuble de service",
+   "service": "sortie",
+   "fichier": "grille_egout.glb",
+   "facade": "-Y",
+   "visitable": false,
+   "triangles": {
+    "total": 1205,
+    "Stone": 538,
+    "Water": 67,
+    "Metal": 355,
+    "Cloth": 245
+   },
+   "taille": [
+    10.8,
+    5.95,
+    6.6
+   ],
+   "emprise": {
+    "min": [
+     -5.4,
+     -3.55,
+     -0.0
+    ],
+    "max": [
+     5.4,
+     2.4,
+     6.6
+    ]
+   },
+   "couleurs_defaut": {
+    "Stone": [
+     224,
+     214,
+     193
+    ],
+    "Water": [
+     96,
+     145,
+     155
+    ],
+    "Metal": [
+     98,
+     97,
+     100
+    ],
+    "Cloth": [
+     94,
+     123,
+     67
+    ]
+   },
+   "couleurs_moyennes": {
+    "Stone": [
+     154,
+     145,
+     130
+    ],
+    "Water": [
+     75,
+     113,
+     119
+    ],
+    "Metal": [
+     77,
+     75,
+     77
+    ],
+    "Cloth": [
+     77,
+     101,
+     55
+    ]
+   },
+   "teintes": {
+    "base": {
+     "Stone": [
+      224,
+      214,
+      193
+     ],
+     "Water": [
+      96,
+      145,
+      155
+     ],
+     "Metal": [
+      98,
+      97,
+      100
+     ],
+     "Cloth": [
+      94,
+      123,
+      67
+     ]
+    },
+    "chaud": {
+     "Stone": [
+      242,
+      201,
+      151
+     ],
+     "Water": [
+      96,
+      145,
+      155
+     ],
+     "Metal": [
+      98,
+      97,
+      100
+     ],
+     "Cloth": [
+      94,
+      113,
+      52
+     ]
+    },
+    "froid": {
+     "Stone": [
+      175,
+      180,
+      181
+     ],
+     "Water": [
+      96,
+      145,
+      155
+     ],
+     "Metal": [
+      98,
+      97,
+      100
+     ],
+     "Cloth": [
+      83,
+      116,
+      67
+     ]
+    }
+   },
+   "matieres": {
+    "Stone": "Limestone",
+    "Water": "Glass",
+    "Metal": "Metal",
+    "Cloth": "Fabric"
+   },
+   "textures": {
+    "Stone": "RF_pierre_lisse",
+    "Metal": "RF_metal_martele",
+    "Cloth": "RF_tapis"
+   },
+   "notes": "Sortie d'égout : bouche voûtée de pierre, barreaux tordus au milieu, filet d'eau. À adosser à un mur ou un talus (+Y).",
+   "collisions": [
+    {
+     "centre": [
+      -3.9,
+      0.8,
+      2.6
+     ],
+     "taille": [
+      2.7,
+      3.4,
+      5.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      3.9,
+      0.8,
+      2.6
+     ],
+     "taille": [
+      2.7,
+      3.4,
+      5.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      2.1,
+      2.7
+     ],
+     "taille": [
+      5.2,
+      0.5,
+      5.4
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    },
+    {
+     "centre": [
+      0.0,
+      0.8,
+      5.8
+     ],
+     "taille": [
+      5.4,
+      3.4,
+      1.2
+     ],
+     "rot_z": 0.0,
+     "pente": 0.0
+    }
+   ],
+   "points": {
+    "joueur": [
+     0.0,
+     -4.0,
+     0.0
+    ],
+    "invite": [
+     0.0,
+     -1.4,
+     2.4
+    ],
+    "eau": [
+     0.0,
+     -2.4,
+     0.1
+    ]
+   },
+   "lumieres": [],
+   "lod": [
+    {
+     "fichier": "grille_egout_LOD1.glb",
+     "triangles": 532,
+     "pieces": 4
+    }
+   ],
+   "etiquette": "SortieEgout"
+  }
+ ]
+}

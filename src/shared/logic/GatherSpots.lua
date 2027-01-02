@@ -131,6 +131,27 @@ function GatherSpots.cell(ctx: Context, cx: number, cz: number): { Node }
 	return list
 end
 
+-- Gisements posés à la main (region.spots) : mêmes champs que ceux de la graine.
+function GatherSpots.fixed(ctx: Context): { Node }
+	local region = ctx.region
+	local list: { Node } = {}
+	for index, spot in region.spots or {} do
+		local h = ctx.reader.sample(spot.x, spot.z)
+		table.insert(list, {
+			id = `{spot.kind}:fixe:{index}`,
+			kind = spot.kind,
+			x = spot.x,
+			y = h,
+			z = spot.z,
+			yaw = index * 1.7,
+			seed = index * 7919,
+			level = GatherSpots.levelAt(region, spot.x, spot.z),
+			biome = ctx.reader.biome(spot.x, spot.z) or "",
+		})
+	end
+	return list
+end
+
 -- Cases à parcourir autour d'un point, dans un rayon.
 function GatherSpots.cellsAround(region: any, x: number, z: number, radius: number): { { number } }
 	local size = region.cell

@@ -4,6 +4,15 @@
 -- Logique pure : aucune fonction ne suspend l'exécution, un transfert est donc entier ou nul.
 
 local Crime = require("./Crime")
+local DataSchema = require("./DataSchema")
+local ClassData = if script ~= nil
+	then require(script.Parent.Parent.data.ClassData)
+	else (require :: any)("../data/ClassData")
+
+local knownClasses: { [string]: boolean } = {}
+for _, def in ClassData.classes do
+	knownClasses[def.id] = true
+end
 
 export type Good = { kind: string, id: string, count: number, item: any?, book: any? }
 export type Lot = {
@@ -13,6 +22,8 @@ export type Lot = {
 	-- Horloge Unix.
 	at: number,
 	goods: { Good },
+	-- Déjà revenu à la victime (ce qui reste n'a pas pu rentrer) : plus personne d'autre ne le prend.
+	returned: boolean?,
 }
 
 local DeathDrops = {}
@@ -45,12 +56,37 @@ local function write(data: any, lots: { [string]: Lot })
 	Crime.write(data, record)
 end
 
--- Pose un bien dans le sac de `data`. Faux si la place est prise (même identifiant d'objet) : il reste où il était.
+local function bagFull(data: any): boolean
+	return DataSchema.bagCount(data) >= DataSchema.MAX_ITEMS
+end
+
+-- Une classe n'a qu'un livre par profil (DataSchema refuse le double).
+local function hasClassBook(data: any, classId: any): boolean
+	for _, book in data.books do
+		if book.classId == classId then
+			return true
+		end
+	end
+	return false
+end
+
+-- Pose un bien dans le sac de `data`. Faux si la place est prise (même identifiant, sac plein, livre déjà eu) :
+-- il reste où il était.
 local function put(data: any, good: Good): boolean
 	if good.kind == "item" or good.kind == "book" then
 		local bag = if good.kind == "item" then data.items else data.books
 		local thing = if good.kind == "item" then good.item else good.book
 		if type(bag) ~= "table" or type(thing) ~= "table" or bag[good.id] ~= nil then
+			return false
+		end
+		if good.kind == "item" and bagFull(data) then
+			return false
+		end
+		-- Une classe disparue ferait refuser le profil : le livre reste où il est.
+		if good.kind == "book" and not knownClasses[thing.classId] then
+			return false
+		end
+		if good.kind == "book" and hasClassBook(data, thing.classId) then
 			return false
 		end
 		if good.kind == "book" then
@@ -81,6 +117,9 @@ local function pour(owner: any, lotId: string, target: any): (number, number)
 	if lot == nil or type(target) ~= "table" then
 		return 0, 0
 	end
+	if lot.returned and target ~= owner then
+		return 0, #lot.goods
+	end
 	local moved = 0
 	local left: { Good } = {}
 	for _, good in lot.goods do
@@ -92,6 +131,9 @@ local function pour(owner: any, lotId: string, target: any): (number, number)
 	end
 	if #left > 0 then
 		lot.goods = left
+		if target == owner then
+			lot.returned = true
+		end
 	else
 		lots[lotId] = nil
 	end
@@ -129,7 +171,7 @@ function DeathDrops.canTake(
 	takerId: number,
 	now: number
 ): (boolean, string?)
-	if lot == nil or now - lot.at >= DeathDrops.LIFETIME_SECONDS then
+	if lot == nil or lot.returned or now - lot.at >= DeathDrops.LIFETIME_SECONDS then
 		return false, "gone"
 	end
 	-- Une horloge qui recule ne libère pas le lot plus tôt.
@@ -153,6 +195,50 @@ function DeathDrops.giveBack(data: any, lotId: string?): number
 		end
 	end
 	return total
+end
+
+-- Butin gagné sac plein : gardé de côté (`data.attente`). Faux si l'attente est pleine ou l'identifiant pris :
+-- l'appelant le traite alors comme avant. L'objet n'est jamais à deux endroits.
+function DeathDrops.hold(data: any, uid: string, item: any): boolean
+	local waiting = data.attente or { items = {}, books = {} }
+	local count = 0
+	for _ in waiting.items do
+		count += 1
+	end
+	if count >= DataSchema.LIMITS.waiting or waiting.items[uid] or data.items[uid] then
+		return false
+	end
+	waiting.items[uid] = item
+	data.attente = waiting
+	return true
+end
+
+-- Rend ce qui attend, tant qu'il y a de la place. Renvoie le nombre de biens rendus.
+function DeathDrops.release(data: any): number
+	local waiting = data.attente
+	if type(waiting) ~= "table" then
+		return 0
+	end
+	local moved = 0
+	for _, kind in { "item", "book" } do
+		local held = waiting[kind .. "s"]
+		local ids = {}
+		for id in held do
+			table.insert(ids, id)
+		end
+		table.sort(ids)
+		for _, id in ids do
+			local thing = held[id]
+			if put(data, { kind = kind, id = id, count = 1, item = thing, book = thing }) then
+				held[id] = nil
+				moved += 1
+			end
+		end
+	end
+	if next(waiting.items) == nil and next(waiting.books) == nil then
+		data.attente = nil
+	end
+	return moved
 end
 
 return DeathDrops

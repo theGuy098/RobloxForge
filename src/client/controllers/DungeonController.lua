@@ -128,6 +128,13 @@ function DungeonController.start()
 	task.spawn(function()
 		RemoteClient.listen("DungeonState", guarded("état", onState))
 	end)
+	-- La fenêtre d'entrée et le bouton de sortie ; en erreur, les pierres restent utilisables comme avant.
+	local ok, err = (pcall :: any)(function()
+		require(script.Parent.FenetreDonjonController).start()
+	end)
+	if not ok then
+		warn(`[RobloxForge] DungeonController fenêtre : {tostring(err)}`)
+	end
 end
 
 return DungeonController

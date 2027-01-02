@@ -155,4 +155,39 @@ function SettingsModel.setLanguage(model: Model, code: any): Model
 	return copy
 end
 
+-- Vrai si les deux modèles donnent les mêmes réglages.
+function SettingsModel.equals(a: Model, b: Model): boolean
+	local left, right = SettingsModel.deserialize(a), SettingsModel.deserialize(b)
+	for _, field in { "accessibility", "volumes" } do
+		for key, value in (left :: any)[field] do
+			if (right :: any)[field][key] ~= value then
+				return false
+			end
+		end
+	end
+	return left.quality == right.quality and left.language == right.language
+end
+
+-- Applique des réglages sauvés sans écraser ce que le joueur a changé entre-temps : un réglage resté égal à
+-- `baseline` (sa valeur à l'arrivée) prend la valeur sauvée, les autres gardent celle de `current`.
+function SettingsModel.merge(current: Model, baseline: Model, saved: Model): Model
+	local result = SettingsModel.deserialize(current)
+	local before, loaded = SettingsModel.deserialize(baseline), SettingsModel.deserialize(saved)
+	for _, field in { "accessibility", "volumes" } do
+		local target: any = (result :: any)[field]
+		for key, value in target do
+			if value == (before :: any)[field][key] then
+				target[key] = (loaded :: any)[field][key]
+			end
+		end
+	end
+	if result.quality == before.quality then
+		result.quality = loaded.quality
+	end
+	if result.language == before.language then
+		result.language = loaded.language
+	end
+	return result
+end
+
 return SettingsModel

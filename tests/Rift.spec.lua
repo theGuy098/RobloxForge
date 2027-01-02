@@ -5,6 +5,7 @@ local Loader = (require :: any)(
 local RiftData = Loader.load("data", "RiftData")
 local Rift = Loader.load("logic", "Rift")
 local Seeded = Loader.load("logic", "Seeded")
+local DataHealth = Loader.load("logic", "DataHealth")
 
 return function()
 	describe("Rift", function()
@@ -66,6 +67,50 @@ return function()
 			for _, count in field.count do
 				assert(count <= RiftData.PER_PLAYER, "donnée attendue absente ou fausse")
 			end
+		end)
+
+		it("compte la limite dans le profil, d'un serveur à l'autre", function()
+			local opening, suivante = Rift.ofWeek(3000)[1], Rift.ofWeek(3000)[2]
+			local profile: any = {}
+			local bag = 0
+			local function take(field, o, shard, grant)
+				return Rift.harvest(field, o, shard, "a", o.start + 5, function()
+					return true
+				end, grant or function()
+					bag += 1
+					return true
+				end, profile)
+			end
+			local premier = Rift.newField(opening.id)
+			for shard = 1, 3 do
+				expect((take(premier, opening, shard))).to.equal(true)
+			end
+			-- Autre serveur : éclats neufs, même compteur.
+			local autre = Rift.newField(opening.id)
+			expect((take(autre, opening, 1, function()
+				return false
+			end))).to.equal(false)
+			expect(profile.felure.pris).to.equal(3)
+			expect((take(autre, opening, 1))).to.equal(true)
+			local ok, reason = take(Rift.newField(opening.id), opening, 2)
+			expect(ok).to.equal(false)
+			expect(reason).to.equal("enough")
+			expect(bag).to.equal(RiftData.PER_PLAYER)
+			expect(profile.felure.pris).to.equal(RiftData.PER_PLAYER)
+			-- Ouverture suivante : le compteur repart.
+			expect((take(Rift.newField(suivante.id), suivante, 1))).to.equal(true)
+			expect(profile.felure.id).to.equal(suivante.id)
+			expect(profile.felure.pris).to.equal(1)
+		end)
+
+		it("répare un compteur abîmé sans rien refuser ni rouvrir", function()
+			expect(Rift.shardsTaken({ felure = "x" }, "a")).to.equal(0)
+			expect(Rift.shardsTaken({ felure = { id = "a", pris = -1 } }, "a")).to.equal(
+				RiftData.PER_PLAYER
+			)
+			local repaired = DataHealth.repair({ felure = { id = "a", pris = "beaucoup" } })
+			expect(repaired.felure.pris).to.equal(RiftData.PER_PLAYER)
+			expect(DataHealth.repair({ felure = 12 }).felure).to.equal(nil)
 		end)
 
 		it("garde l'éclat chaud dix minutes", function()

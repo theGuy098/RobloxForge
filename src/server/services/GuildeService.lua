@@ -16,6 +16,17 @@ local NpcService = require(script.Parent.NpcService)
 local ProgressionService = require(script.Parent.ProgressionService)
 local DataService = require(script.Parent.Parent.persistence.DataService)
 local RemoteService = require(script.Parent.Parent.remotes.RemoteService)
+local ServerConfig = require(Shared.data.ServerConfig)
+
+-- Contrats des autres régions (drapeau `contratsRegions`) : seuls ceux que les drapeaux allumés permettent de finir.
+if ServerConfig.features.contratsRegions then
+	(require(Shared.logic.ContratsRegions) :: any).installer(
+		Contrats,
+		function(drapeau: string): boolean
+			return (ServerConfig.features :: any)[drapeau] == true
+		end
+	)
+end
 
 local DAY = 86400
 

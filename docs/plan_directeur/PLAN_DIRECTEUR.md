@@ -1086,6 +1086,8 @@ Cinq joueurs au plus (`SocialConfig.party`), bonus de groupe existant. Le groupe
 - C'est la suite de l'histoire : Haldren t'a appris, il n'est plus là, à toi. La première fois qu'on prend un apprenti après le chapitre 7, la forge du village dit une phrase.
 
 ### 17.3 La guilde de joueurs et son étage [R82, R83]
+> **Changé par le créateur le 1er janvier 2027** : chaque joueur a AUSSI sa chambre, dans une place à part, améliorable en maison ; chaque ville a sa faction avec son étage (`docs/reprise/02_REGLES.md`).
+
 On n'a pas de maison à soi : **on vit avec les siens**, à la Tour. Un joueur sans guilde dort aux dortoirs du niveau 8 ou à l'auberge [P18].
 
 | Dans l'étage | Effet | Déjà dans le code |

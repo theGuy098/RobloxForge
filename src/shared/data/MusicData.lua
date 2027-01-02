@@ -11,6 +11,9 @@ export type Track = {
 	key: string,
 	-- Identifiant Roblox « rbxassetid://… » ; nil tant que la piste n'est pas fournie.
 	assetId: string?,
+	-- Nom du fichier composé (art/export/audio/<file>.ogg) ; son identifiant se range dans AudioAssets.ids[<file>].
+	-- Plusieurs pistes peuvent partager un fichier : le contrôleur ne le relance alors pas.
+	file: string?,
 	-- Volume de base entre 0 et 1, avant le réglage « Mix_music » du joueur.
 	volume: number,
 	-- Durées de fondu, en secondes. Aucun fondu n'est inférieur à 0,8 s : pas de coupure brutale.
@@ -122,7 +125,8 @@ MusicData.tracks = {
 	musique_nuit = {
 		key = "musique_nuit",
 		assetId = nil,
-		volume = 0.26,
+		file = "musique_nuit",
+		volume = 0.35,
 		fadeIn = 3.5,
 		fadeOut = 3,
 		loop = true,
@@ -130,7 +134,8 @@ MusicData.tracks = {
 	musique_grotte = {
 		key = "musique_grotte",
 		assetId = nil,
-		volume = 0.3,
+		file = "musique_cave",
+		volume = 0.45,
 		fadeIn = 2.5,
 		fadeOut = 2,
 		loop = true,
@@ -138,7 +143,8 @@ MusicData.tracks = {
 	musique_combat = {
 		key = "musique_combat",
 		assetId = nil,
-		volume = 0.42,
+		file = "musique_combat",
+		volume = 0.45,
 		fadeIn = 1.2,
 		fadeOut = 1.5,
 		loop = true,
@@ -146,6 +152,7 @@ MusicData.tracks = {
 	musique_boss = {
 		key = "musique_boss",
 		assetId = nil,
+		file = "musique_combat",
 		volume = 0.5,
 		fadeIn = 1,
 		fadeOut = 1.2,
@@ -160,6 +167,30 @@ MusicData.tracks = {
 		loop = false,
 	},
 }
+
+-- Lieux du premier continent de la nouvelle carte (Workspace.Carte). Une clé par lieu, pour pouvoir lui donner un jour
+-- son propre morceau ; aujourd'hui tous partagent celui du jour, qui continue sans coupure de l'un à l'autre.
+MusicData.lieux = {} :: { [string]: string }
+for _, lieu in { "val_daube", "brechemoulin", "route", "aureval", "hautepine" } do
+	local key = "musique_lieu_" .. lieu
+	MusicData.tracks[key] = {
+		key = key,
+		assetId = nil,
+		file = "musique_jour",
+		volume = 0.4,
+		fadeIn = 3,
+		fadeOut = 2.5,
+		loop = true,
+	}
+	MusicData.lieux[lieu] = key
+end
+
+-- La Cave qui respire est bâtie loin de la carte (DungeonLocalHost, BASE) : tout point en deçà de ces deux bords y est.
+MusicData.cave = { maxX = -60000, maxZ = -60000 }
+
+-- Fichiers composés pour la nouvelle carte : dès que l'un d'eux a un identifiant, la musique est « dirigée » par
+-- MusicController (attribut « MusiqueDirigee » du joueur), et SfxController doit taire sa boucle d'exploration.
+MusicData.files = { "musique_jour", "musique_nuit", "musique_combat", "musique_cave" }
 
 -- Piste de chaque état qui ne dépend pas de la région.
 MusicData.states = {

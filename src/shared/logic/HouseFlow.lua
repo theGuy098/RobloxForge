@@ -8,6 +8,9 @@
 -- remboursement créerait une conversion écus <-> meubles qu'il faudrait équilibrer séparément.
 -- Aucune horloge, aucun hasard.
 
+local DataSchema = if script ~= nil
+	then require(script.Parent.DataSchema)
+	else (require :: any)("./DataSchema")
 local HousePlan = if script ~= nil
 	then require(script.Parent.HousePlan)
 	else (require :: any)("./HousePlan")
@@ -182,6 +185,9 @@ local function transfer(
 		return nil, reason
 	end
 	local capacity: number? = nil
+	if to == BAG and (wallet.materials[key] or 0) + amount > DataSchema.LIMITS.counter then
+		return nil, "sac plein"
+	end
 	if to == CHEST then
 		capacity = HouseFlow.capacity(wallet)
 		if capacity == nil then

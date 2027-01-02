@@ -77,6 +77,9 @@ local night = false
 -- Mode de monde (WorldPlaces.isContinent), relu à chaque rafraîchissement.
 local continent = false
 local flockAt = 0
+-- Dernière recherche des objets animés : d'où, et quand.
+local scanEye: Vector3? = nil
+local scannedAt = 0
 local flockStart = Vector3.zero
 local flockVelocity = Vector3.zero
 
@@ -338,6 +341,7 @@ function MapAnimController.start()
 	end
 	VegetationController.start()
 	local elapsed = REFRESH
+	scanEye = nil
 	flockAt = os.clock() - 20
 	frameConnection = RunService.PreRender:Connect(function(delta: number)
 		local camera = Workspace.CurrentCamera
@@ -353,10 +357,14 @@ function MapAnimController.start()
 			night = hour < 6 or hour > 18.5
 			continent = WorldPlaces.isContinent(Workspace:FindFirstChild("World"))
 			local eye = camera.CFrame.Position
-			for _, of in KINDS do
-				pickNearest(of, eye, light)
+			-- À l'arrêt les plus proches restent les mêmes : relus toutes les deux secondes (arrivées par streaming).
+			if scanEye == nil or (eye - scanEye).Magnitude > 4 or now - scannedAt >= 2 then
+				scanEye, scannedAt = eye, now
+				for _, of in KINDS do
+					pickNearest(of, eye, light)
+				end
+				BridgeAnimator.refresh(eye)
 			end
-			BridgeAnimator.refresh(eye)
 			updateFloor(center)
 		end
 		table.clear(movedParts)
@@ -367,7 +375,9 @@ function MapAnimController.start()
 		VegetationController.step(now, movedParts, movedFrames, camera.CFrame.Position)
 		-- Enum.BulkMoveMode n'a pas de valeur « None » (FireAllEvents / FireCFrameChanged
 		-- seulement) : FireCFrameChanged est déjà le mode le plus léger.
-		Workspace:BulkMoveTo(movedParts, movedFrames, Enum.BulkMoveMode.FireCFrameChanged)
+		if #movedParts > 0 then
+			Workspace:BulkMoveTo(movedParts, movedFrames, Enum.BulkMoveMode.FireCFrameChanged)
+		end
 		BridgeAnimator.step()
 	end)
 end

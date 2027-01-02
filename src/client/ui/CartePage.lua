@@ -12,6 +12,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local CarteImages = require(Shared.data.carte.CarteImages)
+local ServerConfig = require(Shared.data.ServerConfig)
 local CarteNoms = require(Shared.data.carte.CarteNoms)
 local CarteVue = require(Shared.logic.CarteVue)
 local CarteReglages = require(script.Parent.CarteReglages)
@@ -19,6 +20,10 @@ local CarteTexte = require(script.Parent.CarteTexte)
 local CarteVoyage = require(script.Parent.CarteVoyage)
 local PageManager = require(script.Parent.PageManager)
 local Theme = require(script.Parent.Theme)
+-- Drapeau `voyage`, éteint : rien n'est chargé et la carte reste telle quelle.
+local Trajet: any = if (ServerConfig.features :: any).voyage == true
+	then (require :: any)((script.Parent :: any)["CarteTrajet"]) -- envoyé par le bloc « voyage » d'init.client
+	else nil
 
 type Lieu = CarteVoyage.Lieu
 type Choix = { id: string, x: number, z: number, nom: string }
@@ -50,6 +55,7 @@ local gui: ScreenGui? = nil
 local carte: Frame
 local couche: Frame
 local etiquettes: Frame
+local brume: Frame?
 local liste: ScrollingFrame
 local message: TextLabel
 local partir: TextButton
@@ -72,7 +78,8 @@ local abonnes: { () -> () } = {}
 local remplirListe: () -> ()
 
 local function lieuxAffiches(): { Lieu }
-	return if CarteVoyage.permis() then lieux else CarteNoms.points :: any
+	local connus: { Lieu } = if CarteVoyage.permis() then lieux else CarteNoms.points :: any
+	return if Trajet then Trajet.lieux(connus) else connus
 end
 
 -- Lieux ouverts connus, pour la minicarte.
@@ -146,7 +153,7 @@ local function ecrirePied()
 			then actuel.nom
 			else CarteTexte.get(if CarteVoyage.permis() then "choisir" else "voir")
 	end
-	partir.Visible = CarteVoyage.permis()
+	partir.Visible = CarteVoyage.permis() or (Trajet ~= nil and actuel ~= nil)
 	partir.BackgroundColor3 = if actuel ~= nil then Theme.gold.core else Theme.colors.panelAlt
 	partir.TextColor3 = if actuel ~= nil then Theme.gold.ink else Theme.colors.muted
 	PageManager.setInactive(partir, actuel == nil)
@@ -215,6 +222,20 @@ end
 remplirListe = function()
 	Theme.clear(liste)
 	local actuel = choix
+	if Trajet and actuel ~= nil then
+		Trajet.fiche(liste, actuel, function()
+			choisir(nil)
+		end)
+		liste.CanvasPosition = Vector2.zero
+		return
+	end
+	local histoire = Trajet and Trajet.monBut()
+	if histoire then
+		ligneListe(histoire.nom, 0, false, function()
+			choisir(histoire)
+			rapprocher(histoire.x, histoire.z, math.min(vue.echelle, VUE_LIEU))
+		end)
+	end
 	if CarteVoyage.permis() and etatLieux ~= "recus" then
 		local cle = if etatLieux == "attente" then "chargement" else "refus_panne"
 		titreListe(CarteTexte.get(cle), 1, 16)
@@ -343,6 +364,18 @@ end
 local function dessiner()
 	poserImages()
 	Theme.clear(etiquettes)
+	if Trajet and brume then
+		Trajet.brouillard(brume, vue)
+		Trajet.route(etiquettes, vue)
+		local vise = Trajet.destination()
+		if vise then
+			poserPoint(vise.x, vise.z, "repere", 30, 6)
+		end
+	end
+	local boss = (require(script.Parent.QuestMarker) :: any).evenement()
+	if boss then
+		poserPoint(boss.x, boss.z, "repere", 34, 7)
+	end
 	local demandes: { CarteVue.Etiquette } = {}
 	local textes: { [string]: { texte: string, taille: number } } = {}
 	local parId: { [string]: Lieu } = {}
@@ -608,6 +641,12 @@ local function construireCarte(cadre: Frame)
 	surface.InputBegan:Connect(commence)
 	surface.InputChanged:Connect(molette)
 
+	if Trajet then
+		local calque = plan("Brouillard", 2)
+		calque:SetAttribute("CalqueVoulu", true)
+		brume = calque
+	end
+
 	etiquettes = plan("Etiquettes", 3)
 
 	boussole = Theme.label(carte, CarteTexte.get("nord"), 18, Theme.night.text)
@@ -673,12 +712,15 @@ local function construirePanneau(panneau: Frame)
 		local actuel = choix
 		if actuel == nil then
 			dire("choisir", false)
+		elseif Trajet then
+			CartePage.fermer()
+			Trajet.partir(actuel)
 		else
 			voyager(actuel)
 		end
 	end)
 
-	local bas = 8 + (if CarteVoyage.permis() then RANGEE + 4 else 0)
+	local bas = 8 + (if CarteVoyage.permis() or Trajet then RANGEE + 4 else 0)
 	message = Theme.label(panneau, "", 15, Theme.colors.text)
 	message.Name = "Message"
 	message.AnchorPoint = Vector2.new(0, 1)
@@ -831,6 +873,9 @@ local function montrer()
 	remplirListe()
 	liste.CanvasPosition = Vector2.zero
 	CartePage.chercherLieux()
+	if Trajet then
+		Trajet.ouvrir()
+	end
 	table.insert(connexions, UserInputService.InputChanged:Connect(bouge))
 	table.insert(connexions, UserInputService.InputEnded:Connect(finit))
 	table.insert(connexions, RunService.RenderStepped:Connect(avancer))
@@ -858,6 +903,14 @@ function CartePage.fermer()
 	end
 	PageManager.release(CARTE)
 	PageManager.finished(CARTE)
+end
+
+if Trajet then
+	Trajet.quandChange(function()
+		if ouverte then
+			sale = true
+		end
+	end)
 end
 
 function CartePage.estOuverte(): boolean

@@ -16,6 +16,7 @@ local MarketLedger = require(Shared.logic.MarketLedger)
 local Passeurs = require(Shared.logic.Passeurs)
 local SafeGround = require(Shared.logic.SafeGround)
 local Stats = require(Shared.logic.Stats)
+local StatsAuto = require(Shared.logic.StatsAuto)
 local Transport = require(Shared.logic.Transport)
 local AuditLog = require(script.Parent.AuditLog)
 local DataService = require(script.Parent.Parent.persistence.DataService)
@@ -59,6 +60,13 @@ local function rootOf(player: Player): BasePart?
 	return root :: BasePart
 end
 
+-- En combat : CombatActionService sort l'arme (attribut « Sheathed » faux) au geste ou au coup reçu, et ne la
+-- range qu'après le temps de calme de Balance.sheathe.
+local function fighting(player: Player): boolean
+	local character = player.Character
+	return character ~= nil and character:GetAttribute("Sheathed") == false
+end
+
 local function townOf(player: Player): string?
 	local root = rootOf(player)
 	return if root ~= nil
@@ -68,7 +76,7 @@ end
 
 local function bonusOf(data: any): number
 	return Transport.statBonus(
-		data.stats.Force,
+		StatsAuto.stats(data).Force,
 		stats.maxPointsPerStat(data.level),
 		MarketData.transport.maxStatBonus
 	)
@@ -145,9 +153,14 @@ function finish(player: Player, trip: Passeurs.Trip)
 		TerrainContinent.annuler(player)
 		return
 	end
-	local ok, reason, price = book.arrive(id, data, townOf(player), bonusOf(data), now(), function()
-		return (SafeTeleport.move(player, x, z))
-	end)
+	local ok, reason, price = false, "combat" :: string?, 0
+	if fighting(player) then
+		book.cancel(id)
+	else
+		ok, reason, price = book.arrive(id, data, townOf(player), bonusOf(data), now(), function()
+			return (SafeTeleport.move(player, x, z))
+		end)
+	end
 	if reason == "too_early" then
 		task.delay(1, finish, player, trip)
 		return
@@ -174,6 +187,9 @@ local function depart(player: Player, fromId: string, toId: string): any
 		return nil
 	end
 	discover(player, data)
+	if fighting(player) then
+		return { ok = false, reason = "combat", state = snapshot(player, data) }
+	end
 	local trip, reason =
 		book.depart(idOf(player), data, townOf(player), fromId, toId, bonusOf(data), now())
 	if trip ~= nil then

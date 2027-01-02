@@ -286,6 +286,7 @@ ForgeAnimData.gestes = {
 -- `chaud` : chaleur de départ de cette pièce quand rien ne l'indique.
 ForgeAnimData.objets = {
 	lingot = {
+		modele = "lingot",
 		appear = 0.1,
 		open = { 9, 9.1 },
 		stations = { { t = 0, on = "R", at = { -0.24, -0.25, 0 } } },
@@ -295,6 +296,7 @@ ForgeAnimData.objets = {
 		},
 	},
 	pince = {
+		modele = "pince",
 		appear = 0.08,
 		open = { 9, 9.1 },
 		light = 9,
@@ -338,6 +340,7 @@ ForgeAnimData.objets = {
 		},
 	},
 	marteau = {
+		modele = "marteau_forge",
 		appear = 0.08,
 		open = { 9, 9.1 },
 		stations = { { t = 0, on = "R", at = { 0, -0.12, 0 } } },
@@ -351,6 +354,7 @@ ForgeAnimData.objets = {
 	},
 	-- Pierre à polir, sous la paume.
 	pierre = {
+		modele = "pierre_a_polir",
 		appear = 0.08,
 		open = { 9, 9.1 },
 		stations = { { t = 0, on = "R", at = { -0.2, -0.22, 0 } } },
@@ -361,6 +365,7 @@ ForgeAnimData.objets = {
 	},
 	-- Seau cerclé posé devant soi : l'eau s'ouvre quand la lame entre.
 	seau = {
+		modele = "seau",
 		appear = 0.05,
 		open = { 1.02, 1.2 },
 		stations = { { t = 0, on = "body", at = { -0.3, 0, -1.62 } } },
@@ -397,6 +402,7 @@ ForgeAnimData.objets = {
 	},
 	-- La même pince, retournée dans le poing : la lame pend et plonge.
 	lame_plongee = {
+		modele = "pince",
 		appear = 0.08,
 		open = { 9, 9.1 },
 		light = 9,
@@ -433,6 +439,7 @@ ForgeAnimData.objets = {
 	},
 	-- Arme finie, tenue droite : manche gainé, garde, lame froide.
 	arme = {
+		modele = "epee_neuve",
 		appear = 0.12,
 		open = { 9, 9.1 },
 		light = 6,

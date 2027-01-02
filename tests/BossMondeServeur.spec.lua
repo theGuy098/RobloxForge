@@ -264,12 +264,14 @@ return function()
 			local ContinentData = (require :: any)("../src/shared/data/ContinentData")
 			local spawning = Spawning.new(Bestiary, ContinentData)
 			local x, z
-			for cx = 20, 200 do
-				for cz = 20, 200 do
+			for cx = -400, 400 do
+				for cz = 20, 440 do
 					local px, pz = (cx + 0.5) * 140, (cz + 0.5) * 140
 					if
 						(cx * 73856093 + cz * 19349663) % 2147483647 % 45 == 0
 						and spawning.zoneAt(px, pz)
+						-- Une région dont le boss n'est pas retiré (première génération).
+						and #spawning.bosses(spawning.zoneAt(px, pz).id) > 0
 					then
 						x, z = px, pz
 						break

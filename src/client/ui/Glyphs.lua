@@ -222,6 +222,17 @@ Glyphs.list = {
 		{ "l", 7.6, 9.4, 16.4, 9.4 },
 		{ "l", 7.6, 13, 13, 13 },
 	},
+	-- La marque qui grandit : trois branches de nœuds.
+	arbre = {
+		{ "l", 12, 20, 12, 13, 6, 8.6 },
+		{ "l", 12, 13, 18, 8.6 },
+		{ "l", 12, 13, 12, 5.4 },
+		{ "d", 12, 20, 1.8 },
+		{ "d", 12, 13, 1.8 },
+		{ "o", 5, 7.6, 2.2 },
+		{ "o", 12, 3.8, 2.2 },
+		{ "o", 19, 7.6, 2.2 },
+	},
 	-- Deux visages côte à côte : tout ce qui se fait avec les autres.
 	social = {
 		{ "o", 8.4, 8.4, 2.9 },

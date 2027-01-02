@@ -11,6 +11,12 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Strings = require(Shared.data.Strings)
 local RemoteClient = require(script.Parent.RemoteClient)
 local State = require(script.Parent.State)
+local ServerConfig = require(Shared.data.ServerConfig)
+
+-- Drapeau `gestesVie` : le corps répare. Éteint, rien n'est chargé et rien ne change.
+local Geste = if (ServerConfig.features :: any).gestesVie == true
+	then require(script.Parent.GesteVieController)
+	else nil
 
 export type Confirm = { action: string, itemId: string, target: number? }
 
@@ -175,6 +181,9 @@ function AtelierController.repair(kind: string)
 	local reply = send("AtelierRepair", itemId, kind)
 	if reply ~= nil then
 		message = T("atelier_repare_fait", reply.durability, reply.price)
+		if Geste ~= nil then
+			Geste.jouer("reparer", { tours = 1 })
+		end
 	end
 	AtelierController.refresh()
 end
@@ -330,6 +339,11 @@ local function addPrompt(anvil: Instance)
 	prompt.MaxActivationDistance = PROMPT_DISTANCE
 	prompt.RequiresLineOfSight = false
 	prompt.HoldDuration = 0
+	-- L'enclume porte déjà l'invite de la forge : sans cela Roblox n'en montre qu'une des deux.
+	prompt.Exclusivity = Enum.ProximityPromptExclusivity.AlwaysShow
+	prompt.UIOffset = Vector2.new(0, -90)
+	prompt.KeyboardKeyCode = Enum.KeyCode.P -- E : la forge ; N : le Destin
+	prompt.GamepadKeyCode = Enum.KeyCode.ButtonY
 	prompt.Triggered:Connect(AtelierController.open)
 	prompt.Parent = anvil
 end

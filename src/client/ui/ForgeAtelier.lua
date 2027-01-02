@@ -12,6 +12,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Data = require(Shared.data.ForgeGestesData)
 local Strings = require(Shared.data.Strings)
 local Textes = require(Shared.data.textes.Forge)
+local ItemStats = require(Shared.logic.ItemStats)
 local ItemIcon = require(script.Parent.ItemIcon)
 local PressFeedback = require(script.Parent.PressFeedback)
 local Theme = require(script.Parent.Theme)
@@ -24,6 +25,7 @@ export type Actions = {
 	nommer: (sorte: string, texte: string) -> (),
 	frapper: () -> (),
 	quitter: () -> (),
+	recommencer: () -> (),
 	equiper: () -> (),
 }
 
@@ -54,6 +56,8 @@ local marteau: TextButton
 local resultat: Frame?
 local jauges: { [string]: { plage: Frame, valeur: TextLabel } } = {}
 local chances: { [string]: TextLabel } = {}
+local noteQualite: TextLabel
+local reprendre: TextButton
 local actions: Actions
 local vue: any = nil
 local rubrique: string? = nil
@@ -308,6 +312,9 @@ local function peindreJauges()
 			then tostring(borne.min)
 			else `{borne.min} – {borne.max}`
 	end
+	local q = vue.qualite
+	noteQualite.Text =
+		texte("forge5_qualite", if q.min == q.max then tostring(q.min) else `{q.min} – {q.max}`)
 	for _, rarete in RARETES do
 		chances[rarete].Text = texte(
 			"forge5_chance",
@@ -404,6 +411,8 @@ function ForgeAtelier.montrer(nouvelle: any, suivant: boolean?)
 	bas.Visible = true
 	panneau.Visible = true
 	marteau.Visible = false
+	-- Un geste est fait : on peut encore tout reprendre, rien n'est pris avant la fin.
+	reprendre.Visible = vue.index > 1
 	afficher()
 end
 
@@ -412,6 +421,7 @@ function ForgeAtelier.regarder(etape: string, coups: boolean)
 	titre.Text = texte("forge5_etape_" .. etape)
 	bas.Visible = false
 	panneau.Visible = false
+	reprendre.Visible = false
 	marteau.Visible = coups
 	if coups and manette() then
 		GuiService.SelectedObject = marteau
@@ -475,14 +485,15 @@ end
 -- L'arme finie : son nom, qui l'a faite, comment, et ses qualités.
 function ForgeAtelier.resultat(reponse: any)
 	bas.Visible, panneau.Visible, marteau.Visible = false, false, false
+	reprendre.Visible = false
 	parole.Text = ""
 	local card = plaque(corps, "Resultat")
 	resultat = card
 	card.AnchorPoint = Vector2.new(0.5, 1)
 	card.Position = UDim2.fromScale(0.5, 1)
-	card.Size = UDim2.new(1, 0, 0, 200)
+	card.Size = UDim2.new(1, 0, 0, 212)
 	local limite = Instance.new("UISizeConstraint")
-	limite.MaxSize = Vector2.new(620, 200)
+	limite.MaxSize = Vector2.new(620, 212)
 	limite.Parent = card
 	Theme.stroke(card, Theme.night.rarity[reponse.rarity] or Theme.night.stroke, 2)
 
@@ -524,6 +535,20 @@ function ForgeAtelier.resultat(reponse: any)
 	rare.Position = UDim2.fromOffset(x, 36)
 	rare.Size = UDim2.new(1, -x - M, 0, 20)
 	rare.TextTruncate = Enum.TextTruncate.AtEnd
+	local note: number = reponse.qualite
+	local jugement = etiquette(
+		card,
+		texte(
+			"forge_qualite",
+			tostring(note),
+			texte("forge_qualite_" .. ItemStats.qualityWord(note))
+		),
+		15,
+		Theme.night.text
+	)
+	jugement.Name = "QualiteNote"
+	jugement.Position = UDim2.fromOffset(x, 56)
+	jugement.Size = UDim2.new(1, -x - M, 0, 18)
 	local fiche = reponse.fiche
 	if fiche ~= nil then
 		local gestes = fiche.gestes
@@ -544,14 +569,14 @@ function ForgeAtelier.resultat(reponse: any)
 			PETIT + 1,
 			Theme.night.muted
 		)
-		recit.Position = UDim2.fromOffset(x, 58)
-		recit.Size = UDim2.new(1, -x - M, 0, 36)
+		recit.Position = UDim2.fromOffset(x, 75)
+		recit.Size = UDim2.new(1, -x - M, 0, 34)
 		recit.TextYAlignment = Enum.TextYAlignment.Top
 		-- Les cinq qualités, en une ligne : valeur puis mot.
 		for index, qualite in Data.qualites do
 			local case = Theme.frame(card, Theme.night.panelAlt)
 			case.Name = "Qualite_" .. qualite
-			case.Position = UDim2.new((index - 1) / 5, M, 0, 100)
+			case.Position = UDim2.new((index - 1) / 5, M, 0, 112)
 			case.Size = UDim2.new(1 / 5, -M * 1.4, 0, 40)
 			Theme.corner(case, 6)
 			local valeur = etiquette(case, tostring(fiche.points[qualite]), 18, Theme.night.text)
@@ -631,7 +656,7 @@ end
 local function construirePanneau()
 	panneau = plaque(corps, "Qualites")
 	panneau.Position = UDim2.fromOffset(0, TETE + M)
-	panneau.Size = UDim2.fromOffset(COTE, LIGNE * 5 + 74)
+	panneau.Size = UDim2.fromOffset(COTE, LIGNE * 5 + 94)
 	for index, qualite in Data.qualites do
 		local ligne = Instance.new("Frame")
 		ligne.Name = qualite
@@ -675,6 +700,10 @@ local function construirePanneau()
 		label.Size = UDim2.new(0.5, -2, 0, 18)
 		chances[rarete] = label
 	end
+	noteQualite = etiquette(panneau, "", 14, Theme.night.text)
+	noteQualite.Name = "Qualite"
+	noteQualite.Position = UDim2.fromOffset(M, haut + 60)
+	noteQualite.Size = UDim2.new(1, -M * 2, 0, 18)
 end
 
 local function construireBas()
@@ -747,6 +776,21 @@ function ForgeAtelier.ouvrir(callbacks: Actions)
 	PressFeedback.attach(marteau)
 	marteau.Activated:Connect(function()
 		actions.frapper()
+	end)
+	reprendre = Theme.button(
+		corps,
+		texte("forge5_recommencer"),
+		Theme.night.accent,
+		UDim2.fromOffset(COTE, Theme.touchSize)
+	)
+	reprendre.Name = "Recommencer"
+	reprendre.TextSize = 15
+	reprendre.AnchorPoint = Vector2.new(0, 1)
+	reprendre.Position = UDim2.fromScale(0, 1)
+	reprendre.Visible = false
+	PressFeedback.attach(reprendre)
+	reprendre.Activated:Connect(function()
+		actions.recommencer()
 	end)
 	bas.Visible, panneau.Visible = false, false
 	table.insert(

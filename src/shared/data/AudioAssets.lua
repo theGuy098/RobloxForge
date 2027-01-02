@@ -2,10 +2,11 @@
 -- Identifiants Roblox des sons synthétisés du Val d'Aube (art/export/audio). Tous nil tant que le pilote
 -- n'a pas envoyé les fichiers : un son sans identifiant est simplement absent, rien ne plante.
 -- Noms neutres (secret d'auteur, plan §3) : aucun ne dévoile l'histoire.
--- Après l'envoi, remplacer nil par "rbxassetid://<numéro>" ; ne rien d'autre à changer.
+-- Les numéros sont écrits dans AudioIds.lua par tools/assets/envoyer_sons.py ; rien d'autre à changer.
 
 export type Entry = { asset: string?, loop: boolean }
 
+local AudioIds = require("./AudioIds")
 local AudioRegions = require("./AudioRegions")
 
 local FILES: { [string]: boolean } = {
@@ -34,13 +35,57 @@ local FILES: { [string]: boolean } = {
 	amb_goutte_4 = false,
 }
 
+-- Bruitages d'actions (tools/sfx/actions.py) : art/export/audio/act_*.ogg, envoyés un par un.
+for _, name in
+	{
+		"act_refus",
+		"act_boire",
+		"act_soufflet",
+		"act_polissage",
+		"act_grille",
+		"act_manger",
+		"act_trinquer",
+		"act_bete_alerte",
+		"act_bete_attaque",
+		"act_bete_mort",
+	}
+do
+	FILES[name] = false
+end
+
+-- Moments du jeu (tools/sfx/moments.py) : art/export/audio/son_*.ogg. Vrai : boucle.
+for name, loop in
+	{
+		son_boss_annonce = false,
+		son_boss_phase = false,
+		son_boss_monde = false,
+		son_monture_appel = false,
+		son_sabots = true,
+		son_quete_finie = false,
+		son_quete_rare = false,
+		son_faction_rejointe = false,
+		son_rang_gagne = false,
+		son_recompense = false,
+		son_recharge = false,
+		son_pluie = true,
+		son_tonnerre = false,
+		son_chouette = false,
+		son_clapotis = false,
+		son_goutte_echo = false,
+		son_echo_pierre = false,
+		son_vent_grave = false,
+	} :: { [string]: boolean }
+do
+	FILES[name] = loop
+end
+
 local STEP_FAMILIES = { "herbe", "terre", "pierre", "bois", "eau" }
 
 local AudioAssets = {}
 
 -- Identifiants à renseigner après envoi. Clé = nom de la boucle (amb_vent_herbe...) ou de la bande
 -- (bande_pas, bande_metier, bande_cloches) : voir art/export/audio/bandes/.
-AudioAssets.ids = {} :: { [string]: string }
+AudioAssets.ids = table.clone(AudioIds)
 
 AudioAssets.files = {} :: { [string]: Entry }
 for name, loop in FILES do

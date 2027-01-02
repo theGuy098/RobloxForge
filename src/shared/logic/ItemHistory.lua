@@ -12,6 +12,7 @@ local ItemHistory = {}
 ItemHistory.WEIGHTS = {
 	forge = 100, -- fabriqué : artisan, lieu
 	nom = 90, -- nommé : nom donné
+	grave = 88, -- souvenir gravé : identifiant de formule (logic/ReserveGravure)
 	herite = 85, -- ligne héritée d'un objet fondu : artisan d'origine
 	boss = 80, -- a vaincu un boss : identifiant du boss, taille du groupe
 	donjon = 70,
@@ -88,7 +89,7 @@ function ItemHistory.add(item: any, code: string, day: number, ...: any): boolea
 	end
 	local history = if type(item.history) == "table" then table.clone(item.history) else {}
 	-- Une seule ligne de réparation et un seul nom : répéter ne chasse pas les souvenirs.
-	if code == "repare" or code == "nom" then
+	if code == "repare" or code == "nom" or code == "grave" then
 		for i = #history, 1, -1 do
 			local old = ItemHistory.decode(history[i])
 			if old and old.code == code then

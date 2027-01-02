@@ -10,12 +10,19 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local ArmorData = require(Shared.data.ArmorData)
 local CoffresData = require(Shared.data.CoffresData)
 local CarteNoms = require(Shared.data.carte.CarteNoms)
+local ServerConfig = require(Shared.data.ServerConfig)
 local Strings = require(Shared.data.Strings)
+local Noms = require(Shared.data.noms.Noms)
 local Textes = require(Shared.data.textes.Marche)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
 local ItemIcon = require(script.Parent.Parent.ItemIcon)
 local PageManager = require(script.Parent.Parent.PageManager)
 local Theme = require(script.Parent.Parent.Theme)
+
+-- Drapeau `gestesVie` : le corps ouvre le coffre pendant que la page paraît.
+local Geste = if (ServerConfig.features :: any).gestesVie == true
+	then require(script.Parent.Parent.Parent.controllers.GesteVieController)
+	else nil
 
 local CoffrePage = {}
 
@@ -42,10 +49,10 @@ local function nameOf(itemKey: string, detail: any): string
 	if kind == "material" then
 		return ItemIcon.materialName(id :: string)
 	elseif kind == "consumable" then
-		return Strings.get("consumable_" .. (id :: string))
+		return Noms.dire(Strings.get("consumable_" .. (id :: string)))
 	elseif kind == "item" and detail ~= nil then
 		local armor = ArmorData.byId[detail.defId]
-		return if armor then armor.name else Strings.get("weapon_" .. detail.defId)
+		return Noms.dire(if armor then armor.name else Strings.get("weapon_" .. detail.defId))
 	end
 	return itemKey
 end
@@ -174,6 +181,9 @@ local function addPrompt(part: Instance)
 	prompt.MaxActivationDistance = PROMPT_DISTANCE
 	prompt.RequiresLineOfSight = false
 	prompt.Triggered:Connect(function()
+		if Geste ~= nil then
+			Geste.jouer("ouvrir_coffre", { face = part.Position })
+		end
 		PageManager.open(CoffrePage.id)
 	end)
 	prompt.Parent = part

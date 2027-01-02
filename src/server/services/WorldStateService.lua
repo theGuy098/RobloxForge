@@ -12,6 +12,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local WorldState = require(Shared.logic.WorldState)
+local NomMagasin = require(script.Parent.Parent.persistence.NomMagasin)
 
 export type Deps = {
 	durable: WorldState.Store?,
@@ -31,7 +32,7 @@ local VOLATILE_TTL = 2 * 86400
 local node: WorldState.Node? = nil
 
 local function dataStore(): WorldState.Store
-	local store = DataStoreService:GetDataStore(STORE_NAME)
+	local store = DataStoreService:GetDataStore(NomMagasin(STORE_NAME))
 	return {
 		get = function(key)
 			return pcall(function()
@@ -47,7 +48,7 @@ local function dataStore(): WorldState.Store
 end
 
 local function memoryStore(): WorldState.Store
-	local map = MemoryStoreService:GetHashMap(STORE_NAME)
+	local map = MemoryStoreService:GetHashMap(NomMagasin(STORE_NAME))
 	return {
 		get = function(key)
 			return pcall(function()
@@ -65,14 +66,16 @@ end
 local function robloxMessaging(): WorldState.Messaging
 	return {
 		publish = function(topic, text)
-			return (pcall(function()
-				MessagingService:PublishAsync(topic, text)
-			end))
+			return (
+				pcall(function()
+					MessagingService:PublishAsync(NomMagasin(topic), text)
+				end)
+			)
 		end,
 		subscribe = function(topic, callback)
 			task.spawn(function()
 				local ok, err = pcall(function()
-					MessagingService:SubscribeAsync(topic, function(message: any)
+					MessagingService:SubscribeAsync(NomMagasin(topic), function(message: any)
 						callback(tostring(message.Data))
 					end)
 				end)

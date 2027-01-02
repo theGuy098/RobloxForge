@@ -15,6 +15,14 @@ export type Defaults = {
 	startingStatPoints: number,
 }
 
+local ProfilFacultatif = (require :: any)(
+	if game ~= nil then script.Parent.ProfilFacultatif else "./ProfilFacultatif"
+)
+
+local StatsAuto = if script ~= nil
+	then require(script.Parent.StatsAuto)
+	else (require :: any)("./StatsAuto")
+
 -- Un objet unique. Tout ce qui suit `damaged` est facultatif (absent = valeur par défaut).
 export type Item = {
 	defId: string,
@@ -35,6 +43,11 @@ export type Item = {
 	upgrade: number?,
 	-- Objet d'histoire : ne tombe jamais, ne se vend ni ne se fond.
 	storyItem: boolean?,
+	-- Chef-d'œuvre : rang chez son artisan, et numéro de la série du modèle (0 : série complète).
+	chef: number?,
+	serie: number?,
+	-- Qualité de fabrication (forge), entier de 0 à 100. Absent = objet sans qualité connue.
+	quality: number?,
 }
 
 export type TownVault = {
@@ -176,6 +189,47 @@ export type PlayerData = {
 	-- Pages du carnet trouvées et matériaux du livre de collection (identifiant -> vrai).
 	pages: { [string]: boolean },
 	collection: { [string]: boolean },
+	-- Version 12 : arbre de la marque. `converti` : stats automatiques (logic/StatsAuto).
+	arbre: {
+		converti: boolean,
+		noeuds: { [any]: any },
+		anciennesStats: any?,
+		anciensNoeuds: any?,
+	},
+	-- Objets et livres gardés de côté (sac plein, doublon) : rendus dès qu'il y a de la place. Facultatif.
+	attente: {
+		items: { [string]: Item },
+		books: { [string]: { classId: string, state: string } },
+	}?,
+	-- Champs facultatifs sans changement de version, absents d'un profil neuf (formes : voir `pendingProblem`).
+	-- Les trois derniers portent des biens en attente : jamais effacés ni « réparés ».
+	quetesRares: any?, -- logic/QueteRare
+	boutiques: any?, -- logic/BoutiqueLouee
+	guildOutbox: any?, -- logic/GuildeJoueurs
+	factionOutbox: any?, -- logic/FactionsVilles : don en attente
+	contratsJoueurs: any?, -- logic/ContratJoueur
+	encheres: any?, -- logic/Encheres : mises, ventes en route et dépôt
+	-- Montures possédées et monture choisie (logic/Ecurie), facultatif comme les quatre précédents.
+	mounts: any?,
+	-- Éclats pris à la dernière ouverture de Fêlure : { id, pris } (logic/Rift). Jamais refusé : voir DataHealth.
+	felure: any?,
+	-- Maîtrise d'arme par famille : { [famille] = { level, xp, trainee? } } (logic/MaitriseArmes).
+	maitriseArmes: any?,
+	-- Livres pris à la Réserve et livres gravés (logic/ReserveGravure), facultatif.
+	reserveGravure: any?,
+	-- Blessure longue et malades aidés (logic/Hospice), facultatif.
+	hospice: any?,
+	-- Éveil au niveau 100 : { essais = { [épreuve] = { kills, clears } }, voies = { [épreuve] = voie } }.
+	eveil: any?,
+	-- Nombre de chefs-d'œuvre faits (logic/ChefOeuvre) ; chaque pièce porte son rang dans `chef`.
+	chefsOeuvre: number?,
+	-- Compteurs du jour de l'expérience des métiers (logic/ExperienceMetiers), facultatif.
+	experienceMetiers: any?,
+	-- Envois du marché partagé en cours (logic/MarketOutbox) : des biens, jamais effacés.
+	marketOutbox: any?,
+	-- Fêtes de saison (logic/Fetes) et lieux trouvés (logic/Decouvertes) : facultatifs, jamais refusés.
+	fetes: any?,
+	decouvertes: any?,
 }
 
 export type Schema = {
@@ -185,7 +239,7 @@ export type Schema = {
 	validate: (data: any) -> (boolean, string?),
 }
 
-local CURRENT_VERSION = 11
+local CURRENT_VERSION = 12
 
 local DataSchema = {}
 
@@ -238,6 +292,7 @@ DataSchema.LIMITS = {
 	-- Version 11 : objets.
 	durabilityMax = 100,
 	upgradeMax = 10,
+	qualityMax = 100,
 	-- Noms de l'artisan et de l'objet, en octets (un accent en prend deux).
 	nameBytes = 48,
 	-- Histoire d'un objet : nombre de lignes et taille d'une ligne codée.
@@ -265,7 +320,30 @@ DataSchema.LIMITS = {
 	collection = 3000,
 	options = 64,
 	optionText = 64,
+	-- Version 12. Objets hors du sac et des coffres : lots tombés et attente, comptés ensemble.
+	outsideItems = 2000,
+	-- Butin mis en attente sac plein.
+	waiting = 100,
+	fallenLots = 64,
+	-- Au moins ArbreMarque.MAX_NOEUDS.
+	treeNodes = 3000,
+	-- Quêtes rares, boutiques, coffre de guilde et contrats : larges exprès (un profil refusé expulse le joueur).
+	rareDays = 64,
+	rareDone = 500,
+	pendingText = 256,
+	pendingOps = 64,
+	pendingTowns = 64,
+	pendingDepth = 8,
+	-- Taille JSON (majorée) des quatre champs ensemble au-delà de laquelle DataHealth signale le profil (jamais un
+	-- refus : les listes sont plafonnées là où elles se remplissent). Limite d'un DataStore : 4 194 304.
+	pendingBytes = 2000000,
 }
+
+DataSchema.PENDING_FIELDS =
+	{ "quetesRares", "boutiques", "guildOutbox", "contratsJoueurs", "factionOutbox", "encheres" }
+
+local GOOD_KINDS = { item = true, book = true, material = true, consumable = true }
+DataSchema.GOOD_KINDS = GOOD_KINDS
 
 -- États de crime possibles.
 DataSchema.CRIME_STATES = { innocent = true, suspect = true, criminel = true, prison = true }
@@ -384,6 +462,38 @@ local function worldDefaults(): { [string]: any }
 end
 
 DataSchema.worldDefaults = worldDefaults
+
+-- Contenu du champ de la version 12 pour un joueur neuf : arbre vide, rien de converti.
+local function treeDefaults(): { [string]: any }
+	return {
+		arbre = { converti = false, noeuds = {} },
+	}
+end
+
+DataSchema.treeDefaults = treeDefaults
+
+local function size(map: any): number
+	local count = 0
+	if type(map) == "table" then
+		for _ in map do
+			count += 1
+		end
+	end
+	return count
+end
+
+-- Objets du sac et des coffres de ville : c'est ce total que `MAX_ITEMS` borne.
+function DataSchema.bagCount(data: any): number
+	local total = size(data.items)
+	if type(data.townStorage) == "table" then
+		for _, vault in data.townStorage do
+			if type(vault) == "table" then
+				total += size(vault.items)
+			end
+		end
+	end
+	return total
+end
 
 -- Déplace l'ancien coffre personnel dans le coffre du Val d'Aube, sans rien perdre ni rien juger : une
 -- quantité anormale est déplacée telle quelle, DataHealth la traite ensuite. Un coffre qui n'est pas une
@@ -697,6 +807,9 @@ local function isItem(item: any): boolean
 		and (item.givenName == nil or isName(item.givenName))
 		and (item.history == nil or isList(item.history, L.historyLines, isHistoryLine))
 		and (item.storyItem == nil or type(item.storyItem) == "boolean")
+		and (item.quality == nil or isIntegerIn(item.quality, 0, L.qualityMax))
+		and (item.chef == nil or isIntegerIn(item.chef, 1, L.counter))
+		and (item.serie == nil or isIntegerIn(item.serie, 0, 100))
 end
 
 DataSchema.isItem = isItem
@@ -823,7 +936,465 @@ local function worldProblem(d: { [string]: any }): string?
 	if total > DataSchema.MAX_ITEMS then
 		return "too many items"
 	end
+
+	-- Lots d'objets tombés et attente : mêmes objets, donc mêmes règles, et aucun à deux endroits.
+	for uid in d.items do
+		seen[uid] = true
+	end
+	local outside = 0
+	local function unique(uid: any, item: any): boolean
+		if not isId(uid) or seen[uid] or not isItem(item) then
+			return false
+		end
+		seen[uid] = true
+		outside += 1
+		return true
+	end
+	local fallen = crime.fallen
+	if fallen ~= nil then
+		if type(fallen) ~= "table" or countEntries(fallen) > L.fallenLots then
+			return "invalid fallen"
+		end
+		for lotId, lot in fallen :: { [any]: any } do
+			if
+				not isId(lotId)
+				or type(lot) ~= "table"
+				or type(lot.goods) ~= "table"
+				or type(lot.killer) ~= "number"
+				or type(lot.at) ~= "number"
+			then
+				return "invalid fallen lot"
+			end
+			for _, good in lot.goods :: { [any]: any } do
+				if type(good) ~= "table" or not GOOD_KINDS[good.kind] or not isId(good.id) then
+					return "invalid fallen good"
+				end
+				if good.kind == "item" then
+					if not unique(good.id, good.item) then
+						return "invalid fallen item"
+					end
+				elseif good.kind == "book" then
+					if type(good.book) ~= "table" or type(good.book.classId) ~= "string" then
+						return "invalid fallen book"
+					end
+				elseif not isIntegerIn(good.count, 1, L.counter) then
+					return "invalid fallen count"
+				end
+			end
+		end
+	end
+	local waiting = d.attente
+	if waiting ~= nil then
+		if
+			type(waiting) ~= "table"
+			or type(waiting.items) ~= "table"
+			or type(waiting.books) ~= "table"
+		then
+			return "invalid attente"
+		end
+		for uid, item in waiting.items :: { [any]: any } do
+			if not unique(uid, item) then
+				return "invalid attente item"
+			end
+		end
+		for bookId, book in waiting.books :: { [any]: any } do
+			if not isId(bookId) or type(book) ~= "table" or type(book.classId) ~= "string" then
+				return "invalid attente book"
+			end
+		end
+	end
+	if outside > L.outsideItems then
+		return "too many items outside the bag"
+	end
 	return nil
+end
+
+-- ---- Quêtes rares, boutiques louées, coffre de guilde, contrats ----------------------------------
+
+-- Majorant de la taille JSON d'une valeur, ou nil si un DataStore ne peut pas l'écrire (ou trop profonde).
+local function jsonSize(value: any, depth: number): number?
+	local kind = type(value)
+	if kind == "string" then
+		local _, escaped = string.gsub(value, '[%c"\\]', "")
+		return #value + 5 * escaped + 2
+	elseif kind == "number" then
+		return if value == value and math.abs(value) ~= math.huge then 24 else nil
+	elseif kind == "boolean" then
+		return 5
+	elseif kind ~= "table" or depth >= DataSchema.LIMITS.pendingDepth then
+		return nil
+	end
+	local total = 2
+	for key, child in value :: { [any]: any } do
+		local a, b = jsonSize(key, depth + 1), jsonSize(child, depth + 1)
+		if a == nil or b == nil then
+			return nil
+		end
+		total += a + b + 2
+	end
+	return total
+end
+
+function DataSchema.jsonSize(value: any): number?
+	return jsonSize(value, 0)
+end
+
+-- Entier exact positif : les dates (os.time) et les numéros d'opération dépassent `LIMITS.counter`.
+local function isWhole(value: any): boolean
+	return isIntegerIn(value, 0, 2 ^ 53)
+end
+
+local function isShort(value: any): boolean
+	return isTextUpTo(value, DataSchema.LIMITS.pendingText)
+end
+
+local function optional(value: any, isValue: (any) -> boolean): boolean
+	return value == nil or isValue(value)
+end
+
+local function isTable(value: any): boolean
+	return type(value) == "table"
+end
+
+local function isShortMap(value: any, max: number?, isValue: (any) -> boolean): boolean
+	if type(value) ~= "table" or (max ~= nil and countEntries(value) > max) then
+		return false
+	end
+	for key, item in value :: { [any]: any } do
+		if not isShort(key) or not isValue(item) then
+			return false
+		end
+	end
+	return true
+end
+
+-- Écus et marchandises engagés ou en dépôt. La fiche d'un objet n'est pas rejugée ici (elle était valide en
+-- sortant du sac). Aucune borne de longueur : une liste trop longue doit pouvoir être vidée par le joueur.
+local function isBundle(value: any): boolean
+	return type(value) == "table"
+		and optional(value.ecus, isWhole)
+		and optional(value.goods, function(goods: any): boolean
+			return isShortMap(goods, nil, isWhole)
+		end)
+		and optional(value.details, function(details: any): boolean
+			return isShortMap(details, nil, isTable)
+		end)
+end
+
+local function isRareState(value: any): boolean
+	local L = DataSchema.LIMITS
+	if type(value) ~= "table" then
+		return false
+	end
+	local active = value.active
+	return isList(value.jours, L.rareDays, isDay)
+		and isCounter(value.semaine)
+		and isCounter(value.derniere)
+		and isMapOf(value.faites, L.rareDone, function(done: any): boolean
+			return type(done) == "table" and isDay(done.jour) and isId(done.issue)
+		end)
+		and (
+			active == nil
+			or (
+				type(active) == "table"
+				and isId(active.id)
+				and isWhole(active.debut)
+				and isWhole(active.fin)
+				and isIntegerIn(active.index, 1, L.counter)
+				and isCounter(active.count)
+			)
+		)
+end
+
+local function isShopOp(op: any): boolean
+	return type(op) == "table"
+		and isShort(op.id)
+		and isShort(op.player)
+		and isShort(op.kind)
+		and isShort(op.town)
+		and optional(op.stall, isShort)
+		and optional(op.listing, isShort)
+		and optional(op.itemKey, isShort)
+		and optional(op.name, isShort)
+		and optional(op.quantity, isWhole)
+		and optional(op.unitPrice, isWhole)
+		and optional(op.vip, isFlag)
+		and optional(op.classes, function(classes: any): boolean
+			-- Une entrée par livre possédé (au plus 1000, voir `validate`).
+			return isList(classes, 1000, isShort)
+		end)
+		and isBundle(op.escrow)
+		and isWhole(op.at)
+end
+
+local function isWant(want: any): boolean
+	return type(want) == "table"
+		and isShort(want.kind)
+		and isShort(want.id)
+		and optional(want.minRarity, isShort)
+		and optional(want.minLevel, isWhole)
+		and optional(want.forged, isFlag)
+end
+
+local function isContractOp(op: any): boolean
+	return type(op) == "table"
+		and isShort(op.id)
+		and isShort(op.player)
+		and isShort(op.kind)
+		and isShort(op.town)
+		and optional(op.contractId, isShort)
+		and optional(op.want, isWant)
+		and optional(op.quantity, isWhole)
+		and optional(op.unitPrice, isWhole)
+		and optional(op.duration, isWhole)
+		and optional(op.vip, isFlag)
+		and isBundle(op.escrow)
+		and isWhole(op.at)
+end
+
+local function isGuildOp(op: any): boolean
+	return type(op) == "table"
+		and isShort(op.id)
+		and isWhole(op.seq)
+		and isWhole(op.floor)
+		and isShort(op.kind)
+		and isShort(op.guild)
+		and optional(op.ecus, isWhole)
+		and optional(op.itemKey, isShort)
+		and optional(op.quantity, isWhole)
+		and optional(op.detail, isTable)
+end
+
+local function isAuctionOp(op: any): boolean
+	return type(op) == "table"
+		and isShort(op.id)
+		and isShort(op.player)
+		and isShort(op.kind)
+		and isShort(op.town)
+		and optional(op.lotId, isShort)
+		and optional(op.itemKey, isShort)
+		and optional(op.quantity, isWhole)
+		and optional(op.price, isWhole)
+		and optional(op.duration, isWhole)
+		and optional(op.vip, isFlag)
+		and isBundle(op.escrow)
+		and isWhole(op.at)
+end
+
+-- Boutiques et contrats : { seq, ops, towns, depot }. `opsRequired` : les contrats ne recréent pas `ops`.
+local function isHeldState(value: any, isOp: (any) -> boolean, opsRequired: boolean): boolean
+	local L = DataSchema.LIMITS
+	local function ops(map: any): boolean
+		return isShortMap(map, L.pendingOps, isOp)
+	end
+	return type(value) == "table"
+		and optional(value.seq, isWhole)
+		and (if opsRequired then ops(value.ops) else optional(value.ops, ops))
+		and optional(value.towns, function(towns: any): boolean
+			return isShortMap(towns, L.pendingTowns, isFlag)
+		end)
+		and optional(value.depot, function(depot: any): boolean
+			return isShortMap(depot, L.pendingTowns, isBundle)
+		end)
+end
+
+local PENDING_CHECKS: { [string]: (any) -> boolean } = {
+	quetesRares = isRareState,
+	boutiques = function(value: any): boolean
+		return isHeldState(value, isShopOp, false)
+	end,
+	guildOutbox = function(value: any): boolean
+		return type(value) == "table"
+			and isWhole(value.seq)
+			and isShortMap(value.ops, DataSchema.LIMITS.pendingOps, isGuildOp)
+	end,
+	contratsJoueurs = function(value: any): boolean
+		return isHeldState(value, isContractOp, true)
+	end,
+	encheres = function(value: any): boolean
+		return isHeldState(value, isAuctionOp, true)
+	end,
+	factionOutbox = function(value: any): boolean
+		local function isGift(op: any): boolean
+			return type(op) == "table"
+				and isShort(op.id)
+				and isWhole(op.seq)
+				and isShort(op.city)
+				and optional(op.ecus, isWhole)
+				and optional(op.itemKey, isShort)
+				and optional(op.quantity, isWhole)
+		end
+		return type(value) == "table" and isWhole(value.seq) and optional(value.op, isGift)
+	end,
+}
+
+-- Nom du premier des quatre champs qui est invalide, ou nil. Un champ absent est toujours accepté.
+function DataSchema.pendingProblem(d: any): string?
+	for _, name in DataSchema.PENDING_FIELDS do
+		local value = d[name]
+		if value ~= nil then
+			if jsonSize(value, 0) == nil or not PENDING_CHECKS[name](value) then
+				return "invalid " .. name
+			end
+		end
+	end
+	return nil
+end
+
+-- Montures : { owned = { [id] = true }, chosen = id? }. Un identifiant inconnu d'un serveur plus ancien
+-- est gardé.
+function DataSchema.mountsValid(value: any): boolean
+	if type(value) ~= "table" or (value.chosen ~= nil and type(value.chosen) ~= "string") then
+		return false
+	end
+	if value.owned == nil then
+		return true
+	end
+	if type(value.owned) ~= "table" then
+		return false
+	end
+	local count = 0
+	for id, held in value.owned do
+		count += 1
+		if type(id) ~= "string" or #id > 64 or held ~= true or count > 64 then
+			return false
+		end
+	end
+	return true
+end
+
+-- Éveil (logic/Eveil). Une épreuve ou une voie inconnue d'un serveur plus ancien est gardée.
+function DataSchema.eveilValid(value: any): boolean
+	local function small(map: any, check: (any) -> boolean): boolean
+		if map == nil then
+			return true
+		end
+		if type(map) ~= "table" then
+			return false
+		end
+		local count = 0
+		for id, entry in map do
+			count += 1
+			if type(id) ~= "string" or #id > 32 or count > 32 or not check(entry) then
+				return false
+			end
+		end
+		return true
+	end
+	local function counter(n: any): boolean
+		return type(n) == "number" and n % 1 == 0 and n >= 0 and n <= 1000000
+	end
+	return type(value) == "table"
+		and small(value.essais, function(entry: any): boolean
+			return type(entry) == "table" and counter(entry.kills) and counter(entry.clears)
+		end)
+		and small(value.voies, function(voie: any): boolean
+			return type(voie) == "string" and #voie <= 32
+		end)
+end
+
+-- Une famille d'arme. Une famille ou une traînée inconnue d'un serveur plus ancien est gardée.
+function DataSchema.weaponMasteryEntry(entry: any): boolean
+	return type(entry) == "table"
+		and type(entry.level) == "number"
+		and entry.level % 1 == 0
+		and entry.level >= 1
+		and entry.level <= DataSchema.LIMITS.masteryLevel
+		and type(entry.xp) == "number"
+		and entry.xp >= 0
+		and entry.xp <= DataSchema.LIMITS.counter
+		and (entry.trainee == nil or (type(entry.trainee) == "string" and #entry.trainee <= 32))
+end
+
+-- Réserve et gravure : { obtenus = { [classe] = true }, livres = { [livre] = formule } }, 100 entrées au plus.
+function DataSchema.reserveGravureValid(value: any): boolean
+	if type(value) ~= "table" then
+		return false
+	end
+	local function map(set: any, okValue: (any) -> boolean): boolean
+		if set == nil then
+			return true
+		end
+		if type(set) ~= "table" then
+			return false
+		end
+		local count = 0
+		for id, entry in set do
+			count += 1
+			if type(id) ~= "string" or #id > 64 or count > 100 or not okValue(entry) then
+				return false
+			end
+		end
+		return true
+	end
+	return map(value.obtenus, function(flag)
+		return flag == true
+	end) and map(value.livres, function(formula)
+		return type(formula) == "string" and #formula >= 1 and #formula <= 64
+	end)
+end
+
+-- Hospice : quatre nombres facultatifs, finis et positifs.
+function DataSchema.hospiceValid(value: any): boolean
+	if type(value) ~= "table" then
+		return false
+	end
+	for _, key in { "blessure", "jour", "aides", "total" } do
+		local n = value[key]
+		if n ~= nil and not (type(n) == "number" and n >= 0 and n < 1e12) then
+			return false
+		end
+	end
+	return true
+end
+
+function DataSchema.experienceMetiersValid(value: any): boolean
+	return value ~= nil and ProfilFacultatif.sain("experienceMetiers", value)
+end
+
+-- Maîtrise d'arme : au plus 64 familles, chacune lisible.
+function DataSchema.weaponMasteryValid(value: any): boolean
+	if type(value) ~= "table" then
+		return false
+	end
+	local count = 0
+	for id, entry in value do
+		count += 1
+		if
+			type(id) ~= "string"
+			or #id > 32
+			or count > 64
+			or not DataSchema.weaponMasteryEntry(entry)
+		then
+			return false
+		end
+	end
+	return true
+end
+
+-- Renvoie le nom du problème de l'arbre (version 12), ou nil.
+local function treeProblem(tree: any): string?
+	if
+		type(tree) ~= "table"
+		or type(tree.converti) ~= "boolean"
+		or type(tree.noeuds) ~= "table"
+		or countEntries(tree.noeuds) > DataSchema.LIMITS.treeNodes
+		or (tree.anciennesStats ~= nil and type(tree.anciennesStats) ~= "table")
+	then
+		return "invalid arbre"
+	end
+	return nil
+end
+
+-- Faux seulement si l'arbre est présent et refuse ces nœuds. Une erreur de l'arbre n'est pas un refus : elle
+-- ne doit ni bloquer un joueur ni vider son arbre.
+function DataSchema.nodesAccepted(noeuds: any): boolean
+	local module = StatsAuto.arbre()
+	if module == nil then
+		return true
+	end
+	local ran, ok = pcall(module.valider, noeuds)
+	return not ran or ok ~= false
 end
 
 -- Renvoie le nom du premier champ de la version 7 invalide, ou nil si tous sont valides.
@@ -929,6 +1500,9 @@ function DataSchema.new(defaults: Defaults): Schema
 			profile[key] = value
 		end
 		for key, value in worldDefaults() do
+			profile[key] = value
+		end
+		for key, value in treeDefaults() do
 			profile[key] = value
 		end
 		return profile :: PlayerData
@@ -1076,6 +1650,18 @@ function DataSchema.new(defaults: Defaults): Schema
 			moveStorage(upgraded)
 			return upgraded
 		end,
+		-- Version 12 : arbre de la marque. Seul le champ absent est ajouté, rien d'autre ne change : la
+		-- conversion aux stats automatiques se fait en jeu (StatsAuto.convertir).
+		[12] = function(data: any, _now: number): any
+			local upgraded = data :: { [string]: any }
+			upgraded.schemaVersion = 12
+			for key, value in treeDefaults() do
+				if upgraded[key] == nil then
+					upgraded[key] = value
+				end
+			end
+			return upgraded
+		end,
 	}
 
 	local function migrate(raw: any, now: number): (PlayerData?, { string }, string?)
@@ -1138,7 +1724,7 @@ function DataSchema.new(defaults: Defaults): Schema
 		if not isNonNegativeInteger(d.xp) then
 			return false, "invalid xp"
 		end
-		if not isNonNegativeInteger(d.ecus) then
+		if not isCounter(d.ecus) then
 			return false, "invalid ecus"
 		end
 		if not isNonNegativeInteger(d.unspentPoints) then
@@ -1152,6 +1738,11 @@ function DataSchema.new(defaults: Defaults): Schema
 		local expectedTotal = defaults.pointsPerLevel * (d.level :: number)
 			+ defaults.startingStatPoints * #defaults.statNames
 		local cap = math.floor(expectedTotal * defaults.maxStatShare)
+		local treeError = treeProblem(d.arbre)
+		if treeError ~= nil then
+			return false, treeError
+		end
+		local converted = d.arbre.converti == true
 		for _, name in defaults.statNames do
 			local points = (d.stats :: { [string]: any })[name]
 			if not isNonNegativeInteger(points) then
@@ -1162,7 +1753,20 @@ function DataSchema.new(defaults: Defaults): Schema
 			end
 			total += points :: number
 		end
-		if total ~= expectedTotal then
+		if converted then
+			-- Stats automatiques : rien n'est réparti à la main, et c'est l'arbre qui contrôle les nœuds.
+			if d.unspentPoints ~= 0 then
+				return false, "inconsistent point total"
+			end
+			for _, name in defaults.statNames do
+				if d.stats[name] ~= defaults.startingStatPoints then
+					return false, "allocated stat on converted profile: " .. name
+				end
+			end
+			if not DataSchema.nodesAccepted(d.arbre.noeuds) then
+				return false, "invalid arbre noeuds"
+			end
+		elseif total ~= expectedTotal then
 			return false, "inconsistent point total"
 		end
 		if d.classId ~= nil and (type(d.classId) ~= "string" or not knownClasses[d.classId]) then
@@ -1191,7 +1795,7 @@ function DataSchema.new(defaults: Defaults): Schema
 			return false, "invalid inventory"
 		end
 		for materialId, count in d.materials :: { [any]: any } do
-			if type(materialId) ~= "string" or not isNonNegativeInteger(count) then
+			if type(materialId) ~= "string" or not isCounter(count) then
 				return false, "invalid material"
 			end
 		end
@@ -1221,7 +1825,7 @@ function DataSchema.new(defaults: Defaults): Schema
 			end
 		end
 		for consumableId, count in d.consumables :: { [any]: any } do
-			if type(consumableId) ~= "string" or not isNonNegativeInteger(count) then
+			if type(consumableId) ~= "string" or not isCounter(count) then
 				return false, "invalid consumable"
 			end
 		end
@@ -1380,6 +1984,28 @@ function DataSchema.new(defaults: Defaults): Schema
 		local worldError = worldProblem(d)
 		if worldError ~= nil then
 			return false, worldError
+		end
+		local pendingError = DataSchema.pendingProblem(d)
+		if pendingError ~= nil then
+			return false, pendingError
+		end
+		if d.mounts ~= nil and not DataSchema.mountsValid(d.mounts) then
+			return false, "invalid mounts"
+		end
+		if d.maitriseArmes ~= nil and not DataSchema.weaponMasteryValid(d.maitriseArmes) then
+			return false, "invalid maitriseArmes"
+		end
+		if d.reserveGravure ~= nil and not DataSchema.reserveGravureValid(d.reserveGravure) then
+			return false, "invalid reserveGravure"
+		end
+		if d.hospice ~= nil and not DataSchema.hospiceValid(d.hospice) then
+			return false, "invalid hospice"
+		end
+		-- Champs facultatifs des nouveaux systèmes (logic/ProfilFacultatif).
+		for _, name in ProfilFacultatif.CHAMPS do
+			if not ProfilFacultatif.sain(name, d[name]) then
+				return false, "invalid " .. name
+			end
 		end
 		return true, nil
 	end

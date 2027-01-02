@@ -1,0 +1,145 @@
+{
+ "version": 1,
+ "repere": "Blender Z haut, avant -Y ; jeu (-x, z, y). Héron : origine au sol. Sac : centre de UpperTorso.",
+ "modeles": [
+  {
+   "nom": "faune_heron_debout",
+   "fichier": "petits_objets.glb",
+   "triangles": 1024,
+   "taille": [
+    0.94,
+    2.82,
+    3.23
+   ],
+   "emprise": {
+    "min": [
+     -0.47,
+     -1.46,
+     0.012
+    ],
+    "max": [
+     0.47,
+     1.36,
+     3.242
+    ]
+   },
+   "dx": 0.0,
+   "pivots": {
+    "Racine": [
+     0,
+     0,
+     0
+    ],
+    "Bassin": [
+     0,
+     0.18,
+     1.66
+    ],
+    "Poitrine": [
+     0,
+     -0.1,
+     1.84
+    ],
+    "Cou": [
+     0,
+     -0.4,
+     2.02
+    ],
+    "Tete": [
+     0,
+     -0.5,
+     3.0
+    ],
+    "HancheG": [
+     0.17,
+     0.14,
+     1.58
+    ],
+    "GenouG": [
+     0.18,
+     0.34,
+     0.84
+    ],
+    "PiedG": [
+     0.19,
+     0.12,
+     0.09
+    ],
+    "HancheD": [
+     -0.17,
+     0.14,
+     1.58
+    ],
+    "GenouD": [
+     -0.18,
+     0.34,
+     0.84
+    ],
+    "PiedD": [
+     -0.19,
+     0.12,
+     0.09
+    ]
+   },
+   "pieces": [
+    "Monstre_faune_heron_debout__Bassin__dos",
+    "Monstre_faune_heron_debout__Bassin__blanc",
+    "Monstre_faune_heron_debout__Bassin__aile",
+    "Monstre_faune_heron_debout__Bassin__noir",
+    "Monstre_faune_heron_debout__Cou__blanc",
+    "Monstre_faune_heron_debout__Cou__noir",
+    "Monstre_faune_heron_debout__Tete__blanc",
+    "Monstre_faune_heron_debout__Tete__bec",
+    "Monstre_faune_heron_debout__Tete__noir",
+    "Monstre_faune_heron_debout__Tete__oeil",
+    "Monstre_faune_heron_debout__HancheG__blanc",
+    "Monstre_faune_heron_debout__HancheG__patte",
+    "Monstre_faune_heron_debout__GenouG__patte",
+    "Monstre_faune_heron_debout__PiedG__patte",
+    "Monstre_faune_heron_debout__HancheD__blanc",
+    "Monstre_faune_heron_debout__HancheD__patte",
+    "Monstre_faune_heron_debout__GenouD__patte",
+    "Monstre_faune_heron_debout__PiedD__patte"
+   ],
+   "asset": "à envoyer"
+  },
+  {
+   "nom": "sac_dos",
+   "fichier": "petits_objets.glb",
+   "triangles": 768,
+   "taille": [
+    2.29,
+    2.113,
+    1.892
+   ],
+   "emprise": {
+    "min": [
+     -1.145,
+     -0.65,
+     -0.82
+    ],
+    "max": [
+     1.145,
+     1.463,
+     1.072
+    ]
+   },
+   "dx": 10.0,
+   "pivots": {
+    "Racine": [
+     0,
+     0,
+     0
+    ]
+   },
+   "pieces": [
+    "Monstre_sac_dos__Racine__cuir",
+    "Monstre_sac_dos__Racine__fonce",
+    "Monstre_sac_dos__Racine__laiton",
+    "Monstre_sac_dos__Racine__rouge",
+    "Monstre_sac_dos__Racine__toile"
+   ],
+   "asset": "à envoyer"
+  }
+ ]
+}
