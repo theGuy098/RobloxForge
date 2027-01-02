@@ -40,24 +40,34 @@ Rien n'est vu dans Studio : tout est essayé hors du jeu. Tous les drapeaux ci-d
 | Daltonisme et taille du texte ; son vivant | `confortLecture`, `sonVivant` | `confort_lecture.md`, `son_vivant.md` |
 | Deux grands rôles en 3D, à envoyer | `grandsRoles` | `personnages_3d.md` |
 | Cruxmont, Feuillancre, Brasillon, Anse-aux-Mouettes, 19 routes prêtes à poser | aucun | `*_pose.md`, `routes.md` |
+| Fêtes de saison ; 65 lieux à découvrir et carnet | `fetesSaison`, `decouvertes` | `fetes_saison.md`, `decouvertes.md` |
+| Maniement par famille d'arme ; réserve et gravure | `maitriseArmes`, `reserveGravure` | `maitrise_armes.md`, `reserve_gravure.md` |
+| Villes allégées au loin (modèles à envoyer) | `villesLointaines` | `villes_lointaines.md` |
+| Auréval (7 quartiers neufs), Mareval, 306 petits lieux des routes prêts à poser | aucun | `aureval_pose.md`, `mareval_pose.md`, `lieux_routes.md` |
+| 18 sons de moments ; liste unique d'envoi | `sonVivant` | `art/export/audio/a_envoyer_sons.txt` |
 | Essai de tous les drapeaux ensemble ; garde-fou des fichiers oubliés | aucun | `tout_ensemble.md` |
 
 ## En cours (2 janvier 2027, 5 h)
 | Front | Drapeau |
 |---|---|
 | Chambre du joueur, puis maison, dans une place à part | `chambre` |
-| Fêtes de saison ; lieux à découvrir | `fetesSaison` ; `decouvertes` |
+| Vie des fêtes (décor, marchand, moment commun) | `fetesSaison` |
+| Hospice ; Salle des Chroniques ; noms anglais oubliés | `hospice` ; `chroniques` |
+| Ressenti des coups ; envoi des sons en une commande | `ressentiCombat` |
+| Tour de la Guilde légère | aucun |
 | Nage, escalade, blessé | `animDeplacement` |
-| Maîtrise d'arme ; éveil du niveau 100 | `maitriseArmes` ; `eveil` |
+| Éveil du niveau 100 | `eveil` |
 | Travaux des villes, chapitres 1 à 8 | `travauxVilles` |
 | Carte, itinéraire, voyage à monture | `voyage` |
 | Gestes propres aux grands boss | `animAttaques` |
 | Montures 3D suivantes ; grands rôles, lot 2 | `mounts` ; `grandsRoles` |
-| Auréval ; Brèche-Moulin ; entrées des donjons ; petits lieux des routes ; versions lointaines des villes | `villesLointaines` |
+| Brèche-Moulin ; entrées des donjons ; versions lointaines des villes | `villesLointaines` |
 | Revue des pages au téléphone ; coût sur téléphone ; sons à fabriquer | aucun |
 
 ## Libre
-9e entrée de roue ; textures d'effets sans numéro ; pièces mobiles d'armes ; réserve interdite et gravure ; hospice et Salle des Chroniques ; marché des informations ; guerres entre factions (plus tard, dit le créateur).
+9e entrée de roue ; textures d'effets sans numéro ; pièces mobiles d'armes ; marché des informations ; guerres entre factions (plus tard, dit le créateur).
+
+**Défaut connu** : poste de Cantelame dans l'emprise de la porte (`ServicesVille`, `MobilierServices` rouges), correction confiée.
 
 ## À demander au créateur
 1. Fins des huit donjons et prix (étals, contrats, guilde) : inventés faute de chiffres dans le plan.
