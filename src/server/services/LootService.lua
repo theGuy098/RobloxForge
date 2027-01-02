@@ -340,7 +340,13 @@ function LootService.monsterReward(
 	local tuned = lootTuningEnabled()
 	local reward: Loot.ChestReward = { ecus = 0, materials = {}, equipment = {} }
 	reward.materials = CreatureLoot.roll(MaterialDrops.bySpecies, speciesId, rng)
-	if rare == true or rng() < CreatureLoot.GENERIC_CHANCE then
+	-- Fêtes de saison : un peu plus de matières pendant la fête (bonus « loot » de SeasonEventData).
+	local chance = CreatureLoot.GENERIC_CHANCE
+	if (ServerConfig.features :: any).fetesSaison == true then
+		local SeasonEvents = (require :: any)(Shared.logic.SeasonEvents)
+		chance *= 1 + SeasonEvents.combinedBonus(os.time()).loot
+	end
+	if rare == true or rng() < chance then
 		local pool = {}
 		local list: { any } = silhouetteDrops[silhouette] or {}
 		for _, material in list do

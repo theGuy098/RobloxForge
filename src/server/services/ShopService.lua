@@ -16,6 +16,7 @@ local EquipmentData = require(Shared.data.EquipmentData)
 local MaterialData = require(Shared.data.MaterialData)
 local NpcData = require(Shared.data.NpcData)
 local Shop = require(Shared.logic.Shop)
+local ServerConfig = require(Shared.data.ServerConfig)
 local ShopData = require(Shared.data.ShopData)
 local Spawning = require(Shared.logic.Spawning)
 local WeaponCatalog = require(Shared.data.WeaponCatalog)
@@ -75,7 +76,15 @@ local function merchant(npcId: string): any?
 end
 
 local function offersOf(npc: any, day: number, playerLevel: number?): { Shop.Offer }
-	return Shop.offers(context, npc.id, npc.name, levelOf(npc), day, playerLevel)
+	local offers = Shop.offers(context, npc.id, npc.name, levelOf(npc), day, playerLevel)
+	-- Fêtes de saison : remise des marchands (bonus « price » de SeasonEventData). La boutique ne rachète rien.
+	if (ServerConfig.features :: any).fetesSaison == true then
+		local FetesVie = (require :: any)(Shared.logic.FetesVie)
+		for _, offer in offers do
+			offer.price = FetesVie.prix(offer.price, os.time())
+		end
+	end
+	return offers
 end
 
 local function view(player: Player, npc: any, now: number): { [string]: any }?

@@ -6,6 +6,9 @@ Fichiers : `logic/Decouvertes`, `data/DecouvertesData`, `data/textes/Decouvertes
 `services/DecouvertesService`, `ui/pages/CarnetPage`, `tests/Decouvertes.spec`,
 `tools/interface/{scene,controler}_carnet` ; un type dans `DataSchema` (`decouvertes`).
 
+Si `Carte.Lieux.<groupe>.Reperes.lieu_<id>` existe (vraie mise en scène, `lieux_routes.md`), aucun bloc n'est posé ;
+la découverte marche pareil.
+
 ## Lignes du pilote
 - `ServerConfig.features` : `decouvertes = false,` ; `FeatureFlags.spec.lua` : `"decouvertes"` dans les deux listes.
 - `RemoteDefinitionsExtra.builders` : `require("./remotes/Carnet") :: any,` (une seule fois).

@@ -1,0 +1,90 @@
+{
+ "lots": [
+  {
+   "lot": "loin_01",
+   "villes": [
+    "mareval"
+   ],
+   "mo": 7.9,
+   "lod1": 66,
+   "lod2": 49,
+   "maillages": 596
+  },
+  {
+   "lot": "loin_02",
+   "villes": [
+    "anse",
+    "brasillon",
+    "brechemoulin"
+   ],
+   "mo": 8.8,
+   "lod1": 58,
+   "lod2": 28,
+   "maillages": 402
+  },
+  {
+   "lot": "loin_03",
+   "villes": [
+    "cantelame"
+   ],
+   "mo": 9.9,
+   "lod1": 37,
+   "lod2": 19,
+   "maillages": 310
+  },
+  {
+   "lot": "loin_04",
+   "villes": [
+    "croquevase",
+    "cruxmont",
+    "dernier_feu"
+   ],
+   "mo": 14.1,
+   "lod1": 78,
+   "lod2": 43,
+   "maillages": 558
+  },
+  {
+   "lot": "loin_05",
+   "villes": [
+    "feuillancre"
+   ],
+   "mo": 8.6,
+   "lod1": 30,
+   "lod2": 29,
+   "maillages": 281
+  },
+  {
+   "lot": "loin_06",
+   "villes": [
+    "hautepine"
+   ],
+   "mo": 10.4,
+   "lod1": 35,
+   "lod2": 26,
+   "maillages": 302
+  },
+  {
+   "lot": "loin_07",
+   "villes": [
+    "selvent",
+    "vigile"
+   ],
+   "mo": 14.2,
+   "lod1": 60,
+   "lod2": 49,
+   "maillages": 491
+  }
+ ],
+ "ecartes": [
+  "barque_tableau_LOD2",
+  "quai_coin_LOD2",
+  "souche_brulee_LOD2",
+  "croquevase_maison_anguilles_LOD2",
+  "croquevase_maison_barque_LOD2",
+  "croquevase_maison_tourbier_LOD2",
+  "feuillancre_maison_ruche_LOD2",
+  "puits_a_sec_LOD2"
+ ],
+ "fautes": []
+}

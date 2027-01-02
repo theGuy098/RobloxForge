@@ -61,6 +61,9 @@ end)
 scene("fetes_calendrier", "fetes", function(w)
 	monte(w, "fetes", "FetesPage.lua", "fetes", "FetesEtat", {
 		ecus = 98765432,
+		possede = { chapeau_de_paille = true },
+		porte = "chapeau_de_paille",
+		remise = 0.1,
 		fetes = {
 			{
 				id = "fete_moisson_aureval",
@@ -95,6 +98,24 @@ scene("fetes_fiche", "fetes", function(w)
 	end
 	local titre =
 		require("../../src/shared/data/textes/Fetes")[w.langue or "fr"].fete_moisson_aureval
+	local node = Scenes.trouve(w, function(n)
+		return n.ClassName == "TextLabel" and n.Text == titre
+	end)
+	while node and node.ClassName ~= "TextButton" do
+		node = node.Parent
+	end
+	assert(node, "ligne introuvable")
+	w.fire(node, "Activated")
+	w.avance(0.5)
+end)
+
+scene("fetes_tenue", "fetes", function(w)
+	for _, entry in Scenes.liste do
+		if entry.name == "fetes_calendrier" then
+			entry.run(w)
+		end
+	end
+	local titre = require("../../src/shared/data/textes/Fetes")[w.langue or "fr"].echarpe_moisson
 	local node = Scenes.trouve(w, function(n)
 		return n.ClassName == "TextLabel" and n.Text == titre
 	end)

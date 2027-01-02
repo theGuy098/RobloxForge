@@ -73,6 +73,22 @@ local function poser(folder: Instance, lieu: any, sol: number)
 	model.Parent = folder
 end
 
+-- Vrai si la vraie mise en scène du lieu est posée (Carte.Lieux.<groupe>.Reperes.lieu_<id>).
+local function misEnScene(id: string): boolean
+	local carte = workspace:FindFirstChild("Carte")
+	local lieux = carte and carte:FindFirstChild("Lieux")
+	if lieux == nil then
+		return false
+	end
+	for _, groupe in lieux:GetChildren() do
+		local reperes = groupe:FindFirstChild("Reperes")
+		if reperes ~= nil and reperes:FindFirstChild("lieu_" .. id) ~= nil then
+			return true
+		end
+	end
+	return false
+end
+
 -- Vrai si le joueur vient de trouver un lieu.
 local function regarder(player: Player): boolean
 	local character = player.Character
@@ -121,7 +137,7 @@ function DecouvertesService.start(sol: { [string]: number }?)
 		folder.Name = "Decouvertes"
 		for _, lieu in Data.lieux do
 			local y = sols[lieu.id]
-			if y ~= nil then
+			if y ~= nil and not misEnScene(lieu.id) then
 				poser(folder, lieu, y)
 			end
 		end

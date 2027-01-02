@@ -316,6 +316,9 @@ function Faux.monde(options)
 			WaitForChild = function()
 				return node("src/shared")
 			end,
+			FindFirstChild = function()
+				return nil
+			end,
 		},
 		HttpService = {
 			JSONEncode = function()
@@ -490,6 +493,21 @@ function Faux.monde(options)
 			end,
 		},
 		Instance = { new = create },
+		ColorSequence = {
+			new = function()
+				return {}
+			end,
+		},
+		NumberSequence = {
+			new = function()
+				return {}
+			end,
+		},
+		NumberRange = {
+			new = function()
+				return {}
+			end,
+		},
 		Vector3 = Vector3,
 		CFrame = CFrame,
 		Color3 = roblox.Color3,

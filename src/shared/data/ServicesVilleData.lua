@@ -67,7 +67,7 @@ ServicesVilleData.villes = {
 	cantelame = {
 		coffre = { -1539, 39, 20415 },
 		passeur = { -1310.8, 36, 20098.3 },
-		poste = { -1668.5, 38.3, 20216.5 },
+		poste = { -1656, 38.4, 20223 },
 		source = "docs/plans_villes/cantelame : souk des lentilles, arrivée du passeur, garde du péage",
 	},
 	vigile_sur_neige = {

@@ -919,6 +919,17 @@ def main():
         if not proche(vu, x, z):
             fautes.append(f"service pas atteint à pied : {nom}")
 
+    # Une porte de ville est un « service » : le contrôle des meubles dans les bâtiments la sautait. Ni sa place posée,
+    # ni celle du plan (que lisent les tests) ne doivent recevoir un meuble.
+    portes_ville = [(p.nom, p.emprise) for p in poses if p.nom in PORTES_DE_VILLE]
+    for q in plan["lots"]:
+        if q["nom"] in PORTES_DE_VILLE:
+            m = plan["modeles_a_faire"][q["nom"]]
+            portes_ville.append((q["nom"] + " (plan)", bm.rect_local(
+                q["x"], q["z"], q["lacet"], -m["largeur"] / 2, m["largeur"] / 2, -m["profondeur"] / 2, m["profondeur"] / 2)))
+    for nom, (r, _) in emplacements.items():
+        fautes += [f"meuble de service {nom} dans {porte}" for porte, e in portes_ville if e.touche(r)]
+
     reperes = []
     for nom, (r, lacet) in emplacements.items():
         x, z = (float(v) for v in r.c)

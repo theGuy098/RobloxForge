@@ -99,6 +99,7 @@ return function()
 			local monde = Faux.monde({
 				doubles = {
 					ProgressionService = {
+						pushInitial = function() end,
 						grant = function(player, _, ecus)
 							paid[player.UserId] = (paid[player.UserId] or 0) + ecus
 							return 0
@@ -141,6 +142,90 @@ return function()
 					expect(monde.profils[player].fetes ~= nil).to.equal(on)
 				end)
 			end
+		end)
+
+		it("ne pose rien là où la vraie mise en scène est là", function()
+			local lieu, autre = Data.lieux[1], Data.lieux[2]
+			avec("decouvertes", true, function()
+				local monde = monter()
+				local function dossier(parent, name)
+					local d = monde.create("Folder")
+					d.Name = name
+					d.Parent = parent
+					return d
+				end
+				local carte = dossier(monde.workspace, "Carte")
+				local reperes = dossier(dossier(dossier(carte, "Lieux"), "lieu_x"), "Reperes")
+				dossier(reperes, "lieu_" .. lieu.id)
+				monde.service("DecouvertesService").start({ [lieu.id] = 100, [autre.id] = 100 })
+				monde.avance(1, 0.5)
+				local poses = monde.workspace:FindFirstChild("Decouvertes")
+				expect(poses:FindFirstChild(lieu.id)).to.equal(nil)
+				expect(poses:FindFirstChild(autre.id) ~= nil).to.equal(true)
+			end)
+		end)
+
+		it("fête : pose le décor près d'un joueur, paie le banquet, retire après", function()
+			avec("fetesSaison", true, function()
+				local monde, paid = monter()
+				monde.workspace.Raycast = function(_, origin)
+					return { Position = Faux.Vector3.new(origin.X, origin.Y - 40, origin.Z) }
+				end
+				local Villes = (require :: any)("../src/shared/data/ServicesVilleData").villes
+				local at = Villes.val_daube.coffre
+				monde.unix = 1788307200 -- 2 septembre 2026, 00:00 UTC
+				monde.unix += 12 * 3600 + 5
+				local service = monde.service("FetesService")
+				service.start()
+				local player = monde.joueur(1, Faux.profil(5), 0, 0, 0)
+				monde.personnage(player, at[1], at[2], at[3])
+				monde.avance(70, 1)
+				local racine = monde.workspace:FindFirstChild("FetesSaison")
+				expect(racine:FindFirstChild("val_daube") ~= nil).to.equal(true)
+				expect(racine:FindFirstChild("cantelame")).to.equal(nil)
+				expect(paid[1]).to.equal(40)
+				player.Character:PivotTo(Faux.CFrame.new(0, 0, 0))
+				monde.avance(6, 1)
+				expect(racine:FindFirstChild("val_daube")).to.equal(nil)
+			end)
+		end)
+
+		it("fête : achat à l'étal seulement, tenue portée, chasse en groupe seul", function()
+			avec("fetesSaison", true, function()
+				local monde, paid = monter()
+				monde.workspace.Raycast = function(_, origin)
+					return { Position = Faux.Vector3.new(origin.X, origin.Y - 40, origin.Z) }
+				end
+				monde.unix = 1793491200 + 13 * 3600 + 5 -- 1er novembre 2026, 13 h : nuit des cendres
+				local service = monde.service("FetesService")
+				service.start()
+				local at = (require :: any)("../src/shared/data/ServicesVilleData").villes.val_daube.coffre
+				local player = monde.joueur(1, Faux.profil(5, { ecus = 500 }), 0, 0, 0)
+				monde.personnage(player, at[1] + 300, at[2], at[3])
+				monde.avance(5, 1)
+				local far = monde.appelle(player, "FetesAction", "acheter", "echarpe_braise")
+				expect(far.raison).to.equal("loin")
+				player.Character:PivotTo(Faux.CFrame.new(at[1] - 27, at[2], at[3]))
+				local bought = monde.appelle(player, "FetesAction", "acheter", "echarpe_braise")
+				expect(bought.ok).to.equal(true)
+				expect(monde.profils[player].ecus).to.equal(500 - 120)
+				expect(monde.appelle(player, "FetesAction", "porter", "echarpe_braise").ok).to.equal(
+					true
+				)
+				expect(paid[1]).to.equal(nil)
+			end)
+			avec("fetesSaison", true, function()
+				local monde, paid = monter()
+				monde.unix = 1792108800 - 86400 * 5 + 14 * 3600 + 5 -- 11 octobre 2026, 14 h : grande chasse
+				local service = monde.service("FetesService")
+				service.start()
+				local player = monde.joueur(1, Faux.profil(5), 0, 0, 0)
+				monde.avance(3, 1)
+				for _ = 1, 8 do
+					service.receive(player, "kill", {})
+				end
+				expect(paid[1]).to.equal(40)
+			end)
 		end)
 	end)
 end

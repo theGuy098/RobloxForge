@@ -32,17 +32,46 @@ end)
 
 `tests/FeatureFlags.spec.lua` : ajouter `"villesLointaines"` à `EXPECTED_FLAGS`.
 
-## Envois
+## Installer les modèles lointains (pas à pas, dans Studio)
 
-La liste par ville est dans `docs/plans_villes/villes_lointaines.md` (et `.json`) : 364 fichiers LOD1 et 251 fichiers
-LOD2 sans doublon. Dans la place, ranger chaque version sous le nom du modèle proche, au même repère (origine et
-orientation), avec les mêmes noms de pièces (les couleurs des maisons sont reprises par nom).
+Les fichiers sont prêts dans `art/export/envoi/loin/`. Commence par **Mareval : `loin_01`**, seul, puis regarde en jeu
+avant de faire les autres. Aucun numéro d'envoi à noter.
 
-**L'outil qui envoie et range les LOD n'existe pas** : la chaîne actuelle (lots puis Fabrique) n'envoie que les modèles
-entiers. C'est le travail qui reste avant d'allumer le drapeau.
+1. Ouvre la place dans Studio, sans lancer le jeu (mode Edit).
+2. Menu **Fichier > Importer en 3D** (File > Import 3D). Choisis `loin_01_maillages.glb`.
+   Dans la fenêtre d'import : laisse « envoyer sur Roblox » coché, et **décoche** « importer comme un seul maillage ».
+   Clique Importer. Un tas de morceaux apparaît : c'est normal, ne les déplace pas un par un.
+3. Dans l'Explorateur, clic droit sur **Workspace > Insérer depuis un fichier** (Insert from File).
+   Choisis `loin_01.rbxm`. Un objet `LotLointain_loin_01` apparaît.
+4. Ouvre la barre de commande (menu Vue > Barre de commande). Copie tout le fichier
+   `tools/studio/installer_lointains.luau`, colle-le dans la barre, appuie sur Entrée.
+5. Regarde la sortie (menu Vue > Sortie) : « 115 rangés ... 0 restent ». S'il reste quelque chose, refais l'étape 4.
+6. Enregistre. C'est fini : les morceaux importés ont été rangés dans `ServerStorage.ImportsLointains`.
 
-Sans LOD : surtout les maisons de Brèchemoulin (21 modèles), quelques meubles de l'Anse et de Hautépine, et à Mareval
-`pile_de_sacs` et `quai_nu`. Les arbres de Hautépine et de Feuillancre hors manifeste ne sont pas dans la liste.
+**Annuler** : dans le script, mets `ANNULER = true` à la première ligne utile, et colle-le à nouveau.
+
+Relancer ne fait pas de doublon. Un modèle que ce script n'a pas rangé n'est jamais remplacé.
+
+| Lot | Villes | LOD1 | LOD2 | Taille du .glb |
+|---|---|---|---|---|
+| `loin_01` | Mareval (posée) | 66 | 49 | 7,9 Mo |
+| `loin_02` | Anse, Brasillon, Brèchemoulin | 58 | 28 | 8,8 Mo |
+| `loin_03` | Cantelame | 37 | 19 | 9,9 Mo |
+| `loin_04` | Croquevase, Cruxmont, Dernier Feu | 78 | 43 | 14,1 Mo |
+| `loin_05` | Feuillancre | 30 | 29 | 8,6 Mo |
+| `loin_06` | Hautépine | 35 | 26 | 10,4 Mo |
+| `loin_07` | Selvent, Vigile | 60 | 49 | 14,2 Mo |
+
+Un modèle commun à plusieurs villes est dans le premier lot qui l'utilise : Mareval d'abord.
+
+**8 versions très lointaines écartées** (elles ne ressemblaient plus à leur modèle : toit ou morceaux manquants) :
+`barque_tableau`, `quai_coin`, `souche_brulee`, `croquevase_maison_anguilles`, `croquevase_maison_barque`,
+`croquevase_maison_tourbier`, `feuillancre_maison_ruche`, `puits_a_sec`. Le jeu montre leur version lointaine simple.
+À refaire côté 3D, puis relancer `python3 tools/carte/lots_lointains.py`.
+
+Les noms de pièces et les repères des autres ont été comparés au modèle entier. La liste par ville est dans
+`docs/plans_villes/villes_lointaines.md`. Sans LOD : surtout les maisons de Brèchemoulin, quelques meubles de l'Anse et
+de Hautépine, et à Mareval `pile_de_sacs` et `quai_nu`.
 
 ## Gain à Port-de-Mareval (calcul, pire direction)
 
@@ -61,5 +90,9 @@ Le plafond de 500 000 est tenu sur les cinq vues. « Aujourd'hui » est un calcu
 
 - Prouvé hors Studio : tests de la logique, essai du contrôleur avec de faux objets (copie intouchable, proche caché
   puis remis, collisions intactes, pièce arrivée en retard, arrêt), selene et types sans erreur.
+- `installer_lointains.luau` a été essayé avec de faux objets sur le vrai lot de Mareval (115 rangés, relance sans
+  doublon, annulation), pas dans Studio : l'importateur 3D (noms, orientation) reste à voir.
 - Non prouvé : tout ce qui est Roblox (streaming, alignement des LOD importés, coût sur téléphone, éclairage de nuit à
   distance). À essayer dans Studio puis sur un téléphone.
+
+**Dans GitHub** : seul le gros fichier de Mareval (`loin_01_maillages.glb`) y est. Les autres (67 Mo) se refont avec `python3 tools/carte/lots_lointains.py` et seront ajoutés quand leurs villes seront posées.

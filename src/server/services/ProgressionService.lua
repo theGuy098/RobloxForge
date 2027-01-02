@@ -240,6 +240,11 @@ function ProgressionService.rewardKill(
 		ecus += 1
 	end
 	ecus = math.floor(ecus * (1 + destiny.bonus(data.destiny, "ecus")) + 0.5)
+	-- Fêtes de saison : bonus d'expérience de SeasonEventData.
+	if (ServerConfig.features :: any).fetesSaison == true then
+		local SeasonEvents = (require :: any)(Shared.logic.SeasonEvents)
+		xp = math.floor(xp * (1 + SeasonEvents.combinedBonus(os.time()).xp) + 0.5)
+	end
 	local bonus = factor or 1
 	xp, ecus = math.floor(xp * bonus + 0.5), math.floor(ecus * bonus + 0.5)
 	ProgressionService.grant(player, xp, ecus)

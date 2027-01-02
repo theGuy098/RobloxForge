@@ -67,8 +67,6 @@ Rien n'est vu dans Studio : tout est essayé hors du jeu. Tous les drapeaux ci-d
 ## Libre
 9e entrée de roue ; textures d'effets sans numéro ; pièces mobiles d'armes ; marché des informations ; guerres entre factions (plus tard, dit le créateur).
 
-**Défaut connu** : poste de Cantelame dans l'emprise de la porte (`ServicesVille`, `MobilierServices` rouges), correction confiée.
-
 ## À demander au créateur
 1. Fins des huit donjons et prix (étals, contrats, guilde) : inventés faute de chiffres dans le plan.
 2. Écus : la simulation donne 2 à 8 fois plus que prévu, surtout par les coffres. Proposé, pas appliqué : coffres divisés par 3, cadeau du jour de 40 à 250 (`branchement/equilibre_ecus.md`).

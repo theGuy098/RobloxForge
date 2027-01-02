@@ -93,7 +93,7 @@ local function cacherProche(fiche: Fiche)
 	end
 end
 
--- Copie purement visuelle : on ne s'y cogne pas, aucun rayon ne la touche. Reprend les couleurs de la maison posée.
+-- Copie purement visuelle : on ne s'y cogne pas, aucun rayon ne la touche. Reprend les teintes de la maison posée.
 local function copier(modele: Model, fiche: Fiche): Model
 	local copie = modele:Clone()
 	for _, piece in copie:GetDescendants() do
@@ -102,7 +102,8 @@ local function copier(modele: Model, fiche: Fiche): Model
 			piece.CanCollide, piece.CanTouch, piece.CanQuery = false, false, false
 			local proche = fiche.visuel:FindFirstChild(piece.Name)
 			if proche ~= nil and proche:IsA("BasePart") then
-				piece.Color = proche.Color
+				-- La matière aussi : de jour, les vitres posées ne sont plus en Neon.
+				piece.Color, piece.Material = proche.Color, proche.Material
 			end
 		end
 	end
