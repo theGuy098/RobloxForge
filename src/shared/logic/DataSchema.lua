@@ -210,6 +210,12 @@ export type PlayerData = {
 	maitriseArmes: any?,
 	-- Livres pris à la Réserve et livres gravés (logic/ReserveGravure), facultatif.
 	reserveGravure: any?,
+	-- Blessure longue et malades aidés (logic/Hospice), facultatif.
+	hospice: any?,
+	-- Éveil au niveau 100 : { essais = { [épreuve] = { kills, clears } }, voies = { [épreuve] = voie } }.
+	eveil: any?,
+	-- Nombre de chefs-d'œuvre faits (logic/ChefOeuvre) ; chaque pièce porte son rang dans `chef`.
+	chefsOeuvre: number?,
 	-- Fêtes de saison (logic/Fetes) et lieux trouvés (logic/Decouvertes) : facultatifs, jamais refusés.
 	fetes: any?,
 	decouvertes: any?,
@@ -791,6 +797,7 @@ local function isItem(item: any): boolean
 		and (item.history == nil or isList(item.history, L.historyLines, isHistoryLine))
 		and (item.storyItem == nil or type(item.storyItem) == "boolean")
 		and (item.quality == nil or isIntegerIn(item.quality, 0, L.qualityMax))
+		and (item.chef == nil or isIntegerIn(item.chef, 1, L.counter))
 end
 
 DataSchema.isItem = isItem
@@ -1244,6 +1251,49 @@ function DataSchema.mountsValid(value: any): boolean
 	return true
 end
 
+-- Éveil (logic/Eveil). Une épreuve ou une voie inconnue d'un serveur plus ancien est gardée.
+function DataSchema.eveilValid(value: any): boolean
+	local function small(map: any, check: (any) -> boolean): boolean
+		if map == nil then
+			return true
+		end
+		if type(map) ~= "table" then
+			return false
+		end
+		local count = 0
+		for id, entry in map do
+			count += 1
+			if type(id) ~= "string" or #id > 32 or count > 32 or not check(entry) then
+				return false
+			end
+		end
+		return true
+	end
+	local function counter(n: any): boolean
+		return type(n) == "number" and n % 1 == 0 and n >= 0 and n <= 1000000
+	end
+	return type(value) == "table"
+		and small(value.essais, function(entry: any): boolean
+			return type(entry) == "table" and counter(entry.kills) and counter(entry.clears)
+		end)
+		and small(value.voies, function(voie: any): boolean
+			return type(voie) == "string" and #voie <= 32
+		end)
+end
+
+-- Une famille d'arme. Une famille ou une traînée inconnue d'un serveur plus ancien est gardée.
+function DataSchema.weaponMasteryEntry(entry: any): boolean
+	return type(entry) == "table"
+		and type(entry.level) == "number"
+		and entry.level % 1 == 0
+		and entry.level >= 1
+		and entry.level <= DataSchema.LIMITS.masteryLevel
+		and type(entry.xp) == "number"
+		and entry.xp >= 0
+		and entry.xp <= DataSchema.LIMITS.counter
+		and (entry.trainee == nil or (type(entry.trainee) == "string" and #entry.trainee <= 32))
+end
+
 -- Réserve et gravure : { obtenus = { [classe] = true }, livres = { [livre] = formule } }, 100 entrées au plus.
 function DataSchema.reserveGravureValid(value: any): boolean
 	if type(value) ~= "table" then
@@ -1270,6 +1320,20 @@ function DataSchema.reserveGravureValid(value: any): boolean
 	end) and map(value.livres, function(formula)
 		return type(formula) == "string" and #formula >= 1 and #formula <= 64
 	end)
+end
+
+-- Hospice : quatre nombres facultatifs, finis et positifs.
+function DataSchema.hospiceValid(value: any): boolean
+	if type(value) ~= "table" then
+		return false
+	end
+	for _, key in { "blessure", "jour", "aides", "total" } do
+		local n = value[key]
+		if n ~= nil and not (type(n) == "number" and n >= 0 and n < 1e12) then
+			return false
+		end
+	end
+	return true
 end
 
 -- Maîtrise d'arme : au plus 64 familles, chacune lisible.
@@ -1917,6 +1981,16 @@ function DataSchema.new(defaults: Defaults): Schema
 		end
 		if d.reserveGravure ~= nil and not DataSchema.reserveGravureValid(d.reserveGravure) then
 			return false, "invalid reserveGravure"
+		end
+		if d.hospice ~= nil and not DataSchema.hospiceValid(d.hospice) then
+			return false, "invalid hospice"
+		end
+		if d.eveil ~= nil and not DataSchema.eveilValid(d.eveil) then
+			return false, "invalid eveil"
+		end
+		local chefs = d.chefsOeuvre
+		if chefs ~= nil and (type(chefs) ~= "number" or chefs < 0 or chefs % 1 ~= 0) then
+			return false, "invalid chefsOeuvre"
 		end
 		return true, nil
 	end

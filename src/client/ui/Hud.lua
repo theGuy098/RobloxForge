@@ -126,6 +126,18 @@ local OPTIONAL_PAGES: { [string]: () -> any } = {
 	reserveGravure = function()
 		return require(script.Parent.pages.ReserveGravurePage)
 	end,
+	eveil = function()
+		return require(script.Parent.pages.EveilPage)
+	end,
+	chefsOeuvre = function()
+		return require(script.Parent.pages.ChefOeuvrePage)
+	end,
+	hospice = function()
+		return require(script.Parent.pages.HospicePage)
+	end,
+	chroniques = function()
+		return require(script.Parent.pages.ChroniquesPage)
+	end,
 	bannieres = function()
 		return require(script.Parent.pages.BannierePage)
 	end,
@@ -193,6 +205,13 @@ local function wheelText(key: string): string
 end
 
 local PLACE_PAGES: { { flag: string, name: string, load: () -> any } } = {
+	{
+		flag = "marcheInfos",
+		name = "InformateurPage",
+		load = function()
+			return require(script.Parent.pages.InformateurPage)
+		end,
+	},
 	{
 		flag = "chambre",
 		name = "ChambrePage",

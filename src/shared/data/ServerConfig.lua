@@ -171,6 +171,14 @@ local ServerConfig: ServerConfig = {
 		chambre = false, -- chambre du joueur, à part ; ChambreData.placeId = 0 : sur le même serveur
 		voyage = false, -- carte à toucher, route au sol, brouillard, monture qui suit
 		animDeplacement = false, -- nage, escalade, saut, blessé, allure selon l'arme
+		eveil = false, -- épreuves du niveau 100 et voie à choisir (+3 % contre les monstres au plus)
+		chefsOeuvre = false, -- pièces forgées hors pair, coût certain, aucun gain de force
+		hospice = false, -- blessure longue après une mort, soins, aide aux malades
+		chroniques = false, -- premiers du monde et pages personnelles
+		marcheInfos = false, -- informateurs en ville : renseignements vrais contre des écus
+		lieuxVivants = false, -- petits lieux des routes : feu, coffre, récolte, vue, voyageur
+		travauxVilles = false, -- un petit travail par chapitre et des charrettes
+		ressentiCombat = false, -- coup parfait, parade, esquive, coup final : écran, secousse, vibration
 		fetesSaison = false, -- fêtes du calendrier : activités, page, récompense une fois par an
 		decouvertes = false, -- 65 lieux à trouver et leur carnet ; demande terrainContinent
 		sonVivant = false, -- ambiances par lieu et heure, priorité de la voix et du danger, volumes séparés

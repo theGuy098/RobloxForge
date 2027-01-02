@@ -217,6 +217,8 @@ local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe 
 		* (1 + ProgressionService.destinyBonus(actor.player, "degats", actor.category))
 		-- Maîtrise d'arme (drapeau `maitriseArmes`) : absent, le facteur vaut 1.
 		* (1 + (tonumber(actor.player:GetAttribute("MaitriseDegats_" .. actor.category)) or 0))
+		-- Blessure longue (drapeau `hospice` : l'attribut n'existe pas sinon).
+		* (1 - (tonumber(actor.player:GetAttribute("BlessureLongue")) or 0))
 		* ProgressionService.weaponFactor(actor.player)
 	local hits = {}
 	for index, foe in targets do
@@ -244,6 +246,8 @@ local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe 
 			)
 		end
 		foe.damage(amount, actor.player)
+		-- Drapeau `ressentiCombat` : signale au client la cible abattue par ce coup (aucun effet sur le jeu).
+		local killed = (ServerConfig.features :: any).ressentiCombat == true and not foe.alive()
 		pcall(SuccesEnvois.degats, actor.player, foe, amount)
 		if statusesOn() and not foe.player and foe.alive() then
 			Statuts.frapper(statusBoard, foe.key, foe, {
@@ -255,10 +259,13 @@ local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe 
 				coup = ProgressionService.damageOf(actor.player),
 			})
 		end
-		table.insert(
-			hits,
-			{ position = at, size = foe.part.Size.X, amount = amount, critical = isCritical }
-		)
+		table.insert(hits, {
+			position = at,
+			size = foe.part.Size.X,
+			amount = amount,
+			critical = isCritical,
+			killed = killed or nil,
+		})
 	end
 	if strike.combo and #hits > 0 then
 		pcall(SuccesEnvois.combo, actor.player, targets)
@@ -678,6 +685,9 @@ local function defend(player: Player, source: { part: BasePart, effects: any }?)
 	local now = os.clock()
 	if now < state.invulnerableUntil then
 		pcall(SuccesEnvois.esquive, player, source, state.invulnerableUntil)
+		if (ServerConfig.features :: any).ressentiCombat == true then
+			RemoteService.push(player, "CombatEvent", { type = "dodged" })
+		end
 		return 0
 	end
 	if not state.guarding then

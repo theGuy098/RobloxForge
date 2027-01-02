@@ -49,7 +49,68 @@ SonVivant.moments = {
 	monde_alerte = moment(own, 5, { { sound = "notify", volume = 0.4, pitch = 0.85 } }),
 	monde_boss = moment(danger, 5, { { sound = "roar", volume = 0.45, pitch = 0.6, length = 3 } }),
 	monde_fin = moment(own, 5, { { sound = "victory", volume = 0.4 } }),
+	faction_rejointe = moment(own, 2, { { sound = "stinger", volume = 0.45, pitch = 0.9 } }),
+	rang_gagne = moment(own, 2, { { sound = "victory", volume = 0.45, pitch = 1.1 } }),
+	recompense = moment(own, 2, { { sound = "coins", volume = 0.35, length = 1.5 } }),
+	recharge = moment(own, 0.4, { { sound = "snap", volume = 0.25, pitch = 0.6 } }),
+	tonnerre = moment(
+		SonVivant.priority.other,
+		8,
+		{ { sound = "thud", volume = 0.35, pitch = 0.35 } }
+	),
 } :: { [string]: Moment }
+
+-- Nos fichiers (art/export/audio), joués à la place des sons Roblox dès qu'ils sont envoyés.
+SonVivant.files = {
+	boss_annonce = "son_boss_annonce",
+	boss_phase = "son_boss_phase",
+	monde_boss = "son_boss_monde",
+	monture_appel = "son_monture_appel",
+	quete_finie = "son_quete_finie",
+	quete_rare = "son_quete_rare",
+	faction_rejointe = "son_faction_rejointe",
+	rang_gagne = "son_rang_gagne",
+	recompense = "son_recompense",
+	recharge = "son_recharge",
+	tonnerre = "son_tonnerre",
+} :: { [string]: string }
+
+-- Couches d'ambiance (AmbianceRegionsData) qui ont leur fichier.
+SonVivant.layerFiles = {
+	pluie = "son_pluie",
+	chouette = "son_chouette",
+	clapotis = "son_clapotis",
+} :: { [string]: string }
+
+-- Échos de grotte (CaveAmbienceData) : sans fichier envoyé, ils restent muets comme avant.
+SonVivant.echoes = {
+	cave_drip = "son_goutte_echo",
+	cave_echo_stone = "son_echo_pierre",
+	cave_wind_low = "son_vent_grave",
+} :: { [string]: string }
+
+-- Secondes entre deux coups de tonnerre pendant un orage.
+SonVivant.thunder = { min = 12, max = 35 }
+-- Vitesse au sol (studs/s) à partir de laquelle la monture fait entendre ses sabots.
+SonVivant.gallopSpeed = 20
+
+-- Partie à jouer depuis un fichier : nil tant qu'il n'est pas envoyé. `assetOf` : AudioAssets.asset.
+function SonVivant.filePart(file: string?, assetOf: (string) -> string?, volume: number?): any
+	local asset = if file then assetOf(file) else nil
+	if file == nil or asset == nil then
+		return nil
+	end
+	return { sound = file, asset = asset, volume = volume or 0.6, length = 3.6 }
+end
+
+-- Récompense du jour prise depuis le dernier état reçu. Renvoie aussi le jour à retenir.
+function SonVivant.claimed(previous: number?, payload: any): (boolean, number?)
+	local day = if type(payload) == "table" then payload.lastClaimDay else nil
+	if type(day) ~= "number" then
+		return false, previous
+	end
+	return previous ~= nil and day > previous, day
+end
 
 -- Nombre de sons brefs permis quand `busy` boucles, musiques et voix jouent déjà.
 function SonVivant.shortLimit(mobile: boolean, busy: number): number

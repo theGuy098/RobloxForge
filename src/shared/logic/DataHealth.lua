@@ -1794,6 +1794,23 @@ local function checkReserveGravure(entries: { Entry }, data: any)
 	note(entries, "reserveGravure : forme illisible, entrées lisibles gardées", true)
 end
 
+-- Hospice : les nombres lisibles sont gardés.
+local function checkHospice(entries: { Entry }, data: any)
+	local value = data.hospice
+	if value == nil or DataSchema.hospiceValid(value) then
+		return
+	end
+	local kept: { [string]: any } = {}
+	for _, key in { "blessure", "jour", "aides", "total" } do
+		local n = type(value) == "table" and value[key]
+		if type(n) == "number" and n >= 0 and n < 1e12 then
+			kept[key] = n
+		end
+	end
+	data.hospice = kept
+	note(entries, "hospice : forme illisible, nombres lisibles gardés", true)
+end
+
 -- Compteur d'éclats de la Fêlure : jamais refusé. Ouverture lisible mais nombre illisible : compté comme plein.
 local function checkRiftShards(entries: { Entry }, data: any)
 	local value = data.felure
@@ -1828,6 +1845,7 @@ local function scan(data: any, rules: PointRules?): (any, { Entry })
 	checkMounts(entries, copy)
 	checkWeaponMastery(entries, copy)
 	checkReserveGravure(entries, copy)
+	checkHospice(entries, copy)
 	checkRiftShards(entries, copy)
 	if rules ~= nil then
 		checkPoints(entries, copy, rules)

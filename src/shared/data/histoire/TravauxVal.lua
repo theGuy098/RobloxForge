@@ -240,15 +240,16 @@ TravauxVal.scenes = {
 }
 
 -- Textes ajoutés par les travaux, par clé (`hist_...`) : le client en a besoin, voir data/textes/TravauxVal.
-function TravauxVal.textes(): any
+function TravauxVal.textes(pack: any?): any
+	local from: any = pack or TravauxVal
 	local texts = Ecriture.newTexts()
-	for id, point in TravauxVal.points do
+	for id, point in from.points do
 		Ecriture.put(texts, "lieu_" .. id :: string, (point :: any).fr, (point :: any).en)
 	end
-	for id, source in TravauxVal.scenes do
+	for id, source in from.scenes do
 		Ecriture.tree(id, source, texts)
 	end
-	for _, quest in TravauxVal.quests do
+	for _, quest in from.quests do
 		Ecriture.put(texts, quest.id, quest.title[1], quest.title[2])
 		for index, objective in quest.objectives do
 			Ecriture.put(texts, quest.id .. "_o" .. index, objective.label[1], objective.label[2])
@@ -259,18 +260,20 @@ end
 
 -- Copie du récit avec les travaux intercalés ; le récit reçu n'est pas modifié. `features` : un métier éteint est
 -- remplacé dès maintenant par un geste simple, pour ne jamais bloquer.
-function TravauxVal.inserer(recit: any, features: any): any
+function TravauxVal.inserer(recit: any, features: any, pack: any?): any
+	-- `pack` : d'autres travaux de même forme (server/histoire/TravauxVilles).
+	local from: any = pack or TravauxVal
 	local whole: any = table.clone(recit)
 	whole.quests = table.clone(recit.quests)
 	whole.byId = table.clone(recit.byId)
 	whole.order = {}
 	whole.scenes = table.clone(recit.scenes)
 	whole.points = table.clone(recit.points)
-	for id, point in TravauxVal.points do
+	for id, point in from.points do
 		whole.points[id] = point
 	end
 	local ignored = Ecriture.newTexts()
-	for id, source in TravauxVal.scenes do
+	for id, source in from.scenes do
 		whole.scenes[id] = Ecriture.tree(id, source, ignored)
 	end
 	local running = {
@@ -278,7 +281,7 @@ function TravauxVal.inserer(recit: any, features: any): any
 		cuisine = features.cuisine == true,
 		recolte = features.recolte == true,
 	}
-	for _, source in TravauxVal.quests do
+	for _, source in from.quests do
 		local place = nil
 		for index, quest in whole.quests do
 			if quest.id == source.avant then

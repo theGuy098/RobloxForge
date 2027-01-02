@@ -33,3 +33,10 @@ Neufs : `shared/logic/SonVivant.lua`, `client/controllers/{SonMixage,SonVivantCo
 
 ## À écouter dans Studio (rien n'a été entendu ni essayé)
 Marcher de la ville à la campagne, jour puis nuit ; un boss en pleine mêlée ; parler à un habitant ; chaque curseur de volume ; monter en selle.
+
+## Suite : nos fichiers et leurs déclencheurs
+- Boss, monture, quêtes : `SonVivant.files`. Pluie, chouette, clapotis : couches d'ambiance (`layerFiles`), tonnerre pendant l'orage.
+- Échos de grotte (`echoes`), bannière rejointe et rang gagné (`BannierePage`, rang vu seulement page ouverte),
+  récompense du jour prise, compétence en recharge, sabots au-delà de 20 studs/s.
+- Sabots, pluie et échos : muets ou inchangés tant que le fichier n'est pas envoyé.
+- Envoi : `python3 tools/assets/envoyer_sons.py` (essai), `--envoyer` pour de vrai ; numéros dans `data/AudioIds.lua`.

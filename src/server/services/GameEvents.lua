@@ -199,6 +199,13 @@ function GameEvents.emit(player: Player, eventName: string, payload: any?)
 			warn("[GameEvents] faction de ville en erreur : " .. tostring(err))
 		end
 	end
+	local eveil = serviceNamed("EveilService", "receive", "eveil")
+	if eveil ~= nil then
+		local ok, err = pcall(eveil.receive, player, eventName, payload)
+		if not ok then
+			warn("[GameEvents] éveil en erreur : " .. tostring(err))
+		end
+	end
 	local plan, reason
 	if SuccesFaits.NOUVEAUX[eventName] then
 		plan = { quests = {}, stats = {} }

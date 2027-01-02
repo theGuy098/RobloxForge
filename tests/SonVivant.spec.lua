@@ -4,10 +4,47 @@ local Loader = require("./support/Loader")
 local SonVivant = Loader.load("logic", "SonVivant")
 local SfxData = Loader.load("data", "SfxData")
 local AudioMix = Loader.load("logic", "AudioMix")
+local AudioAssets = Loader.load("data", "AudioAssets")
 
 local P = SonVivant.priority
 
 return function()
+	describe("SonVivant : fichiers", function()
+		it("ne nomme que des fichiers connus d'AudioAssets", function()
+			for _, table_ in { SonVivant.files, SonVivant.layerFiles, SonVivant.echoes } do
+				for _, file in table_ do
+					expect(AudioAssets.files[file]).to.be.ok()
+				end
+			end
+			for name in SonVivant.files do
+				expect(SonVivant.moments[name]).to.be.ok()
+			end
+		end)
+
+		it("garde le son de remplacement tant que le fichier n'est pas envoyé", function()
+			local function none(): string?
+				return nil
+			end
+			expect(SonVivant.filePart("son_recharge", none)).never.to.be.ok()
+			expect(SonVivant.filePart(nil, none)).never.to.be.ok()
+		end)
+
+		it("joue le fichier dès que son identifiant est saisi", function()
+			AudioAssets.ids.son_boss_monde = "rbxassetid://1"
+			local part = SonVivant.filePart(SonVivant.files.monde_boss, AudioAssets.asset)
+			AudioAssets.ids.son_boss_monde = nil
+			expect(part.asset).to.equal("rbxassetid://1")
+			expect(part.sound).to.equal("son_boss_monde")
+		end)
+
+		it("reconnaît une récompense prise, pas le premier état reçu", function()
+			local claimed, day = SonVivant.claimed(nil, { lastClaimDay = 10 })
+			expect(claimed).to.equal(false)
+			expect(SonVivant.claimed(day, { lastClaimDay = 10 })).to.equal(false)
+			expect(SonVivant.claimed(day, { lastClaimDay = 11 })).to.equal(true)
+		end)
+	end)
+
 	describe("SonVivant : moments", function()
 		it("n'emploie que des sons déjà vérifiés", function()
 			for _, moment in SonVivant.moments do

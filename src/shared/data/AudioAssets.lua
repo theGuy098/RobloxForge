@@ -2,10 +2,11 @@
 -- Identifiants Roblox des sons synthétisés du Val d'Aube (art/export/audio). Tous nil tant que le pilote
 -- n'a pas envoyé les fichiers : un son sans identifiant est simplement absent, rien ne plante.
 -- Noms neutres (secret d'auteur, plan §3) : aucun ne dévoile l'histoire.
--- Après l'envoi, remplacer nil par "rbxassetid://<numéro>" ; ne rien d'autre à changer.
+-- Les numéros sont écrits dans AudioIds.lua par tools/assets/envoyer_sons.py ; rien d'autre à changer.
 
 export type Entry = { asset: string?, loop: boolean }
 
+local AudioIds = require("./AudioIds")
 local AudioRegions = require("./AudioRegions")
 
 local FILES: { [string]: boolean } = {
@@ -84,7 +85,7 @@ local AudioAssets = {}
 
 -- Identifiants à renseigner après envoi. Clé = nom de la boucle (amb_vent_herbe...) ou de la bande
 -- (bande_pas, bande_metier, bande_cloches) : voir art/export/audio/bandes/.
-AudioAssets.ids = {} :: { [string]: string }
+AudioAssets.ids = table.clone(AudioIds)
 
 AudioAssets.files = {} :: { [string]: Entry }
 for name, loop in FILES do

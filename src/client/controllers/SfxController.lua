@@ -241,11 +241,9 @@ function SfxController.moment(name: string)
 		SonMixage.announce("danger")
 	end
 	-- Le fichier du jeu s'il est envoyé, sinon les sons Roblox de remplacement.
-	local asset = AudioAssets.asset("son_" .. name)
-		or (if name == "monde_boss" then AudioAssets.asset("son_boss_monde") else nil)
-	if asset then
-		local part: any = { sound = name, asset = asset, volume = 0.6, length = 3.5 }
-		playNow(part, nil, true, 1, nil, moment.priority)
+	local sent = SonVivant.filePart(SonVivant.files[name], AudioAssets.asset)
+	if sent then
+		playNow(sent, nil, true, 1, nil, moment.priority)
 		return
 	end
 	for _, part in moment.parts do
@@ -315,6 +313,13 @@ function SfxController.custom(
 	volume: number?
 ): boolean
 	if not folder or not SfxCustom.sounds[name] then
+		if folder and SonMixage.enabled() then
+			local echo = SonVivant.filePart(SonVivant.echoes[name], AudioAssets.asset, volume)
+			if echo then
+				playNow(echo, position, own, 1)
+				return true
+			end
+		end
 		-- Les noms d'action (forge.marteau...) passent par la table des événements.
 		if actionsOn() and AudioEventsData.events[name] then
 			return SfxController.action(name, position, own)
@@ -616,6 +621,32 @@ local function track(part: SfxData.Part): Track
 	return { audio = audio, level = 0, volume = part.volume }
 end
 
+-- Boucle tirée d'un de nos fichiers (sabots), drapeau `sonVivant`. nil tant qu'il n'est pas envoyé.
+function SfxController.loop(name: string, volume: number): ((on: boolean) -> ())?
+	local asset = AudioAssets.asset(name)
+	if not folder or asset == nil or not SonMixage.enabled() then
+		return nil
+	end
+	local audio = Instance.new("AudioPlayer")
+	audio.Name = name
+	audio.Asset = asset
+	audio.Looping = true
+	audio.Parent = folder
+	wire(audio, output)
+	local started = false
+	return function(on: boolean)
+		audio.Volume = volume * SonMixage.factor("effects") * SonMixage.duck()
+		if on ~= started then
+			started = on
+			if on then
+				audio:Play()
+			else
+				audio:Stop()
+			end
+		end
+	end
+end
+
 local function updateTrack(entry: Track, target: number, master: number, category: string?)
 	entry.level = SfxData.fade(entry.level, target, TICK, SfxData.fadeSeconds)
 	entry.audio.Volume = entry.volume
@@ -730,6 +761,12 @@ local function regionalAmbience(): (boolean) -> ()
 	for name, layer in AmbianceRegionsData.layers do
 		if layer.kind == "boucle" then
 			tracks[name] = track(layer.parts[1] :: any)
+			local file = SonVivant.layerFiles[name]
+			local asset = if file and SonMixage.enabled() then AudioAssets.asset(file) else nil
+			if asset then
+				tracks[name].audio.Asset = asset
+				tracks[name].audio.PlaybackSpeed = 1
+			end
 		end
 	end
 	local levels: { [string]: number } = {}
@@ -739,6 +776,7 @@ local function regionalAmbience(): (boolean) -> ()
 	local water: number? = nil
 	local fire: number? = nil
 	local sinceSense = SENSE_EVERY
+	local nextThunder = 0
 
 	return function(menu: boolean)
 		local place = AmbianceRegionsSense.read()
@@ -799,8 +837,16 @@ local function regionalAmbience(): (boolean) -> ()
 				nextScatter[name] = now + min + math.random() * (max - min)
 				local part = layer.parts[math.random(#layer.parts)]
 				local at = if name == "feu" then firePosition else nil
-				playNow(part :: any, at, false, level, true)
+				local own = if SonMixage.enabled()
+					then SonVivant.filePart(SonVivant.layerFiles[name], AudioAssets.asset, 0.3)
+					else nil
+				playNow(own or (part :: any), at, false, level, true)
 			end
+		end
+		if weather == "orage" and not menu and not place.indoors and now >= nextThunder then
+			local span = SonVivant.thunder
+			nextThunder = now + span.min + math.random() * (span.max - span.min)
+			SfxController.moment("tonnerre")
 		end
 		SonMixage.report("regions", count)
 	end

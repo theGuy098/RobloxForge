@@ -64,6 +64,15 @@ return function()
 			expect(#definitions).to.equal(3)
 		end)
 
+		it("l'acte des lieux découverts est atteignable", function()
+			local WorldPlaces = require("../src/shared/logic/WorldPlaces")
+			for _, book in Data.books do
+				if book.deed.kind == "lieux" then
+					expect(book.deed.target <= #WorldPlaces.cities(true)).to.equal(true)
+				end
+			end
+		end)
+
 		it("une arme porte une seule gravure, écrite dans son histoire", function()
 			local item = { history = {} }
 			expect(Logic.engraveItem(item, "texte libre", 10)).to.equal("formule")

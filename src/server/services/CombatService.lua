@@ -246,6 +246,12 @@ function CombatService.hitPlayer(
 	-- Arbre de la marque : Endurance des nœuds, et défaut de certaines clefs (ArbreEffets).
 	fraction *= 1 - (tonumber(player:GetAttribute("ArbreEndurance")) or 0)
 	fraction *= 1 + (tonumber(player:GetAttribute("ArbreSubis")) or 0)
+	-- Éveil (drapeau `eveil`) : coups des monstres seulement, avec une arme du groupe en main.
+	local character = humanoid.Parent
+	if character and not (options and options.attacker) then
+		local held = tostring(character:GetAttribute("WeaponCategory"))
+		fraction *= 1 - (tonumber(player:GetAttribute("EveilGarde_" .. held)) or 0)
+	end
 	local effects = CombatService.effectsOf(player)
 	local now = os.clock()
 	local pool = CombatService.healthPool(player)

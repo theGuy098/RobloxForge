@@ -125,6 +125,13 @@ local function spared(player: Player, character: Model): boolean
 	return ok and counts == false
 end
 
+local reportListeners: { (player: Player, cause: string) -> () } = {}
+
+-- Prévient après une mort comptée (HospiceService). Un abonné qui échoue ne gêne ni la peine ni les autres.
+function DeathService.onReport(callback: (player: Player, cause: string) -> ())
+	table.insert(reportListeners, callback)
+end
+
 -- PvpService : dernier agresseur (identifiant, niveau) d'un joueur encore en plein combat. Se jeter dans le vide ou
 -- se réinitialiser pour échapper à son adversaire compte comme une mort de sa main.
 function DeathService.setContested(lookup: (player: Player) -> (number?, number?))
@@ -399,6 +406,9 @@ function DeathService.settle(player: Player, character: Model): DeathFlow.Report
 	end
 	changed(player)
 	pcall(SuccesEnvois.mort, player, report.cause)
+	for _, callback in reportListeners do
+		pcall(callback, player, report.cause)
+	end
 	RemoteService.push(player, "DeathState", {
 		cause = report.cause,
 		xpLost = report.xpLost,

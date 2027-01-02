@@ -31,7 +31,8 @@ return {
 	books = {
 		{ classId = "mage_d_archives", deed = { kind = "quete", quest = "c5_06", target = 1 } },
 		{ classId = "garde_des_archives", deed = { kind = "quetes", target = 15 } },
-		{ classId = "chasseur_d_ombres", deed = { kind = "lieux", target = 25 } },
+		-- Au plus 12 lieux entrent dans data.discovered par les PNJ (WorldPlaces), 18 avec le drapeau `voyage`.
+		{ classId = "chasseur_d_ombres", deed = { kind = "lieux", target = 10 } },
 		{ classId = "maitre_d_armes", deed = { kind = "niveau", target = 100 } },
 		{ classId = "sceau_brise", deed = { kind = "quete", quest = "c6_08", target = 1 } },
 	} :: { { classId: string, deed: Deed } },

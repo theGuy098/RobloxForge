@@ -21,6 +21,7 @@ local NpcLines = require(Shared.data.NpcLines)
 local Recit = require(script.Parent.Parent.histoire.Chapitre2Recit) :: any
 local ServerConfig = require(Shared.data.ServerConfig)
 local TravauxVal = require(Shared.data.histoire.TravauxVal)
+local TravauxVilles = require(script.Parent.Parent.histoire.TravauxVilles) :: any
 local DialogueTree = require(Shared.logic.DialogueTree)
 local Locale = require(Shared.logic.Locale)
 local Strings = require(Shared.data.Strings)
@@ -70,6 +71,20 @@ local GESTURE_FACT = {
 local story: any = if (ServerConfig.features :: any).travauxVal == true
 	then TravauxVal.inserer(Recit, ServerConfig.features)
 	else Recit
+
+-- Drapeau `travauxVilles` : travaux des villes (chapitres 1 à 8) et charrettes. Leurs textes restent au serveur.
+local villes = (ServerConfig.features :: any).travauxVilles == true
+if villes then
+	local pack = TravauxVilles.pour(ServerConfig.features)
+	story = TravauxVal.inserer(story, ServerConfig.features, pack)
+	for lang, texts in TravauxVal.textes(pack) do
+		for key, value in texts do
+			Recit.textes[lang][key] = value
+		end
+	end
+	Recit.textes.fr.hist_conduit = TravauxVilles.conduit.fr
+	Recit.textes.en.hist_conduit = TravauxVilles.conduit.en
+end
 local started = false
 -- Dernier point envoyé à chaque joueur, pour ne pousser qu'un changement.
 local shown: { [Player]: string } = {}
@@ -222,6 +237,29 @@ local function messagesFor(changes: { any }, now: any): { string }
 end
 
 local progress: (player: Player, event: any, depth: number) -> boolean
+local targetOf: (player: Player, data: any) -> any
+
+-- Objectif loin derrière soi (TravauxVilles.trajets) : une charrette y conduit. Sol pas prêt : rien ne bouge.
+local function conduire(player: Player, data: any)
+	local now, state = currentOf(player, data)
+	if
+		not villes
+		or now == nil
+		or now.objective == nil
+		or not TravauxVilles.trajets[`{now.quest.id}/{state.index}`]
+	then
+		return
+	end
+	local target = targetOf(player, data)
+	if
+		target ~= nil
+		and SafeTeleport.move(player, target.x + 6, target.z + 6, {
+			continent = Workspace:FindFirstChild("World") == nil,
+		})
+	then
+		QuestService.refresh(player, { Recit.textes[langueDe(player)].hist_conduit })
+	end
+end
 
 -- Objectif « aller à » ouvert alors que le joueur y est déjà : il est rempli tout de suite.
 local function standing(player: Player, now: any, depth: number)
@@ -258,6 +296,10 @@ progress = function(player: Player, event: any, depth: number): boolean
 	QuestService.refresh(player, messagesFor(changes, now))
 	pushPoint(player, now)
 	standing(player, now, depth)
+	-- Un objectif vient de s'ouvrir (pas un simple compteur) : la charrette, s'il est loin derrière soi.
+	if #changes > 0 then
+		conduire(player, data)
+	end
 	return true
 end
 
@@ -506,7 +548,7 @@ local function npcAt(id: string): { x: number, z: number }?
 end
 
 -- Où aller : personnage, point, étape, repère ou ville. Nil quand l'objectif se fait n'importe où.
-local function targetOf(player: Player, data: any): any
+function targetOf(player: Player, data: any): any
 	local now = currentOf(player, data)
 	local objective = if now ~= nil then now.objective else nil
 	if secours() and now ~= nil then

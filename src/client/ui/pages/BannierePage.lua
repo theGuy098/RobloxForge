@@ -12,6 +12,7 @@ local Data = require(Shared.data.FactionsVillesData)
 local Strings = require(Shared.data.Strings)
 local Textes = require(Shared.data.textes.FactionsVilles)
 local RemoteClient = require(script.Parent.Parent.Parent.controllers.RemoteClient)
+local SfxController = require(script.Parent.Parent.Parent.controllers.SfxController)
 local ItemIcon = require(script.Parent.Parent.ItemIcon)
 local PageListeFiche = require(script.Parent.Parent.PageListeFiche)
 local PageManager = require(script.Parent.Parent.PageManager)
@@ -66,7 +67,15 @@ local function send(remote: string, done: (() -> ())?, ...: any)
 		if not ok or type(answer) ~= "table" then
 			message = errorText(nil)
 		else
+			local before = state and state.own and state.own.rank
 			state = answer.vue or state
+			-- Sans effet si le drapeau `sonVivant` est éteint.
+			local after = state and state.own and state.own.rank
+			if answer.ok and remote == "BanniereRejoindre" then
+				SfxController.moment("faction_rejointe")
+			elseif type(before) == "number" and type(after) == "number" and after > before then
+				SfxController.moment("rang_gagne")
+			end
 			message = if answer.ok then "" else errorText(answer.reason)
 			if answer.ok and done ~= nil then
 				done()

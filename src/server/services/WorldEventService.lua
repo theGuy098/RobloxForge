@@ -52,6 +52,11 @@ function WorldEventService.recordKill(bossId: string, at: number?)
 	killedAt[bossId] = instant
 end
 
+-- Dernière mort connue de ce boss sur ce serveur, ou nil (marché des informations).
+function WorldEventService.lastKill(bossId: string): number?
+	return killedAt[bossId]
+end
+
 -- Recalcule l'état et l'envoie à tous les joueurs seulement s'il a changé visiblement.
 local function tick()
 	local snapshot = snapshotNow()

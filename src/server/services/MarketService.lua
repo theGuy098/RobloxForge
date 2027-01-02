@@ -560,6 +560,37 @@ local function claimGoods(player: Player, itemKey: string, quantity: number): an
 	end)
 end
 
+-- Matière qui manque au carnet d'une ville : la plus demandée par les autres joueurs et que personne ne vend.
+-- Somme anonyme, la même que celle que montre le marché (marché des informations).
+function MarketService.shortage(cityId: string, playerId: string): (string?, number)
+	local book = books[cityId]
+	if book == nil then
+		return nil, 0
+	end
+	local now = os.time()
+	local wanted: { [string]: number } = {}
+	local sold: { [string]: boolean } = {}
+	for _, order in book.orders do
+		if order.remaining > 0 and order.expiresAt > now and order.owner ~= playerId then
+			if order.side == "sell" then
+				sold[order.itemKey] = true
+			elseif string.sub(order.itemKey, 1, 9) == "material:" then
+				wanted[order.itemKey] = (wanted[order.itemKey] or 0) + order.remaining
+			end
+		end
+	end
+	local best: string?, most = nil, 0
+	for itemKey, quantity in wanted do
+		if
+			not sold[itemKey]
+			and (quantity > most or (quantity == most and itemKey < (best :: string)))
+		then
+			best, most = itemKey, quantity
+		end
+	end
+	return best, most
+end
+
 -- Départ du joueur : à appeler AVANT la libération de son profil. Ses ordres sont retirés et leur
 -- contenu reste dans son profil.
 function MarketService.forget(player: Player)

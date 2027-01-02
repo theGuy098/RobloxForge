@@ -8,7 +8,7 @@ local function etat()
 		{
 			{ "mage_d_archives", "quete", "c5_06", 0, 1 },
 			{ "garde_des_archives", "quetes", nil, 15, 15 },
-			{ "chasseur_d_ombres", "lieux", nil, 12, 25 },
+			{ "chasseur_d_ombres", "lieux", nil, 6, 10 },
 			{ "maitre_d_armes", "niveau", nil, 84, 100 },
 			{ "sceau_brise", "quete", "c6_08", 0, 1 },
 		}
@@ -92,6 +92,6 @@ scene(
 	"reserve_arme",
 	{ "Aube-des-Marches (Épée de départ)", "Aube-des-Marches (Épée de départ)" }
 )
-scene("reserve_prendre", { "Chasseur d'ombres", "Chasseur d'ombres" })
+scene("reserve_prendre", { "Chasseur d'ombres", "Shadow Hunter" })
 
 return noms

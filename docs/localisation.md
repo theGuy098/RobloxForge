@@ -43,7 +43,7 @@ Le vérificateur relit `Strings.lua` et `MarketStrings.lua` comme texte, car ces
 1. **Mêmes clés, rien en plus, rien en moins.** `Locale.verify` le contrôle.
 2. **Spécificateurs de format identiques** : même nombre, même ordre, mêmes types (`%d`, `%s`, `%.1f`). Un `%%` français reste `%%`.
 3. **Pas de traduction littérale** : le texte anglais doit se lire comme un jeu vidéo anglophone (« Pas assez d'Écus. » devient « Not enough Écus. »).
-4. **Noms propres du monde conservés en français** : Orrevane, Gélatin, villes (Brèchemoulin, Hautepine, Croquevase, Cruxmont, Aureval, Cantelame, Brasillon, Vigile-sur-Neige), **Écus**, noms de classes (Épéiste, Hacheur…), titre « O R R E V A N E ». Raison : ce sont des identifiants de design (`docs/classes.md`, `docs/bible_monde.md`) et des noms de lieux ; les traduire demanderait une décision de direction artistique (à trancher par l'auteur du jeu, voir « Questions ouvertes »).
+4. **Noms propres du monde conservés en français** : Orrevane, Gélatin, villes (Brèchemoulin, Hautepine, Croquevase, Cruxmont, Aureval, Cantelame, Brasillon, Vigile-sur-Neige), **Écus**, titre « O R R E V A N E ». Raison : ce sont des identifiants de design (`docs/classes.md`, `docs/bible_monde.md`) et des noms de lieux ; les traduire demanderait une décision de direction artistique (à trancher par l'auteur du jeu, voir « Questions ouvertes »).
 5. **Identifiants de code non traduits** : exemples de saisie contenant des identifiants (`fer_brut:3,lingot_fer:2`) restent tels quels.
 6. **Un `%` isolé** (non suivi d'un `%`) est lu par Luau comme un spécificateur de format (`% d`, `% a`). Dans un gabarit formaté, écrire `%%`. Un gabarit jamais formaté peut contenir un `%` simple, mais il doit alors être listé dans `Locale.FORMAT_EXCEPTIONS` (voir ci-dessous).
 
@@ -136,5 +136,5 @@ Ces contenus massifs demandent un traitement par lot (génération ou relecture)
 
 ## Questions ouvertes
 
-- Faut-il traduire les noms de classes (63 entrées) ? Choix retenu : non, noms propres du monde.
+- Faut-il traduire les noms de classes (63 entrées) ? Oui depuis le 2 janvier 2027 (traduits dans `StringsEn.lua`).
 - Les noms de monstres « Gélatin » et le personnage du même nom restent-ils identiques en anglais ? Choix retenu : oui.
