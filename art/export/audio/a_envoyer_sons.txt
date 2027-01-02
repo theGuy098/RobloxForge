@@ -1,0 +1,26 @@
+TOUT CE QUI RESTE À ENVOYER DEPUIS LE PC (type Audio), dans l'ordre. 100 envois par 30 jours (limite notée dans docs/reprise/05_CARTE.md).
+Après chaque envoi, dans src/shared/data/AudioAssets.lua, sous « AudioAssets.ids = {} » :
+    AudioAssets.ids["<nom>"] = "rbxassetid://<numéro>"
+Aucun outil de tools/ ne le fait tout seul pour art/export/audio (upload.py ne couvre que combat et voix).
+
+1. Dossier art/export/audio
+   act_bete_alerte, act_bete_attaque, act_bete_mort
+2. Dossier art/export/audio (moments du jeu)
+   son_boss_annonce, son_boss_phase, son_boss_monde, son_monture_appel, son_quete_finie, son_quete_rare
+3. Dossier art/export/audio/bandes
+   bande_pas, bande_metier, bande_cloches
+4. Dossier art/export/audio (les quatre ensemble)
+   musique_jour, musique_nuit, musique_combat, musique_cave
+   (pour la musique, voir aussi musique_a_envoyer.txt)
+5. Dossier art/export/audio (ambiances en boucle)
+   amb_vent_herbe, amb_vent_feuilles, amb_riviere_loin, amb_riviere_pres, amb_feu, amb_forge_braise,
+   amb_nuit_grillons, amb_cave_air, amb_colosse
+6. Dossier art/export/audio (reste des actions)
+   act_soufflet, act_polissage, act_refus, act_boire, act_grille, act_manger, act_trinquer
+7. Dossier art/export/audio (prêts, mais le jeu ne les déclenche pas encore : inutile de les envoyer avant)
+   son_pluie, son_tonnerre, son_faction_rejointe, son_rang_gagne, son_recompense, son_recharge, son_sabots,
+   son_chouette, son_clapotis, son_goutte_echo, son_echo_pierre, son_vent_grave
+8. Dossier art/audio/voix_packs : pack_1.mp3, pack_2.mp3, pack_3.mp3 (219 répliques)
+   python3 tools/assets/upload.py voixpacks   puis   python3 tools/audio/gen_npc_voices.py
+9. Dossier art/audio/sfx : 584 sons de combat (plusieurs mois avec la limite)
+   python3 tools/assets/upload.py audio   puis   python3 tools/sfx/export_lua.py

@@ -240,6 +240,14 @@ function SfxController.moment(name: string)
 	if moment.priority >= SonVivant.priority.danger then
 		SonMixage.announce("danger")
 	end
+	-- Le fichier du jeu s'il est envoyé, sinon les sons Roblox de remplacement.
+	local asset = AudioAssets.asset("son_" .. name)
+		or (if name == "monde_boss" then AudioAssets.asset("son_boss_monde") else nil)
+	if asset then
+		local part: any = { sound = name, asset = asset, volume = 0.6, length = 3.5 }
+		playNow(part, nil, true, 1, nil, moment.priority)
+		return
+	end
 	for _, part in moment.parts do
 		if part.delay then
 			task.delay(part.delay, playNow, part, nil, true, 1, nil, moment.priority)

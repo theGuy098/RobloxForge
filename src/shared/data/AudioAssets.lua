@@ -52,6 +52,32 @@ do
 	FILES[name] = false
 end
 
+-- Moments du jeu (tools/sfx/moments.py) : art/export/audio/son_*.ogg. Vrai : boucle.
+for name, loop in
+	{
+		son_boss_annonce = false,
+		son_boss_phase = false,
+		son_boss_monde = false,
+		son_monture_appel = false,
+		son_sabots = true,
+		son_quete_finie = false,
+		son_quete_rare = false,
+		son_faction_rejointe = false,
+		son_rang_gagne = false,
+		son_recompense = false,
+		son_recharge = false,
+		son_pluie = true,
+		son_tonnerre = false,
+		son_chouette = false,
+		son_clapotis = false,
+		son_goutte_echo = false,
+		son_echo_pierre = false,
+		son_vent_grave = false,
+	} :: { [string]: boolean }
+do
+	FILES[name] = loop
+end
+
 local STEP_FAMILIES = { "herbe", "terre", "pierre", "bois", "eau" }
 
 local AudioAssets = {}
