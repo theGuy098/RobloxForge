@@ -12,6 +12,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local DuckLogic = require(Shared.logic.DuckLogic)
+local SonMixage = require(script.Parent.SonMixage)
 
 local MusicDuck = {}
 
@@ -80,7 +81,8 @@ function MusicDuck.start()
 		while true do
 			-- task.wait rend le temps réellement écoulé : le lissage suit le temps réel, même si le tick dérive.
 			local dt = task.wait(TICK)
-			level = DuckLogic.step(level, if talking() then 1 else target, dt)
+			local low = talking() or SonMixage.announcing()
+			level = DuckLogic.step(level, if low then 1 else target, dt)
 		end
 	end)
 end

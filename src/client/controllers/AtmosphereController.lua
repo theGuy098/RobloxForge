@@ -34,6 +34,7 @@ local LightingRig = require(Shared.logic.LightingRig)
 local MusicDirector = require(Shared.logic.MusicDirector)
 local Spawning = require(Shared.logic.Spawning)
 local Weather = require(Shared.logic.Weather)
+local ServerConfig = require(Shared.data.ServerConfig)
 local WorldPlaces = require(Shared.logic.WorldPlaces)
 local WeatherData = require(Shared.data.WeatherData)
 local VfxPool = require(script.Parent.VfxPool)
@@ -409,6 +410,9 @@ local function step()
 		if place.dungeon and tryWeather == nil then
 			weather = { state = "clair", intensity = 0 }
 		end
+		AmbianceRegionsSense.setWeather(weather.state, weather.intensity)
+	elseif (ServerConfig.features :: any).sonVivant == true then
+		-- Son vivant : la pluie et l'orage s'entendent ; la lumière, elle, ne change pas.
 		AmbianceRegionsSense.setWeather(weather.state, weather.intensity)
 	end
 	local moodRegion = LightingMoods.regionId(

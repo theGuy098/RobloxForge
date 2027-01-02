@@ -138,13 +138,10 @@ return function()
 		it(
 			"drapeau éteint en cours de travail : le récit reprend à la quête suivante",
 			function()
-				local state = StoryFlow.load(
-					Joueur.Recit,
-					{
-						current = "t_peche",
-						done = { c0_00 = true, c0_01 = true, c0_02 = true, c0_03 = true },
-					}
-				)
+				local state = StoryFlow.load(Joueur.Recit, {
+					current = "t_peche",
+					done = { c0_00 = true, c0_01 = true, c0_02 = true, c0_03 = true },
+				})
 				expect(state.current).to.equal("c0_04")
 			end
 		)

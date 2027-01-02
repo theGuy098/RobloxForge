@@ -11,6 +11,7 @@ local NpcLines = require(Shared.data.NpcLines)
 local NpcVoice = require(Shared.logic.NpcVoice)
 local NpcVoices = require(Shared.data.NpcVoices)
 local RemoteClient = require(script.Parent.RemoteClient)
+local SonMixage = require(script.Parent.SonMixage)
 
 local COOLDOWN = 20
 local ROLE_CHANCE = 0.5
@@ -40,7 +41,7 @@ local function say(root: Instance?, line: NpcVoice.Line)
 	local sound = Instance.new("Sound")
 	sound.SoundId = `rbxassetid://{line.asset}`
 	sound.RollOffMaxDistance = 40
-	sound.Volume = 0.9
+	sound.Volume = 0.9 * SonMixage.factor("voices")
 	sound.Parent = root or Workspace
 	sound.Ended:Connect(function()
 		sound:Destroy()
@@ -55,6 +56,7 @@ local function say(root: Instance?, line: NpcVoice.Line)
 		end)
 	end
 	sound:Play()
+	SonMixage.announce("voice", line.length)
 	current = sound
 end
 

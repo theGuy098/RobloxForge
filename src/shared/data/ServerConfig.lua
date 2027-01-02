@@ -165,6 +165,7 @@ local ServerConfig: ServerConfig = {
 		animCompetences = false, -- un geste par compétence de classe (GestesClasse) ; jamais vu en jeu
 		projetsGuilde = false, -- but et boss de la semaine au tableau de l'étage ; demande guildeJoueurs, etageGuilde, dungeons
 		courrier = false, -- au retour : ventes, commandes, guilde, à récupérer ; lecture seule
+		sonVivant = false, -- ambiances par lieu et heure, priorité de la voix et du danger, volumes séparés
 		confortLecture = false, -- daltonisme et taille du texte appliqués partout, en direct
 		grandsRoles = false, -- corps et tenue fixes des grands rôles ; modèles à envoyer
 		encheres = false, -- hôtel des ventes aux enchères par ville : mises, fin, remboursement des dépassés

@@ -32,6 +32,7 @@ local MusicDirector = require(Shared.logic.MusicDirector)
 local Spawning = require(Shared.logic.Spawning)
 local CombatController = require(script.Parent.combat.CombatController)
 local MusicDuck = require(script.Parent.MusicDuck)
+local SonMixage = require(script.Parent.SonMixage)
 local WorldMode = require(script.Parent.Parent.ui.WorldMode)
 
 local MusicController = {}
@@ -268,6 +269,13 @@ local function mix(dt: number)
 			end
 		end
 		voice.sound.Volume = voice.level * voice.base * factor * duck
+	end
+	if SonMixage.enabled() then
+		local count = 0
+		for _, voice in voices do
+			count += if voice.sound.IsPlaying then 1 else 0
+		end
+		SonMixage.report("musique", count)
 	end
 end
 

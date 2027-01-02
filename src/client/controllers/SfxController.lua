@@ -28,6 +28,8 @@ local State = require(script.Parent.State)
 local AmbianceRegions = require(Shared.logic.AmbianceRegions)
 local AmbianceRegionsData = require(Shared.data.AmbianceRegionsData)
 local AmbianceRegionsSense = require(script.Parent.AmbianceRegionsSense)
+local SonMixage = require(script.Parent.SonMixage)
+local SonVivant = require(Shared.logic.SonVivant)
 local WorldMode = require(script.Parent.Parent.ui.WorldMode)
 
 local TICK = 0.1
@@ -44,6 +46,8 @@ local folder: Folder
 local output: AudioDeviceOutput
 local mobile = false
 local active = 0
+-- Sons brefs en cours, du plus ancien au plus récent (drapeau `sonVivant` : priorité et plafond).
+local playing: { { priority: number, stop: () -> () } } = {}
 local lastPlayed: { [string]: number } = {}
 local fires: { [Fire]: boolean } = {}
 -- Tant que c'est vrai, la boucle d'ambiance tourne ; stop() la termine et libère les connexions.
@@ -69,7 +73,7 @@ local function audioPlayer(soundKey: string): AudioPlayer
 end
 
 local function actionsOn(): boolean
-	return (ServerConfig.features :: any).sonsActions == true
+	return (ServerConfig.features :: any).sonsActions == true or SonMixage.enabled()
 end
 
 local function localRoot(): BasePart?
@@ -84,9 +88,25 @@ local function playNow(
 	position: Vector3?,
 	own: boolean,
 	scale: number,
-	ambient: boolean?
+	ambient: boolean?,
+	priority: number?,
+	category: string?
 )
 	local volume = part.volume * scale * setting("VolumeEffets")
+	local living = SonMixage.enabled()
+	local rank = priority
+		or (
+			if ambient
+				then SonVivant.priority.ambient
+				elseif own then SonVivant.priority.own
+				else SonVivant.priority.other
+		)
+	if living then
+		volume *= SonMixage.factor(if ambient then "ambience" else category or "effects")
+		if rank < SonVivant.priority.danger then
+			volume *= SonMixage.duck()
+		end
+	end
 	if volume <= 0.001 then
 		return
 	end
@@ -94,7 +114,13 @@ local function playNow(
 	local distance = if position and camera
 		then (camera.CFrame.Position - position).Magnitude
 		else 0
-	if not SfxData.canPlay(mobile, distance, active, own, ambient and actionsOn()) then
+	local danger = living and rank >= SonVivant.priority.danger
+	if living then
+		local limits = if mobile then SfxData.limits.mobile else SfxData.limits.pc
+		if not own and not danger and distance > limits.maxDistance then
+			return
+		end
+	elseif not SfxData.canPlay(mobile, distance, active, own, ambient and actionsOn()) then
 		return
 	end
 	local now = os.clock()
@@ -102,6 +128,20 @@ local function playNow(
 	local key = if own and actionsOn() then `{part.sound}!` else part.sound
 	if now - (lastPlayed[key] or 0) < SfxData.limits.minInterval then
 		return
+	end
+	if living then
+		local ranks: { number } = {}
+		for index, voice in playing do
+			ranks[index] = voice.priority
+		end
+		local limit = SonVivant.shortLimit(mobile, SonMixage.busy())
+		local accepted, victim = SonVivant.admit(ranks, rank, limit)
+		if not accepted then
+			return
+		end
+		if victim then
+			playing[victim].stop()
+		end
 	end
 	lastPlayed[key] = now
 	active += 1
@@ -145,28 +185,66 @@ local function playNow(
 	end
 
 	local done = false
+	local entry = { priority = rank, stop = function() end }
 	local function finish()
 		if done then
 			return
 		end
 		done = true
 		active -= 1
+		local index = table.find(playing, entry)
+		if index then
+			table.remove(playing, index)
+		end
 		holder:Destroy()
 	end
+	entry.stop = finish
+	table.insert(playing, entry)
 	audio.Ended:Connect(finish)
 	task.delay(part.length or MAX_LENGTH, finish)
 	audio:Play()
+end
+
+local uiCues: { [any]: boolean } = {}
+for _, cue in SfxData.ui do
+	uiCues[cue] = true
 end
 
 local function play(cue: SfxData.Cue?, position: Vector3?, own: boolean)
 	if cue == nil then
 		return
 	end
+	local category = if uiCues[cue] then "ui" else nil
 	for _, part in cue do
 		if part.delay then
-			task.delay(part.delay, playNow, part, position, own, 1)
+			task.delay(part.delay, playNow, part, position, own, 1, nil, nil, category)
 		else
-			playNow(part, position, own, 1)
+			playNow(part, position, own, 1, nil, nil, category)
+		end
+	end
+end
+
+local lastMoment: { [string]: number } = {}
+
+-- Moment du drapeau `sonVivant` (logic/SonVivant). Les annonces de danger font baisser le reste.
+function SfxController.moment(name: string)
+	local moment = SonVivant.moments[name]
+	if not folder or moment == nil or not SonMixage.enabled() then
+		return
+	end
+	local now = os.clock()
+	if now - (lastMoment[name] or -math.huge) < moment.cooldown then
+		return
+	end
+	lastMoment[name] = now
+	if moment.priority >= SonVivant.priority.danger then
+		SonMixage.announce("danger")
+	end
+	for _, part in moment.parts do
+		if part.delay then
+			task.delay(part.delay, playNow, part, nil, true, 1, nil, moment.priority)
+		else
+			playNow(part, nil, true, 1, nil, moment.priority)
 		end
 	end
 end
@@ -179,7 +257,8 @@ function SfxController.action(
 	name: string,
 	position: Vector3?,
 	own: boolean,
-	species: string?
+	species: string?,
+	priority: number?
 ): boolean
 	if not folder or not actionsOn() then
 		return false
@@ -215,7 +294,7 @@ function SfxController.action(
 		part.volume *= bete.volume
 	end
 	lastAction[key] = now
-	playNow(part, position, own, 1)
+	playNow(part, position, own, 1, nil, priority, resolved.group)
 	return true
 end
 
@@ -428,7 +507,14 @@ local function watchBeast(object: Instance)
 			local sign = object:GetAttribute("Annonce")
 			local species = object:GetAttribute("Species")
 			if type(sign) == "string" and sign ~= "" and AudioEvents.bete(species) then
-				SfxController.action("monstre.alerte", object.Position, false, species :: string)
+				local danger = if SonMixage.enabled() then SonVivant.priority.danger else nil
+				SfxController.action(
+					"monstre.alerte",
+					object.Position,
+					false,
+					species :: string,
+					danger
+				)
 			end
 		end)
 	)
@@ -522,9 +608,13 @@ local function track(part: SfxData.Part): Track
 	return { audio = audio, level = 0, volume = part.volume }
 end
 
-local function updateTrack(entry: Track, target: number, master: number)
+local function updateTrack(entry: Track, target: number, master: number, category: string?)
 	entry.level = SfxData.fade(entry.level, target, TICK, SfxData.fadeSeconds)
-	entry.audio.Volume = entry.volume * entry.level * master
+	entry.audio.Volume = entry.volume
+		* entry.level
+		* master
+		* SonMixage.factor(category or "ambience")
+		* SonMixage.duck()
 	local audible = entry.level > 0 and master > 0
 	if audible and not entry.audio.IsPlaying then
 		entry.audio:Play()
@@ -669,9 +759,17 @@ local function regionalAmbience(): (boolean) -> ()
 		levels = AmbianceRegions.advance(levels, targets, TICK, place.combat, mobile)
 
 		local effects = setting("VolumeEffets")
+		local count = 0
 		for name, entry in tracks do
 			local level = if covered(name) then 0 else levels[name] or 0
-			entry.audio.Volume = entry.volume * level * effects
+			entry.audio.Volume = entry.volume
+				* level
+				* effects
+				* SonMixage.factor("ambience")
+				* SonMixage.duck()
+			if level > 0 and effects > 0 then
+				count += 1
+			end
 			local audible = level > 0 and effects > 0
 			if audible and not entry.audio.IsPlaying then
 				entry.audio:Play()
@@ -696,11 +794,13 @@ local function regionalAmbience(): (boolean) -> ()
 				playNow(part :: any, at, false, level, true)
 			end
 		end
+		SonMixage.report("regions", count)
 	end
 end
 
 local function runAmbience(playerGui: Instance)
-	local regional = if AmbianceRegionsSense.enabled() then regionalAmbience() else nil
+	local living = AmbianceRegionsSense.enabled() or SonMixage.enabled()
+	local regional = if living then regionalAmbience() else nil
 	local loops: { [string]: Track } = {}
 	for name, part in (if regional then {} else SfxData.loops) :: typeof(SfxData.loops) do
 		loops[name] = track(part)
@@ -755,7 +855,23 @@ local function runAmbience(playerGui: Instance)
 		for name, entry in music do
 			local dirigee = name == "exploration"
 				and localPlayer:GetAttribute("MusiqueDirigee") == true
-			updateTrack(entry, if name == current and not dirigee then 1 else 0, musicVolume)
+			updateTrack(
+				entry,
+				if name == current and not dirigee then 1 else 0,
+				musicVolume,
+				"music"
+			)
+		end
+		if SonMixage.enabled() then
+			local count = 0
+			for _, list in { loops, music } do
+				for _, entry in list do
+					if entry.audio.IsPlaying then
+						count += 1
+					end
+				end
+			end
+			SonMixage.report("sfx", count)
 		end
 
 		local now = os.clock()
