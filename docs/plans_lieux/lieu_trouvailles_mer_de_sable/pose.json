@@ -1,0 +1,26 @@
+{
+"poses": [
+"banc_pierre 1421.8 21377.8 12.8 y=301.63 sol=garder cle=lieu_mer_de_sable_1_0",
+"lanterne_pierre 4516.7 25410.8 207.9 y=111.95 sol=garder cle=lieu_mer_de_sable_2_0",
+"cactus_colonne 4536.2 25402.8 207.9 y=113.13 sol=garder cle=lieu_mer_de_sable_2_1",
+"jarres_provisions 2029.4 18033.0 5.3 y=42.59 sol=garder cle=lieu_mer_de_sable_3_0",
+"rocher_petit_a 2038.1 18030.2 5.3 y=42.92 sol=garder cle=lieu_mer_de_sable_3_1",
+"ruine_escalier_sable -4923.5 17619.9 320.5 y=44.59 sol=garder cle=lieu_mer_de_sable_4_0",
+"menhir_grave 8879.0 25240.0 174.5 y=164.78 sol=garder cle=lieu_mer_de_sable_5_0",
+"tente_toile_a -1309.3 27392.0 181.7 y=21.19 sol=garder cle=lieu_mer_de_sable_6_0",
+"foyer_marmite -1309.8 27377.0 181.7 y=20.23 sol=garder cle=lieu_mer_de_sable_6_1",
+"caisses_port -1324.0 27370.4 181.7 y=19.73 sol=garder cle=lieu_mer_de_sable_6_2",
+"foyer_marmite -13975.0 18029.8 153 y=75.22 sol=garder cle=lieu_mer_de_sable_7_0",
+"sel_cubes -13985.2 18019.0 153 y=75.75 sol=garder cle=lieu_mer_de_sable_7_1",
+"sel_cubes -13960.7 18032.6 243 y=73.52 sol=garder cle=lieu_mer_de_sable_7_2"
+],
+"reperes": [
+"mer_de_sable_1 vue vue 1420 301.6 21370",
+"mer_de_sable_2 vue vue 4520 112.0 25400",
+"mer_de_sable_3 secret secret 2030 42.6 18040",
+"mer_de_sable_4 ruine ruine -4940 44.6 17640",
+"mer_de_sable_5 tombe tombe 8880 164.8 25230",
+"mer_de_sable_6 campement campement -1310 21.2 27370",
+"mer_de_sable_7 campement campement -13970 75.2 18020"
+]
+}
