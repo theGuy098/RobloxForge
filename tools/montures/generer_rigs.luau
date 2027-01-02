@@ -11,7 +11,9 @@ local lignes = {
 	"",
 	"export type Articulation = { nom: string, parent: string?, c0: { number } }",
 	"export type Boite = { art: string, centre: { number }, taille: { number } }",
-	"export type Rig = { hauteur: number, assise: { number }, articulations: { Articulation }, boites: { Boite } }",
+	"-- `harnais` : dessus de l'étrier et anneau du mors, côté droit ; absent des modèles plus anciens.",
+	"export type Harnais = { etrier: { number }, mors: { number } }",
+	"export type Rig = { hauteur: number, assise: { number }, harnais: Harnais?, articulations: { Articulation }, boites: { Boite } }",
 	"",
 	"local Rigs: { [string]: Rig } = {}",
 	"",
@@ -28,6 +30,13 @@ for _, id in ids do
 		table.insert(lignes, `Rigs.{id} = \{`)
 		table.insert(lignes, string.format("\thauteur = %g,", rig.hauteur))
 		table.insert(lignes, `\tassise = {v(rig.cavalier.assise)},`)
+		if rig.harnais then
+			local etrier = rig.harnais.pied or rig.harnais.etrier -- dessus de l'étrier
+			table.insert(
+				lignes,
+				`\tharnais = \{ etrier = {v(etrier)}, mors = {v(rig.harnais.mors)} },`
+			)
+		end
 		table.insert(lignes, "\tarticulations = {")
 		for _, a in rig.articulations do
 			local parent = if type(a.parent) == "string" then `"{a.parent}"` else "nil"

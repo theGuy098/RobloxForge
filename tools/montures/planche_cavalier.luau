@@ -33,7 +33,7 @@ un("galop_2", "galop", 0.6, 0)
 un("saut_1", "saut", 0, 1)
 un("saut_2", "saut", 0, -1)
 local harnais = {}
-for _, id in { "jument_des_plaines", "mule_de_bat", "cerf_des_sylves" } do
+for _, id in { "jument_des_plaines", "mule_de_bat", "cerf_des_sylves", "etalon_de_mareval", "chameau_des_dunes", "loup_des_futaies" } do
 	local pied, main, mors = Allures.harnais(id)
 	harnais[id] = { pied = pied, main = main, mors = mors }
 end

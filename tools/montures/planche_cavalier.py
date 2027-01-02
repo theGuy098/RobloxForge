@@ -231,6 +231,9 @@ LIGNES = [(J, False, [("arret", 90), ("arret", 40), ("saut_1", 90)]),
           (J, False, [("saut_1", 40), ("saut_2", 90), ("saut_2", 40)]),
           ("mule_de_bat", False, [("arret", 90), ("galop_2", 90), ("trot_1", 40)]),
           ("cerf_des_sylves", False, [("arret", 90), ("galop_1", 90), ("pas_1", 40)]),
+          ("etalon_de_mareval", False, [("arret", 90), ("galop_1", 90), ("trot_1", 40)]),
+          ("chameau_des_dunes", False, [("arret", 90), ("galop_1", 90), ("pas_1", 40)]),
+          ("loup_des_futaies", False, [("arret", 90), ("galop_1", 90), ("trot_1", 40)]),
           (J, True, [("arret", 90), ("galop_1", 90), ("trot_1", 40)])]
 planche = Image.new("RGB", (PX * 3, PX * len(LIGNES)))
 courant = None
