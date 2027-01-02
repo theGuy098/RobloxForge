@@ -3,6 +3,12 @@
 
 return {
 	fr = {
+		courrier_enchere_gagnee = "Enchère gagnée : %s ×%d",
+		courrier_lieu_encheres = "Enchères : %s",
+		courrier_aller_encheres = "Va à l'hôtel des ventes (%s) pour le prendre.",
+		courrier_paye_encheres = "L'argent t'attend à l'hôtel des ventes (%s).",
+		courrier_recu_encheres = "Ton lot t'attend à l'hôtel des ventes (%s).",
+		courrier_bouton_encheres = "Ouvrir les enchères",
 		courrier_titre = "Courrier",
 		courrier_menu = "Courrier",
 		courrier_menu_nombre = "Courrier (%d)",
@@ -47,6 +53,12 @@ return {
 		courrier_retour_attente = "Courrier : des choses t'attendent.",
 	},
 	en = {
+		courrier_enchere_gagnee = "Auction won: %s ×%d",
+		courrier_lieu_encheres = "%s auction house",
+		courrier_aller_encheres = "Go to the %s auction house to take it.",
+		courrier_paye_encheres = "The money is waiting at the %s auction house.",
+		courrier_recu_encheres = "Your lot is waiting at the %s auction house.",
+		courrier_bouton_encheres = "Open the auctions",
 		courrier_titre = "Mail",
 		courrier_menu = "Mail",
 		courrier_menu_nombre = "Mail (%d)",

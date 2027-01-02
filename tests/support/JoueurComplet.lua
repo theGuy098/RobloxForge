@@ -195,6 +195,8 @@ end
 
 -- `plan` : { flags, class, seed, secret, world, shuffle, restless, noise, cut, wild }.
 local function newGame(plan)
+	-- `plan.recit` : le récit avec des quêtes intercalées (petits travaux), à la place du récit commun.
+	local Recit = plan.recit or Recit
 	local random = dice(plan.seed)
 	local books = Books.new({
 		changeCooldownSeconds = ClassData.changeCooldownSeconds,
@@ -653,6 +655,7 @@ end
 
 -- Une partie entière, puis tout ce qui doit être vrai à la fin. `expect` vient du fichier de test.
 local function play(plan, expect)
+	local Recit = plan.recit or Recit
 	local run = newGame(plan)
 	-- Le canal n'est proposé qu'à un joueur connu des deux villes.
 	if plan.flags.eau == "canal" then

@@ -18,6 +18,7 @@ PremiersPas.IDS = {
 	"vu_cuisine",
 	"vu_peche",
 	"vu_guilde",
+	"vu_guilde_joueurs",
 	"vu_monture",
 	"vu_courrier",
 }
@@ -27,6 +28,9 @@ PremiersPas.SESSION_ONLY = { vu_retour = true } :: { [string]: boolean }
 
 -- Durée à l'écran ; durée à partir de laquelle la phrase compte comme lue ; silence entre deux phrases ; calme
 -- exigé après un combat ; attente au-delà de laquelle une occasion est oubliée (elle reviendra).
+-- Niveau à partir duquel la guilde de joueurs est présentée (après le prologue du Val).
+PremiersPas.NIVEAU_GUILDE_JOUEURS = 10
+
 PremiersPas.VISIBLE = 9
 PremiersPas.READ = 3
 PremiersPas.GAP = 20

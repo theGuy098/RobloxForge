@@ -1754,6 +1754,31 @@ local function checkMounts(entries: { Entry }, data: any)
 	note(entries, "mounts : forme illisible, montures lisibles gardées", true)
 end
 
+-- Maîtrise d'arme : on garde les familles lisibles, une forme illisible ne bloque jamais le profil.
+local function checkWeaponMastery(entries: { Entry }, data: any)
+	local value = data.maitriseArmes
+	if value == nil or DataSchema.weaponMasteryValid(value) then
+		return
+	end
+	local kept: { [string]: any } = {}
+	local count = 0
+	if type(value) == "table" then
+		for id, entry in value do
+			if
+				count < 64
+				and type(id) == "string"
+				and #id <= 32
+				and DataSchema.weaponMasteryEntry(entry)
+			then
+				kept[id] = entry
+				count += 1
+			end
+		end
+	end
+	data.maitriseArmes = kept
+	note(entries, "maitriseArmes : forme illisible, familles lisibles gardées", true)
+end
+
 -- Compteur d'éclats de la Fêlure : jamais refusé. Ouverture lisible mais nombre illisible : compté comme plein.
 local function checkRiftShards(entries: { Entry }, data: any)
 	local value = data.felure
@@ -1786,6 +1811,7 @@ local function scan(data: any, rules: PointRules?): (any, { Entry })
 	end
 	checkProfile(entries, copy)
 	checkMounts(entries, copy)
+	checkWeaponMastery(entries, copy)
 	checkRiftShards(entries, copy)
 	if rules ~= nil then
 		checkPoints(entries, copy, rules)

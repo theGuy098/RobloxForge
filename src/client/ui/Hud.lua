@@ -224,6 +224,13 @@ local PLACE_PAGES: { { flag: string, name: string, load: () -> any } } = {
 		end,
 	},
 	{
+		flag = "encheres",
+		name = "EncherePage",
+		load = function()
+			return require(script.Parent.pages.EncherePage)
+		end,
+	},
+	{
 		flag = "projetsGuilde",
 		name = "ProjetsGuildePage",
 		load = function()

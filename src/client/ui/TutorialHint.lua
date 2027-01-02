@@ -335,6 +335,12 @@ function TutorialHint.start()
 			if features.arbreMarque == true and (tonumber(state.niveau) or 1) >= 2 then
 				offer("vu_marque")
 			end
+			if
+				features.guildeJoueurs == true
+				and (tonumber(state.niveau) or 1) >= PremiersPas.NIVEAU_GUILDE_JOUEURS
+			then
+				offer("vu_guilde_joueurs")
+			end
 		end
 		QuestController.onChanged(onState)
 		onState(QuestController.getState())

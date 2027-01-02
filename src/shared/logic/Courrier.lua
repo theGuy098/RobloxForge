@@ -6,12 +6,13 @@
 --   * ce qui attend d'être récupéré, calculé à partir des dépôts que les services gardent déjà.
 
 local BoutiqueLouee = require("./BoutiqueLouee")
+local Encheres = require("./Encheres")
 
 export type Ligne = {
 	n: number,
 	at: number,
 	genre: string, -- "vente" | "commande" | "guilde"
-	lieu: string, -- "halles" | "etal" | "contrat" | "guilde"
+	lieu: string, -- "halles" | "etal" | "contrat" | "encheres" | "guilde"
 	ville: string?,
 	objet: string?, -- clé « genre:identifiant » ; absente pour un dépôt d'écus
 	detail: any, -- de quoi nommer un objet unique
@@ -284,6 +285,35 @@ function Courrier.commandesRemplies(
 	return notes
 end
 
+-- Enchères finies avec une mise : le vendeur est payé, le gagnant a son objet. Les deux sont prévenus, même celui dont
+-- le geste a clos le lot. Un lot annulé ou sans mise n'écrit rien (il attend simplement au dépôt).
+function Courrier.encheresFinies(avant: any, apres: any, ville: string): { Note }
+	local notes: { Note } = {}
+	if type(avant) ~= "table" then
+		return notes
+	end
+	for id, lot in avant.lots or {} do
+		if apres.lots[id] ~= nil or lot.bidder == nil then
+			continue
+		end
+		local commun = {
+			lieu = "encheres",
+			ville = ville,
+			objet = lot.itemKey,
+			detail = Courrier.detail(lot.detail),
+			q = lot.quantity,
+		}
+		local vente: any = table.clone(commun)
+		vente.genre = "vente"
+		vente.ecus = lot.bid - Encheres.saleTax(lot.bid, lot.vip)
+		table.insert(notes, { pour = lot.owner, ligne = vente })
+		local gain: any = table.clone(commun)
+		gain.genre = "commande"
+		table.insert(notes, { pour = lot.bidder, ligne = gain })
+	end
+	return notes
+end
+
 -- Dépôt au coffre de guilde qui vient d'être accepté (logic/GuildeJoueurs.apply a rendu un document et « ok »).
 function Courrier.depotGuilde(op: any, auteur: string, nom: string): any
 	return {
@@ -356,6 +386,7 @@ function Courrier.attente(data: any, halles: { [string]: any }?): { Attente }
 	voir("halles", halles or data.market)
 	voir("etal", data.boutiques and data.boutiques.depot)
 	voir("contrat", data.contratsJoueurs and data.contratsJoueurs.depot)
+	voir("encheres", data.encheres and data.encheres.depot)
 	table.sort(liste, function(a: Attente, b: Attente): boolean
 		if a.lieu ~= b.lieu then
 			return a.lieu < b.lieu

@@ -196,6 +196,7 @@ function StoryFlow.readiness(features: any, profile: any): { [string]: boolean }
 		forge = features.forgeGestes == true or services.ForgeService == true,
 		recolte = features.recolte == true or services.GatherService == true,
 		cuisine = features.cuisine == true,
+		peche = features.peche == true,
 		artisanat = services.CraftingService == true,
 		livres = services.ClassService == true,
 		niveaux = monstres,
@@ -267,8 +268,10 @@ end
 -- Première quête non faite, dans l'ordre du récit, à partir de `from`.
 local function nextQuest(story: Story, done: { [string]: boolean }, from: number): string?
 	for index = from, #story.quests do
-		if done[story.quests[index].id] ~= true then
-			return story.quests[index].id
+		-- `avant` (petits travaux) : jamais proposé à qui a déjà fait la quête devant laquelle il se place.
+		local quest: any = story.quests[index]
+		if done[quest.id] ~= true and (quest.avant == nil or done[quest.avant] ~= true) then
+			return quest.id
 		end
 	end
 	return nil

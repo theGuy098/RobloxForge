@@ -20,6 +20,7 @@ local NpcData = require(Shared.data.NpcData)
 local NpcLines = require(Shared.data.NpcLines)
 local Recit = require(script.Parent.Parent.histoire.Chapitre2Recit) :: any
 local ServerConfig = require(Shared.data.ServerConfig)
+local TravauxVal = require(Shared.data.histoire.TravauxVal)
 local DialogueTree = require(Shared.logic.DialogueTree)
 local Locale = require(Shared.logic.Locale)
 local Strings = require(Shared.data.Strings)
@@ -65,7 +66,10 @@ local GESTURE_FACT = {
 	rest = "restTaken",
 }
 
-local story: any = Recit
+-- Drapeau `travauxVal` : les petits travaux du Val d'Aube, intercalés dans le prologue.
+local story: any = if (ServerConfig.features :: any).travauxVal == true
+	then TravauxVal.inserer(Recit, ServerConfig.features)
+	else Recit
 local started = false
 -- Dernier point envoyé à chaque joueur, pour ne pousser qu'un changement.
 local shown: { [Player]: string } = {}
@@ -245,7 +249,9 @@ progress = function(player: Player, event: any, depth: number): boolean
 			AuditLog.record("story_quest_done", { userId = player.UserId, quest = change.questId })
 			QuestService.reward(player, change.reward)
 			-- Fait de jeu : une quête principale finie compte pour les succès, comme celles de l'ancien prologue.
-			pcall(GameEvents.emit, player, "questCompleted", { kind = "main" })
+			-- Un petit travail compte comme une quête secondaire.
+			local kind = if story.byId[change.questId].travail then "side" else "main"
+			pcall(GameEvents.emit, player, "questCompleted", { kind = kind })
 		end
 	end
 	local now = currentOf(player, data)
@@ -259,6 +265,9 @@ end
 -- personnage absent : rien ne bouge, il rentre à pied.
 local function bringBack(player: Player, sceneId: string)
 	local retour = if secours() then Lieux.retours[sceneId] else nil
+	if retour == nil and (ServerConfig.features :: any).travauxVal == true then
+		retour = TravauxVal.retours[sceneId]
+	end
 	-- Retours des chapitres gardés au serveur : une liste, la première destination dont les conditions passent.
 	local data = DataService.get(player)
 	if retour == nil and secours() and data ~= nil and Recit.retours ~= nil then

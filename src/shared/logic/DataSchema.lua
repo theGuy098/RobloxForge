@@ -201,10 +201,13 @@ export type PlayerData = {
 	guildOutbox: any?, -- logic/GuildeJoueurs
 	factionOutbox: any?, -- logic/FactionsVilles : don en attente
 	contratsJoueurs: any?, -- logic/ContratJoueur
+	encheres: any?, -- logic/Encheres : mises, ventes en route et dépôt
 	-- Montures possédées et monture choisie (logic/Ecurie), facultatif comme les quatre précédents.
 	mounts: any?,
 	-- Éclats pris à la dernière ouverture de Fêlure : { id, pris } (logic/Rift). Jamais refusé : voir DataHealth.
 	felure: any?,
+	-- Maîtrise d'arme par famille : { [famille] = { level, xp, trainee? } } (logic/MaitriseArmes).
+	maitriseArmes: any?,
 	-- Fêtes de saison (logic/Fetes) et lieux trouvés (logic/Decouvertes) : facultatifs, jamais refusés.
 	fetes: any?,
 	decouvertes: any?,
@@ -318,7 +321,7 @@ DataSchema.LIMITS = {
 }
 
 DataSchema.PENDING_FIELDS =
-	{ "quetesRares", "boutiques", "guildOutbox", "contratsJoueurs", "factionOutbox" }
+	{ "quetesRares", "boutiques", "guildOutbox", "contratsJoueurs", "factionOutbox", "encheres" }
 
 local GOOD_KINDS = { item = true, book = true, material = true, consumable = true }
 DataSchema.GOOD_KINDS = GOOD_KINDS
@@ -1141,6 +1144,22 @@ local function isGuildOp(op: any): boolean
 		and optional(op.detail, isTable)
 end
 
+local function isAuctionOp(op: any): boolean
+	return type(op) == "table"
+		and isShort(op.id)
+		and isShort(op.player)
+		and isShort(op.kind)
+		and isShort(op.town)
+		and optional(op.lotId, isShort)
+		and optional(op.itemKey, isShort)
+		and optional(op.quantity, isWhole)
+		and optional(op.price, isWhole)
+		and optional(op.duration, isWhole)
+		and optional(op.vip, isFlag)
+		and isBundle(op.escrow)
+		and isWhole(op.at)
+end
+
 -- Boutiques et contrats : { seq, ops, towns, depot }. `opsRequired` : les contrats ne recréent pas `ops`.
 local function isHeldState(value: any, isOp: (any) -> boolean, opsRequired: boolean): boolean
 	local L = DataSchema.LIMITS
@@ -1170,6 +1189,9 @@ local PENDING_CHECKS: { [string]: (any) -> boolean } = {
 	end,
 	contratsJoueurs = function(value: any): boolean
 		return isHeldState(value, isContractOp, true)
+	end,
+	encheres = function(value: any): boolean
+		return isHeldState(value, isAuctionOp, true)
 	end,
 	factionOutbox = function(value: any): boolean
 		local function isGift(op: any): boolean
@@ -1214,6 +1236,39 @@ function DataSchema.mountsValid(value: any): boolean
 	for id, held in value.owned do
 		count += 1
 		if type(id) ~= "string" or #id > 64 or held ~= true or count > 64 then
+			return false
+		end
+	end
+	return true
+end
+
+-- Une famille d'arme. Une famille ou une traînée inconnue d'un serveur plus ancien est gardée.
+function DataSchema.weaponMasteryEntry(entry: any): boolean
+	return type(entry) == "table"
+		and type(entry.level) == "number"
+		and entry.level % 1 == 0
+		and entry.level >= 1
+		and entry.level <= DataSchema.LIMITS.masteryLevel
+		and type(entry.xp) == "number"
+		and entry.xp >= 0
+		and entry.xp <= DataSchema.LIMITS.counter
+		and (entry.trainee == nil or (type(entry.trainee) == "string" and #entry.trainee <= 32))
+end
+
+-- Maîtrise d'arme : au plus 64 familles, chacune lisible.
+function DataSchema.weaponMasteryValid(value: any): boolean
+	if type(value) ~= "table" then
+		return false
+	end
+	local count = 0
+	for id, entry in value do
+		count += 1
+		if
+			type(id) ~= "string"
+			or #id > 32
+			or count > 64
+			or not DataSchema.weaponMasteryEntry(entry)
+		then
 			return false
 		end
 	end
@@ -1839,6 +1894,9 @@ function DataSchema.new(defaults: Defaults): Schema
 		end
 		if d.mounts ~= nil and not DataSchema.mountsValid(d.mounts) then
 			return false, "invalid mounts"
+		end
+		if d.maitriseArmes ~= nil and not DataSchema.weaponMasteryValid(d.maitriseArmes) then
+			return false, "invalid maitriseArmes"
 		end
 		return true, nil
 	end

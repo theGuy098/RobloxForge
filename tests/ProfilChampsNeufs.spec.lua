@@ -263,6 +263,17 @@ local function full()
 	data.ecus += 100
 	local FactionsVilles = require("../src/shared/logic/FactionsVilles")
 	assert(FactionsVilles.begin(data, 4242, "aureval", "ecus", 100, NOW), "don")
+	-- Sixième : une mise partie à l'hôtel des ventes.
+	data.ecus += 10
+	local Encheres = require("../src/shared/logic/Encheres")
+	local frozen = {
+		ecus = 0,
+		quantity = function()
+			return 0
+		end,
+	}
+	local mise = { kind = "bid", town = "aureval", lotId = "1:1", price = 10 }
+	assert(Encheres.begin(data, "4242", mise, frozen, NOW), "mise")
 	return data
 end
 

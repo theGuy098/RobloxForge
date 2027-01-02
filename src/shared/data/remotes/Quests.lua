@@ -55,6 +55,7 @@ return function(validators: any): { Definition }
 					"vu_cuisine",
 					"vu_peche",
 					"vu_guilde",
+					"vu_guilde_joueurs",
 					"vu_monture",
 					"vu_courrier",
 				}),

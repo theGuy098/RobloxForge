@@ -28,6 +28,7 @@ CourrierPage.titleKey = "courrier_titre"
 local PAGES: { [string]: string } = {
 	halles = "market",
 	contrat = "contrats_joueurs",
+	encheres = "encheres",
 	guilde = "guildeJoueurs",
 }
 
@@ -85,6 +86,8 @@ end
 local function titleOf(line: any): string
 	if line.genre == "vente" then
 		return T("courrier_vente", nameOf(line.objet, line.detail), line.q or 1)
+	elseif line.genre == "commande" and line.lieu == "encheres" then
+		return T("courrier_enchere_gagnee", nameOf(line.objet, line.detail), line.q or 1)
 	elseif line.genre == "commande" then
 		return T("courrier_commande", nameOf(line.objet, line.detail), line.q or 1)
 	elseif line.objet == nil then
