@@ -36,6 +36,7 @@ local QUEST_RECEIVERS = {
 	{ service = "QueteRareService", flag = "quetesRares" },
 	{ service = "BossConnusService", flag = "pageBoss" },
 	{ service = "ProjetsGuildeService", flag = "projetsGuilde" },
+	{ service = "FetesService", flag = "fetesSaison" },
 }
 
 -- Renvoie le service voisin si son drapeau de fonctionnalité est activé, qu'il existe, se charge sans

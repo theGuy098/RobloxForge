@@ -114,6 +114,12 @@ local OPTIONAL_PAGES: { [string]: () -> any } = {
 	quests = function()
 		return require(script.Parent.pages.QuestJournalPage)
 	end,
+	fetes = function()
+		return require(script.Parent.pages.FetesPage)
+	end,
+	carnet = function()
+		return require(script.Parent.pages.CarnetPage)
+	end,
 	bannieres = function()
 		return require(script.Parent.pages.BannierePage)
 	end,

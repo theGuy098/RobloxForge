@@ -442,6 +442,9 @@ local function handle(t: Repas.Table, events: { Repas.Event })
 				if player ~= nil and alive(player) then
 					local buff = CuisineSession.eat(sessionOf(player), served, now())
 					nourish(player, buff)
+					if (ServerConfig.features :: any).fetesSaison == true then
+						(require :: any)(script.Parent.FetesService).fait(player, "cuisine")
+					end
 					if buff.statusId ~= nil and deps.applyStatus ~= nil then
 						deps.applyStatus(player, buff.statusId, buff.expiresAt - buff.startedAt)
 					end
