@@ -54,6 +54,10 @@ local function relay(player: Player, id: string)
 		if not GestureTimeline.canRelay(id, known, now, last[player]) then
 			return
 		end
+		-- Un geste gagné (maîtrise d'arme) : seulement pour qui le serveur l'a accordé.
+		if EmoteData.gagnes[id] ~= nil and player:GetAttribute("Geste_" .. id) ~= true then
+			return
+		end
 		last[player] = now
 	end
 	GestureService.show(player, id)
@@ -89,6 +93,11 @@ function GestureService.start()
 	end
 	for _, phrase in EmoteData.phrases do
 		known[phrase.id] = true
+	end
+	if (ServerConfig.features :: any).maitriseArmes == true then
+		for id in EmoteData.gagnes do
+			known[id] = true
+		end
 	end
 	if (ServerConfig.features :: any).gestesVie == true then
 		for id in AnimVieData.gestes do

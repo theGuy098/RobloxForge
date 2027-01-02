@@ -215,6 +215,8 @@ local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe 
 	local base = ProgressionService.damageOf(actor.player)
 		* strike.units
 		* (1 + ProgressionService.destinyBonus(actor.player, "degats", actor.category))
+		-- Maîtrise d'arme (drapeau `maitriseArmes`) : absent, le facteur vaut 1.
+		* (1 + (tonumber(actor.player:GetAttribute("MaitriseDegats_" .. actor.category)) or 0))
 		* ProgressionService.weaponFactor(actor.player)
 	local hits = {}
 	for index, foe in targets do
@@ -223,6 +225,10 @@ local function apply(actor: Actor, strike: Strike, targets: { CombatService.Foe 
 		end
 		local isCritical = critical and index == 1
 		local amount = base * if isCritical then Balance.critical.multiplier else 1
+		-- Éveil (drapeau `eveil`) : contre les monstres seulement ; attribut absent, rien ne change.
+		if not foe.player then
+			amount *= 1 + (tonumber(actor.player:GetAttribute("EveilDegats_" .. actor.category)) or 0)
+		end
 		-- Tir à distance sur un monstre qui n'a rien remarqué : attaque surprise, dégâts doublés.
 		if strike.shape.kind == "Target" and foe.engaged and not foe.engaged() then
 			amount *= Balance.surpriseMultiplier

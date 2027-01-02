@@ -120,6 +120,9 @@ local OPTIONAL_PAGES: { [string]: () -> any } = {
 	carnet = function()
 		return require(script.Parent.pages.CarnetPage)
 	end,
+	maitriseArmes = function()
+		return require(script.Parent.pages.MaitriseArmesPage)
+	end,
 	bannieres = function()
 		return require(script.Parent.pages.BannierePage)
 	end,

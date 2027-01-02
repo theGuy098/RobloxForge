@@ -167,7 +167,19 @@ function methods:IsDescendantOf(other)
 	return false
 end
 function methods:SetAttribute(name, value)
-	store[self].attributes[name] = value
+	local hidden = store[self]
+	local changed = hidden.attributes[name] ~= value
+	hidden.attributes[name] = value
+	local event = hidden.signals and hidden.signals[name]
+	if changed and event then
+		event:Fire()
+	end
+end
+function methods:GetAttributeChangedSignal(name)
+	local hidden = store[self]
+	hidden.signals = hidden.signals or {}
+	hidden.signals[name] = hidden.signals[name] or signal()
+	return hidden.signals[name]
 end
 function methods:GetAttribute(name)
 	return store[self].attributes[name]

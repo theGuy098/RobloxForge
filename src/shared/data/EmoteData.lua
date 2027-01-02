@@ -638,6 +638,44 @@ local emotes: { [string]: Emote } = {
 }
 EmoteData.emotes = emotes
 
+-- Gestes qui se gagnent : jamais dans la roue, le serveur ne les relaie qu'à qui les a (GestureService).
+EmoteData.gagnes = {
+	-- Salut de l'arme (maîtrise d'arme, drapeau `maitriseArmes`) : l'arme monte vers le ciel puis revient au coeur.
+	salut_maitre = {
+		id = "salut_maitre",
+		textKey = "interfaces_geste_salut",
+		duration = 2.2,
+		peak = 0.75,
+		keys = {
+			{ t = 0 },
+			{
+				t = 0.3,
+				ease = { "Quad", "Out" },
+				hips = { y = -0.12 },
+				chest = { yaw = -6, lean = 4 },
+				R = { 1.05, -1.5, -0.4 },
+			},
+			{
+				t = 0.75,
+				ease = { "Back", "Out" },
+				hips = { y = 0 },
+				chest = { yaw = 8, lean = -8 },
+				head = { lean = -14 },
+				R = { 0.8, 1.9, -0.5, f = { 0, 1, -0.1 }, p = { -1, 0, 0 } },
+			},
+			{ t = 1.4, chest = { lean = -8 }, head = { lean = -14 } },
+			{
+				t = 1.75,
+				ease = { "Quad", "Out" },
+				chest = { yaw = 0, lean = 8 },
+				head = { lean = 12 },
+				R = { -0.1, -0.52, -0.82, f = { -0.1, 1, -0.1 }, p = { 0, 0, 1 } },
+			},
+			{ t = 2.2, chest = { lean = 2 }, head = { lean = 0 } },
+		},
+	},
+} :: { [string]: Emote }
+
 -- Ordre dans la roue.
 EmoteData.order = {
 	"salut",
